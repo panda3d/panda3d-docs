@@ -228,8 +228,12 @@ increase these versions:
      - Target 64-bit Linux distributions, letting Panda decide which version.
    * - linux_i686
      - Target 32-bit Linux distributions, letting Panda decide which version.
+   * - macosx_10_13_x86_64
+     - Target Intel Macs running macOS High Sierra or higher. Recommended when
+       using Python 3.13. We don't recommend using Python 3.14 on macOS for now.
    * - macosx_10_9_x86_64
-     - Target Intel Macs running OS X Mavericks or higher. Recommended.
+     - Target Intel Macs running OS X Mavericks or higher. Recommended, but only
+       with Python versions up to 3.12.
    * - android
      - See :ref:`building-for-android` for more information.
 
