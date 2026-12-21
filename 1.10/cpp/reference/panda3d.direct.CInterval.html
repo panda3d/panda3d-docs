@@ -1,0 +1,1057 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CInterval &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/reference/panda3d.direct.CInterval.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="CIntervalManager" href="panda3d.direct.CIntervalManager.html" />
+    <link rel="prev" title="CDistributedSmoothNodeBase" href="panda3d.direct.CDistributedSmoothNodeBase.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.direct.CInterval.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.direct.html">panda3d.direct</a> &raquo;</li>
+      <li>CInterval</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.direct.CInterval.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.direct.CDistributedSmoothNodeBase.html" class="btn btn-neutral float-left" title="CDistributedSmoothNodeBase" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.direct.CIntervalManager.html" class="btn btn-neutral float-right" title="CIntervalManager" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="cinterval">
+<h1>CInterval<a class="headerlink" href="#cinterval" title="Permalink to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv49CInterval">
+<span id="_CPPv39CInterval"></span><span id="_CPPv29CInterval"></span><span id="CInterval"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CInterval</span></span></span><a class="headerlink" href="#_CPPv49CInterval" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.core.TypedReferenceCount.html#_CPPv419TypedReferenceCount" title="TypedReferenceCount"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TypedReferenceCount</span></code></a></p>
+<p>The base class for timeline components.  A CInterval represents a single
+action, event, or collection of nested intervals that will be performed at
+some specific time or over a period of time.</p>
+<p>This is essentially similar to the Python “Interval” class, but it is
+implemented in C++ (hence the name). Intervals that may be implemented in
+C++ will inherit from this class; Intervals that must be implemented in
+Python will inherit from the similar Python class.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-c862b05f3856442f6df7c487daf321502b15208c.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of CInterval</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9EventTypeE">
+<span id="_CPPv3N9CInterval9EventTypeE"></span><span id="_CPPv2N9CInterval9EventTypeE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EventType</span></span></span><a class="headerlink" href="#_CPPv4N9CInterval9EventTypeE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9EventType13ET_initializeE">
+<span id="_CPPv3N9CInterval9EventType13ET_initializeE"></span><span id="_CPPv2N9CInterval9EventType13ET_initializeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ET_initialize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N9CInterval9EventType13ET_initializeE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9EventType10ET_instantE">
+<span id="_CPPv3N9CInterval9EventType10ET_instantE"></span><span id="_CPPv2N9CInterval9EventType10ET_instantE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ET_instant</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N9CInterval9EventType10ET_instantE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9EventType7ET_stepE">
+<span id="_CPPv3N9CInterval9EventType7ET_stepE"></span><span id="_CPPv2N9CInterval9EventType7ET_stepE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ET_step</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N9CInterval9EventType7ET_stepE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9EventType11ET_finalizeE">
+<span id="_CPPv3N9CInterval9EventType11ET_finalizeE"></span><span id="_CPPv2N9CInterval9EventType11ET_finalizeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ET_finalize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N9CInterval9EventType11ET_finalizeE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9EventType21ET_reverse_initializeE">
+<span id="_CPPv3N9CInterval9EventType21ET_reverse_initializeE"></span><span id="_CPPv2N9CInterval9EventType21ET_reverse_initializeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ET_reverse_initialize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N9CInterval9EventType21ET_reverse_initializeE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9EventType18ET_reverse_instantE">
+<span id="_CPPv3N9CInterval9EventType18ET_reverse_instantE"></span><span id="_CPPv2N9CInterval9EventType18ET_reverse_instantE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ET_reverse_instant</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N9CInterval9EventType18ET_reverse_instantE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9EventType19ET_reverse_finalizeE">
+<span id="_CPPv3N9CInterval9EventType19ET_reverse_finalizeE"></span><span id="_CPPv2N9CInterval9EventType19ET_reverse_finalizeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ET_reverse_finalize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><a class="headerlink" href="#_CPPv4N9CInterval9EventType19ET_reverse_finalizeE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9EventType12ET_interruptE">
+<span id="_CPPv3N9CInterval9EventType12ET_interruptE"></span><span id="_CPPv2N9CInterval9EventType12ET_interruptE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ET_interrupt</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">7</span></span><a class="headerlink" href="#_CPPv4N9CInterval9EventType12ET_interruptE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval5StateE">
+<span id="_CPPv3N9CInterval5StateE"></span><span id="_CPPv2N9CInterval5StateE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">State</span></span></span><a class="headerlink" href="#_CPPv4N9CInterval5StateE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval5State9S_initialE">
+<span id="_CPPv3N9CInterval5State9S_initialE"></span><span id="_CPPv2N9CInterval5State9S_initialE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S_initial</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N9CInterval5State9S_initialE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval5State9S_startedE">
+<span id="_CPPv3N9CInterval5State9S_startedE"></span><span id="_CPPv2N9CInterval5State9S_startedE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S_started</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N9CInterval5State9S_startedE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval5State8S_pausedE">
+<span id="_CPPv3N9CInterval5State8S_pausedE"></span><span id="_CPPv2N9CInterval5State8S_pausedE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S_paused</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N9CInterval5State8S_pausedE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval5State7S_finalE">
+<span id="_CPPv3N9CInterval5State7S_finalE"></span><span id="_CPPv2N9CInterval5State7S_finalE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S_final</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N9CInterval5State7S_finalE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9CIntervalERK9CInterval">
+<span id="_CPPv3N9CInterval9CIntervalERK9CInterval"></span><span id="_CPPv2N9CInterval9CIntervalERK9CInterval"></span><span id="CInterval::CInterval__CIntervalCR"></span><span class="sig-name descname"><span class="n"><span class="pre">CInterval</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N9CInterval9CIntervalERK9CInterval" title="CInterval::CInterval"><span class="n"><span class="pre">CInterval</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N9CInterval9CIntervalERK9CInterval" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval16clear_to_initialEv">
+<span id="_CPPv3N9CInterval16clear_to_initialEv"></span><span id="_CPPv2N9CInterval16clear_to_initialEv"></span><span id="CInterval::clear_to_initial__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_to_initial</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval16clear_to_initialEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Pauses the interval, if it is playing, and resets its state to its initial
+state, abandoning any state changes already in progress in the middle of
+the interval.  Calling this is like pausing the interval and discarding it,
+creating a new one in its place.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval6finishEv">
+<span id="_CPPv3N9CInterval6finishEv"></span><span id="_CPPv2N9CInterval6finishEv"></span><span id="CInterval::finish__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">finish</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval6finishEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Stops the interval from playing and sets it to its final state.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval15get_auto_finishEv">
+<span id="_CPPv3NK9CInterval15get_auto_finishEv"></span><span id="_CPPv2NK9CInterval15get_auto_finishEv"></span><span id="CInterval::get_auto_finish__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_auto_finish</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval15get_auto_finishEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the state of the ‘auto_finish’ flag.  See <a class="reference internal" href="#_CPPv4N9CInterval15set_auto_finishEb" title="CInterval::set_auto_finish"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_auto_finish()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval14get_auto_pauseEv">
+<span id="_CPPv3NK9CInterval14get_auto_pauseEv"></span><span id="_CPPv2NK9CInterval14get_auto_pauseEv"></span><span id="CInterval::get_auto_pause__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_auto_pause</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval14get_auto_pauseEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the state of the ‘auto_pause’ flag.  See <a class="reference internal" href="#_CPPv4N9CInterval14set_auto_pauseEb" title="CInterval::set_auto_pause"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_auto_pause()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval14get_class_typeEv">
+<span id="_CPPv3N9CInterval14get_class_typeEv"></span><span id="_CPPv2N9CInterval14get_class_typeEv"></span><span id="CInterval::get_class_type__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.TypeHandle.html#_CPPv410TypeHandle" title="TypeHandle"><span class="n"><span class="pre">TypeHandle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_class_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval14get_class_typeEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval14get_done_eventEv">
+<span id="_CPPv3NK9CInterval14get_done_eventEv"></span><span id="_CPPv2NK9CInterval14get_done_eventEv"></span><span id="CInterval::get_done_event__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_done_event</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval14get_done_eventEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the event that is generated whenever the interval reaches its final
+state, whether it is explicitly finished or whether it gets there on its
+own.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval12get_durationEv">
+<span id="_CPPv3NK9CInterval12get_durationEv"></span><span id="_CPPv2NK9CInterval12get_durationEv"></span><span id="CInterval::get_duration__voidC"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_duration</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval12get_durationEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the duration of the interval in seconds.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval11get_managerEv">
+<span id="_CPPv3NK9CInterval11get_managerEv"></span><span id="_CPPv2NK9CInterval11get_managerEv"></span><span id="CInterval::get_manager__voidC"></span><a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv416CIntervalManager" title="CIntervalManager"><span class="n"><span class="pre">CIntervalManager</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_manager</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval11get_managerEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the <a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv416CIntervalManager" title="CIntervalManager"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CIntervalManager</span></code></a> object which will be responsible for playing
+this interval.  Note that this can only return a C++ object; if the
+particular <a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv416CIntervalManager" title="CIntervalManager"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CIntervalManager</span></code></a> object has been extended in the scripting
+language, this will return the encapsulated C++ object, not the full
+extended object.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval8get_nameEv">
+<span id="_CPPv3NK9CInterval8get_nameEv"></span><span id="_CPPv2NK9CInterval8get_nameEv"></span><span id="CInterval::get_name__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_name</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval8get_nameEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the interval’s name.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval14get_open_endedEv">
+<span id="_CPPv3NK9CInterval14get_open_endedEv"></span><span id="_CPPv2NK9CInterval14get_open_endedEv"></span><span id="CInterval::get_open_ended__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_open_ended</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval14get_open_endedEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the state of the “open_ended” flag.  This is primarily intended for
+instantaneous intervals like FunctionIntervals; it indicates true if the
+interval has some lasting effect that should be applied even if the
+interval doesn’t get started until after its finish time, or false if the
+interval is a transitive thing that doesn’t need to be called late.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval13get_play_rateEv">
+<span id="_CPPv3NK9CInterval13get_play_rateEv"></span><span id="_CPPv2NK9CInterval13get_play_rateEv"></span><span id="CInterval::get_play_rate__voidC"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_play_rate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval13get_play_rateEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the play rate as set by the last call to <a class="reference internal" href="#_CPPv4N9CInterval5startEddd" title="CInterval::start"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">start()</span></code></a>, <a class="reference internal" href="#_CPPv4N9CInterval4loopEddd" title="CInterval::loop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">loop()</span></code></a>, or
+<a class="reference internal" href="#_CPPv4N9CInterval13set_play_rateEd" title="CInterval::set_play_rate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_play_rate()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval9get_stateEv">
+<span id="_CPPv3NK9CInterval9get_stateEv"></span><span id="_CPPv2NK9CInterval9get_stateEv"></span><span id="CInterval::get_state__voidC"></span><a class="reference internal" href="#_CPPv4N9CInterval5StateE" title="CInterval::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_state</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval9get_stateEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Indicates the state the interval believes it is in: whether it has been
+started, is currently in the middle, or has been finalized.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval5get_tEv">
+<span id="_CPPv3NK9CInterval5get_tEv"></span><span id="_CPPv2NK9CInterval5get_tEv"></span><span id="CInterval::get_t__voidC"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_t</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval5get_tEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the current time of the interval: the last value of t passed to
+<a class="reference internal" href="#_CPPv4N9CInterval15priv_initializeEd" title="CInterval::priv_initialize"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_initialize()</span></code></a>, <a class="reference internal" href="#_CPPv4N9CInterval9priv_stepEd" title="CInterval::priv_step"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_step()</span></code></a>, or <a class="reference internal" href="#_CPPv4N9CInterval13priv_finalizeEv" title="CInterval::priv_finalize"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_finalize()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval20get_wants_t_callbackEv">
+<span id="_CPPv3NK9CInterval20get_wants_t_callbackEv"></span><span id="_CPPv2NK9CInterval20get_wants_t_callbackEv"></span><span id="CInterval::get_wants_t_callback__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_wants_t_callback</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval20get_wants_t_callbackEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the state of the ‘wants_t_callback’ flag.  See
+<a class="reference internal" href="#_CPPv4N9CInterval20set_wants_t_callbackEb" title="CInterval::set_wants_t_callback"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_wants_t_callback()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval10is_playingEv">
+<span id="_CPPv3NK9CInterval10is_playingEv"></span><span id="_CPPv2NK9CInterval10is_playingEv"></span><span id="CInterval::is_playing__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_playing</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval10is_playingEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if the interval is currently playing, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval10is_stoppedEv">
+<span id="_CPPv3NK9CInterval10is_stoppedEv"></span><span id="_CPPv2NK9CInterval10is_stoppedEv"></span><span id="CInterval::is_stopped__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_stopped</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval10is_stoppedEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if the interval is in either its initial or final states (but
+not in a running or paused state).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval4loopEddd">
+<span id="_CPPv3N9CInterval4loopEddd"></span><span id="_CPPv2N9CInterval4loopEddd"></span><span id="CInterval::loop__double.double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">loop</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">start_t</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.0</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">end_t</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1.0</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">play_rate</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval4loopEddd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Starts the interval playing by registering it with the current
+<a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv416CIntervalManager" title="CIntervalManager"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CIntervalManager</span></code></a>.  The interval will play until it is interrupted with
+<a class="reference internal" href="#_CPPv4N9CInterval6finishEv" title="CInterval::finish"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">finish()</span></code></a> or <a class="reference internal" href="#_CPPv4N9CInterval5pauseEv" title="CInterval::pause"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pause()</span></code></a>, looping back to start_t when it reaches end_t.</p>
+<p>If end_t is less than zero, it indicates the end of the interval.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval6outputERNSt7ostreamE">
+<span id="_CPPv3NK9CInterval6outputERNSt7ostreamE"></span><span id="_CPPv2NK9CInterval6outputERNSt7ostreamE"></span><span id="CInterval::output__osRC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval6outputERNSt7ostreamE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval5pauseEv">
+<span id="_CPPv3N9CInterval5pauseEv"></span><span id="_CPPv2N9CInterval5pauseEv"></span><span id="CInterval::pause__void"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pause</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval5pauseEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Stops the interval from playing but leaves it in its current state.  It may
+later be resumed from this point by calling <a class="reference internal" href="#_CPPv4N9CInterval6resumeEv" title="CInterval::resume"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">resume()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval13priv_do_eventEd9EventType">
+<span id="_CPPv3N9CInterval13priv_do_eventEd9EventType"></span><span id="_CPPv2N9CInterval13priv_do_eventEd9EventType"></span><span id="CInterval::priv_do_event__double.EventType"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priv_do_event</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">t</span></span>, <a class="reference internal" href="#_CPPv4N9CInterval9EventTypeE" title="CInterval::EventType"><span class="n"><span class="pre">EventType</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">event</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval13priv_do_eventEd9EventType" title="Permalink to this definition"></a><br /></dt>
+<dd><p>These cannot be declared private because they must be accessible to
+Python, but the method names are prefixed with <a href="#id3"><span class="problematic" id="id4">priv_</span></a> to remind you that
+you probably don’t want to be using them directly.</p>
+<p>Calls the appropriate event function indicated by the <a class="reference internal" href="#_CPPv4N9CInterval9EventTypeE" title="CInterval::EventType"><code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">EventType</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval13priv_finalizeEv">
+<span id="_CPPv3N9CInterval13priv_finalizeEv"></span><span id="_CPPv2N9CInterval13priv_finalizeEv"></span><span id="CInterval::priv_finalize__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priv_finalize</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval13priv_finalizeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This is called to stop an interval, forcing it to whatever state it would
+be after it played all the way through.  It’s generally invoked by
+set_final_t().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval15priv_initializeEd">
+<span id="_CPPv3N9CInterval15priv_initializeEd"></span><span id="_CPPv2N9CInterval15priv_initializeEd"></span><span id="CInterval::priv_initialize__double"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priv_initialize</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">t</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval15priv_initializeEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This replaces the first call to <a class="reference internal" href="#_CPPv4N9CInterval9priv_stepEd" title="CInterval::priv_step"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_step()</span></code></a>, and indicates that the
+interval has just begun.  This may be overridden by derived classes that
+need to do some explicit initialization on the first call.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval12priv_instantEv">
+<span id="_CPPv3N9CInterval12priv_instantEv"></span><span id="_CPPv2N9CInterval12priv_instantEv"></span><span id="CInterval::priv_instant__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priv_instant</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval12priv_instantEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This is called in lieu of <a class="reference internal" href="#_CPPv4N9CInterval15priv_initializeEd" title="CInterval::priv_initialize"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_initialize()</span></code></a> .. <a class="reference internal" href="#_CPPv4N9CInterval9priv_stepEd" title="CInterval::priv_step"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_step()</span></code></a> ..
+<a class="reference internal" href="#_CPPv4N9CInterval13priv_finalizeEv" title="CInterval::priv_finalize"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_finalize()</span></code></a>, when everything is to happen within one frame.  The
+interval should initialize itself, then leave itself in the final state.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval14priv_interruptEv">
+<span id="_CPPv3N9CInterval14priv_interruptEv"></span><span id="_CPPv2N9CInterval14priv_interruptEv"></span><span id="CInterval::priv_interrupt__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priv_interrupt</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval14priv_interruptEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This is called while the interval is playing to indicate that it is about
+to be interrupted; that is, <a class="reference internal" href="#_CPPv4N9CInterval9priv_stepEd" title="CInterval::priv_step"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_step()</span></code></a> will not be called for a length of
+time.  But the interval should remain in its current state in anticipation
+of being eventually restarted when the calls to <a class="reference internal" href="#_CPPv4N9CInterval9priv_stepEd" title="CInterval::priv_step"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_step()</span></code></a> eventually
+resume.</p>
+<p>The purpose of this function is to allow self-running intervals like sound
+intervals to stop the actual sound playback during the pause.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval21priv_reverse_finalizeEv">
+<span id="_CPPv3N9CInterval21priv_reverse_finalizeEv"></span><span id="_CPPv2N9CInterval21priv_reverse_finalizeEv"></span><span id="CInterval::priv_reverse_finalize__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priv_reverse_finalize</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval21priv_reverse_finalizeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Called generally following a <a class="reference internal" href="#_CPPv4N9CInterval23priv_reverse_initializeEd" title="CInterval::priv_reverse_initialize"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_reverse_initialize()</span></code></a>, this indicates the
+interval should set itself to the initial state.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval23priv_reverse_initializeEd">
+<span id="_CPPv3N9CInterval23priv_reverse_initializeEd"></span><span id="_CPPv2N9CInterval23priv_reverse_initializeEd"></span><span id="CInterval::priv_reverse_initialize__double"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priv_reverse_initialize</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">t</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval23priv_reverse_initializeEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Similar to <a class="reference internal" href="#_CPPv4N9CInterval15priv_initializeEd" title="CInterval::priv_initialize"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_initialize()</span></code></a>, but this is called when the interval is being
+played backwards; it indicates that the interval should start at the
+finishing state and undo any intervening intervals.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval20priv_reverse_instantEv">
+<span id="_CPPv3N9CInterval20priv_reverse_instantEv"></span><span id="_CPPv2N9CInterval20priv_reverse_instantEv"></span><span id="CInterval::priv_reverse_instant__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priv_reverse_instant</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval20priv_reverse_instantEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This is called in lieu of <a class="reference internal" href="#_CPPv4N9CInterval23priv_reverse_initializeEd" title="CInterval::priv_reverse_initialize"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_reverse_initialize()</span></code></a> .. <a class="reference internal" href="#_CPPv4N9CInterval9priv_stepEd" title="CInterval::priv_step"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_step()</span></code></a> ..
+<a class="reference internal" href="#_CPPv4N9CInterval21priv_reverse_finalizeEv" title="CInterval::priv_reverse_finalize"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">priv_reverse_finalize()</span></code></a>, when everything is to happen within one frame.
+The interval should initialize itself, then leave itself in the initial
+state.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9priv_stepEd">
+<span id="_CPPv3N9CInterval9priv_stepEd"></span><span id="_CPPv2N9CInterval9priv_stepEd"></span><span id="CInterval::priv_step__double"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priv_step</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">t</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval9priv_stepEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Advances the time on the interval.  The time may either increase (the
+normal case) or decrease (e.g.  if the interval is being played by a
+slider).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval6resumeEv">
+<span id="_CPPv3N9CInterval6resumeEv"></span><span id="_CPPv2N9CInterval6resumeEv"></span><span id="CInterval::resume__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resume</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval6resumeEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval6resumeEd">
+<span id="_CPPv3N9CInterval6resumeEd"></span><span id="_CPPv2N9CInterval6resumeEd"></span><span id="CInterval::resume__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resume</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">start_t</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval6resumeEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Restarts the interval from its current point after a previous call to
+<a class="reference internal" href="#_CPPv4N9CInterval5pauseEv" title="CInterval::pause"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pause()</span></code></a>.</p>
+<p>Restarts the interval from the indicated point after a previous call to
+<a class="reference internal" href="#_CPPv4N9CInterval5pauseEv" title="CInterval::pause"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pause()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval12resume_untilEd">
+<span id="_CPPv3N9CInterval12resume_untilEd"></span><span id="_CPPv2N9CInterval12resume_untilEd"></span><span id="CInterval::resume_until__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resume_until</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">end_t</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval12resume_untilEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Restarts the interval from the current point after a previous call to
+<a class="reference internal" href="#_CPPv4N9CInterval5pauseEv" title="CInterval::pause"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pause()</span></code></a> (or a previous play-to-point-and-stop), to play until the indicated
+point and then stop.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval15set_auto_finishEb">
+<span id="_CPPv3N9CInterval15set_auto_finishEb"></span><span id="_CPPv2N9CInterval15set_auto_finishEb"></span><span id="CInterval::set_auto_finish__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_auto_finish</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">auto_finish</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval15set_auto_finishEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Changes the state of the ‘auto_finish’ flag.  If this is true, the interval
+may be arbitrarily finished when the system needs to reset due to some
+external event by calling <a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv4N16CIntervalManager9interruptEv" title="CIntervalManager::interrupt"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">CIntervalManager::interrupt()</span></code></a>.  If this is false
+(the default), the interval must always be explicitly finished or paused.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval14set_auto_pauseEb">
+<span id="_CPPv3N9CInterval14set_auto_pauseEb"></span><span id="_CPPv2N9CInterval14set_auto_pauseEb"></span><span id="CInterval::set_auto_pause__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_auto_pause</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">auto_pause</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval14set_auto_pauseEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Changes the state of the ‘auto_pause’ flag.  If this is true, the interval
+may be arbitrarily interrupted when the system needs to reset due to some
+external event by calling <a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv4N16CIntervalManager9interruptEv" title="CIntervalManager::interrupt"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">CIntervalManager::interrupt()</span></code></a>.  If this is false
+(the default), the interval must always be explicitly finished or paused.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval14set_done_eventERKNSt6stringE">
+<span id="_CPPv3N9CInterval14set_done_eventERKNSt6stringE"></span><span id="_CPPv2N9CInterval14set_done_eventERKNSt6stringE"></span><span id="CInterval::set_done_event__ssCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_done_event</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">event</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval14set_done_eventERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the event that is generated whenever the interval reaches its final
+state, whether it is explicitly finished or whether it gets there on its
+own.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval11set_managerEP16CIntervalManager">
+<span id="_CPPv3N9CInterval11set_managerEP16CIntervalManager"></span><span id="_CPPv2N9CInterval11set_managerEP16CIntervalManager"></span><span id="CInterval::set_manager__CIntervalManagerP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_manager</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv416CIntervalManager" title="CIntervalManager"><span class="n"><span class="pre">CIntervalManager</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">manager</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval11set_managerEP16CIntervalManager" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Indicates the <a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv416CIntervalManager" title="CIntervalManager"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CIntervalManager</span></code></a> object which will be responsible for playing
+this interval.  This defaults to the global <a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv416CIntervalManager" title="CIntervalManager"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CIntervalManager</span></code></a>; you should
+need to change this only if you have special requirements for playing this
+interval.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval13set_play_rateEd">
+<span id="_CPPv3N9CInterval13set_play_rateEd"></span><span id="_CPPv2N9CInterval13set_play_rateEd"></span><span id="CInterval::set_play_rate__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_play_rate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">play_rate</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval13set_play_rateEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Changes the play rate of the interval.  If the interval is already started,
+this changes its speed on-the-fly.  Note that since play_rate is a
+parameter to <a class="reference internal" href="#_CPPv4N9CInterval5startEddd" title="CInterval::start"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">start()</span></code></a> and <a class="reference internal" href="#_CPPv4N9CInterval4loopEddd" title="CInterval::loop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">loop()</span></code></a>, the next call to <a class="reference internal" href="#_CPPv4N9CInterval5startEddd" title="CInterval::start"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">start()</span></code></a> or <a class="reference internal" href="#_CPPv4N9CInterval4loopEddd" title="CInterval::loop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">loop()</span></code></a> will
+reset this parameter.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval5set_tEd">
+<span id="_CPPv3N9CInterval5set_tEd"></span><span id="_CPPv2N9CInterval5set_tEd"></span><span id="CInterval::set_t__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_t</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">t</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval5set_tEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Explicitly sets the time within the interval.  Normally, you would use
+<a class="reference internal" href="#_CPPv4N9CInterval5startEddd" title="CInterval::start"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">start()</span></code></a> .. <a class="reference internal" href="#_CPPv4N9CInterval6finishEv" title="CInterval::finish"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">finish()</span></code></a> to let the time play normally, but this may be used to
+set the time to some particular value.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval20set_wants_t_callbackEb">
+<span id="_CPPv3N9CInterval20set_wants_t_callbackEb"></span><span id="_CPPv2N9CInterval20set_wants_t_callbackEb"></span><span id="CInterval::set_wants_t_callback__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_wants_t_callback</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">wants_t_callback</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval20set_wants_t_callbackEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Changes the state of the ‘wants_t_callback’ flag.  If this is true, the
+interval will be returned by CIntervalManager::get_event() each time the
+interval’s time value has been changed, regardless of whether it has any
+external events.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval10setup_playEdddb">
+<span id="_CPPv3N9CInterval10setup_playEdddb"></span><span id="_CPPv2N9CInterval10setup_playEdddb"></span><span id="CInterval::setup_play__double.double.double.b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setup_play</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">start_time</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">end_time</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">play_rate</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">do_loop</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval10setup_playEdddb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Called to prepare the interval for automatic timed playback, e.g.  via a
+Python task.  The interval will be played from start_t to end_t, at a time
+factor specified by play_rate.  start_t must always be less than end_t
+(except for the exception for end_t == -1, below), but if play_rate is
+negative the interval will be played backwards.</p>
+<p>Specify end_t of -1 to play the entire interval from start_t.</p>
+<p>Call <a class="reference internal" href="#_CPPv4N9CInterval9step_playEv" title="CInterval::step_play"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">step_play()</span></code></a> repeatedly to execute the interval.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval12setup_resumeEv">
+<span id="_CPPv3N9CInterval12setup_resumeEv"></span><span id="_CPPv2N9CInterval12setup_resumeEv"></span><span id="CInterval::setup_resume__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setup_resume</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval12setup_resumeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Called to prepare the interval for restarting at the current point within
+the interval after an interruption.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval18setup_resume_untilEd">
+<span id="_CPPv3N9CInterval18setup_resume_untilEd"></span><span id="_CPPv2N9CInterval18setup_resume_untilEd"></span><span id="CInterval::setup_resume_until__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setup_resume_until</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">end_t</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval18setup_resume_untilEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Called to prepare the interval for restarting from the current point after
+a previous call to <a class="reference internal" href="#_CPPv4N9CInterval5pauseEv" title="CInterval::pause"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pause()</span></code></a> (or a previous play-to-point-and-stop), to play
+until the indicated point and then stop.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval5startEddd">
+<span id="_CPPv3N9CInterval5startEddd"></span><span id="_CPPv2N9CInterval5startEddd"></span><span id="CInterval::start__double.double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">start_t</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.0</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">end_t</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1.0</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">play_rate</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval5startEddd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Starts the interval playing by registering it with the current
+<a class="reference internal" href="panda3d.direct.CIntervalManager.html#_CPPv416CIntervalManager" title="CIntervalManager"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CIntervalManager</span></code></a>.  The interval will play to the end and stop.</p>
+<p>If end_t is less than zero, it indicates the end of the interval.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9CInterval9step_playEv">
+<span id="_CPPv3N9CInterval9step_playEv"></span><span id="_CPPv2N9CInterval9step_playEv"></span><span id="CInterval::step_play__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">step_play</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9CInterval9step_playEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Should be called once per frame to execute the automatic timed playback
+begun with <a class="reference internal" href="#_CPPv4N9CInterval10setup_playEdddb" title="CInterval::setup_play"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">setup_play()</span></code></a>.</p>
+<p>Returns true if the interval should continue, false if it is done and
+should stop.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9CInterval5writeERNSt7ostreamEi">
+<span id="_CPPv3NK9CInterval5writeERNSt7ostreamEi"></span><span id="_CPPv2NK9CInterval5writeERNSt7ostreamEi"></span><span id="CInterval::write__osR.iC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">indent_level</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9CInterval5writeERNSt7ostreamEi" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.direct.CDistributedSmoothNodeBase.html" class="btn btn-neutral float-left" title="CDistributedSmoothNodeBase" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.direct.CIntervalManager.html" class="btn btn-neutral float-right" title="CIntervalManager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

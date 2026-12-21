@@ -1,0 +1,1359 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>direct.controls.PhysicsWalker &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/_modules/direct/controls/PhysicsWalker.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+      <script src="../../../../_static/jquery.js"></script>
+      <script src="../../../../_static/underscore.js"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../../../_static/doctools.js"></script>
+      <script src="../../../../_static/sphinx_highlight.js"></script>
+      <script src="../../../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../../index.html">
+          
+
+          
+            
+            <img src="../../../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../../../python/_modules/direct/controls/PhysicsWalker.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../../index.html">Module code</a> &raquo;</li>
+      <li>direct.controls.PhysicsWalker</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for direct.controls.PhysicsWalker</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">PhysicsWalker.py is for avatars.</span>
+
+<span class="sd">A walker control such as this one provides:</span>
+
+<span class="sd">- creation of the collision nodes</span>
+<span class="sd">- handling the keyboard and mouse input for avatar movement</span>
+<span class="sd">- moving the avatar</span>
+
+<span class="sd">it does not:</span>
+
+<span class="sd">- play sounds</span>
+<span class="sd">- play animations</span>
+
+<span class="sd">although it does send messages that allow a listener to play sounds or</span>
+<span class="sd">animations based on walker events.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.directnotify</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectNotifyGlobal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectObject</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.controls.ControlManager</span><span class="w"> </span><span class="kn">import</span> <span class="n">CollisionHandlerRayStart</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase.InputStateGlobal</span><span class="w"> </span><span class="kn">import</span> <span class="n">inputState</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.task.Task</span><span class="w"> </span><span class="kn">import</span> <span class="n">Task</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.physics</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.extensions_native</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mat3_extensions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.extensions_native</span><span class="w"> </span><span class="kn">import</span> <span class="n">VBase3_extensions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.extensions_native</span><span class="w"> </span><span class="kn">import</span> <span class="n">VBase4_extensions</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="c1">#import LineStream</span>
+
+<div class="viewcode-block" id="PhysicsWalker"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">PhysicsWalker</span><span class="p">(</span><span class="n">DirectObject</span><span class="o">.</span><span class="n">DirectObject</span><span class="p">):</span>
+
+    <span class="n">notify</span> <span class="o">=</span> <span class="n">DirectNotifyGlobal</span><span class="o">.</span><span class="n">directNotify</span><span class="o">.</span><span class="n">newCategory</span><span class="p">(</span><span class="s2">"PhysicsWalker"</span><span class="p">)</span>
+    <span class="n">wantDebugIndicator</span> <span class="o">=</span> <span class="n">ConfigVariableBool</span><span class="p">(</span><span class="s1">'want-avatar-physics-indicator'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="n">useLifter</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">useHeightRay</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="c1"># special methods</span>
+<div class="viewcode-block" id="PhysicsWalker.__init__"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gravity</span> <span class="o">=</span> <span class="o">-</span><span class="mf">32.1740</span><span class="p">,</span> <span class="n">standableGround</span><span class="o">=</span><span class="mf">0.707</span><span class="p">,</span>
+            <span class="n">hardLandingForce</span><span class="o">=</span><span class="mf">16.0</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span>
+            <span class="s2">"PhysicsWalker(gravity=</span><span class="si">%s</span><span class="s2">, standableGround=</span><span class="si">%s</span><span class="s2">)"</span><span class="o">%</span><span class="p">(</span>
+            <span class="n">gravity</span><span class="p">,</span> <span class="n">standableGround</span><span class="p">))</span>
+        <span class="n">DirectObject</span><span class="o">.</span><span class="n">DirectObject</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__gravity</span><span class="o">=</span><span class="n">gravity</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__standableGround</span><span class="o">=</span><span class="n">standableGround</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__hardLandingForce</span><span class="o">=</span><span class="n">hardLandingForce</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">needToDeltaPos</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">physVelocityIndicator</span><span class="o">=</span><span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlForwardSpeed</span><span class="o">=</span><span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlJumpForce</span><span class="o">=</span><span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlReverseSpeed</span><span class="o">=</span><span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlRotateSpeed</span><span class="o">=</span><span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__oldAirborneHeight</span><span class="o">=</span><span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">getAirborneHeight</span><span class="o">=</span><span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__oldContact</span><span class="o">=</span><span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__oldPosDelta</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__oldDt</span><span class="o">=</span><span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__speed</span><span class="o">=</span><span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__rotationSpeed</span><span class="o">=</span><span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__slideSpeed</span><span class="o">=</span><span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__vel</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionsActive</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">isAirborne</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">highMark</span> <span class="o">=</span> <span class="mi">0</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.setWalkSpeed"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setWalkSpeed">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setWalkSpeed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">forward</span><span class="p">,</span> <span class="n">jump</span><span class="p">,</span> <span class="n">reverse</span><span class="p">,</span> <span class="n">rotate</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"setWalkSpeed()"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlForwardSpeed</span><span class="o">=</span><span class="n">forward</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlJumpForce</span><span class="o">=</span><span class="n">jump</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlReverseSpeed</span><span class="o">=</span><span class="n">reverse</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlRotateSpeed</span><span class="o">=</span><span class="n">rotate</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.getSpeeds"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.getSpeeds">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getSpeeds</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1">#assert self.debugPrint("getSpeeds()")</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__speed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__rotationSpeed</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.setAvatar"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setAvatar">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setAvatar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">avatar</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatar</span> <span class="o">=</span> <span class="n">avatar</span>
+        <span class="k">if</span> <span class="n">avatar</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setupPhysics</span><span class="p">(</span><span class="n">avatar</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.setupRay"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setupRay">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setupRay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">floorBitmask</span><span class="p">,</span> <span class="n">floorOffset</span><span class="p">):</span>
+        <span class="c1"># This is a ray cast from your head down to detect floor polygons</span>
+        <span class="c1"># A toon is about 4.0 feet high, so start it there</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cRay</span> <span class="o">=</span> <span class="n">CollisionRay</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">CollisionHandlerRayStart</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">cRayNode</span> <span class="o">=</span> <span class="n">CollisionNode</span><span class="p">(</span><span class="s1">'PW.cRayNode'</span><span class="p">)</span>
+        <span class="n">cRayNode</span><span class="o">.</span><span class="n">addSolid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRay</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">attachNewNode</span><span class="p">(</span><span class="n">cRayNode</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cRayBitMask</span> <span class="o">=</span> <span class="n">floorBitmask</span>
+        <span class="n">cRayNode</span><span class="o">.</span><span class="n">setFromCollideMask</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRayBitMask</span><span class="p">)</span>
+        <span class="n">cRayNode</span><span class="o">.</span><span class="n">setIntoCollideMask</span><span class="p">(</span><span class="n">BitMask32</span><span class="o">.</span><span class="n">allOff</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useLifter</span><span class="p">:</span>
+            <span class="c1"># set up floor collision mechanism</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span> <span class="o">=</span> <span class="n">CollisionHandlerFloor</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">setInPattern</span><span class="p">(</span><span class="s2">"enter</span><span class="si">%i</span><span class="s2">n"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">setOutPattern</span><span class="p">(</span><span class="s2">"exit</span><span class="si">%i</span><span class="s2">n"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">setOffset</span><span class="p">(</span><span class="n">floorOffset</span><span class="p">)</span>
+
+            <span class="c1"># Limit our rate-of-fall with the lifter.</span>
+            <span class="c1"># If this is too low, we actually "fall" off steep stairs</span>
+            <span class="c1"># and float above them as we go down. I increased this</span>
+            <span class="c1"># from 8.0 to 16.0 to prevent this</span>
+            <span class="c1">#self.lifter.setMaxVelocity(16.0)</span>
+
+            <span class="c1">#self.bobNodePath = self.avatarNodePath.attachNewNode("bob")</span>
+            <span class="c1">#self.lifter.addCollider(self.cRayNodePath, self.cRayNodePath)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span> <span class="c1"># useCollisionHandlerQueue</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cRayQueue</span> <span class="o">=</span> <span class="n">CollisionHandlerQueue</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cRayQueue</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.determineHeight"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.determineHeight">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">determineHeight</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        returns the height of the avatar above the ground.</span>
+<span class="sd">        If there is no floor below the avatar, 0.0 is returned.</span>
+<span class="sd">        aka get airborne height.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useLifter</span><span class="p">:</span>
+            <span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getPos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span><span class="p">)</span>
+            <span class="c1"># If the shadow where not pointed strait down, we would need to</span>
+            <span class="c1"># get magnitude of the vector.  Since it is strait down, we'll</span>
+            <span class="c1"># just get the z:</span>
+            <span class="c1">#spammy --&gt; assert self.debugPrint("getAirborneHeight() returning %s"%(height.getZ(),))</span>
+            <span class="k">assert</span> <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="n">height</span><span class="o">.</span><span class="n">getZ</span><span class="p">())</span>
+            <span class="k">return</span> <span class="n">height</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">floorOffset</span>
+        <span class="k">else</span><span class="p">:</span> <span class="c1"># useCollisionHandlerQueue</span>
+<span class="w">            </span><span class="sd">"""</span>
+<span class="sd">            returns the height of the avatar above the ground.</span>
+<span class="sd">            If there is no floor below the avatar, 0.0 is returned.</span>
+<span class="sd">            aka get airborne height.</span>
+<span class="sd">            """</span>
+            <span class="n">height</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="c1">#*#self.cRayTrav.traverse(render)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cRayQueue</span><span class="o">.</span><span class="n">getNumEntries</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="c1"># We have a floor.</span>
+                <span class="c1"># Choose the highest of the possibly several floors we're over:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cRayQueue</span><span class="o">.</span><span class="n">sortEntries</span><span class="p">()</span>
+                <span class="n">floorPoint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cRayQueue</span><span class="o">.</span><span class="n">getEntry</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">getFromIntersectionPoint</span><span class="p">()</span>
+                <span class="n">height</span> <span class="o">=</span> <span class="o">-</span><span class="n">floorPoint</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cRayQueue</span><span class="o">.</span><span class="n">clearEntries</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">height</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.setupSphere"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setupSphere">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setupSphere</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bitmask</span><span class="p">,</span> <span class="n">avatarRadius</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Set up the collision sphere</span>
+<span class="sd">        """</span>
+        <span class="c1"># This is a sphere on the ground to detect barrier collisions</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarRadius</span> <span class="o">=</span> <span class="n">avatarRadius</span>
+        <span class="n">centerHeight</span> <span class="o">=</span> <span class="n">avatarRadius</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useHeightRay</span><span class="p">:</span>
+            <span class="n">centerHeight</span> <span class="o">*=</span> <span class="mf">2.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cSphere</span> <span class="o">=</span> <span class="n">CollisionSphere</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">centerHeight</span><span class="p">,</span> <span class="n">avatarRadius</span><span class="p">)</span>
+        <span class="n">cSphereNode</span> <span class="o">=</span> <span class="n">CollisionNode</span><span class="p">(</span><span class="s1">'PW.cSphereNode'</span><span class="p">)</span>
+        <span class="n">cSphereNode</span><span class="o">.</span><span class="n">addSolid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cSphere</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cSphereNodePath</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">attachNewNode</span><span class="p">(</span><span class="n">cSphereNode</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cSphereBitMask</span> <span class="o">=</span> <span class="n">bitmask</span>
+
+        <span class="n">cSphereNode</span><span class="o">.</span><span class="n">setFromCollideMask</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cSphereBitMask</span><span class="p">)</span>
+        <span class="n">cSphereNode</span><span class="o">.</span><span class="n">setIntoCollideMask</span><span class="p">(</span><span class="n">BitMask32</span><span class="o">.</span><span class="n">allOff</span><span class="p">())</span>
+
+        <span class="c1"># set up collision mechanism</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pusher</span> <span class="o">=</span> <span class="n">PhysicsCollisionHandler</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pusher</span><span class="o">.</span><span class="n">setInPattern</span><span class="p">(</span><span class="s2">"enter</span><span class="si">%i</span><span class="s2">n"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pusher</span><span class="o">.</span><span class="n">setOutPattern</span><span class="p">(</span><span class="s2">"exit</span><span class="si">%i</span><span class="s2">n"</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">pusher</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cSphereNodePath</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.setupPhysics"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setupPhysics">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setupPhysics</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">avatarNodePath</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"setupPhysics()"</span><span class="p">)</span>
+        <span class="c1"># Connect to Physics Manager:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">=</span><span class="n">ActorNode</span><span class="p">(</span><span class="s2">"PW physicsActor"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getPhysicsObject</span><span class="p">()</span><span class="o">.</span><span class="n">setOriented</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getPhysical</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">setViscosity</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+        <span class="n">physicsActor</span><span class="o">=</span><span class="n">NodePath</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="p">)</span>
+        <span class="n">avatarNodePath</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">physicsActor</span><span class="p">)</span>
+        <span class="n">avatarNodePath</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">physicsActor</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phys</span><span class="o">=</span><span class="n">PhysicsManager</span><span class="p">()</span>
+
+        <span class="n">fn</span><span class="o">=</span><span class="n">ForceNode</span><span class="p">(</span><span class="s2">"gravity"</span><span class="p">)</span>
+        <span class="n">fnp</span><span class="o">=</span><span class="n">NodePath</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+        <span class="c1">#fnp.reparentTo(physicsActor)</span>
+        <span class="n">fnp</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+        <span class="n">gravity</span><span class="o">=</span><span class="n">LinearVectorForce</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__gravity</span><span class="p">)</span>
+        <span class="n">fn</span><span class="o">.</span><span class="n">addForce</span><span class="p">(</span><span class="n">gravity</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phys</span><span class="o">.</span><span class="n">addLinearForce</span><span class="p">(</span><span class="n">gravity</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gravity</span> <span class="o">=</span> <span class="n">gravity</span>
+
+        <span class="n">fn</span><span class="o">=</span><span class="n">ForceNode</span><span class="p">(</span><span class="s2">"priorParent"</span><span class="p">)</span>
+        <span class="n">fnp</span><span class="o">=</span><span class="n">NodePath</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+        <span class="n">fnp</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+        <span class="n">priorParent</span><span class="o">=</span><span class="n">LinearVectorForce</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">fn</span><span class="o">.</span><span class="n">addForce</span><span class="p">(</span><span class="n">priorParent</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phys</span><span class="o">.</span><span class="n">addLinearForce</span><span class="p">(</span><span class="n">priorParent</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">priorParentNp</span> <span class="o">=</span> <span class="n">fnp</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">priorParent</span> <span class="o">=</span> <span class="n">priorParent</span>
+
+        <span class="n">fn</span><span class="o">=</span><span class="n">ForceNode</span><span class="p">(</span><span class="s2">"viscosity"</span><span class="p">)</span>
+        <span class="n">fnp</span><span class="o">=</span><span class="n">NodePath</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+        <span class="c1">#fnp.reparentTo(physicsActor)</span>
+        <span class="n">fnp</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarViscosity</span><span class="o">=</span><span class="n">LinearFrictionForce</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="c1">#self.avatarViscosity.setCoef(0.9)</span>
+        <span class="n">fn</span><span class="o">.</span><span class="n">addForce</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarViscosity</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phys</span><span class="o">.</span><span class="n">addLinearForce</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarViscosity</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">phys</span><span class="o">.</span><span class="n">attachLinearIntegrator</span><span class="p">(</span><span class="n">LinearEulerIntegrator</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phys</span><span class="o">.</span><span class="n">attachPhysicalNode</span><span class="p">(</span><span class="n">physicsActor</span><span class="o">.</span><span class="n">node</span><span class="p">())</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">acForce</span><span class="o">=</span><span class="n">LinearVectorForce</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">fn</span><span class="o">=</span><span class="n">ForceNode</span><span class="p">(</span><span class="s2">"avatarControls"</span><span class="p">)</span>
+        <span class="n">fnp</span><span class="o">=</span><span class="n">NodePath</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+        <span class="n">fnp</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+        <span class="n">fn</span><span class="o">.</span><span class="n">addForce</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">acForce</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phys</span><span class="o">.</span><span class="n">addLinearForce</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">acForce</span><span class="p">)</span>
+        <span class="c1">#self.phys.removeLinearForce(self.acForce)</span>
+        <span class="c1">#fnp.remove()</span>
+        <span class="k">return</span> <span class="n">avatarNodePath</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.initializeCollisions"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.initializeCollisions">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">initializeCollisions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">collisionTraverser</span><span class="p">,</span> <span class="n">avatarNodePath</span><span class="p">,</span>
+            <span class="n">wallBitmask</span><span class="p">,</span> <span class="n">floorBitmask</span><span class="p">,</span>
+            <span class="n">avatarRadius</span> <span class="o">=</span> <span class="mf">1.4</span><span class="p">,</span> <span class="n">floorOffset</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">reach</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Set up the avatar collisions</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"initializeCollisions()"</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="ow">not</span> <span class="n">avatarNodePath</span><span class="o">.</span><span class="n">isEmpty</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span> <span class="o">=</span> <span class="n">collisionTraverser</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">floorOffset</span> <span class="o">=</span> <span class="n">floorOffset</span> <span class="o">=</span> <span class="mf">7.0</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">setupPhysics</span><span class="p">(</span><span class="n">avatarNodePath</span><span class="p">)</span>
+        <span class="k">if</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">useHeightRay</span><span class="p">:</span>
+            <span class="c1">#self.setupRay(floorBitmask, avatarRadius)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setupRay</span><span class="p">(</span><span class="n">floorBitmask</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setupSphere</span><span class="p">(</span><span class="n">wallBitmask</span><span class="o">|</span><span class="n">floorBitmask</span><span class="p">,</span> <span class="n">avatarRadius</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">setCollisionsActive</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.setAirborneHeightFunc"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setAirborneHeightFunc">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setAirborneHeightFunc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">getAirborneHeight</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">getAirborneHeight</span> <span class="o">=</span> <span class="n">getAirborneHeight</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.setAvatarPhysicsIndicator"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setAvatarPhysicsIndicator">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setAvatarPhysicsIndicator</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">indicator</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        indicator is a NodePath</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"setAvatarPhysicsIndicator()"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cSphereNodePath</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">indicator</span><span class="p">:</span>
+            <span class="c1"># Indicator Node:</span>
+            <span class="n">change</span><span class="o">=</span><span class="n">render</span><span class="o">.</span><span class="n">attachNewNode</span><span class="p">(</span><span class="s2">"change"</span><span class="p">)</span>
+            <span class="c1">#change.setPos(Vec3(1.0, 1.0, 1.0))</span>
+            <span class="c1">#change.setHpr(0.0, 0.0, 0.0)</span>
+            <span class="n">change</span><span class="o">.</span><span class="n">setScale</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+            <span class="c1">#change.setColor(Vec4(1.0, 1.0, 1.0, 1.0))</span>
+            <span class="n">indicator</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">change</span><span class="p">)</span>
+
+            <span class="n">indicatorNode</span><span class="o">=</span><span class="n">render</span><span class="o">.</span><span class="n">attachNewNode</span><span class="p">(</span><span class="s2">"physVelocityIndicator"</span><span class="p">)</span>
+            <span class="c1">#indicatorNode.setScale(0.1)</span>
+            <span class="c1">#indicatorNode.setP(90.0)</span>
+            <span class="n">indicatorNode</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">)</span>
+            <span class="n">indicatorNode</span><span class="o">.</span><span class="n">setColor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+            <span class="n">change</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">indicatorNode</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">physVelocityIndicator</span><span class="o">=</span><span class="n">indicatorNode</span>
+            <span class="c1"># Contact Node:</span>
+            <span class="n">contactIndicatorNode</span><span class="o">=</span><span class="n">render</span><span class="o">.</span><span class="n">attachNewNode</span><span class="p">(</span><span class="s2">"physContactIndicator"</span><span class="p">)</span>
+            <span class="n">contactIndicatorNode</span><span class="o">.</span><span class="n">setScale</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+            <span class="n">contactIndicatorNode</span><span class="o">.</span><span class="n">setP</span><span class="p">(</span><span class="mf">90.0</span><span class="p">)</span>
+            <span class="n">contactIndicatorNode</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+            <span class="n">contactIndicatorNode</span><span class="o">.</span><span class="n">setColor</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+            <span class="n">indicator</span><span class="o">.</span><span class="n">instanceTo</span><span class="p">(</span><span class="n">contactIndicatorNode</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">physContactIndicator</span><span class="o">=</span><span class="n">contactIndicatorNode</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"failed load of physics indicator"</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.avatarPhysicsIndicator"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.avatarPhysicsIndicator">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">avatarPhysicsIndicator</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+        <span class="c1">#assert self.debugPrint("avatarPhysicsIndicator()")</span>
+        <span class="c1"># Velocity:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">physVelocityIndicator</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">)</span>
+        <span class="n">physObject</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getPhysicsObject</span><span class="p">()</span>
+        <span class="n">a</span><span class="o">=</span><span class="n">physObject</span><span class="o">.</span><span class="n">getVelocity</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">physVelocityIndicator</span><span class="o">.</span><span class="n">setScale</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">length</span><span class="p">()))</span>
+        <span class="n">a</span><span class="o">+=</span><span class="bp">self</span><span class="o">.</span><span class="n">physVelocityIndicator</span><span class="o">.</span><span class="n">getPos</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">physVelocityIndicator</span><span class="o">.</span><span class="n">lookAt</span><span class="p">(</span><span class="n">Point3</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+        <span class="c1"># Contact:</span>
+        <span class="n">contact</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getContactVector</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">contact</span><span class="o">==</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">physContactIndicator</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">physContactIndicator</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">physContactIndicator</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+            <span class="c1">#contact=self.actorNode.getContactVector()</span>
+            <span class="n">point</span><span class="o">=</span><span class="n">Point3</span><span class="p">(</span><span class="n">contact</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">physContactIndicator</span><span class="o">.</span><span class="n">getPos</span><span class="p">())</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">physContactIndicator</span><span class="o">.</span><span class="n">lookAt</span><span class="p">(</span><span class="n">point</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.deleteCollisions"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.deleteCollisions">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">deleteCollisions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"deleteCollisions()"</span><span class="p">)</span>
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useHeightRay</span><span class="p">:</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">cRayQueue</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span><span class="o">.</span><span class="n">removeNode</span><span class="p">()</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span>
+
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">cSphere</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cSphereNodePath</span><span class="o">.</span><span class="n">removeNode</span><span class="p">()</span>
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">cSphereNodePath</span>
+
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">pusher</span>
+
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">getAirborneHeight</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.setCollisionsActive"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setCollisionsActive">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setCollisionsActive</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">active</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"collisionsActive(active=</span><span class="si">%s</span><span class="s2">)"</span><span class="o">%</span><span class="p">(</span><span class="n">active</span><span class="p">,))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">collisionsActive</span> <span class="o">!=</span> <span class="n">active</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">collisionsActive</span> <span class="o">=</span> <span class="n">active</span>
+            <span class="k">if</span> <span class="n">active</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cSphereNodePath</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pusher</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useHeightRay</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useLifter</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cRayQueue</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span><span class="o">.</span><span class="n">removeCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cSphereNodePath</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useHeightRay</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span><span class="o">.</span><span class="n">removeCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span><span class="p">)</span>
+                <span class="c1"># Now that we have disabled collisions, make one more pass</span>
+                <span class="c1"># right now to ensure we aren't standing in a wall.</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">oneTimeCollide</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.getCollisionsActive"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.getCollisionsActive">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCollisionsActive</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span>
+            <span class="s2">"getCollisionsActive() returning=</span><span class="si">%s</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">collisionsActive</span><span class="p">,))</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">collisionsActive</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.placeOnFloor"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.placeOnFloor">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">placeOnFloor</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Make a reasonable effort to place the avatar on the ground.</span>
+<span class="sd">        For example, this is useful when switching away from the</span>
+<span class="sd">        current walker.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">oneTimeCollide</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">setZ</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">getAirborneHeight</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.oneTimeCollide"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.oneTimeCollide">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">oneTimeCollide</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Makes one quick collision pass for the avatar, for instance as</span>
+<span class="sd">        a one-time straighten-things-up operation after collisions</span>
+<span class="sd">        have been disabled.</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"oneTimeCollide()"</span><span class="p">)</span>
+        <span class="n">tempCTrav</span> <span class="o">=</span> <span class="n">CollisionTraverser</span><span class="p">(</span><span class="s2">"oneTimeCollide"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useHeightRay</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useLifter</span><span class="p">:</span>
+                <span class="n">tempCTrav</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">tempCTrav</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cRayNodePath</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cRayQueue</span><span class="p">)</span>
+        <span class="n">tempCTrav</span><span class="o">.</span><span class="n">traverse</span><span class="p">(</span><span class="n">render</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.addBlastForce"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.addBlastForce">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">addBlastForce</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vector</span><span class="p">):</span>
+        <span class="k">pass</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.displayDebugInfo"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.displayDebugInfo">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">displayDebugInfo</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        For debug use.</span>
+<span class="sd">        """</span>
+        <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"w controls"</span><span class="p">,</span> <span class="s2">"PhysicsWalker"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useLifter</span><span class="p">:</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"w airborneHeight"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">getAirborneHeight</span><span class="p">())</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"w isOnGround"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">isOnGround</span><span class="p">())</span>
+            <span class="c1">#onScreenDebug.add("w gravity", self.lifter.getGravity())</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"w contact normal"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">getContactNormal</span><span class="p">()</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"w impact"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">getImpactVelocity</span><span class="p">())</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"w velocity"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">getVelocity</span><span class="p">())</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"w hasContact"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">hasContact</span><span class="p">())</span>
+        <span class="c1">#onScreenDebug.add("w falling", self.falling)</span>
+        <span class="c1">#onScreenDebug.add("w jumpForce", self.avatarControlJumpForce)</span>
+        <span class="c1">#onScreenDebug.add("w mayJump", self.mayJump)</span>
+        <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"w isAirborne"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">isAirborne</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.handleAvatarControls"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.handleAvatarControls">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handleAvatarControls</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Check on the arrow keys and update the avatar.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wantDebugIndicator</span><span class="p">:</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"localAvatar pos = </span><span class="si">%s</span><span class="se">\n</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">localAvatar</span><span class="o">.</span><span class="n">getPos</span><span class="p">()</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">(),))</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"localAvatar h = </span><span class="si">% 10.4f</span><span class="se">\n</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">localAvatar</span><span class="o">.</span><span class="n">getH</span><span class="p">(),))</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"localAvatar anim = </span><span class="si">%s</span><span class="se">\n</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">localAvatar</span><span class="o">.</span><span class="n">animFSM</span><span class="o">.</span><span class="n">getCurrentState</span><span class="p">()</span><span class="o">.</span><span class="n">getName</span><span class="p">(),))</span>
+        <span class="c1">#assert self.debugPrint("handleAvatarControls(task=%s)"%(task,))</span>
+        <span class="n">physObject</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getPhysicsObject</span><span class="p">()</span>
+        <span class="c1">#rotAvatarToPhys=Mat3.rotateMatNormaxis(-self.avatarNodePath.getH(), Vec3.up())</span>
+        <span class="c1">#rotPhysToAvatar=Mat3.rotateMatNormaxis(self.avatarNodePath.getH(), Vec3.up())</span>
+        <span class="n">contact</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getContactVector</span><span class="p">()</span>
+
+        <span class="c1"># hack fix for falling through the floor:</span>
+        <span class="k">if</span> <span class="n">contact</span><span class="o">==</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">()</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span><span class="o">&lt;-</span><span class="mf">50.0</span><span class="p">:</span>
+            <span class="c1"># DCR: don't reset X and Y; allow player to move</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">setZ</span><span class="p">(</span><span class="mf">50.0</span><span class="p">)</span>
+            <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"walkerIsOutOfWorld"</span><span class="p">,</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="p">])</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wantDebugIndicator</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">displayDebugInfo</span><span class="p">()</span>
+
+        <span class="c1"># get the button states:</span>
+        <span class="n">forward</span> <span class="o">=</span> <span class="n">inputState</span><span class="o">.</span><span class="n">isSet</span><span class="p">(</span><span class="s2">"forward"</span><span class="p">)</span>
+        <span class="n">reverse</span> <span class="o">=</span> <span class="n">inputState</span><span class="o">.</span><span class="n">isSet</span><span class="p">(</span><span class="s2">"reverse"</span><span class="p">)</span>
+        <span class="n">turnLeft</span> <span class="o">=</span> <span class="n">inputState</span><span class="o">.</span><span class="n">isSet</span><span class="p">(</span><span class="s2">"turnLeft"</span><span class="p">)</span>
+        <span class="n">turnRight</span> <span class="o">=</span> <span class="n">inputState</span><span class="o">.</span><span class="n">isSet</span><span class="p">(</span><span class="s2">"turnRight"</span><span class="p">)</span>
+        <span class="n">slide</span> <span class="o">=</span> <span class="mi">0</span><span class="c1">#inputState.isSet("slide")</span>
+        <span class="n">slideLeft</span> <span class="o">=</span> <span class="mi">0</span><span class="c1">#inputState.isSet("slideLeft")</span>
+        <span class="n">slideRight</span> <span class="o">=</span> <span class="mi">0</span><span class="c1">#inputState.isSet("slideRight")</span>
+        <span class="n">jump</span> <span class="o">=</span> <span class="n">inputState</span><span class="o">.</span><span class="n">isSet</span><span class="p">(</span><span class="s2">"jump"</span><span class="p">)</span>
+
+        <span class="c1"># Check for Auto-Run</span>
+        <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">localAvatar</span><span class="o">.</span><span class="n">getAutoRun</span><span class="p">():</span>
+            <span class="n">forward</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">reverse</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="c1"># Determine what the speeds are based on the buttons:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__speed</span><span class="o">=</span><span class="p">(</span><span class="n">forward</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlForwardSpeed</span> <span class="ow">or</span>
+                <span class="n">reverse</span> <span class="ow">and</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarControlReverseSpeed</span><span class="p">)</span>
+        <span class="n">avatarSlideSpeed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarControlForwardSpeed</span><span class="o">*</span><span class="mf">0.5</span>
+        <span class="c1">#self.__slideSpeed=slide and (</span>
+        <span class="c1">#        (turnLeft and -avatarSlideSpeed) or</span>
+        <span class="c1">#        (turnRight and avatarSlideSpeed))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__slideSpeed</span><span class="o">=</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">slideLeft</span> <span class="ow">and</span> <span class="o">-</span><span class="n">avatarSlideSpeed</span><span class="p">)</span> <span class="ow">or</span>
+                <span class="p">(</span><span class="n">slideRight</span> <span class="ow">and</span> <span class="n">avatarSlideSpeed</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__rotationSpeed</span><span class="o">=</span><span class="ow">not</span> <span class="n">slide</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="p">(</span><span class="n">turnLeft</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarControlRotateSpeed</span><span class="p">)</span> <span class="ow">or</span>
+                <span class="p">(</span><span class="n">turnRight</span> <span class="ow">and</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarControlRotateSpeed</span><span class="p">))</span>
+
+        <span class="c1"># How far did we move based on the amount of time elapsed?</span>
+        <span class="n">dt</span><span class="o">=</span><span class="n">ClockObject</span><span class="o">.</span><span class="n">getGlobalClock</span><span class="p">()</span><span class="o">.</span><span class="n">getDt</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">needToDeltaPos</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setPriorParentVector</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">needToDeltaPos</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="c1">#self.__oldPosDelta = render.getRelativeVector(</span>
+        <span class="c1">#    self.avatarNodePath,</span>
+        <span class="c1">#    self.avatarNodePath.getPosDelta(render))</span>
+        <span class="c1">#self.__oldPosDelta = self.avatarNodePath.getRelativeVector(</span>
+        <span class="c1">#    render,</span>
+        <span class="c1">#    self.avatarNodePath.getPosDelta(render))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__oldPosDelta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getPosDelta</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__oldDt</span> <span class="o">=</span> <span class="n">dt</span>
+        <span class="c1">#posDelta = self.avatarNodePath.getPosDelta(render)</span>
+        <span class="c1">#if posDelta==Vec3.zero():</span>
+        <span class="c1">#    self.priorParent.setVector(self.__oldPosDelta)</span>
+        <span class="c1">#else:</span>
+        <span class="c1">#    self.priorParent.setVector(Vec3.zero())</span>
+        <span class="c1">#    # We must copy the vector to preserve it:</span>
+        <span class="c1">#    self.__oldPosDelta=Vec3(posDelta)</span>
+        <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wantDebugIndicator</span><span class="p">:</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"posDelta1"</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getPosDelta</span><span class="p">(</span><span class="n">render</span><span class="p">)</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+
+                <span class="k">if</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"posDelta3"</span><span class="p">,</span>
+                        <span class="n">render</span><span class="o">.</span><span class="n">getRelativeVector</span><span class="p">(</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="p">,</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getPosDelta</span><span class="p">(</span><span class="n">render</span><span class="p">))</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+
+                <span class="k">if</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"gravity"</span><span class="p">,</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">gravity</span><span class="o">.</span><span class="n">getLocalVector</span><span class="p">()</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"priorParent"</span><span class="p">,</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">priorParent</span><span class="o">.</span><span class="n">getLocalVector</span><span class="p">()</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"avatarViscosity"</span><span class="p">,</span>
+                        <span class="s2">"</span><span class="si">% 10.4f</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarViscosity</span><span class="o">.</span><span class="n">getCoef</span><span class="p">(),))</span>
+
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"physObject pos"</span><span class="p">,</span>
+                        <span class="n">physObject</span><span class="o">.</span><span class="n">getPosition</span><span class="p">()</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"physObject hpr"</span><span class="p">,</span>
+                        <span class="n">physObject</span><span class="o">.</span><span class="n">getOrientation</span><span class="p">()</span><span class="o">.</span><span class="n">getHpr</span><span class="p">()</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"physObject orien"</span><span class="p">,</span>
+                        <span class="n">physObject</span><span class="o">.</span><span class="n">getOrientation</span><span class="p">()</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+
+                <span class="k">if</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"physObject vel"</span><span class="p">,</span>
+                        <span class="n">physObject</span><span class="o">.</span><span class="n">getVelocity</span><span class="p">()</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"physObject len"</span><span class="p">,</span>
+                        <span class="s2">"</span><span class="si">% 10.4f</span><span class="s2">"</span><span class="o">%</span><span class="n">physObject</span><span class="o">.</span><span class="n">getVelocity</span><span class="p">()</span><span class="o">.</span><span class="n">length</span><span class="p">())</span>
+
+                <span class="k">if</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"posDelta4"</span><span class="p">,</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">priorParentNp</span><span class="o">.</span><span class="n">getRelativeVector</span><span class="p">(</span>
+                            <span class="n">render</span><span class="p">,</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getPosDelta</span><span class="p">(</span><span class="n">render</span><span class="p">))</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+
+                <span class="k">if</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"priorParent"</span><span class="p">,</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">priorParent</span><span class="o">.</span><span class="n">getLocalVector</span><span class="p">()</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+
+                <span class="k">if</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"priorParent po"</span><span class="p">,</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">priorParent</span><span class="o">.</span><span class="n">getVector</span><span class="p">(</span><span class="n">physObject</span><span class="p">)</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+
+                <span class="k">if</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"__posDelta"</span><span class="p">,</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">__oldPosDelta</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+
+                <span class="k">if</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"contact"</span><span class="p">,</span>
+                        <span class="n">contact</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+                    <span class="c1">#onScreenDebug.add("airborneHeight", "% 10.4f"%(</span>
+                    <span class="c1">#    self.getAirborneHeight(),))</span>
+
+                <span class="k">if</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"__oldContact"</span><span class="p">,</span>
+                        <span class="n">contact</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+                    <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"__oldAirborneHeight"</span><span class="p">,</span> <span class="s2">"</span><span class="si">% 10.4f</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">getAirborneHeight</span><span class="p">(),))</span>
+        <span class="n">airborneHeight</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">getAirborneHeight</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">airborneHeight</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">highMark</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">highMark</span> <span class="o">=</span> <span class="n">airborneHeight</span>
+            <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"highMark"</span><span class="p">,</span> <span class="s2">"</span><span class="si">% 10.4f</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">highMark</span><span class="p">,))</span>
+        <span class="c1">#if airborneHeight &lt; 0.1: #contact!=Vec3.zero():</span>
+        <span class="k">if</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">airborneHeight</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarRadius</span><span class="o">*</span><span class="mf">0.5</span>
+                    <span class="ow">or</span> <span class="n">physObject</span><span class="o">.</span><span class="n">getVelocity</span><span class="p">()</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+                    <span class="p">):</span> <span class="c1"># Check stair angles before changing this.</span>
+                <span class="c1"># ...the avatar is airborne (maybe a lot or a tiny amount).</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">isAirborne</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># ...the avatar is very close to the ground (close enough to be</span>
+                <span class="c1"># considered on the ground).</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isAirborne</span> <span class="ow">and</span> <span class="n">physObject</span><span class="o">.</span><span class="n">getVelocity</span><span class="p">()</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="c1"># ...the avatar has landed.</span>
+                    <span class="n">contactLength</span> <span class="o">=</span> <span class="n">contact</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="n">contactLength</span><span class="o">&gt;</span><span class="bp">self</span><span class="o">.</span><span class="n">__hardLandingForce</span><span class="p">:</span>
+                        <span class="c1">#print "jumpHardLand"</span>
+                        <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"jumpHardLand"</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="c1">#print "jumpLand"</span>
+                        <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"jumpLand"</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">priorParent</span><span class="o">.</span><span class="n">setVector</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">())</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">isAirborne</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="k">elif</span> <span class="n">jump</span><span class="p">:</span>
+                    <span class="c1">#print "jump"</span>
+                    <span class="c1">#self.__jumpButton=0</span>
+                    <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"jumpStart"</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="c1"># ...jump away from walls and with with the slope normal.</span>
+                        <span class="n">jumpVec</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="n">contact</span><span class="o">+</span><span class="n">Vec3</span><span class="o">.</span><span class="n">up</span><span class="p">())</span>
+                        <span class="c1">#jumpVec=Vec3(rotAvatarToPhys.xform(jumpVec))</span>
+                        <span class="n">jumpVec</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="c1"># ...jump straight up, even if next to a wall.</span>
+                        <span class="n">jumpVec</span><span class="o">=</span><span class="n">Vec3</span><span class="o">.</span><span class="n">up</span><span class="p">()</span>
+                    <span class="n">jumpVec</span><span class="o">*=</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarControlJumpForce</span>
+                    <span class="n">physObject</span><span class="o">.</span><span class="n">addImpulse</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">jumpVec</span><span class="p">))</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">isAirborne</span> <span class="o">=</span> <span class="mi">1</span> <span class="c1"># Avoid double impulse before fully airborne.</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">isAirborne</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"isAirborne"</span><span class="p">,</span> <span class="s2">"</span><span class="si">%d</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">isAirborne</span><span class="p">,))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">contact</span><span class="o">!=</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">():</span>
+                <span class="c1"># ...the avatar has touched something (but might not be on the ground).</span>
+                <span class="n">contactLength</span> <span class="o">=</span> <span class="n">contact</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+                <span class="n">contact</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
+                <span class="n">angle</span><span class="o">=</span><span class="n">contact</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">up</span><span class="p">())</span>
+                <span class="k">if</span> <span class="n">angle</span><span class="o">&gt;</span><span class="bp">self</span><span class="o">.</span><span class="n">__standableGround</span><span class="p">:</span>
+                    <span class="c1"># ...avatar is on standable ground.</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__oldContact</span><span class="o">==</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">():</span>
+                    <span class="c1">#if self.__oldAirborneHeight &gt; 0.1: #self.__oldContact==Vec3.zero():</span>
+                        <span class="c1"># ...avatar was airborne.</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">jumpCount</span><span class="o">-=</span><span class="mi">1</span>
+                        <span class="k">if</span> <span class="n">contactLength</span><span class="o">&gt;</span><span class="bp">self</span><span class="o">.</span><span class="n">__hardLandingForce</span><span class="p">:</span>
+                            <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"jumpHardLand"</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"jumpLand"</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="n">jump</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">jumpCount</span><span class="o">+=</span><span class="mi">1</span>
+                        <span class="c1">#self.__jumpButton=0</span>
+                        <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"jumpStart"</span><span class="p">)</span>
+                        <span class="n">jump</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="n">contact</span><span class="o">+</span><span class="n">Vec3</span><span class="o">.</span><span class="n">up</span><span class="p">())</span>
+                        <span class="c1">#jump=Vec3(rotAvatarToPhys.xform(jump))</span>
+                        <span class="n">jump</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
+                        <span class="n">jump</span><span class="o">*=</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarControlJumpForce</span>
+                        <span class="n">physObject</span><span class="o">.</span><span class="n">addImpulse</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">jump</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">contact</span><span class="o">!=</span><span class="bp">self</span><span class="o">.</span><span class="n">__oldContact</span><span class="p">:</span>
+            <span class="c1"># We must copy the vector to preserve it:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__oldContact</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="n">contact</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__oldAirborneHeight</span><span class="o">=</span><span class="n">airborneHeight</span>
+
+        <span class="n">moveToGround</span> <span class="o">=</span> <span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">useHeightRay</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">isAirborne</span><span class="p">:</span>
+            <span class="c1"># ...the airborne check is a hack to stop sliding.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">phys</span><span class="o">.</span><span class="n">doPhysics</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"phys"</span><span class="p">,</span> <span class="s2">"on"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">physObject</span><span class="o">.</span><span class="n">setVelocity</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">())</span>
+            <span class="c1">#if airborneHeight&gt;0.001 and contact==Vec3.zero():</span>
+            <span class="c1">#    moveToGround = Vec3(0.0, 0.0, -airborneHeight)</span>
+            <span class="c1">#moveToGround = Vec3(0.0, 0.0, -airborneHeight)</span>
+            <span class="n">moveToGround</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">determineHeight</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"phys"</span><span class="p">,</span> <span class="s2">"off"</span><span class="p">)</span>
+        <span class="c1"># Check to see if we're moving at all:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__speed</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">__slideSpeed</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">__rotationSpeed</span> <span class="ow">or</span> <span class="n">moveToGround</span><span class="o">!=</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">():</span>
+            <span class="n">distance</span> <span class="o">=</span> <span class="n">dt</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">__speed</span>
+            <span class="n">slideDistance</span> <span class="o">=</span> <span class="n">dt</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">__slideSpeed</span>
+            <span class="n">rotation</span> <span class="o">=</span> <span class="n">dt</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">__rotationSpeed</span>
+
+            <span class="c1">#debugTempH=self.avatarNodePath.getH()</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getQuat</span><span class="p">()</span><span class="o">.</span><span class="n">isSameDirection</span><span class="p">(</span><span class="n">physObject</span><span class="o">.</span><span class="n">getOrientation</span><span class="p">())</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getPos</span><span class="p">()</span><span class="o">.</span><span class="n">almostEqual</span><span class="p">(</span><span class="n">physObject</span><span class="o">.</span><span class="n">getPosition</span><span class="p">(),</span> <span class="mf">0.0001</span><span class="p">)</span>
+
+            <span class="c1"># update pos:</span>
+            <span class="c1"># Take a step in the direction of our previous heading.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__vel</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span>
+                <span class="n">Vec3</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span> <span class="o">*</span> <span class="n">distance</span> <span class="o">+</span>
+                <span class="n">Vec3</span><span class="o">.</span><span class="n">right</span><span class="p">()</span> <span class="o">*</span> <span class="n">slideDistance</span><span class="p">)</span>
+
+            <span class="c1"># rotMat is the rotation matrix corresponding to</span>
+            <span class="c1"># our previous heading.</span>
+            <span class="n">rotMat</span><span class="o">=</span><span class="n">Mat3</span><span class="o">.</span><span class="n">rotateMatNormaxis</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getH</span><span class="p">(),</span> <span class="n">Vec3</span><span class="o">.</span><span class="n">up</span><span class="p">())</span>
+            <span class="n">step</span><span class="o">=</span><span class="n">rotMat</span><span class="o">.</span><span class="n">xform</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__vel</span><span class="p">)</span>
+            <span class="n">physObject</span><span class="o">.</span><span class="n">setPosition</span><span class="p">(</span><span class="n">Point3</span><span class="p">(</span>
+                <span class="n">physObject</span><span class="o">.</span><span class="n">getPosition</span><span class="p">()</span><span class="o">+</span><span class="n">step</span><span class="o">+</span><span class="n">moveToGround</span><span class="p">))</span>
+
+            <span class="c1"># update hpr:</span>
+            <span class="n">o</span><span class="o">=</span><span class="n">physObject</span><span class="o">.</span><span class="n">getOrientation</span><span class="p">()</span>
+            <span class="n">r</span><span class="o">=</span><span class="n">LRotationf</span><span class="p">()</span>
+            <span class="n">r</span><span class="o">.</span><span class="n">setHpr</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">rotation</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+            <span class="n">physObject</span><span class="o">.</span><span class="n">setOrientation</span><span class="p">(</span><span class="n">o</span><span class="o">*</span><span class="n">r</span><span class="p">)</span>
+
+            <span class="c1"># sync the change:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">updateTransform</span><span class="p">()</span>
+
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getQuat</span><span class="p">()</span><span class="o">.</span><span class="n">isSameDirection</span><span class="p">(</span><span class="n">physObject</span><span class="o">.</span><span class="n">getOrientation</span><span class="p">())</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getPos</span><span class="p">()</span><span class="o">.</span><span class="n">almostEqual</span><span class="p">(</span><span class="n">physObject</span><span class="o">.</span><span class="n">getPosition</span><span class="p">(),</span> <span class="mf">0.0001</span><span class="p">)</span>
+            <span class="c1">#assert self.avatarNodePath.getH()==debugTempH-rotation</span>
+            <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"avatarMoving"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__vel</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="c1"># Clear the contact vector so we can tell if we contact something next frame:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">setContactVector</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.doDeltaPos"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.doDeltaPos">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">doDeltaPos</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"doDeltaPos()"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">needToDeltaPos</span> <span class="o">=</span> <span class="mi">1</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.setPriorParentVector"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setPriorParentVector">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setPriorParentVector</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"doDeltaPos()"</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"self.__oldDt </span><span class="si">%s</span><span class="s2"> self.__oldPosDelta </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__oldDt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__oldPosDelta</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"__oldDt"</span><span class="p">,</span> <span class="s2">"</span><span class="si">% 10.4f</span><span class="s2">"</span><span class="o">%</span><span class="bp">self</span><span class="o">.</span><span class="n">__oldDt</span><span class="p">)</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"self.__oldPosDelta"</span><span class="p">,</span>
+                              <span class="bp">self</span><span class="o">.</span><span class="n">__oldPosDelta</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+
+        <span class="n">velocity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__oldPosDelta</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">__oldDt</span><span class="p">)</span><span class="o">*</span><span class="mf">4.0</span> <span class="c1"># *4.0 is a hack</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"  __oldPosDelta=</span><span class="si">%s</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__oldPosDelta</span><span class="p">,))</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"  velocity=</span><span class="si">%s</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="n">velocity</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">priorParent</span><span class="o">.</span><span class="n">setVector</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">velocity</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wantDebugIndicator</span><span class="p">:</span>
+                <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"velocity"</span><span class="p">,</span> <span class="n">velocity</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.reset"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.reset">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"reset()"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getPhysicsObject</span><span class="p">()</span><span class="o">.</span><span class="n">resetPosition</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarNodePath</span><span class="o">.</span><span class="n">getPos</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">priorParent</span><span class="o">.</span><span class="n">setVector</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">highMark</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">setContactVector</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">zero</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+            <span class="n">contact</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getContactVector</span><span class="p">()</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"priorParent po"</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">priorParent</span><span class="o">.</span><span class="n">getVector</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getPhysicsObject</span><span class="p">())</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"highMark"</span><span class="p">,</span> <span class="s2">"</span><span class="si">% 10.4f</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">highMark</span><span class="p">,))</span>
+            <span class="n">onScreenDebug</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"contact"</span><span class="p">,</span> <span class="n">contact</span><span class="o">.</span><span class="n">pPrintValues</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.getVelocity"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.getVelocity">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getVelocity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">physObject</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">actorNode</span><span class="o">.</span><span class="n">getPhysicsObject</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">physObject</span><span class="o">.</span><span class="n">getVelocity</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.enableAvatarControls"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.enableAvatarControls">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">enableAvatarControls</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Activate the arrow keys, etc.</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"enableAvatarControls()"</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">collisionsActive</span>
+
+        <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+            <span class="c1">#self.accept("control-f3", self.spawnTest) #*#</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"f3"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">reset</span><span class="p">)</span> <span class="c1"># for debugging only.</span>
+
+        <span class="n">taskName</span> <span class="o">=</span> <span class="s2">"AvatarControls-</span><span class="si">%s</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">),)</span>
+        <span class="c1"># remove any old</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">taskName</span><span class="p">)</span>
+        <span class="c1"># spawn the new task</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">handleAvatarControls</span><span class="p">,</span> <span class="n">taskName</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">physVelocityIndicator</span><span class="p">:</span>
+            <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">avatarPhysicsIndicator</span><span class="p">,</span> <span class="s2">"AvatarControlsIndicator</span><span class="si">%s</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">),),</span> <span class="mi">35</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.disableAvatarControls"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.disableAvatarControls">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">disableAvatarControls</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Ignore the arrow keys, etc.</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">debugPrint</span><span class="p">(</span><span class="s2">"disableAvatarControls()"</span><span class="p">)</span>
+        <span class="n">taskName</span> <span class="o">=</span> <span class="s2">"AvatarControls-</span><span class="si">%s</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">),)</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">taskName</span><span class="p">)</span>
+
+        <span class="n">taskName</span> <span class="o">=</span> <span class="s2">"AvatarControlsIndicator</span><span class="si">%s</span><span class="s2">"</span><span class="o">%</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">),)</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">taskName</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ignore</span><span class="p">(</span><span class="s2">"control-f3"</span><span class="p">)</span> <span class="c1">#*#</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ignore</span><span class="p">(</span><span class="s2">"f3"</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PhysicsWalker.flushEventHandlers"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.flushEventHandlers">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">flushEventHandlers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'cTrav'</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useLifter</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">lifter</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span> <span class="c1"># not currently defined or needed</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pusher</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span></div>
+
+    <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+<div class="viewcode-block" id="PhysicsWalker.setupAvatarPhysicsIndicator"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.setupAvatarPhysicsIndicator">[docs]</a>        <span class="k">def</span><span class="w"> </span><span class="nf">setupAvatarPhysicsIndicator</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wantDebugIndicator</span><span class="p">:</span>
+                <span class="n">indicator</span><span class="o">=</span><span class="n">loader</span><span class="o">.</span><span class="n">loadModel</span><span class="p">(</span><span class="s1">'phase_5/models/props/dagger'</span><span class="p">)</span></div>
+                <span class="c1">#self.walkControls.setAvatarPhysicsIndicator(indicator)</span>
+
+<div class="viewcode-block" id="PhysicsWalker.debugPrint"><a class="viewcode-back" href="../../../reference/direct.controls.PhysicsWalker.html#direct.controls.PhysicsWalker.PhysicsWalker.debugPrint">[docs]</a>        <span class="k">def</span><span class="w"> </span><span class="nf">debugPrint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
+<span class="w">            </span><span class="sd">"""for debugging"""</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                    <span class="nb">str</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span><span class="o">+</span><span class="s1">' '</span><span class="o">+</span><span class="n">message</span><span class="p">)</span></div></div>
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

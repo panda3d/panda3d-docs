@@ -1,0 +1,1623 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>direct.actor.Actor &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/python/reference/direct.actor.Actor.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="direct.actor.DistributedActor" href="direct.actor.DistributedActor.html" />
+    <link rel="prev" title="direct.actor" href="direct.actor.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <span class="sidebar-curr-variation">Python</span>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <a class="sidebar-variation-link" href="../../cpp/reference/direct.actor.Actor.html">C++</a>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="direct.html">direct</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="direct.html">direct</a> &raquo;</li>
+          <li><a href="direct.actor.html">direct.actor</a> &raquo;</li>
+      <li>direct.actor.Actor</li>
+      <li class="wy-breadcrumbs-aside">
+              <!-- User defined GitHub URL -->
+              <a href="https://github.com/panda3d/panda3d/blob/master/direct/src/actor/Actor.py" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="direct.actor.html" class="btn btn-neutral float-left" title="direct.actor" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="direct.actor.DistributedActor.html" class="btn btn-neutral float-right" title="direct.actor.DistributedActor" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="direct-actor-actor">
+<h1>direct.actor.Actor<a class="headerlink" href="#direct-actor-actor" title="Permalink to this heading"></a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">direct.actor.Actor</span><span class="w"> </span><span class="kn">import</span> <span class="n">Actor</span>
+</pre></div>
+</div>
+<span class="target" id="module-direct.actor.Actor"></span><p>Actor module: contains the Actor class.</p>
+<p>See the <a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html#loading-actors-and-animations"><span class="std std-ref">Loading Actors and Animations</span></a> page in the Programming Guide
+to learn more about loading animated models.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-198f0351ed0ba40c86717e3720faf5d9f88c2afa.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of direct.actor.Actor</p></object></div>
+<dl class="py class">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Actor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">models</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodNode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flattenable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setFinal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mergeLODBundles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowAsyncBind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">okMissing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="direct.showbase.DirectObject.html#direct.showbase.DirectObject.DirectObject" title="direct.showbase.DirectObject.DirectObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">DirectObject</span></code></a>, <a class="reference internal" href="panda3d.core.NodePath.html#panda3d.core.NodePath" title="panda3d.core.NodePath"><code class="xref py py-class docutils literal notranslate"><span class="pre">NodePath</span></code></a></p>
+<p>Actor class: Contains methods for creating, manipulating
+and playing animations on characters</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.AnimDef">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AnimDef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animBundle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.AnimDef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.AnimDef" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Instances of this class are stored within the
+AnimControlDict to track all of the animations associated with
+the Actor.  This includes animations that have already been
+bound (these have a valid AnimControl) as well as those that
+have not yet been bound (for these, self.animControl is None).</p>
+<p>There is a different AnimDef for each different part or
+sub-part, times each different animation in the AnimDict.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.AnimDef.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animBundle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.AnimDef.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.AnimDef.__init__" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.AnimDef.makeCopy">
+<span class="sig-name descname"><span class="pre">makeCopy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.AnimDef.makeCopy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.AnimDef.makeCopy" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.PartDef">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">PartDef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">partBundleNP</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partBundleHandle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partModel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.PartDef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.PartDef" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Instances of this class are stored within the
+PartBundleDict to track all of the individual PartBundles
+associated with the Actor.  In general, each separately loaded
+model file is a different PartBundle.  This can include the
+multiple different LOD’s, as well as the multiple different
+pieces of a multipart Actor.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.PartDef.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partBundleNP</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partBundleHandle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partModel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.PartDef.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.PartDef.__init__" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.PartDef.getBundle">
+<span class="sig-name descname"><span class="pre">getBundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.PartDef.getBundle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.PartDef.getBundle" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.SubpartDef">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SubpartDef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truePartName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subset=PartSubset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">empty</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.SubpartDef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.SubpartDef" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Instances of this class are stored within the SubpartDict
+to track the existance of arbitrary sub-parts.  These are
+designed to appear to the user to be identical to true “part”
+of a multi-part Actor, but in fact each subpart represents a
+subset of the joints of an existing part (which is accessible
+via a different name).</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.SubpartDef.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">truePartName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subset=PartSubset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">empty</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.SubpartDef.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.SubpartDef.__init__" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.SubpartDef.makeCopy">
+<span class="sig-name descname"><span class="pre">makeCopy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.SubpartDef.makeCopy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.SubpartDef.makeCopy" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">models</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodNode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flattenable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setFinal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mergeLODBundles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowAsyncBind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">okMissing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.__init__" title="Permalink to this definition"></a></dt>
+<dd><p>Actor constructor: can be used to create single or multipart
+actors. If another Actor is supplied as an argument this
+method acts like a copy constructor. Single part actors are
+created by calling with a model and animation dictionary
+<code class="docutils literal notranslate"><span class="pre">(animName:animPath{})</span></code> as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">Actor</span><span class="p">(</span><span class="s2">"panda-3k.egg"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"walk"</span><span class="p">:</span><span class="s2">"panda-walk.egg"</span><span class="p">,</span>
+                           <span class="s2">"run"</span><span class="p">:</span><span class="s2">"panda-run.egg"</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>This could be displayed and animated as such:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">loop</span><span class="p">(</span><span class="s2">"walk"</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Multipart actors expect a dictionary of parts and a dictionary
+of animation dictionaries <code class="docutils literal notranslate"><span class="pre">(partName:(animName:animPath{}){})</span></code>
+as below:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">Actor</span><span class="p">(</span>
+
+    <span class="c1"># part dictionary</span>
+    <span class="p">{</span><span class="s2">"head"</span><span class="p">:</span> <span class="s2">"char/dogMM/dogMM_Shorts-head-mod"</span><span class="p">,</span>
+     <span class="s2">"torso"</span><span class="p">:</span> <span class="s2">"char/dogMM/dogMM_Shorts-torso-mod"</span><span class="p">,</span>
+     <span class="s2">"legs"</span><span class="p">:</span> <span class="s2">"char/dogMM/dogMM_Shorts-legs-mod"</span><span class="p">},</span>
+
+    <span class="c1"># dictionary of anim dictionaries</span>
+    <span class="p">{</span><span class="s2">"head"</span><span class="p">:{</span><span class="s2">"walk"</span><span class="p">:</span> <span class="s2">"char/dogMM/dogMM_Shorts-head-walk"</span><span class="p">,</span>
+             <span class="s2">"run"</span><span class="p">:</span> <span class="s2">"char/dogMM/dogMM_Shorts-head-run"</span><span class="p">},</span>
+     <span class="s2">"torso"</span><span class="p">:{</span><span class="s2">"walk"</span><span class="p">:</span> <span class="s2">"char/dogMM/dogMM_Shorts-torso-walk"</span><span class="p">,</span>
+              <span class="s2">"run"</span><span class="p">:</span> <span class="s2">"char/dogMM/dogMM_Shorts-torso-run"</span><span class="p">},</span>
+     <span class="s2">"legs"</span><span class="p">:{</span><span class="s2">"walk"</span><span class="p">:</span> <span class="s2">"char/dogMM/dogMM_Shorts-legs-walk"</span><span class="p">,</span>
+             <span class="s2">"run"</span><span class="p">:</span> <span class="s2">"char/dogMM/dogMM_Shorts-legs-run"</span><span class="p">}</span>
+     <span class="p">})</span>
+</pre></div>
+</div>
+<p>In addition multipart actor parts need to be connected together
+in a meaningful fashion:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="s2">"head"</span><span class="p">,</span> <span class="s2">"torso"</span><span class="p">,</span> <span class="s2">"joint-head"</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="s2">"torso"</span><span class="p">,</span> <span class="s2">"legs"</span><span class="p">,</span> <span class="s2">"joint-hips"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>#
+# ADD LOD COMMENT HERE!
+#</p>
+<p>Other useful Actor class functions:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#fix actor eye rendering</span>
+<span class="n">a</span><span class="o">.</span><span class="n">drawInFront</span><span class="p">(</span><span class="s2">"joint-pupil?"</span><span class="p">,</span> <span class="s2">"eyes*"</span><span class="p">)</span>
+
+<span class="c1">#fix bounding volumes - this must be done after drawing</span>
+<span class="c1">#the actor for a few frames, otherwise it has no effect</span>
+<span class="n">a</span><span class="o">.</span><span class="n">fixBounds</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.actorInterval">
+<span class="sig-name descname"><span class="pre">actorInterval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.actorInterval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.actorInterval" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.addLOD">
+<span class="sig-name descname"><span class="pre">addLOD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">string</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.addLOD"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.addLOD" title="Permalink to this definition"></a></dt>
+<dd><p>Add a named node under the LODNode to parent all geometry
+of a specific LOD under.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.allowAsyncBind">
+<span class="sig-name descname"><span class="pre">allowAsyncBind</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#direct.actor.Actor.Actor.allowAsyncBind" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.animLoaderOptions">
+<span class="sig-name descname"><span class="pre">animLoaderOptions</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">LoaderOptions(LF_search</span> <span class="pre">|</span> <span class="pre">LF_report_errors</span> <span class="pre">|</span> <span class="pre">LF_convert_anim,</span> <span class="pre">TF_preload)</span></em><a class="headerlink" href="#direct.actor.Actor.Actor.animLoaderOptions" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.animPanel">
+<span class="sig-name descname"><span class="pre">animPanel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.animPanel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.animPanel" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.attach(self,</span> <span class="pre">string,</span> <span class="pre">string,</span> <span class="pre">string,</span> <span class="pre">key=&quot;lodRoot&quot;)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.attach"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Attach one actor part to another at a joint called jointName</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.bindAllAnims">
+<span class="sig-name descname"><span class="pre">bindAllAnims</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowAsyncBind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.bindAllAnims"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.bindAllAnims" title="Permalink to this definition"></a></dt>
+<dd><p>Loads and binds all animations that have been defined for
+the Actor.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.bindAnim">
+<span class="sig-name descname"><span class="pre">bindAnim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowAsyncBind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.bindAnim"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.bindAnim" title="Permalink to this definition"></a></dt>
+<dd><p>Binds the named animation to the named part and/or lod.  If
+allowAsyncBind is False, this guarantees that the animation is
+bound immediately–the animation is never bound in a
+sub-thread; it will be loaded and bound in the main thread, so
+it will be available by the time this method returns.</p>
+<p>The parameters are the same as that for getAnimControls().  In
+fact, this method is a thin wrapper around that other method.</p>
+<p>Use this method if you need to ensure that an animation is
+available before you start to play it, and you don’t mind
+holding up the render for a frame or two until the animation
+is available.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.cleanup">
+<span class="sig-name descname"><span class="pre">cleanup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.cleanup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.cleanup" title="Permalink to this definition"></a></dt>
+<dd><p>This method should be called when intending to destroy the Actor, and
+cleans up any additional resources stored on the Actor class before
+removing the underlying node using <a class="reference internal" href="#direct.actor.Actor.Actor.removeNode" title="direct.actor.Actor.Actor.removeNode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeNode()</span></code></a>.</p>
+<p>Note that <a class="reference internal" href="#direct.actor.Actor.Actor.removeNode" title="direct.actor.Actor.Actor.removeNode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeNode()</span></code></a> itself is not sufficient to destroy actors,
+which is why this method exists.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.clearLODAnimation">
+<span class="sig-name descname"><span class="pre">clearLODAnimation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.clearLODAnimation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.clearLODAnimation" title="Permalink to this definition"></a></dt>
+<dd><p>Description: Undoes the effect of a recent call to
+set_lod_animation().  Henceforth, the character will animate
+every frame, regardless of its distance from the camera.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.clearPythonData">
+<span class="sig-name descname"><span class="pre">clearPythonData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.clearPythonData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.clearPythonData" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.controlJoint">
+<span class="sig-name descname"><span class="pre">controlJoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jointName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.controlJoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.controlJoint" title="Permalink to this definition"></a></dt>
+<dd><p>The converse of exposeJoint: this associates the joint with
+the indicated node, so that the joint transform will be copied
+from the node to the joint each frame.  This can be used for
+programmer animation of a particular joint at runtime.</p>
+<p>The parameter node should be the NodePath for the node whose
+transform will animate the joint.  If node is None, a new node
+will automatically be created and loaded with the joint’s
+initial transform.  In either case, the node used will be
+returned.</p>
+<p>It used to be necessary to call this before any animations
+have been loaded and bound, but that is no longer so.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.copyActor">
+<span class="sig-name descname"><span class="pre">copyActor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.copyActor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.copyActor" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.delete">
+<span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.delete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.delete" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.disableBlend">
+<span class="sig-name descname"><span class="pre">disableBlend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.disableBlend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.disableBlend" title="Permalink to this definition"></a></dt>
+<dd><p>Restores normal one-animation-at-a-time operation after a
+previous call to enableBlend().</p>
+<p>This method is deprecated.  You should use setBlend() instead.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.drawInFront(self,</span> <span class="pre">string,</span> <span class="pre">int,</span> <span class="pre">string=None,</span> <span class="pre">key=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.drawInFront"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Arrange geometry so the frontPart(s) are drawn in front of
+backPart.</p>
+<p>If mode == -1, the geometry is simply arranged to be drawn in
+the correct order, assuming it is already under a
+direct-render scene graph (like the DirectGui system).  That
+is, frontPart is reparented to backPart, and backPart is
+reordered to appear first among its siblings.</p>
+<p>If mode == -2, the geometry is arranged to be drawn in the
+correct order, and depth test/write is turned off for
+frontPart.</p>
+<p>If mode == -3, frontPart is drawn as a decal onto backPart.
+This assumes that frontPart is mostly coplanar with and does
+not extend beyond backPart, and that backPart is mostly flat
+(not self-occluding).</p>
+<p>If mode &gt; 0, the frontPart geometry is placed in the ‘fixed’
+bin, with the indicated drawing order.  This will cause it to
+be drawn after almost all other geometry.  In this case, the
+backPartName is actually unused.</p>
+<p>Takes an optional argument root as the start of the search for the
+given parts. Also takes optional lod name to refine search for the
+named parts. If root and lod are defined, we search for the given
+root under the given lod.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.enableBlend">
+<span class="sig-name descname"><span class="pre">enableBlend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blendType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.enableBlend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.enableBlend" title="Permalink to this definition"></a></dt>
+<dd><p>Enables blending of multiple animations simultaneously.
+After this is called, you may call play(), loop(), or pose()
+on multiple animations and have all of them contribute to the
+final pose each frame.</p>
+<p>With blending in effect, starting a particular animation with
+play(), loop(), or pose() does not implicitly make the
+animation visible; you must also call setControlEffect() for
+each animation you wish to use to indicate how much each
+animation contributes to the final pose.</p>
+<p>This method is deprecated.  You should use setBlend() instead.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.exposeJoint(self,</span> <span class="pre">NodePath,</span> <span class="pre">string,</span> <span class="pre">string,</span> <span class="pre">key=&quot;lodRoot&quot;)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.exposeJoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Starts the joint animating the indicated node.  As the joint
+animates, it will transform the node by the corresponding
+amount.  This will replace whatever matrix is on the node each
+frame.  The default is to expose the net transform from the root,
+but if localTransform is true, only the node’s local transform
+from its parent is exposed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.faceAwayFromViewer">
+<span class="sig-name descname"><span class="pre">faceAwayFromViewer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.faceAwayFromViewer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.faceAwayFromViewer" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.faceTowardsViewer">
+<span class="sig-name descname"><span class="pre">faceTowardsViewer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.faceTowardsViewer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.faceTowardsViewer" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.fixBounds">
+<span class="sig-name descname"><span class="pre">fixBounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.fixBounds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.fixBounds" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.fixBounds_old">
+<span class="sig-name descname"><span class="pre">fixBounds_old</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">part</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.fixBounds_old"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.fixBounds_old" title="Permalink to this definition"></a></dt>
+<dd><p>fixBounds(self, nodePath=None)
+Force recomputation of bounding spheres for all geoms
+in a given part. If no part specified, fix all geoms
+in this actor</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.flush">
+<span class="sig-name descname"><span class="pre">flush</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.flush"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.flush" title="Permalink to this definition"></a></dt>
+<dd><p>Actor flush function.  Used by <a class="reference internal" href="#direct.actor.Actor.Actor.cleanup" title="direct.actor.Actor.Actor.cleanup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleanup()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.freezeJoint">
+<span class="sig-name descname"><span class="pre">freezeJoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jointName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LVector3f(0,</span> <span class="pre">0,</span> <span class="pre">0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hpr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LVector3f(0,</span> <span class="pre">0,</span> <span class="pre">0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LVector3f(1,</span> <span class="pre">1,</span> <span class="pre">1)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.freezeJoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.freezeJoint" title="Permalink to this definition"></a></dt>
+<dd><p>Similar to controlJoint, but the transform assigned is
+static, and may not be animated at runtime (without another
+subsequent call to freezeJoint).  This is slightly more
+optimal than controlJoint() for cases in which the transform
+is not intended to be animated during the lifetime of the
+Actor.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getActorInfo">
+<span class="sig-name descname"><span class="pre">getActorInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getActorInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getActorInfo" title="Permalink to this definition"></a></dt>
+<dd><p>Utility function to create a list of information about an actor.
+Useful for iterating over details of an actor.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getAnimBlends">
+<span class="sig-name descname"><span class="pre">getAnimBlends</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getAnimBlends"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getAnimBlends" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a list of the form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="p">(</span><span class="n">lodName</span><span class="p">,</span> <span class="p">[(</span><span class="n">animName</span><span class="p">,</span> <span class="p">[(</span><span class="n">partName</span><span class="p">,</span> <span class="n">effect</span><span class="p">),</span> <span class="p">(</span><span class="n">partName</span><span class="p">,</span> <span class="n">effect</span><span class="p">),</span> <span class="o">...</span><span class="p">]),</span>
+             <span class="p">(</span><span class="n">animName</span><span class="p">,</span> <span class="p">[(</span><span class="n">partName</span><span class="p">,</span> <span class="n">effect</span><span class="p">),</span> <span class="p">(</span><span class="n">partName</span><span class="p">,</span> <span class="n">effect</span><span class="p">),</span> <span class="o">...</span><span class="p">]),</span>
+             <span class="o">...</span><span class="p">]),</span>
+  <span class="p">(</span><span class="n">lodName</span><span class="p">,</span> <span class="p">[(</span><span class="n">animName</span><span class="p">,</span> <span class="p">[(</span><span class="n">partName</span><span class="p">,</span> <span class="n">effect</span><span class="p">),</span> <span class="p">(</span><span class="n">partName</span><span class="p">,</span> <span class="n">effect</span><span class="p">),</span> <span class="o">...</span><span class="p">]),</span>
+             <span class="p">(</span><span class="n">animName</span><span class="p">,</span> <span class="p">[(</span><span class="n">partName</span><span class="p">,</span> <span class="n">effect</span><span class="p">),</span> <span class="p">(</span><span class="n">partName</span><span class="p">,</span> <span class="n">effect</span><span class="p">),</span> <span class="o">...</span><span class="p">]),</span>
+             <span class="o">...</span><span class="p">]),</span>
+   <span class="o">...</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>This list reports the non-zero control effects for each
+partName within a particular animation and LOD.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.getAnimControl(self,</span> <span class="pre">string,</span> <span class="pre">string,</span> <span class="pre">string=&quot;lodRoot&quot;)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getAnimControl"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Search the animControl dictionary indicated by lodName for
+a given anim and part. If none specified, try the first part and lod.
+Return the animControl if present, or None otherwise.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getAnimControlDict">
+<span class="sig-name descname"><span class="pre">getAnimControlDict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getAnimControlDict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getAnimControlDict" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.getAnimControls(self,</span> <span class="pre">string,</span> <span class="pre">string=None,</span> <span class="pre">string=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getAnimControls"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Returns a list of the AnimControls that represent the given
+animation for the given part and the given lod.</p>
+<p>If animName is None or omitted, the currently-playing
+animation (or all currently-playing animations) is returned.
+If animName is True, all animations are returned.  If animName
+is a single string name, that particular animation is
+returned.  If animName is a list of string names, all of the
+names animations are returned.</p>
+<p>If partName is None or omitted, all parts are returned (or
+possibly the one overall Actor part, according to the
+subpartsComplete flag).</p>
+<p>If lodName is None or omitted, all LOD’s are returned.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getAnimFilename">
+<span class="sig-name descname"><span class="pre">getAnimFilename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getAnimFilename"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getAnimFilename" title="Permalink to this definition"></a></dt>
+<dd><p>return the animFilename given the animName</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getAnimNames">
+<span class="sig-name descname"><span class="pre">getAnimNames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getAnimNames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getAnimNames" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.getBaseFrameRate(self,</span> <span class="pre">string,</span> <span class="pre">string=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getBaseFrameRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return frame rate of given anim name and given part, unmodified
+by any play rate in effect.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getCurrentAnim">
+<span class="sig-name descname"><span class="pre">getCurrentAnim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getCurrentAnim"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getCurrentAnim" title="Permalink to this definition"></a></dt>
+<dd><p>Return the anim currently playing on the actor. If part not
+specified return current anim of an arbitrary part in dictionary.
+NOTE: only returns info for an arbitrary LOD</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getCurrentFrame">
+<span class="sig-name descname"><span class="pre">getCurrentFrame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getCurrentFrame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getCurrentFrame" title="Permalink to this definition"></a></dt>
+<dd><p>Return the current frame number of the named anim, or if no
+anim is specified, then the anim current playing on the
+actor. If part not specified return current anim of first part
+in dictionary.  NOTE: only returns info for an arbitrary LOD</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getDuration">
+<span class="sig-name descname"><span class="pre">getDuration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fromFrame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">toFrame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getDuration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getDuration" title="Permalink to this definition"></a></dt>
+<dd><p>Return duration of given anim name and given part.
+If no anim specified, use the currently playing anim.
+If no part specified, return anim duration of first part.
+NOTE: returns info for arbitrary LOD</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.getFrameRate(self,</span> <span class="pre">string,</span> <span class="pre">string=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getFrameRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return actual frame rate of given anim name and given part.
+If no anim specified, use the currently playing anim.
+If no part specified, return anim durations of first part.
+NOTE: returns info only for an arbitrary LOD</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getFrameTime">
+<span class="sig-name descname"><span class="pre">getFrameTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getFrameTime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getFrameTime" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getGeomNode">
+<span class="sig-name descname"><span class="pre">getGeomNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getGeomNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getGeomNode" title="Permalink to this definition"></a></dt>
+<dd><p>Return the node that contains all actor geometry</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getJointTransform">
+<span class="sig-name descname"><span class="pre">getJointTransform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jointName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getJointTransform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getJointTransform" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getJointTransformState">
+<span class="sig-name descname"><span class="pre">getJointTransformState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jointName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getJointTransformState"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getJointTransformState" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getJoints">
+<span class="sig-name descname"><span class="pre">getJoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jointName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'*'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getJoints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getJoints" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the list of all joints, from the named part or
+from all parts, that match the indicated jointName.  The
+jointName may include pattern characters like *.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getLOD">
+<span class="sig-name descname"><span class="pre">getLOD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">string</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getLOD"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getLOD" title="Permalink to this definition"></a></dt>
+<dd><p>Get the named node under the LOD to which we parent all LOD
+specific geometry to. Returns ‘None’ if not found</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getLODIndex">
+<span class="sig-name descname"><span class="pre">getLODIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getLODIndex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getLODIndex" title="Permalink to this definition"></a></dt>
+<dd><p>safe method (but expensive) for retrieving the child index</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getLODNames">
+<span class="sig-name descname"><span class="pre">getLODNames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getLODNames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getLODNames" title="Permalink to this definition"></a></dt>
+<dd><p>Return list of Actor LOD names. If not an LOD actor,
+returns ‘lodRoot’
+Caution - this returns a reference to the list - not your own copy</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getLODNode">
+<span class="sig-name descname"><span class="pre">getLODNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getLODNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getLODNode" title="Permalink to this definition"></a></dt>
+<dd><p>Return the node that switches actor geometry in and out</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getNumFrames">
+<span class="sig-name descname"><span class="pre">getNumFrames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getNumFrames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getNumFrames" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getOverlappingJoints">
+<span class="sig-name descname"><span class="pre">getOverlappingJoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partNameA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partNameB</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jointName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'*'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getOverlappingJoints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getOverlappingJoints" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the set of joints, matching jointName, that are
+shared between partNameA and partNameB.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getPart">
+<span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getPart"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getPart" title="Permalink to this definition"></a></dt>
+<dd><p>Find the named part in the optional named lod and return it, or
+return None if not present</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getPartBundle">
+<span class="sig-name descname"><span class="pre">getPartBundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getPartBundle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getPartBundle" title="Permalink to this definition"></a></dt>
+<dd><p>Find the named part in the optional named lod and return its
+associated PartBundle, or return None if not present</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getPartBundleDict">
+<span class="sig-name descname"><span class="pre">getPartBundleDict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getPartBundleDict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getPartBundleDict" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getPartBundles">
+<span class="sig-name descname"><span class="pre">getPartBundles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getPartBundles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getPartBundles" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a list of PartBundle objects for the entire Actor,
+or for the indicated part only.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getPartNames">
+<span class="sig-name descname"><span class="pre">getPartNames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getPartNames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getPartNames" title="Permalink to this definition"></a></dt>
+<dd><p>Return list of Actor part names. If not an multipart actor,
+returns ‘modelRoot’ NOTE: returns parts of arbitrary LOD</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getPlayRate">
+<span class="sig-name descname"><span class="pre">getPlayRate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getPlayRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getPlayRate" title="Permalink to this definition"></a></dt>
+<dd><p>Return the play rate of given anim for a given part.
+If no part is given, assume first part in dictionary.
+If no anim is given, find the current anim for the part.
+NOTE: Returns info only for an arbitrary LOD</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.getSubpartsComplete">
+<span class="sig-name descname"><span class="pre">getSubpartsComplete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.getSubpartsComplete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.getSubpartsComplete" title="Permalink to this definition"></a></dt>
+<dd><p>See setSubpartsComplete().</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.hasLOD">
+<span class="sig-name descname"><span class="pre">hasLOD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.hasLOD"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.hasLOD" title="Permalink to this definition"></a></dt>
+<dd><p>Return 1 if the actor has LODs, 0 otherwise</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.hideAllBounds">
+<span class="sig-name descname"><span class="pre">hideAllBounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.hideAllBounds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.hideAllBounds" title="Permalink to this definition"></a></dt>
+<dd><p>Hide the bounds of all actor geoms</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.hidePart">
+<span class="sig-name descname"><span class="pre">hidePart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.hidePart"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.hidePart" title="Permalink to this definition"></a></dt>
+<dd><p>Make the given part of the optionally given lod not render,
+even though still in the tree.
+NOTE: this will affect child geometry</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.initAnimsOnAllLODs">
+<span class="sig-name descname"><span class="pre">initAnimsOnAllLODs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partNames</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.initAnimsOnAllLODs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.initAnimsOnAllLODs" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.instance(self,</span> <span class="pre">NodePath,</span> <span class="pre">string,</span> <span class="pre">string,</span> <span class="pre">key=&quot;lodRoot&quot;)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.instance"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Instance a nodePath to an actor part at a joint called jointName</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.listJoints">
+<span class="sig-name descname"><span class="pre">listJoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'modelRoot'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.listJoints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.listJoints" title="Permalink to this definition"></a></dt>
+<dd><p>Handy utility function to list the joint hierarchy of the
+actor.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.loadAnims">
+<span class="sig-name descname"><span class="pre">loadAnims</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anims</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'modelRoot'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.loadAnims"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.loadAnims" title="Permalink to this definition"></a></dt>
+<dd><p>loadAnims(self, string:string{}, string=’modelRoot’,
+string=’lodRoot’)
+Actor anim loader. Takes an optional partName (defaults to
+‘modelRoot’ for non-multipart actors) and lodName (defaults
+to ‘lodRoot’ for non-LOD actors) and dict of corresponding
+anims in the form animName:animPath{}</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.loadAnimsOnAllLODs">
+<span class="sig-name descname"><span class="pre">loadAnimsOnAllLODs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anims</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'modelRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.loadAnimsOnAllLODs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.loadAnimsOnAllLODs" title="Permalink to this definition"></a></dt>
+<dd><p>loadAnims(self, string:string{}, string=’modelRoot’,
+string=’lodRoot’)
+Actor anim loader. Takes an optional partName (defaults to
+‘modelRoot’ for non-multipart actors) and lodName (defaults
+to ‘lodRoot’ for non-LOD actors) and dict of corresponding
+anims in the form animName:animPath{}</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.loadModel">
+<span class="sig-name descname"><span class="pre">loadModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modelPath</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'modelRoot'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">okMissing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">autoBindAnims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.loadModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.loadModel" title="Permalink to this definition"></a></dt>
+<dd><p>Actor model loader. Takes a model name (ie file path), a part
+name(defaults to “modelRoot”) and an lod name(defaults to “lodRoot”).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.loop(self,</span> <span class="pre">string,</span> <span class="pre">int=1,</span> <span class="pre">string=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.loop"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Loop the given animation on the given part of the actor,
+restarting at zero frame if requested. If no part name
+is given then try to loop on all parts. NOTE: loops on
+all LOD’s</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.makeSubpart">
+<span class="sig-name descname"><span class="pre">makeSubpart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeJoints</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excludeJoints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'modelRoot'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overlapping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.makeSubpart"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.makeSubpart" title="Permalink to this definition"></a></dt>
+<dd><p>Defines a new “part” of the Actor that corresponds to the
+same geometry as the named parent part, but animates only a
+certain subset of the joints.  This can be used for
+partial-body animations, for instance to animate a hand waving
+while the rest of the body continues to play its walking
+animation.</p>
+<p>includeJoints is a list of joint names that are to be animated
+by the subpart.  Each name can include globbing characters
+like ‘?’ or ‘*’, which will match one or any number of
+characters, respectively.  Including a joint by naming it in
+includeJoints implicitly includes all of the descendents of
+that joint as well, except for excludeJoints, below.</p>
+<p>excludeJoints is a list of joint names that are <em>not</em> to be
+animated by the subpart.  As in includeJoints, each name can
+include globbing characters.  If a joint is named by
+excludeJoints, it will not be included (and neither will any
+of its descendents), even if a parent joint was named by
+includeJoints.</p>
+<p>if overlapping is False, an error is raised (in the dev build)
+if this subpart shares joints with any other subparts.  If
+overlapping is True, no such error is raised.</p>
+<p>parent is the actual partName that this subpart is based
+on.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.mergeLODBundles">
+<span class="sig-name descname"><span class="pre">mergeLODBundles</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#direct.actor.Actor.Actor.mergeLODBundles" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.modelLoaderOptions">
+<span class="sig-name descname"><span class="pre">modelLoaderOptions</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">LoaderOptions(LF_search</span> <span class="pre">|</span> <span class="pre">LF_report_errors</span> <span class="pre">|</span> <span class="pre">LF_convert_skeleton,</span> <span class="pre">TF_preload)</span></em><a class="headerlink" href="#direct.actor.Actor.Actor.modelLoaderOptions" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.notify">
+<span class="sig-name descname"><span class="pre">notify</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;direct.directnotify.Notifier.Notifier</span> <span class="pre">object&gt;</span></em><a class="headerlink" href="#direct.actor.Actor.Actor.notify" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.osdAnimBlends">
+<span class="sig-name descname"><span class="pre">osdAnimBlends</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.osdAnimBlends"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.osdAnimBlends" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.partPrefix">
+<span class="sig-name descname"><span class="pre">partPrefix</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'__Actor_'</span></em><a class="headerlink" href="#direct.actor.Actor.Actor.partPrefix" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.pingpong(self,</span> <span class="pre">string,</span> <span class="pre">int=1,</span> <span class="pre">string=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.pingpong"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Loop the given animation on the given part of the actor,
+restarting at zero frame if requested. If no part name
+is given then try to loop on all parts. NOTE: loops on
+all LOD’s</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.play(self,</span> <span class="pre">string,</span> <span class="pre">string=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.play"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Play the given animation on the given part of the actor.
+If no part is specified, try to play on all parts. NOTE:
+plays over ALL LODs</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.pose(self,</span> <span class="pre">string,</span> <span class="pre">int,</span> <span class="pre">string=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.pose"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Pose the actor in position found at given frame in the specified
+animation for the specified part. If no part is specified attempt
+to apply pose to all parts.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.postFlatten">
+<span class="sig-name descname"><span class="pre">postFlatten</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.postFlatten"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.postFlatten" title="Permalink to this definition"></a></dt>
+<dd><p>Call this after performing an aggressive flatten operation,
+such as flattenStrong(), that involves the Actor.  This is
+especially necessary when mergeLODBundles is true, since this
+kind of actor may be broken after a flatten operation; this
+method should restore proper Actor functionality.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.pprint">
+<span class="sig-name descname"><span class="pre">pprint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.pprint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.pprint" title="Permalink to this definition"></a></dt>
+<dd><p>Pretty print actor’s details</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.printAnimBlends">
+<span class="sig-name descname"><span class="pre">printAnimBlends</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.printAnimBlends"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.printAnimBlends" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.printLOD">
+<span class="sig-name descname"><span class="pre">printLOD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.printLOD"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.printLOD" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.releaseJoint">
+<span class="sig-name descname"><span class="pre">releaseJoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jointName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.releaseJoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.releaseJoint" title="Permalink to this definition"></a></dt>
+<dd><p>Undoes a previous call to controlJoint() or freezeJoint()
+and restores the named joint to its normal animation.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.removeAnimControlDict">
+<span class="sig-name descname"><span class="pre">removeAnimControlDict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.removeAnimControlDict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.removeAnimControlDict" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.removeNode">
+<span class="sig-name descname"><span class="pre">removeNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.removeNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.removeNode" title="Permalink to this definition"></a></dt>
+<dd><p>You should call <a class="reference internal" href="#direct.actor.Actor.Actor.cleanup" title="direct.actor.Actor.Actor.cleanup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleanup()</span></code></a> for Actor objects instead, since
+<a class="reference internal" href="panda3d.core.NodePath.html#panda3d.core.NodePath.removeNode" title="panda3d.core.NodePath.removeNode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeNode()</span></code></a> is not sufficient for
+completely destroying Actor objects.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.removePart">
+<span class="sig-name descname"><span class="pre">removePart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.removePart"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.removePart" title="Permalink to this definition"></a></dt>
+<dd><p>Remove the geometry and animations of the named part of the
+optional named lod if present.
+NOTE: this will remove child geometry also!</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.renamePartBundles">
+<span class="sig-name descname"><span class="pre">renamePartBundles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newBundleName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.renamePartBundles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.renamePartBundles" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.resetLOD">
+<span class="sig-name descname"><span class="pre">resetLOD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.resetLOD"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.resetLOD" title="Permalink to this definition"></a></dt>
+<dd><p>Restore all switch distance info (usually after a useLOD call)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.setBlend">
+<span class="sig-name descname"><span class="pre">setBlend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animBlend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameBlend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blendType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.setBlend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.setBlend" title="Permalink to this definition"></a></dt>
+<dd><p>Changes the way the Actor handles blending of multiple
+different animations, and/or interpolation between consecutive
+frames.</p>
+<p>The animBlend and frameBlend parameters are boolean flags.
+You may set either or both to True or False.  If you do not
+specify them, they do not change from the previous value.</p>
+<p>When animBlend is True, multiple different animations may
+simultaneously be playing on the Actor.  This means you may
+call play(), loop(), or pose() on multiple animations and have
+all of them contribute to the final pose each frame.</p>
+<p>In this mode (that is, when animBlend is True), starting a
+particular animation with play(), loop(), or pose() does not
+implicitly make the animation visible; you must also call
+setControlEffect() for each animation you wish to use to
+indicate how much each animation contributes to the final
+pose.</p>
+<p>The frameBlend flag is unrelated to playing multiple
+animations.  It controls whether the Actor smoothly
+interpolates between consecutive frames of its animation (when
+the flag is True) or holds each frame until the next one is
+ready (when the flag is False).  The default value of
+frameBlend is controlled by the interpolate-frames Config.prc
+variable.</p>
+<p>In either case, you may also specify blendType, which controls
+the precise algorithm used to blend two or more different
+matrix values into a final result.  Different skeleton
+hierarchies may benefit from different algorithms.  The
+default blendType is controlled by the anim-blend-type
+Config.prc variable.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.setCenter">
+<span class="sig-name descname"><span class="pre">setCenter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.setCenter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.setCenter" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.setControlEffect">
+<span class="sig-name descname"><span class="pre">setControlEffect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">effect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.setControlEffect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.setControlEffect" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the amount by which the named animation contributes to
+the overall pose.  This controls blending of multiple
+animations; it only makes sense to call this after a previous
+call to setBlend(animBlend = True).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.setGeomNode">
+<span class="sig-name descname"><span class="pre">setGeomNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.setGeomNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.setGeomNode" title="Permalink to this definition"></a></dt>
+<dd><p>Set the node that contains all actor geometry</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.setLOD">
+<span class="sig-name descname"><span class="pre">setLOD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">string</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.setLOD"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.setLOD" title="Permalink to this definition"></a></dt>
+<dd><p>Set the switch distance for given LOD</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.setLODAnimation">
+<span class="sig-name descname"><span class="pre">setLODAnimation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">farDistance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nearDistance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delayFactor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.setLODAnimation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.setLODAnimation" title="Permalink to this definition"></a></dt>
+<dd><p>Activates a special mode in which the Actor animates less
+frequently as it gets further from the camera.  This is
+intended as a simple optimization to minimize the effort of
+computing animation for lots of characters that may not
+necessarily be very important to animate every frame.</p>
+<p>If the character is closer to the camera than near_distance,
+then it is animated its normal rate, every frame.  If the
+character is exactly far_distance away, it is animated only
+every delay_factor seconds (which should be a number greater
+than 0).  If the character is between near_distance and
+far_distance, its animation rate is linearly interpolated
+according to its distance between the two.  The interpolation
+function continues beyond far_distance, so that the character
+is animated increasingly less frequently as it gets farther
+away.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.setLODNode">
+<span class="sig-name descname"><span class="pre">setLODNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.setLODNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.setLODNode" title="Permalink to this definition"></a></dt>
+<dd><p>Set the node that switches actor geometry in and out.
+If one is not supplied as an argument, make one</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.setPlayRate(self,</span> <span class="pre">float,</span> <span class="pre">string,</span> <span class="pre">string=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.setPlayRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set the play rate of given anim for a given part.
+If no part is given, set for all parts in dictionary.</p>
+<p>It used to be legal to let the animName default to the
+currently-playing anim, but this was confusing and could lead
+to the wrong anim’s play rate getting set.  Better to insist
+on this parameter.
+NOTE: sets play rate on all LODs</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.setSubpartsComplete">
+<span class="sig-name descname"><span class="pre">setSubpartsComplete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flag</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.setSubpartsComplete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.setSubpartsComplete" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the subpartsComplete flag.  This affects the behavior
+of play(), loop(), stop(), etc., when no explicit parts are
+specified.</p>
+<p>When this flag is False (the default), play() with no parts
+means to play the animation on the overall Actor, which is a
+separate part that overlaps each of the subparts.  If you then
+play a different animation on a subpart, it may stop the
+overall animation (in non-blend mode) or blend with it (in
+blend mode).</p>
+<p>When this flag is True, play() with no parts means to play the
+animation on each of the subparts–instead of on the overall
+Actor.  In this case, you may then play a different animation
+on a subpart, which replaces only that subpart’s animation.</p>
+<p>It makes sense to set this True when the union of all of your
+subparts completely defines the entire Actor.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.showAllBounds">
+<span class="sig-name descname"><span class="pre">showAllBounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.showAllBounds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.showAllBounds" title="Permalink to this definition"></a></dt>
+<dd><p>Show the bounds of all actor geoms</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.showAllParts">
+<span class="sig-name descname"><span class="pre">showAllParts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.showAllParts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.showAllParts" title="Permalink to this definition"></a></dt>
+<dd><p>Make the given part and all its children render while in the tree.
+NOTE: this will affect child geometry</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.showPart">
+<span class="sig-name descname"><span class="pre">showPart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lodRoot'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.showPart"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.showPart" title="Permalink to this definition"></a></dt>
+<dd><p>Make the given part render while in the tree.
+NOTE: this will affect child geometry</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.stop(self,</span> <span class="pre">string=None,</span> <span class="pre">string=None)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Stop named animation on the given part of the actor.
+If no name specified then stop all animations on the actor.
+NOTE: stops all LODs</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Actor.stopJoint(self,</span> <span class="pre">string,</span> <span class="pre">string,</span> <span class="pre">key=&quot;lodRoot&quot;)</span></span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.stopJoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Stops the joint from animating external nodes.  If the joint
+is animating a transform on a node, this will permanently stop
+it.  However, this does not affect vertex animations.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.unloadAnims">
+<span class="sig-name descname"><span class="pre">unloadAnims</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.unloadAnims"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.unloadAnims" title="Permalink to this definition"></a></dt>
+<dd><p>unloadAnims(self, string:string{}, string=’modelRoot’,
+string=’lodRoot’)
+Actor anim unloader. Takes an optional partName (defaults to
+‘modelRoot’ for non-multipart actors) and lodName (defaults to
+‘lodRoot’ for non-LOD actors) and list of animation
+names. Deletes the anim control for the given animation and
+parts/lods.</p>
+<p>If any parameter is None or omitted, it means all of them.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lod</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.update" title="Permalink to this definition"></a></dt>
+<dd><p>Updates all of the Actor’s joints in the indicated LOD.
+The LOD may be specified by name, or by number, where 0 is the
+highest level of detail, 1 is the next highest, and so on.</p>
+<p>If force is True, this will update every joint, even if we
+don’t believe it’s necessary.</p>
+<p>Returns True if any joint has changed as a result of this,
+False otherwise.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.useLOD">
+<span class="sig-name descname"><span class="pre">useLOD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.useLOD"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.useLOD" title="Permalink to this definition"></a></dt>
+<dd><p>Make the Actor ONLY display the given LOD</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.validateSubparts">
+<span class="sig-name descname"><span class="pre">validateSubparts</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#direct.actor.Actor.Actor.validateSubparts" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.verifySubpartsComplete">
+<span class="sig-name descname"><span class="pre">verifySubpartsComplete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.verifySubpartsComplete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.verifySubpartsComplete" title="Permalink to this definition"></a></dt>
+<dd><p>Ensures that each joint is defined by at least one
+subPart.  Prints a warning if this is not the case.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="direct.actor.Actor.Actor.waitPending">
+<span class="sig-name descname"><span class="pre">waitPending</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/direct/actor/Actor.html#Actor.waitPending"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#direct.actor.Actor.Actor.waitPending" title="Permalink to this definition"></a></dt>
+<dd><p>Blocks until all asynchronously pending animations (that
+are currently playing) have been loaded and bound the the
+Actor.  Call this after calling play() if you are using
+asynchronous binds, but you need this particular animation
+to be loaded immediately.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="direct.actor.html" class="btn btn-neutral float-left" title="direct.actor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="direct.actor.DistributedActor.html" class="btn btn-neutral float-right" title="direct.actor.DistributedActor" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

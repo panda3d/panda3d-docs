@@ -1,0 +1,1369 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphicsStateGuardian &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/reference/panda3d.core.GraphicsStateGuardian.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="GraphicsStateGuardianBase" href="panda3d.core.GraphicsStateGuardianBase.html" />
+    <link rel="prev" title="GraphicsPipeSelection" href="panda3d.core.GraphicsPipeSelection.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.GraphicsStateGuardian.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.core.html">panda3d.core</a> &raquo;</li>
+      <li>GraphicsStateGuardian</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.core.GraphicsStateGuardian.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.GraphicsPipeSelection.html" class="btn btn-neutral float-left" title="GraphicsPipeSelection" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GraphicsStateGuardianBase.html" class="btn btn-neutral float-right" title="GraphicsStateGuardianBase" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="graphicsstateguardian">
+<h1>GraphicsStateGuardian<a class="headerlink" href="#graphicsstateguardian" title="Permalink to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv421GraphicsStateGuardian">
+<span id="_CPPv321GraphicsStateGuardian"></span><span id="_CPPv221GraphicsStateGuardian"></span><span id="GraphicsStateGuardian"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GraphicsStateGuardian</span></span></span><a class="headerlink" href="#_CPPv421GraphicsStateGuardian" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.core.GraphicsStateGuardianBase.html#_CPPv425GraphicsStateGuardianBase" title="GraphicsStateGuardianBase"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GraphicsStateGuardianBase</span></code></a></p>
+<p>Encapsulates all the communication with a particular instance of a given
+rendering backend.  Tries to guarantee that redundant state-change requests
+are not issued (hence “state guardian”).</p>
+<p>There will be one of these objects for each different graphics context
+active in the system.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-349340e6c81d37998f674a807f01dbff5e66a133.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of GraphicsStateGuardian</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11ShaderModelE">
+<span id="_CPPv3N21GraphicsStateGuardian11ShaderModelE"></span><span id="_CPPv2N21GraphicsStateGuardian11ShaderModelE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ShaderModel</span></span></span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11ShaderModelE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_00E">
+<span id="_CPPv3N21GraphicsStateGuardian11ShaderModel5SM_00E"></span><span id="_CPPv2N21GraphicsStateGuardian11ShaderModel5SM_00E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_00</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_00E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_11E">
+<span id="_CPPv3N21GraphicsStateGuardian11ShaderModel5SM_11E"></span><span id="_CPPv2N21GraphicsStateGuardian11ShaderModel5SM_11E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_11</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_11E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_20E">
+<span id="_CPPv3N21GraphicsStateGuardian11ShaderModel5SM_20E"></span><span id="_CPPv2N21GraphicsStateGuardian11ShaderModel5SM_20E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_20</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_20E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_2XE">
+<span id="_CPPv3N21GraphicsStateGuardian11ShaderModel5SM_2XE"></span><span id="_CPPv2N21GraphicsStateGuardian11ShaderModel5SM_2XE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_2X</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_2XE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_30E">
+<span id="_CPPv3N21GraphicsStateGuardian11ShaderModel5SM_30E"></span><span id="_CPPv2N21GraphicsStateGuardian11ShaderModel5SM_30E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_30</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_30E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_40E">
+<span id="_CPPv3N21GraphicsStateGuardian11ShaderModel5SM_40E"></span><span id="_CPPv2N21GraphicsStateGuardian11ShaderModel5SM_40E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_40</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_40E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_50E">
+<span id="_CPPv3N21GraphicsStateGuardian11ShaderModel5SM_50E"></span><span id="_CPPv2N21GraphicsStateGuardian11ShaderModel5SM_50E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_50</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_50E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_51E">
+<span id="_CPPv3N21GraphicsStateGuardian11ShaderModel5SM_51E"></span><span id="_CPPv2N21GraphicsStateGuardian11ShaderModel5SM_51E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_51</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">7</span></span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11ShaderModel5SM_51E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11begin_sceneEv">
+<span id="_CPPv3N21GraphicsStateGuardian11begin_sceneEv"></span><span id="_CPPv2N21GraphicsStateGuardian11begin_sceneEv"></span><span id="GraphicsStateGuardian::begin_scene__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin_scene</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11begin_sceneEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian19clear_flash_textureEv">
+<span id="_CPPv3N21GraphicsStateGuardian19clear_flash_textureEv"></span><span id="_CPPv2N21GraphicsStateGuardian19clear_flash_textureEv"></span><span id="GraphicsStateGuardian::clear_flash_texture__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_flash_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian19clear_flash_textureEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian9end_sceneEv">
+<span id="_CPPv3N21GraphicsStateGuardian9end_sceneEv"></span><span id="_CPPv2N21GraphicsStateGuardian9end_sceneEv"></span><span id="GraphicsStateGuardian::end_scene__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end_scene</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian9end_sceneEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian29get_alpha_scale_texture_stageEv">
+<span id="_CPPv3N21GraphicsStateGuardian29get_alpha_scale_texture_stageEv"></span><span id="_CPPv2N21GraphicsStateGuardian29get_alpha_scale_texture_stageEv"></span><span id="GraphicsStateGuardian::get_alpha_scale_texture_stage__void"></span><a class="reference internal" href="panda3d.core.TextureStage.html#_CPPv412TextureStage" title="TextureStage"><span class="n"><span class="pre">TextureStage</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_alpha_scale_texture_stage</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian29get_alpha_scale_texture_stageEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the <a class="reference internal" href="panda3d.core.TextureStage.html#_CPPv412TextureStage" title="TextureStage"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextureStage</span></code></a> that will be used to apply an alpha scale, if
+<a class="reference internal" href="#_CPPv4NK21GraphicsStateGuardian27get_alpha_scale_via_textureEv" title="GraphicsStateGuardian::get_alpha_scale_via_texture"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_alpha_scale_via_texture()</span></code></a> returns true.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian27get_alpha_scale_via_textureEv">
+<span id="_CPPv3NK21GraphicsStateGuardian27get_alpha_scale_via_textureEv"></span><span id="_CPPv2NK21GraphicsStateGuardian27get_alpha_scale_via_textureEv"></span><span id="GraphicsStateGuardian::get_alpha_scale_via_texture__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_alpha_scale_via_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian27get_alpha_scale_via_textureEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian27get_alpha_scale_via_textureEPK13TextureAttrib">
+<span id="_CPPv3NK21GraphicsStateGuardian27get_alpha_scale_via_textureEPK13TextureAttrib"></span><span id="_CPPv2NK21GraphicsStateGuardian27get_alpha_scale_via_textureEPK13TextureAttrib"></span><span id="GraphicsStateGuardian::get_alpha_scale_via_texture__TextureAttribCPC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_alpha_scale_via_texture</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.TextureAttrib.html#_CPPv413TextureAttrib" title="TextureAttrib"><span class="n"><span class="pre">TextureAttrib</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">tex_attrib</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian27get_alpha_scale_via_textureEPK13TextureAttrib" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG can implement (or would prefer to
+implement) an alpha scale via an additional Texture layer, or false if we
+need to actually munge the alpha.</p>
+<p>This variant of get_alpha_scale_via_texture() answers the question of
+whether the GSG can implement an alpha scale via an additional Texture
+layer, considering the current <a class="reference internal" href="panda3d.core.TextureAttrib.html#_CPPv413TextureAttrib" title="TextureAttrib"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextureAttrib</span></code></a> that will be in effect.  This
+considers whether there is at least one additional texture slot available
+on the GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian14get_class_typeEv">
+<span id="_CPPv3N21GraphicsStateGuardian14get_class_typeEv"></span><span id="_CPPv2N21GraphicsStateGuardian14get_class_typeEv"></span><span id="GraphicsStateGuardian::get_class_type__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.TypeHandle.html#_CPPv410TypeHandle" title="TypeHandle"><span class="n"><span class="pre">TypeHandle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_class_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian14get_class_typeEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian28get_color_scale_via_lightingEv">
+<span id="_CPPv3NK21GraphicsStateGuardian28get_color_scale_via_lightingEv"></span><span id="_CPPv2NK21GraphicsStateGuardian28get_color_scale_via_lightingEv"></span><span id="GraphicsStateGuardian::get_color_scale_via_lighting__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_color_scale_via_lighting</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian28get_color_scale_via_lightingEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG can implement (or would prefer to
+implement) set color and/or color scale using materials and/or ambient
+lights, or false if we need to actually munge the color.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian21get_coordinate_systemEv">
+<span id="_CPPv3NK21GraphicsStateGuardian21get_coordinate_systemEv"></span><span id="_CPPv2NK21GraphicsStateGuardian21get_coordinate_systemEv"></span><span id="GraphicsStateGuardian::get_coordinate_system__voidC"></span><span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_coordinate_system</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian21get_coordinate_systemEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the coordinate system in effect on this particular gsg.  Normally,
+this will be the default coordinate system, but it might be set differently
+at runtime.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian25get_copy_texture_invertedEv">
+<span id="_CPPv3NK21GraphicsStateGuardian25get_copy_texture_invertedEv"></span><span id="_CPPv2NK21GraphicsStateGuardian25get_copy_texture_invertedEv"></span><span id="GraphicsStateGuardian::get_copy_texture_inverted__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_copy_texture_inverted</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian25get_copy_texture_invertedEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG has the property that any framebuffer-
+to-texture copy results in a texture that is upside-down and backwards from
+Panda’s usual convention; that is, it copies into a texture from the bottom
+up instead of from the top down.</p>
+<p>If this is true, then on offscreen <a class="reference internal" href="panda3d.core.GraphicsBuffer.html#_CPPv414GraphicsBuffer" title="GraphicsBuffer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GraphicsBuffer</span></code></a> created for the purposes
+of rendering into a texture should be created with the invert flag set
+true, to compensate.  Panda will do this automatically if you create an
+offscreen buffer using <a class="reference internal" href="panda3d.core.GraphicsOutput.html#_CPPv4N14GraphicsOutput19make_texture_bufferERKNSt6stringEiiP7TexturebP21FrameBufferProperties" title="GraphicsOutput::make_texture_buffer"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GraphicsOutput::make_texture_buffer()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian19get_driver_rendererEv">
+<span id="_CPPv3N21GraphicsStateGuardian19get_driver_rendererEv"></span><span id="_CPPv2N21GraphicsStateGuardian19get_driver_rendererEv"></span><span id="GraphicsStateGuardian::get_driver_renderer__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_driver_renderer</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian19get_driver_rendererEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian31get_driver_shader_version_majorEv">
+<span id="_CPPv3N21GraphicsStateGuardian31get_driver_shader_version_majorEv"></span><span id="_CPPv2N21GraphicsStateGuardian31get_driver_shader_version_majorEv"></span><span id="GraphicsStateGuardian::get_driver_shader_version_major__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_driver_shader_version_major</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian31get_driver_shader_version_majorEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian31get_driver_shader_version_minorEv">
+<span id="_CPPv3N21GraphicsStateGuardian31get_driver_shader_version_minorEv"></span><span id="_CPPv2N21GraphicsStateGuardian31get_driver_shader_version_minorEv"></span><span id="GraphicsStateGuardian::get_driver_shader_version_minor__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_driver_shader_version_minor</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian31get_driver_shader_version_minorEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian17get_driver_vendorEv">
+<span id="_CPPv3N21GraphicsStateGuardian17get_driver_vendorEv"></span><span id="_CPPv2N21GraphicsStateGuardian17get_driver_vendorEv"></span><span id="GraphicsStateGuardian::get_driver_vendor__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_driver_vendor</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian17get_driver_vendorEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian18get_driver_versionEv">
+<span id="_CPPv3N21GraphicsStateGuardian18get_driver_versionEv"></span><span id="_CPPv2N21GraphicsStateGuardian18get_driver_versionEv"></span><span id="GraphicsStateGuardian::get_driver_version__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_driver_version</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian18get_driver_versionEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian24get_driver_version_majorEv">
+<span id="_CPPv3N21GraphicsStateGuardian24get_driver_version_majorEv"></span><span id="_CPPv2N21GraphicsStateGuardian24get_driver_version_majorEv"></span><span id="GraphicsStateGuardian::get_driver_version_major__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_driver_version_major</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian24get_driver_version_majorEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian24get_driver_version_minorEv">
+<span id="_CPPv3N21GraphicsStateGuardian24get_driver_version_minorEv"></span><span id="_CPPv2N21GraphicsStateGuardian24get_driver_version_minorEv"></span><span id="GraphicsStateGuardian::get_driver_version_minor__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_driver_version_minor</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian24get_driver_version_minorEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian10get_engineEv">
+<span id="_CPPv3NK21GraphicsStateGuardian10get_engineEv"></span><span id="_CPPv2NK21GraphicsStateGuardian10get_engineEv"></span><span id="GraphicsStateGuardian::get_engine__voidC"></span><a class="reference internal" href="panda3d.core.GraphicsEngine.html#_CPPv414GraphicsEngine" title="GraphicsEngine"><span class="n"><span class="pre">GraphicsEngine</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_engine</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian10get_engineEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian17get_flash_textureEv">
+<span id="_CPPv3NK21GraphicsStateGuardian17get_flash_textureEv"></span><span id="_CPPv2NK21GraphicsStateGuardian17get_flash_textureEv"></span><span id="GraphicsStateGuardian::get_flash_texture__voidC"></span><a class="reference internal" href="panda3d.core.Texture.html#_CPPv47Texture" title="Texture"><span class="n"><span class="pre">Texture</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_flash_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian17get_flash_textureEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian9get_gammaEv">
+<span id="_CPPv3NK21GraphicsStateGuardian9get_gammaEv"></span><span id="_CPPv2NK21GraphicsStateGuardian9get_gammaEv"></span><span id="GraphicsStateGuardian::get_gamma__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_gamma</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian9get_gammaEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian30get_internal_coordinate_systemEv">
+<span id="_CPPv3NK21GraphicsStateGuardian30get_internal_coordinate_systemEv"></span><span id="_CPPv2NK21GraphicsStateGuardian30get_internal_coordinate_systemEv"></span><span id="GraphicsStateGuardian::get_internal_coordinate_system__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_internal_coordinate_system</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian30get_internal_coordinate_systemEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian10get_loaderEv">
+<span id="_CPPv3NK21GraphicsStateGuardian10get_loaderEv"></span><span id="_CPPv2NK21GraphicsStateGuardian10get_loaderEv"></span><span id="GraphicsStateGuardian::get_loader__voidC"></span><a class="reference internal" href="panda3d.core.Loader.html#_CPPv46Loader" title="Loader"><span class="n"><span class="pre">Loader</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_loader</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian10get_loaderEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the Loader object that will be used by this GSG to load textures
+when necessary, if <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_incomplete_render()</span></code> is true.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian31get_max_2d_texture_array_layersEv">
+<span id="_CPPv3NK21GraphicsStateGuardian31get_max_2d_texture_array_layersEv"></span><span id="_CPPv2NK21GraphicsStateGuardian31get_max_2d_texture_array_layersEv"></span><span id="GraphicsStateGuardian::get_max_2d_texture_array_layers__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_2d_texture_array_layers</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian31get_max_2d_texture_array_layersEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>//z axis</p>
+<p>//z axis</p>
+<dl>
+<dt>/**</dt><dd><ul class="simple">
+<li><p>Returns the largest possible number of pages, or -1 if there is no</p></li>
+<li><p>particular limit.  Returns 0 if 2-d texture arrays not supported.</p></li>
+<li></li>
+<li><p>The value returned may not be meaningful until after the graphics context</p></li>
+<li><p>has been fully created (e.g.  the window has been opened).</p></li>
+</ul>
+<p><a href="#id5"><span class="problematic" id="id6">*</span></a>/</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian28get_max_3d_texture_dimensionEv">
+<span id="_CPPv3NK21GraphicsStateGuardian28get_max_3d_texture_dimensionEv"></span><span id="_CPPv2NK21GraphicsStateGuardian28get_max_3d_texture_dimensionEv"></span><span id="GraphicsStateGuardian::get_max_3d_texture_dimension__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_3d_texture_dimension</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian28get_max_3d_texture_dimensionEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the largest possible texture size in any one dimension for a 3-d
+texture, or -1 if there is no particular limit.  Returns 0 if 3-d textures
+are not supported.</p>
+<p>The value returned may not be meaningful until after the graphics context
+has been fully created (e.g.  the window has been opened).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian27get_max_buffer_texture_sizeEv">
+<span id="_CPPv3NK21GraphicsStateGuardian27get_max_buffer_texture_sizeEv"></span><span id="_CPPv2NK21GraphicsStateGuardian27get_max_buffer_texture_sizeEv"></span><span id="GraphicsStateGuardian::get_max_buffer_texture_size__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_buffer_texture_size</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian27get_max_buffer_texture_sizeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the largest possible buffer texture size, or -1 if there is no
+particular limit.  Returns 0 if cube map textures are not supported.</p>
+<p>The value returned may not be meaningful until after the graphics context
+has been fully created (e.g.  the window has been opened).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian19get_max_clip_planesEv">
+<span id="_CPPv3NK21GraphicsStateGuardian19get_max_clip_planesEv"></span><span id="_CPPv2NK21GraphicsStateGuardian19get_max_clip_planesEv"></span><span id="GraphicsStateGuardian::get_max_clip_planes__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_clip_planes</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian19get_max_clip_planesEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the maximum number of simultaneous clip planes that may be applied
+to geometry, or -1 if there is no particular limit.</p>
+<p>The value returned may not be meaningful until after the graphics context
+has been fully created (e.g.  the window has been opened).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian21get_max_color_targetsEv">
+<span id="_CPPv3NK21GraphicsStateGuardian21get_max_color_targetsEv"></span><span id="_CPPv2NK21GraphicsStateGuardian21get_max_color_targetsEv"></span><span id="GraphicsStateGuardian::get_max_color_targets__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_color_targets</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian21get_max_color_targetsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the maximum number of simultaneous color textures that may be
+attached for render-to-texture, as supported by this particular GSG.  If
+you exceed this number, the lowest-priority render targets will not be
+applied.  Use RenderTarget::set_priority() to adjust the relative
+importance of the different render targets.</p>
+<p>The value returned may not be meaningful until after the graphics context
+has been fully created (e.g.  the window has been opened).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian26get_max_cube_map_dimensionEv">
+<span id="_CPPv3NK21GraphicsStateGuardian26get_max_cube_map_dimensionEv"></span><span id="_CPPv2NK21GraphicsStateGuardian26get_max_cube_map_dimensionEv"></span><span id="GraphicsStateGuardian::get_max_cube_map_dimension__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_cube_map_dimension</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian26get_max_cube_map_dimensionEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>//z axis</p>
+<p>//z axis</p>
+<dl>
+<dt>/**</dt><dd><ul class="simple">
+<li><p>Returns the largest possible texture size in any one dimension for a cube</p></li>
+<li><p>map texture, or -1 if there is no particular limit.  Returns 0 if cube map</p></li>
+<li><p>textures are not supported.</p></li>
+<li></li>
+<li><p>The value returned may not be meaningful until after the graphics context</p></li>
+<li><p>has been fully created (e.g.  the window has been opened).</p></li>
+</ul>
+<p><a href="#id7"><span class="problematic" id="id8">*</span></a>/</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian14get_max_lightsEv">
+<span id="_CPPv3NK21GraphicsStateGuardian14get_max_lightsEv"></span><span id="_CPPv2NK21GraphicsStateGuardian14get_max_lightsEv"></span><span id="GraphicsStateGuardian::get_max_lights__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_lights</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian14get_max_lightsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the maximum number of simultaneous lights that may be rendered on
+geometry, or -1 if there is no particular limit.</p>
+<p>The value returned may not be meaningful until after the graphics context
+has been fully created (e.g.  the window has been opened).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian22get_max_texture_stagesEv">
+<span id="_CPPv3NK21GraphicsStateGuardian22get_max_texture_stagesEv"></span><span id="_CPPv2NK21GraphicsStateGuardian22get_max_texture_stagesEv"></span><span id="GraphicsStateGuardian::get_max_texture_stages__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_texture_stages</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian22get_max_texture_stagesEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the maximum number of simultaneous textures that may be applied to
+geometry with multitexturing, as supported by this particular GSG.  If you
+exceed this number, the lowest-priority texture stages will not be applied.
+Use <a class="reference internal" href="panda3d.core.TextureStage.html#_CPPv4N12TextureStage12set_priorityEi" title="TextureStage::set_priority"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">TextureStage::set_priority()</span></code></a> to adjust the relative importance of the
+different texture stages.</p>
+<p>The value returned may not be meaningful until after the graphics context
+has been fully created (e.g.  the window has been opened).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian32get_max_vertex_transform_indicesEv">
+<span id="_CPPv3NK21GraphicsStateGuardian32get_max_vertex_transform_indicesEv"></span><span id="_CPPv2NK21GraphicsStateGuardian32get_max_vertex_transform_indicesEv"></span><span id="GraphicsStateGuardian::get_max_vertex_transform_indices__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_vertex_transform_indices</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian32get_max_vertex_transform_indicesEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the maximum number of transforms there may be in a single
+<a class="reference internal" href="panda3d.core.TransformTable.html#_CPPv414TransformTable" title="TransformTable"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TransformTable</span></code></a> for this graphics hardware.  If this number is 0 (but
+get_max_transforms() is nonzero), then the graphics hardware (or API)
+doesn’t support indexed transforms, but can support direct transform
+references.</p>
+<p>The value returned may not be meaningful until after the graphics context
+has been fully created (e.g.  the window has been opened).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian25get_max_vertex_transformsEv">
+<span id="_CPPv3NK21GraphicsStateGuardian25get_max_vertex_transformsEv"></span><span id="_CPPv2NK21GraphicsStateGuardian25get_max_vertex_transformsEv"></span><span id="GraphicsStateGuardian::get_max_vertex_transforms__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_vertex_transforms</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian25get_max_vertex_transformsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the maximum number of transform matrices that may be simultaneously
+used to transform any one vertex by the graphics hardware.  If this number
+is 0, then the hardware (or the graphics backend) doesn’t support soft-
+skinned vertices (in which case Panda will animate the vertices in
+software).</p>
+<p>The value returned may not be meaningful until after the graphics context
+has been fully created (e.g.  the window has been opened).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian39get_maximum_simultaneous_render_targetsEv">
+<span id="_CPPv3NK21GraphicsStateGuardian39get_maximum_simultaneous_render_targetsEv"></span><span id="_CPPv2NK21GraphicsStateGuardian39get_maximum_simultaneous_render_targetsEv"></span><span id="GraphicsStateGuardian::get_maximum_simultaneous_render_targets__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_maximum_simultaneous_render_targets</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian39get_maximum_simultaneous_render_targetsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Deprecated.  Use <a class="reference internal" href="#_CPPv4NK21GraphicsStateGuardian21get_max_color_targetsEv" title="GraphicsStateGuardian::get_max_color_targets"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_max_color_targets()</span></code></a> instead, which returns the exact
+same value.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian8get_pipeEv">
+<span id="_CPPv3NK21GraphicsStateGuardian8get_pipeEv"></span><span id="_CPPv2NK21GraphicsStateGuardian8get_pipeEv"></span><span id="GraphicsStateGuardian::get_pipe__voidC"></span><a class="reference internal" href="panda3d.core.GraphicsPipe.html#_CPPv412GraphicsPipe" title="GraphicsPipe"><span class="n"><span class="pre">GraphicsPipe</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_pipe</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian8get_pipeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the graphics pipe on which this GSG was created.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian20get_prepared_objectsEv">
+<span id="_CPPv3N21GraphicsStateGuardian20get_prepared_objectsEv"></span><span id="_CPPv2N21GraphicsStateGuardian20get_prepared_objectsEv"></span><span id="GraphicsStateGuardian::get_prepared_objects__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.PreparedGraphicsObjects.html#_CPPv423PreparedGraphicsObjects" title="PreparedGraphicsObjects"><span class="n"><span class="pre">PreparedGraphicsObjects</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_prepared_objects</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian20get_prepared_objectsEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian21get_prepared_texturesEv">
+<span id="_CPPv3NK21GraphicsStateGuardian21get_prepared_texturesEv"></span><span id="_CPPv2NK21GraphicsStateGuardian21get_prepared_texturesEv"></span><span id="GraphicsStateGuardian::get_prepared_textures__voidC"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_prepared_textures</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian21get_prepared_texturesEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian23get_runtime_color_scaleEv">
+<span id="_CPPv3NK21GraphicsStateGuardian23get_runtime_color_scaleEv"></span><span id="_CPPv2NK21GraphicsStateGuardian23get_runtime_color_scaleEv"></span><span id="GraphicsStateGuardian::get_runtime_color_scale__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_runtime_color_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian23get_runtime_color_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG can implement (or would prefer to
+implement) set color and/or color scale directly, without requiring any
+munging of vertices or tricks with lighting.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian9get_sceneEv">
+<span id="_CPPv3NK21GraphicsStateGuardian9get_sceneEv"></span><span id="_CPPv2NK21GraphicsStateGuardian9get_sceneEv"></span><span id="GraphicsStateGuardian::get_scene__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.SceneSetup.html#_CPPv410SceneSetup" title="SceneSetup"><span class="n"><span class="pre">SceneSetup</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_scene</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">final</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian9get_sceneEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian20get_shader_generatorEv">
+<span id="_CPPv3NK21GraphicsStateGuardian20get_shader_generatorEv"></span><span id="_CPPv2NK21GraphicsStateGuardian20get_shader_generatorEv"></span><span id="GraphicsStateGuardian::get_shader_generator__voidC"></span><a class="reference internal" href="panda3d.core.ShaderGenerator.html#_CPPv415ShaderGenerator" title="ShaderGenerator"><span class="n"><span class="pre">ShaderGenerator</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_shader_generator</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian20get_shader_generatorEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the <a class="reference internal" href="panda3d.core.ShaderGenerator.html#_CPPv415ShaderGenerator" title="ShaderGenerator"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ShaderGenerator</span></code></a> object that will be used by this GSG to
+generate shaders when necessary.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian16get_shader_modelEv">
+<span id="_CPPv3NK21GraphicsStateGuardian16get_shader_modelEv"></span><span id="_CPPv2NK21GraphicsStateGuardian16get_shader_modelEv"></span><span id="GraphicsStateGuardian::get_shader_model__voidC"></span><a class="reference internal" href="#_CPPv4N21GraphicsStateGuardian11ShaderModelE" title="GraphicsStateGuardian::ShaderModel"><span class="n"><span class="pre">ShaderModel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_shader_model</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian16get_shader_modelEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the <a class="reference internal" href="#_CPPv4N21GraphicsStateGuardian11ShaderModelE" title="GraphicsStateGuardian::ShaderModel"><code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">ShaderModel</span></code></a></p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian29get_supports_2d_texture_arrayEv">
+<span id="_CPPv3NK21GraphicsStateGuardian29get_supports_2d_texture_arrayEv"></span><span id="_CPPv2NK21GraphicsStateGuardian29get_supports_2d_texture_arrayEv"></span><span id="GraphicsStateGuardian::get_supports_2d_texture_array__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_2d_texture_array</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian29get_supports_2d_texture_arrayEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG can render 2-d textures array.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian23get_supports_3d_textureEv">
+<span id="_CPPv3NK21GraphicsStateGuardian23get_supports_3d_textureEv"></span><span id="_CPPv2NK21GraphicsStateGuardian23get_supports_3d_textureEv"></span><span id="GraphicsStateGuardian::get_supports_3d_texture__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_3d_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian23get_supports_3d_textureEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG can render 3-d (volumetric) textures.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian26get_supports_basic_shadersEv">
+<span id="_CPPv3NK21GraphicsStateGuardian26get_supports_basic_shadersEv"></span><span id="_CPPv2NK21GraphicsStateGuardian26get_supports_basic_shadersEv"></span><span id="GraphicsStateGuardian::get_supports_basic_shaders__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_basic_shaders</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian26get_supports_basic_shadersEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports arbfp1+arbvp1 or above.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian27get_supports_buffer_textureEv">
+<span id="_CPPv3NK21GraphicsStateGuardian27get_supports_buffer_textureEv"></span><span id="_CPPv2NK21GraphicsStateGuardian27get_supports_buffer_textureEv"></span><span id="GraphicsStateGuardian::get_supports_buffer_texture__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_buffer_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian27get_supports_buffer_textureEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG can render buffer textures.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian23get_supports_cg_profileERKNSt6stringE">
+<span id="_CPPv3NK21GraphicsStateGuardian23get_supports_cg_profileERKNSt6stringE"></span><span id="_CPPv2NK21GraphicsStateGuardian23get_supports_cg_profileERKNSt6stringE"></span><span id="GraphicsStateGuardian::get_supports_cg_profile__ssCRC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_cg_profile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian23get_supports_cg_profileERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian31get_supports_compressed_textureEv">
+<span id="_CPPv3NK21GraphicsStateGuardian31get_supports_compressed_textureEv"></span><span id="_CPPv2NK21GraphicsStateGuardian31get_supports_compressed_textureEv"></span><span id="GraphicsStateGuardian::get_supports_compressed_texture__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_compressed_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian31get_supports_compressed_textureEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG can compress textures as it loads them into
+texture memory, and/or accept pre-compressed textures for storing.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian28get_supports_compute_shadersEv">
+<span id="_CPPv3NK21GraphicsStateGuardian28get_supports_compute_shadersEv"></span><span id="_CPPv2NK21GraphicsStateGuardian28get_supports_compute_shadersEv"></span><span id="GraphicsStateGuardian::get_supports_compute_shaders__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_compute_shaders</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian28get_supports_compute_shadersEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports compute shaders.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian21get_supports_cube_mapEv">
+<span id="_CPPv3NK21GraphicsStateGuardian21get_supports_cube_mapEv"></span><span id="_CPPv2NK21GraphicsStateGuardian21get_supports_cube_mapEv"></span><span id="GraphicsStateGuardian::get_supports_cube_map__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_cube_map</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian21get_supports_cube_mapEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG can render cube map textures.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian27get_supports_cube_map_arrayEv">
+<span id="_CPPv3NK21GraphicsStateGuardian27get_supports_cube_map_arrayEv"></span><span id="_CPPv2NK21GraphicsStateGuardian27get_supports_cube_map_arrayEv"></span><span id="GraphicsStateGuardian::get_supports_cube_map_array__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_cube_map_array</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian27get_supports_cube_map_arrayEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG can render cube map arrays.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian26get_supports_depth_stencilEv">
+<span id="_CPPv3NK21GraphicsStateGuardian26get_supports_depth_stencilEv"></span><span id="_CPPv2NK21GraphicsStateGuardian26get_supports_depth_stencilEv"></span><span id="GraphicsStateGuardian::get_supports_depth_stencil__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_depth_stencil</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian26get_supports_depth_stencilEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports textures whose format is
+F_depth_stencil.  This only returns true if the GSG supports the full
+packed depth-stencil functionality.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian26get_supports_depth_textureEv">
+<span id="_CPPv3NK21GraphicsStateGuardian26get_supports_depth_textureEv"></span><span id="_CPPv2NK21GraphicsStateGuardian26get_supports_depth_textureEv"></span><span id="GraphicsStateGuardian::get_supports_depth_texture__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_depth_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian26get_supports_depth_textureEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports textures whose format is
+F_depth_stencil.  This returns true if the GSG supports GL_DEPTH_COMPONENT
+textures, which are considered a limited but still valid case of
+F_depth_stencil.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian33get_supports_dual_source_blendingEv">
+<span id="_CPPv3NK21GraphicsStateGuardian33get_supports_dual_source_blendingEv"></span><span id="_CPPv2NK21GraphicsStateGuardian33get_supports_dual_source_blendingEv"></span><span id="GraphicsStateGuardian::get_supports_dual_source_blending__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_dual_source_blending</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian33get_supports_dual_source_blendingEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if dual source (incoming1_color and incoming1_alpha) blend
+operands are supported by this GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian28get_supports_generate_mipmapEv">
+<span id="_CPPv3NK21GraphicsStateGuardian28get_supports_generate_mipmapEv"></span><span id="_CPPv2NK21GraphicsStateGuardian28get_supports_generate_mipmapEv"></span><span id="GraphicsStateGuardian::get_supports_generate_mipmap__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_generate_mipmap</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian28get_supports_generate_mipmapEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG can generate mipmaps for a texture
+automatically, or if they must be generated in software.  If this is true,
+then mipmaps can safely be enabled for rendered textures (e.g.  using the
+<a class="reference internal" href="panda3d.core.MultitexReducer.html#_CPPv415MultitexReducer" title="MultitexReducer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">MultitexReducer</span></code></a>).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian32get_supports_geometry_instancingEv">
+<span id="_CPPv3NK21GraphicsStateGuardian32get_supports_geometry_instancingEv"></span><span id="_CPPv2NK21GraphicsStateGuardian32get_supports_geometry_instancingEv"></span><span id="GraphicsStateGuardian::get_supports_geometry_instancing__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_geometry_instancing</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian32get_supports_geometry_instancingEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports hardware geometry instancing:
+the ability to render multiple copies of a model.  In OpenGL, this is done
+using the EXT_draw_instanced extension.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian29get_supports_geometry_shadersEv">
+<span id="_CPPv3NK21GraphicsStateGuardian29get_supports_geometry_shadersEv"></span><span id="_CPPv2NK21GraphicsStateGuardian29get_supports_geometry_shadersEv"></span><span id="GraphicsStateGuardian::get_supports_geometry_shaders__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_geometry_shaders</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian29get_supports_geometry_shadersEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports geometry shaders.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian17get_supports_glslEv">
+<span id="_CPPv3NK21GraphicsStateGuardian17get_supports_glslEv"></span><span id="_CPPv2NK21GraphicsStateGuardian17get_supports_glslEv"></span><span id="GraphicsStateGuardian::get_supports_glsl__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_glsl</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian17get_supports_glslEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports GLSL shaders.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian26get_supports_indirect_drawEv">
+<span id="_CPPv3NK21GraphicsStateGuardian26get_supports_indirect_drawEv"></span><span id="_CPPv2NK21GraphicsStateGuardian26get_supports_indirect_drawEv"></span><span id="GraphicsStateGuardian::get_supports_indirect_draw__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_indirect_draw</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian26get_supports_indirect_drawEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports draw calls for which the
+information comes from a buffer.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian30get_supports_luminance_textureEv">
+<span id="_CPPv3NK21GraphicsStateGuardian30get_supports_luminance_textureEv"></span><span id="_CPPv2NK21GraphicsStateGuardian30get_supports_luminance_textureEv"></span><span id="GraphicsStateGuardian::get_supports_luminance_texture__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_luminance_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian30get_supports_luminance_textureEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports luminance textures.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian28get_supports_occlusion_queryEv">
+<span id="_CPPv3NK21GraphicsStateGuardian28get_supports_occlusion_queryEv"></span><span id="_CPPv2NK21GraphicsStateGuardian28get_supports_occlusion_queryEv"></span><span id="GraphicsStateGuardian::get_supports_occlusion_query__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_occlusion_query</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian28get_supports_occlusion_queryEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG supports an occlusion query.  If this is true,
+then begin_occlusion_query() and end_occlusion_query() may be called to
+bracket a sequence of draw_triangles() (or whatever) calls to measure
+pixels that pass the depth test.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian28get_supports_sampler_objectsEv">
+<span id="_CPPv3NK21GraphicsStateGuardian28get_supports_sampler_objectsEv"></span><span id="_CPPv2NK21GraphicsStateGuardian28get_supports_sampler_objectsEv"></span><span id="GraphicsStateGuardian::get_supports_sampler_objects__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_sampler_objects</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian28get_supports_sampler_objectsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports the use of sampler objects to
+record texture sampling parameters separately from the texture objects.
+This doesn’t really affect functionality, but if this is false, it may mean
+that using the same texture with different <a class="reference internal" href="panda3d.core.SamplerState.html#_CPPv412SamplerState" title="SamplerState"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SamplerState</span></code></a> objects will result
+in reduced performance.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian20get_supports_stencilEv">
+<span id="_CPPv3NK21GraphicsStateGuardian20get_supports_stencilEv"></span><span id="_CPPv2NK21GraphicsStateGuardian20get_supports_stencilEv"></span><span id="GraphicsStateGuardian::get_supports_stencil__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_stencil</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian20get_supports_stencilEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports stencil buffers at all.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian33get_supports_tessellation_shadersEv">
+<span id="_CPPv3NK21GraphicsStateGuardian33get_supports_tessellation_shadersEv"></span><span id="_CPPv2NK21GraphicsStateGuardian33get_supports_tessellation_shadersEv"></span><span id="GraphicsStateGuardian::get_supports_tessellation_shaders__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_tessellation_shaders</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian33get_supports_tessellation_shadersEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports tesselation shaders.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian25get_supports_tex_non_pow2Ev">
+<span id="_CPPv3NK21GraphicsStateGuardian25get_supports_tex_non_pow2Ev"></span><span id="_CPPv2NK21GraphicsStateGuardian25get_supports_tex_non_pow2Ev"></span><span id="GraphicsStateGuardian::get_supports_tex_non_pow2__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_tex_non_pow2</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian25get_supports_tex_non_pow2Ev" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG can handle non power of two sized textures.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian28get_supports_texture_combineEv">
+<span id="_CPPv3NK21GraphicsStateGuardian28get_supports_texture_combineEv"></span><span id="_CPPv2NK21GraphicsStateGuardian28get_supports_texture_combineEv"></span><span id="GraphicsStateGuardian::get_supports_texture_combine__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_texture_combine</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian28get_supports_texture_combineEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG can use the TextureStage::M_combine
+mode, which includes all of the texture blend modes specified by
+set_combine_rgb() and/or set_combine_alpha().  If this is false, you must
+limit yourself to using the simpler blend modes.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian25get_supports_texture_dot3Ev">
+<span id="_CPPv3NK21GraphicsStateGuardian25get_supports_texture_dot3Ev"></span><span id="_CPPv2NK21GraphicsStateGuardian25get_supports_texture_dot3Ev"></span><span id="GraphicsStateGuardian::get_supports_texture_dot3__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_texture_dot3</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian25get_supports_texture_dot3Ev" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG can use the TextureStage::CM_dot3_rgb or
+CM_dot3_rgba combine modes.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian33get_supports_texture_saved_resultEv">
+<span id="_CPPv3NK21GraphicsStateGuardian33get_supports_texture_saved_resultEv"></span><span id="_CPPv2NK21GraphicsStateGuardian33get_supports_texture_saved_resultEv"></span><span id="GraphicsStateGuardian::get_supports_texture_saved_result__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_texture_saved_result</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian33get_supports_texture_saved_resultEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG can use the TextureStage::CS_last_saved_result
+source, which allows you to save the result of a <a class="reference internal" href="panda3d.core.TextureStage.html#_CPPv412TextureStage" title="TextureStage"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextureStage</span></code></a> and re-use it
+for multiple inputs.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian24get_supports_timer_queryEv">
+<span id="_CPPv3NK21GraphicsStateGuardian24get_supports_timer_queryEv"></span><span id="_CPPv2NK21GraphicsStateGuardian24get_supports_timer_queryEv"></span><span id="GraphicsStateGuardian::get_supports_timer_query__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_timer_query</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian24get_supports_timer_queryEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG supports a timer query.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian30get_supports_two_sided_stencilEv">
+<span id="_CPPv3NK21GraphicsStateGuardian30get_supports_two_sided_stencilEv"></span><span id="_CPPv2NK21GraphicsStateGuardian30get_supports_two_sided_stencilEv"></span><span id="GraphicsStateGuardian::get_supports_two_sided_stencil__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_supports_two_sided_stencil</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian30get_supports_two_sided_stencilEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this particular GSG supports two sided stencil: different
+stencil settings for the front and back side of the same polygon.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian28get_texture_quality_overrideEv">
+<span id="_CPPv3NK21GraphicsStateGuardian28get_texture_quality_overrideEv"></span><span id="_CPPv2NK21GraphicsStateGuardian28get_texture_quality_overrideEv"></span><span id="GraphicsStateGuardian::get_texture_quality_override__voidC"></span><a class="reference internal" href="panda3d.core.Texture.html#_CPPv47Texture" title="Texture"><span class="n"><span class="pre">Texture</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Texture.html#_CPPv4N7Texture12QualityLevelE" title="Texture::QualityLevel"><span class="n"><span class="pre">QualityLevel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_texture_quality_override</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian28get_texture_quality_overrideEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the global quality_level override specified by
+<a class="reference internal" href="#_CPPv4N21GraphicsStateGuardian28set_texture_quality_overrideEN7Texture12QualityLevelE" title="GraphicsStateGuardian::set_texture_quality_override"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_texture_quality_override</span></code></a>.</p>
+<p>This is mainly useful for the tinydisplay software renderer.  See
+<a class="reference internal" href="panda3d.core.Texture.html#_CPPv4N7Texture17set_quality_levelEN7Texture12QualityLevelE" title="Texture::set_quality_level"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Texture::set_quality_level()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian19get_threading_modelEv">
+<span id="_CPPv3NK21GraphicsStateGuardian19get_threading_modelEv"></span><span id="_CPPv2NK21GraphicsStateGuardian19get_threading_modelEv"></span><span id="GraphicsStateGuardian::get_threading_model__voidC"></span><a class="reference internal" href="panda3d.core.GraphicsThreadingModel.html#_CPPv422GraphicsThreadingModel" title="GraphicsThreadingModel"><span class="n"><span class="pre">GraphicsThreadingModel</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_threading_model</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian19get_threading_modelEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the threading model that was used to create this GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian24get_timer_queries_activeEv">
+<span id="_CPPv3NK21GraphicsStateGuardian24get_timer_queries_activeEv"></span><span id="_CPPv2NK21GraphicsStateGuardian24get_timer_queries_activeEv"></span><span id="GraphicsStateGuardian::get_timer_queries_active__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_timer_queries_active</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian24get_timer_queries_activeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if timer queries are currently enabled on this GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian13has_extensionERKNSt6stringE">
+<span id="_CPPv3NK21GraphicsStateGuardian13has_extensionERKNSt6stringE"></span><span id="_CPPv2NK21GraphicsStateGuardian13has_extensionERKNSt6stringE"></span><span id="GraphicsStateGuardian::has_extension__ssCRC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_extension</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">extension</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian13has_extensionERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian9is_activeEv">
+<span id="_CPPv3NK21GraphicsStateGuardian9is_activeEv"></span><span id="_CPPv2NK21GraphicsStateGuardian9is_activeEv"></span><span id="GraphicsStateGuardian::is_active__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_active</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian9is_activeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the active flag associated with the <a class="reference internal" href="#_CPPv421GraphicsStateGuardian" title="GraphicsStateGuardian"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GraphicsStateGuardian</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian11is_hardwareEv">
+<span id="_CPPv3NK21GraphicsStateGuardian11is_hardwareEv"></span><span id="_CPPv2NK21GraphicsStateGuardian11is_hardwareEv"></span><span id="GraphicsStateGuardian::is_hardware__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_hardware</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian11is_hardwareEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if this GSG appears to be hardware-accelerated, or false if it
+is known to be software only.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian8is_validEv">
+<span id="_CPPv3NK21GraphicsStateGuardian8is_validEv"></span><span id="_CPPv2NK21GraphicsStateGuardian8is_validEv"></span><span id="GraphicsStateGuardian::is_valid__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_valid</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian8is_validEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if the GSG has been correctly initialized within a graphics
+context, false if there has been some problem or it hasn’t been initialized
+yet.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK21GraphicsStateGuardian11needs_resetEv">
+<span id="_CPPv3NK21GraphicsStateGuardian11needs_resetEv"></span><span id="_CPPv2NK21GraphicsStateGuardian11needs_resetEv"></span><span id="GraphicsStateGuardian::needs_reset__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">needs_reset</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK21GraphicsStateGuardian11needs_resetEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if the gsg is marked as needing a reset.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian11release_allEv">
+<span id="_CPPv3N21GraphicsStateGuardian11release_allEv"></span><span id="_CPPv2N21GraphicsStateGuardian11release_allEv"></span><span id="GraphicsStateGuardian::release_all__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release_all</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian11release_allEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Releases all prepared objects.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian17release_all_geomsEv">
+<span id="_CPPv3N21GraphicsStateGuardian17release_all_geomsEv"></span><span id="_CPPv2N21GraphicsStateGuardian17release_all_geomsEv"></span><span id="GraphicsStateGuardian::release_all_geoms__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release_all_geoms</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian17release_all_geomsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Frees the resources for all geoms associated with this GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian25release_all_index_buffersEv">
+<span id="_CPPv3N21GraphicsStateGuardian25release_all_index_buffersEv"></span><span id="_CPPv2N21GraphicsStateGuardian25release_all_index_buffersEv"></span><span id="GraphicsStateGuardian::release_all_index_buffers__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release_all_index_buffers</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian25release_all_index_buffersEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Frees the resources for all index buffers associated with this GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian20release_all_samplersEv">
+<span id="_CPPv3N21GraphicsStateGuardian20release_all_samplersEv"></span><span id="_CPPv2N21GraphicsStateGuardian20release_all_samplersEv"></span><span id="GraphicsStateGuardian::release_all_samplers__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release_all_samplers</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian20release_all_samplersEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Frees the resources for all samplers associated with this GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian26release_all_shader_buffersEv">
+<span id="_CPPv3N21GraphicsStateGuardian26release_all_shader_buffersEv"></span><span id="_CPPv2N21GraphicsStateGuardian26release_all_shader_buffersEv"></span><span id="GraphicsStateGuardian::release_all_shader_buffers__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release_all_shader_buffers</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian26release_all_shader_buffersEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Frees the resources for all index buffers associated with this GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian20release_all_texturesEv">
+<span id="_CPPv3N21GraphicsStateGuardian20release_all_texturesEv"></span><span id="_CPPv2N21GraphicsStateGuardian20release_all_texturesEv"></span><span id="GraphicsStateGuardian::release_all_textures__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release_all_textures</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian20release_all_texturesEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Frees the resources for all textures associated with this GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian26release_all_vertex_buffersEv">
+<span id="_CPPv3N21GraphicsStateGuardian26release_all_vertex_buffersEv"></span><span id="_CPPv2N21GraphicsStateGuardian26release_all_vertex_buffersEv"></span><span id="GraphicsStateGuardian::release_all_vertex_buffers__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release_all_vertex_buffers</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian26release_all_vertex_buffersEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Frees the resources for all vertex buffers associated with this GSG.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian13restore_gammaEv">
+<span id="_CPPv3N21GraphicsStateGuardian13restore_gammaEv"></span><span id="_CPPv2N21GraphicsStateGuardian13restore_gammaEv"></span><span id="GraphicsStateGuardian::restore_gamma__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">restore_gamma</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian13restore_gammaEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian10set_activeEb">
+<span id="_CPPv3N21GraphicsStateGuardian10set_activeEb"></span><span id="_CPPv2N21GraphicsStateGuardian10set_activeEb"></span><span id="GraphicsStateGuardian::set_active__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_active</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">active</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian10set_activeEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the active flag associated with the <a class="reference internal" href="#_CPPv421GraphicsStateGuardian" title="GraphicsStateGuardian"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GraphicsStateGuardian</span></code></a>.  If the
+<a class="reference internal" href="#_CPPv421GraphicsStateGuardian" title="GraphicsStateGuardian"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GraphicsStateGuardian</span></code></a> is marked inactive, nothing is rendered.  This is not
+normally turned off unless there is a problem with the rendering detected
+at a low level.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian21set_coordinate_systemE16CoordinateSystem">
+<span id="_CPPv3N21GraphicsStateGuardian21set_coordinate_systemE16CoordinateSystem"></span><span id="_CPPv2N21GraphicsStateGuardian21set_coordinate_systemE16CoordinateSystem"></span><span id="GraphicsStateGuardian::set_coordinate_system__CoordinateSystem"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_coordinate_system</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian21set_coordinate_systemE16CoordinateSystem" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian17set_flash_textureEP7Texture">
+<span id="_CPPv3N21GraphicsStateGuardian17set_flash_textureEP7Texture"></span><span id="_CPPv2N21GraphicsStateGuardian17set_flash_textureEP7Texture"></span><span id="GraphicsStateGuardian::set_flash_texture__TextureP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_flash_texture</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Texture.html#_CPPv47Texture" title="Texture"><span class="n"><span class="pre">Texture</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">tex</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian17set_flash_textureEP7Texture" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian9set_gammaE11PN_stdfloat">
+<span id="_CPPv3N21GraphicsStateGuardian9set_gammaE11PN_stdfloat"></span><span id="_CPPv2N21GraphicsStateGuardian9set_gammaE11PN_stdfloat"></span><span id="GraphicsStateGuardian::set_gamma__PN_stdfloat"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_gamma</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">gamma</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian9set_gammaE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian21set_incomplete_renderEb">
+<span id="_CPPv3N21GraphicsStateGuardian21set_incomplete_renderEb"></span><span id="_CPPv2N21GraphicsStateGuardian21set_incomplete_renderEb"></span><span id="GraphicsStateGuardian::set_incomplete_render__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_incomplete_render</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">incomplete_render</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian21set_incomplete_renderEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the incomplete_render flag.  When this is true, the frame will be
+rendered even if some of the geometry or textures in the scene are not
+available (e.g.  they have been temporarily paged out).  When this is
+false, the frame will be held up while this data is reloaded.</p>
+<p>Setting this true allows for a smoother frame rate, but occasionally parts
+of the frame will be invisible or missing (they will generally come in
+within a second or two).  Setting this false guarantees that every frame
+will be complete, but may cause more chugs as things are loaded up at
+runtime.</p>
+<p>You may want to set this false during loading screens, to guarantee that
+all of your assets are available by the time you take the loading screen
+down.</p>
+<p>This flag may also be set individually on each <a class="reference internal" href="panda3d.core.DisplayRegion.html#_CPPv413DisplayRegion" title="DisplayRegion"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DisplayRegion</span></code></a>.  It will be
+considered true for a given <a class="reference internal" href="panda3d.core.DisplayRegion.html#_CPPv413DisplayRegion" title="DisplayRegion"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DisplayRegion</span></code></a> only if it is true on both the
+GSG and on the <a class="reference internal" href="panda3d.core.DisplayRegion.html#_CPPv413DisplayRegion" title="DisplayRegion"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DisplayRegion</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian10set_loaderEP6Loader">
+<span id="_CPPv3N21GraphicsStateGuardian10set_loaderEP6Loader"></span><span id="_CPPv2N21GraphicsStateGuardian10set_loaderEP6Loader"></span><span id="GraphicsStateGuardian::set_loader__LoaderP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_loader</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Loader.html#_CPPv46Loader" title="Loader"><span class="n"><span class="pre">Loader</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">loader</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian10set_loaderEP6Loader" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the Loader object that will be used by this GSG to load textures when
+necessary, if <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_incomplete_render()</span></code> is true.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian9set_sceneEP10SceneSetup">
+<span id="_CPPv3N21GraphicsStateGuardian9set_sceneEP10SceneSetup"></span><span id="_CPPv2N21GraphicsStateGuardian9set_sceneEP10SceneSetup"></span><span id="GraphicsStateGuardian::set_scene__SceneSetupP"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_scene</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.SceneSetup.html#_CPPv410SceneSetup" title="SceneSetup"><span class="n"><span class="pre">SceneSetup</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">scene_setup</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian9set_sceneEP10SceneSetup" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian20set_shader_generatorEP15ShaderGenerator">
+<span id="_CPPv3N21GraphicsStateGuardian20set_shader_generatorEP15ShaderGenerator"></span><span id="_CPPv2N21GraphicsStateGuardian20set_shader_generatorEP15ShaderGenerator"></span><span id="GraphicsStateGuardian::set_shader_generator__ShaderGeneratorP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shader_generator</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.ShaderGenerator.html#_CPPv415ShaderGenerator" title="ShaderGenerator"><span class="n"><span class="pre">ShaderGenerator</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">shader_generator</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian20set_shader_generatorEP15ShaderGenerator" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the <a class="reference internal" href="panda3d.core.ShaderGenerator.html#_CPPv415ShaderGenerator" title="ShaderGenerator"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ShaderGenerator</span></code></a> object that will be used by this GSG to generate
+shaders when necessary.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian16set_shader_modelEN21GraphicsStateGuardian11ShaderModelE">
+<span id="_CPPv3N21GraphicsStateGuardian16set_shader_modelEN21GraphicsStateGuardian11ShaderModelE"></span><span id="_CPPv2N21GraphicsStateGuardian16set_shader_modelEN21GraphicsStateGuardian11ShaderModelE"></span><span id="GraphicsStateGuardian::set_shader_model__GraphicsStateGuardian::ShaderModel"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shader_model</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv421GraphicsStateGuardian" title="GraphicsStateGuardian"><span class="n"><span class="pre">GraphicsStateGuardian</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N21GraphicsStateGuardian11ShaderModelE" title="GraphicsStateGuardian::ShaderModel"><span class="n"><span class="pre">ShaderModel</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">shader_model</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian16set_shader_modelEN21GraphicsStateGuardian11ShaderModelE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the <a class="reference internal" href="#_CPPv4N21GraphicsStateGuardian11ShaderModelE" title="GraphicsStateGuardian::ShaderModel"><code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">ShaderModel</span></code></a>.  This will override the auto- detected shader model
+during GSG reset.  Useful for testing lower-end shaders.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian28set_texture_quality_overrideEN7Texture12QualityLevelE">
+<span id="_CPPv3N21GraphicsStateGuardian28set_texture_quality_overrideEN7Texture12QualityLevelE"></span><span id="_CPPv2N21GraphicsStateGuardian28set_texture_quality_overrideEN7Texture12QualityLevelE"></span><span id="GraphicsStateGuardian::set_texture_quality_override__Texture::QualityLevel"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_texture_quality_override</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Texture.html#_CPPv47Texture" title="Texture"><span class="n"><span class="pre">Texture</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Texture.html#_CPPv4N7Texture12QualityLevelE" title="Texture::QualityLevel"><span class="n"><span class="pre">QualityLevel</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">quality_level</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian28set_texture_quality_overrideEN7Texture12QualityLevelE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the global quality_level to be imposed for all Textures rendered
+by this GSG.  This overrides the value set on individual textures via
+<a class="reference internal" href="panda3d.core.Texture.html#_CPPv4N7Texture17set_quality_levelEN7Texture12QualityLevelE" title="Texture::set_quality_level"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Texture::set_quality_level()</span></code></a>.  Set this to Texture::QL_default in order to
+allow the individual texture quality levels to be respected.</p>
+<p>This is mainly useful for the tinydisplay software renderer.  See
+<a class="reference internal" href="panda3d.core.Texture.html#_CPPv4N7Texture17set_quality_levelEN7Texture12QualityLevelE" title="Texture::set_quality_level"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Texture::set_quality_level()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N21GraphicsStateGuardian26traverse_prepared_texturesEPN21GraphicsStateGuardian15TextureCallbackEPv">
+<span id="_CPPv3N21GraphicsStateGuardian26traverse_prepared_texturesEPN21GraphicsStateGuardian15TextureCallbackEPv"></span><span id="_CPPv2N21GraphicsStateGuardian26traverse_prepared_texturesEPN21GraphicsStateGuardian15TextureCallbackEPv"></span><span id="GraphicsStateGuardian::traverse_prepared_textures__GraphicsStateGuardian::TextureCallbackP.voidP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">traverse_prepared_textures</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv421GraphicsStateGuardian" title="GraphicsStateGuardian"><span class="n"><span class="pre">GraphicsStateGuardian</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">TextureCallback</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">func</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">callback_arg</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N21GraphicsStateGuardian26traverse_prepared_texturesEPN21GraphicsStateGuardian15TextureCallbackEPv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.GraphicsPipeSelection.html" class="btn btn-neutral float-left" title="GraphicsPipeSelection" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GraphicsStateGuardianBase.html" class="btn btn-neutral float-right" title="GraphicsStateGuardianBase" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

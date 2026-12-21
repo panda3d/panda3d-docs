@@ -1,0 +1,1020 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Measuring Performance with PStats &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/python/optimization/using-pstats.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Common Performance Issues" href="performance-issues/index.html" />
+    <link rel="prev" title="Basic Performance Diagnostics" href="basic-performance-diagnostics.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <span class="sidebar-curr-variation">Python</span>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <a class="sidebar-variation-link" href="../../cpp/optimization/using-pstats.html">C++</a>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Performance Optimization</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">Performance Optimization</a> &raquo;</li>
+      <li>Measuring Performance with PStats</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/optimization/using-pstats.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="basic-performance-diagnostics.html" class="btn btn-neutral float-left" title="Basic Performance Diagnostics" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="performance-issues/index.html" class="btn btn-neutral float-right" title="Common Performance Issues" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="measuring-performance-with-pstats">
+<span id="id1"></span><h1>Measuring Performance with PStats<a class="headerlink" href="#measuring-performance-with-pstats" title="Permalink to this heading"></a></h1>
+<section id="quick-introduction">
+<h2>QUICK INTRODUCTION<a class="headerlink" href="#quick-introduction" title="Permalink to this heading"></a></h2>
+<p>PStats is Panda’s built-in performance analysis tool. It can graph frame rate
+over time, and can further graph the work spent within each frame into
+user-defined subdivisions of the frame (for instance, app, cull and draw), and
+thus can be an invaluable tool in identifying performance bottlenecks. It can
+also show frame-based data that reflects any arbitrary quantity other than time
+intervals, for instance, texture memory in use or number of vertices drawn.</p>
+<p>The performance graphs may be drawn on the same computer that is running the
+Panda client, or they may be drawn on another computer on the same LAN, which is
+useful for analyzing fullscreen applications. The remote computer need not be
+running the same operating system as the client computer.</p>
+<p>To use PStats, you first need to run the PStats server program, which is part of
+the Panda3D installation on Windows and Linux. On macOS, it is not included, but
+it can be built from source if the GTK+ 2 library is available on the system.</p>
+<p>Once it is running, launch your application with the following set in your
+Config.prc file:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>want-pstats 1
+</pre></div>
+</div>
+<p>Or, at runtime, issue the Python command:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PStatClient</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Or if you’re running pview, press shift-S.</p>
+<p>Any of the above will contact your running PStats server program, which will
+proceed to open a window and start a running graph of your client’s performance.</p>
+<p>If you have multiple computers available for development, it can be advantageous
+to run the pstats server on a separate computer so that the processing time
+needed to maintain and update the pstats user interface isn’t taken from the
+program you are profiling. If you wish to run the server on a different machine
+than the client, start the server on the profiling machine and add the following
+variable to your client’s Config.prc file, naming the hostname or IP address of
+the profiling machine:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pstats-host profiling-machine-ip-or-hostname
+</pre></div>
+</div>
+<section id="profiling-python-code">
+<h3>Profiling Python Code<a class="headerlink" href="#profiling-python-code" title="Permalink to this heading"></a></h3>
+<p>If you are developing Python code, you may be interested in reporting the
+relative time spent within each Python task (by subdividing the total time
+spent in Python, as reported under “Show Code”). To do this, add the
+following line to your Config.prc file before you start ShowBase:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pstats-tasks 1
+</pre></div>
+</div>
+<p>As of Panda3D 1.10.13 and Python 3.6 or higher, it is also possible to get a
+more detailed view of which specific Python modules, classes and functions
+are taking up time in the application. Note that this may slow down your
+application somewhat due to the fact that information is collected each time
+a function is called. To enable this, add the following line:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pstats-python-profiler 1
+</pre></div>
+</div>
+<p>To access this view, in the Frame strip chart, double-click the App collector
+on the left side, then double-click the Python collector. Then, you can drill
+down further into the packages, modules, classes and functions.</p>
+</section>
+<section id="profiling-gpu-time">
+<h3>Profiling GPU Time<a class="headerlink" href="#profiling-gpu-time" title="Permalink to this heading"></a></h3>
+<p>OpenGL is asynchronous, which means that function calls aren’t guaranteed to
+execute right away. This can make performance analysis of OpenGL operations
+difficult, as the graphs may not accurately reflect the actual time that the GPU
+spends doing a certain operation. However, if you wish to more accurately track
+down rendering bottlenecks, you may set the following configuration variable:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pstats-gpu-timing 1
+</pre></div>
+</div>
+<p>This will enable a new set of graphs that use timer queries to measure how much
+time each task is actually taking on the GPU.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Please make sure you are at least using Panda3D 1.10.12 when trying to use
+this feature. Older versions had a bug that made GPU timing not work
+correctly with some graphics cards.</p>
+</div>
+<p>If your card does not support it or does not give reliable timer query
+information, a crude way of working around this and getting more accurate timing
+breakdown, you can set this:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gl-finish 1
+</pre></div>
+</div>
+<p>Setting this option forces Panda to call glFinish() after every major graphics
+operation, which blocks until all graphics commands sent to the graphics
+processor have finished executing. This is likely to slow down rendering
+performance substantially, but it will make PStats graphs more accurately
+reflect where the graphics bottlenecks are.</p>
+</section>
+</section>
+<section id="the-pstats-server-the-user-interface">
+<h2>THE PSTATS SERVER (The user interface)<a class="headerlink" href="#the-pstats-server-the-user-interface" title="Permalink to this heading"></a></h2>
+<p>The GUI for managing the graphs and drilling down to view more detail is
+entirely controlled by the PStats server program. At the time of this writing,
+there are two different versions of the PStats server, one for Unix and one for
+Windows, both called simply pstats. The interfaces are similar but not
+identical; the following paragraphs describe the Windows version.</p>
+<p>When you run pstats.exe, it adds a program to the taskbar but does not
+immediately open a window. The program name is typically “PStats 5185”, showing
+the default PStats TCP port number of 5185; see “HOW IT WORKS” below for more
+details about the TCP communication system. For the most part you don’t need to
+worry about the port number, as long as server and client agree (and the port is
+not already being used by another application).</p>
+<p>Each time a client connects to the PStats server, a new monitor window is
+created. This monitor window owns all of the graphs that you create to view the
+performance data from that particular connection. Initially, a strip chart
+showing the frame time of the main thread is created by default; you can create
+additional graphs by selecting from the Graphs pulldown menu.</p>
+<section id="time-based-strip-charts">
+<h3>Time-based Strip Charts<a class="headerlink" href="#time-based-strip-charts" title="Permalink to this heading"></a></h3>
+<a class="reference internal image-reference" href="../../_images/pstats-strip-chart-time.png"><img alt="../../_images/pstats-strip-chart-time.png" src="../../_images/pstats-strip-chart-time.png" style="width: 546px;" /></a>
+<p>This is the graph type you will use most frequently to examine performance data.
+The horizontal axis represents the passage of time; each frame is represented as
+a vertical slice on the graph. The overall height of the colored bands
+represents the total amount of time spent on each frame; within the frame, the
+time is further divided into the primary subdivisions represented by different
+color bands (and labeled on the left). These subdivisions are called
+“collectors” in the PStats terminology, since they represent time collected by
+different tasks.</p>
+<p>Normally, the three primary collectors are App, Cull, and Draw, the three stages
+of the graphics pipeline. Atop these three colored collectors is the label
+“Frame”, which represents any remaining time spent in the frame that was not
+specifically allocated to one of the three child collectors (normally, there
+should not be significant time reported here).</p>
+<p>The frame time in milliseconds, averaged over the past three seconds, is drawn
+above the upper right corner of the graph. The labels on the guide bars on the
+right are also shown in milliseconds; if you prefer to think about a target
+frame rate rather than an elapsed time in milliseconds, you may find it useful
+to select “Hz” from the Units pulldown menu, which changes the time units
+accordingly. As of Panda3D 1.10.13, a counter may also be shown in the top-right
+corner keeping track of how many times during a frame the collector is started.</p>
+<p>The running Panda client suggests its target frame rate, as well as the initial
+vertical scale of the graph (that is, the height of the colored bars). You can
+change the scale freely by clicking within the graph itself and dragging the
+mouse up or down as necessary. One of the horizontal guide bars is drawn in a
+lighter shade of gray; this one represents the actual target frame rate
+suggested by the client. The other, darker, guide bars are drawn automatically
+at harmonic subdivisions of the target frame rate. You can change the target
+frame rate with the Config.prc variable pstats-target-frame-rate on the client.</p>
+<p>You can also create any number of user-defined guide bars by dragging them into
+the graph from the gray space immediately above or below the graph. These are
+drawn in a dashed blue line. It is sometimes useful to place one of these to
+mark a performance level so it may be compared to future values (or to alternate
+configurations).</p>
+<p>The primary collectors labeled on the left might themselves be further
+subdivided, if the data is provided by the client. For instance, App is often
+divided into Show Code, Animation, and Collisions, where Show Code is the time
+spent executing any Python code, Animation is the time used to compute any
+animated characters, and Collisions is the time spent in the collision
+traverser(s).</p>
+<p>To see any of these further breakdowns, double-click on the corresponding
+colored label (or on the colored band within the graph itself). This narrows the
+focus of the strip chart from the overall frame to just the selected collector,
+which has two advantages. Firstly, it may be easier to observe the behavior of
+one particular collector when it is drawn alone (as opposed to being stacked on
+top of some other color bars), and the time in the upper-right corner will now
+reflect just the total time spent within just this collector. Secondly, if there
+are further breakdowns to this collector, they will now be shown as further
+colored bars. As in the Frame chart, the topmost label is the name of the parent
+collector, and any time shown in this color represents time allocated to the
+parent collector that is not accounted for by any of the child collectors.</p>
+<p>You can further drill down by double-clicking on any of the new labels; or
+double-click on the top label, or the white part of the graph, to return back up
+to the previous level.</p>
+</section>
+<section id="value-based-strip-charts">
+<h3>Value-based Strip Charts<a class="headerlink" href="#value-based-strip-charts" title="Permalink to this heading"></a></h3>
+<a class="reference internal image-reference" href="../../_images/pstats-strip-chart-level.png"><img alt="../../_images/pstats-strip-chart-level.png" src="../../_images/pstats-strip-chart-level.png" style="width: 546px;" /></a>
+<p>There are other strip charts you may create, which show arbitrary kinds of data
+per frame other than elapsed time. These can only be accessed from the Graphs
+pulldown menu, and include things such as texture memory in use and vertices
+drawn. They behave similarly to the time-based strip charts described above.</p>
+</section>
+<section id="piano-roll-charts">
+<h3>Piano Roll Charts<a class="headerlink" href="#piano-roll-charts" title="Permalink to this heading"></a></h3>
+<p>This graph is used less frequently, but when it is needed it is a valuable tool
+to reveal exactly how the time is spent within a frame. The PStats server
+automatically collects together all the time spent within each collector and
+shows it as a single total, but in reality it may not all have been spent in one
+continuous block of time.</p>
+<p>For instance, when Panda draws each display region in single-threaded mode, it
+performs a cull traversal followed by a draw traversal for each display region.
+Thus, if your Panda client includes multiple display regions, it will alternate
+its time spent culling and drawing as it processes each of them. The strip
+chart, however, reports only the total cull time and draw time spent.</p>
+<p>Sometimes you really need to know the sequence of events in the frame, not just
+the total time spent in each collector. The piano roll chart shows this kind of
+data. It is so named because it is similar to the paper music roll for an old-
+style player piano, with holes punched down the roll for each note that is to be
+played. The longer the hole, the longer the piano key is held down. (Think of
+the chart as rotated 90 degrees from an actual piano roll. A player piano roll
+plays from bottom to top; the piano roll chart reads from left to right.)</p>
+<p>Unlike a strip chart, a piano roll chart does not show trends; the chart shows
+only the current frame’s data. The horizontal axis shows time within the frame,
+and the individual collectors are stacked up in an arbitrary ordering along the
+vertical axis.</p>
+<p>The time spent within the frame is drawn from left to right; at any given time,
+the collector(s) that are active will be drawn with a horizontal bar. You can
+observe the CPU behavior within a frame by reading the graph from left to right.
+You may find it useful to select “pause” from the Speed pulldown menu to freeze
+the graph on just one frame while you read it.</p>
+<p>Note that the piano roll chart shows time spent within the frame on the
+horizontal axis, instead of the vertical axis, as it is on the strip charts.
+Thus, the guide bars on the piano roll chart are vertical lines instead of
+horizontal lines, and they may be dragged in from the left or the right sides
+(instead of from the top or bottom, as on the strip charts). Apart from this
+detail, these are the same guide bars that appear on the strip charts.</p>
+<p>The piano roll chart may be created from the Graphs pulldown menu.</p>
+</section>
+<section id="additional-threads">
+<h3>Additional threads<a class="headerlink" href="#additional-threads" title="Permalink to this heading"></a></h3>
+<p>If the panda client has multiple threads that generate PStats data, the PStats
+server can open up graphs for these threads as well. Each separate thread is
+considered unrelated to the main thread, and may have the same or an independent
+frame rate. Each separate thread will be given its own pulldown menu to create
+graphs associated with that thread; these auxiliary thread menus will appear on
+the menu bar following the Graphs menu.</p>
+</section>
+<section id="color-and-other-optional-collector-properties">
+<h3>Color and Other Optional Collector Properties<a class="headerlink" href="#color-and-other-optional-collector-properties" title="Permalink to this heading"></a></h3>
+<p>If you do not specify a color for a particular collector, it will be assigned a
+random color at runtime. At present, the only way to specify a color is to
+modify panda/src/pstatclient/pStatProperties.cxx, and add a line to the table
+for your new collector(s). You can also define additional properties here such
+as a suggested initial scale for the graph and, for non-time-based collectors, a
+unit name and/or scale factor. The order in which these collectors are listed in
+this table is also relevant; they will appear in the same order on the graphs.
+The first column should be set to 1 for your new collectors unless you wish them
+to be disabled by default. You must recompile the client (but not the server) to
+reflect changes to this table.</p>
+</section>
+</section>
+<section id="how-to-define-your-own-collectors">
+<h2>HOW TO DEFINE YOUR OWN COLLECTORS<a class="headerlink" href="#how-to-define-your-own-collectors" title="Permalink to this heading"></a></h2>
+<p>The PStats client code is designed to be generic enough to allow users to define
+their own collectors to time any arbitrary blocks of code (or record additional
+non-time-based data), from either the C++ or the Python level.</p>
+<p>The general idea is to create a PStatCollector for each separate block of code
+you wish to time. The name which is passed to the PStatCollector constructor is
+a unique identifier: all collectors that share the same name are deemed to be
+the same collector.</p>
+<p>Furthermore, the collector’s name can be used to define the hierarchical
+relationship of each collector with other existing collectors. To do this,
+prefix the collector’s name with the name of its parent(s), followed by a colon
+separator. For instance, <code class="docutils literal notranslate"><span class="pre">PStatCollector(&quot;Draw:Flip&quot;)</span></code> defines a collector
+named “Flip”, which is a child of the “Draw” collector, defined elsewhere.</p>
+<p>You can also define a collector as a child of another collector by giving the
+parent collector explicitly followed by the name of the child collector alone,
+which is handy for dynamically-defined collectors. For instance,
+<code class="docutils literal notranslate"><span class="pre">PStatCollector(draw,</span> <span class="pre">&quot;Flip&quot;)</span></code> defines the same collector named above,
+assuming that draw is the result of the <code class="docutils literal notranslate"><span class="pre">PStatCollector(&quot;Draw&quot;)</span></code> constructor.</p>
+<p>Once you have a collector, simply bracket the region of code you wish to time
+with <a class="reference internal" href="../reference/panda3d.core.PStatCollector.html#panda3d.core.PStatCollector.start" title="panda3d.core.PStatCollector.start"><code class="xref py py-meth docutils literal notranslate"><span class="pre">collector.start()</span></code></a> and
+<a class="reference internal" href="../reference/panda3d.core.PStatCollector.html#panda3d.core.PStatCollector.stop" title="panda3d.core.PStatCollector.stop"><code class="xref py py-meth docutils literal notranslate"><span class="pre">collector.stop()</span></code></a>. It is important to ensure that
+each call to start() is matched by exactly one call to stop(). If you are
+programming in C++, it is highly recommended that you use the
+<code class="xref py py-class docutils literal notranslate"><span class="pre">PStatTimer</span></code> class to make these calls automatically, which guarantees
+the correct pairing; the PStatTimer’s constructor calls start() and its
+destructor calls stop(), so you may simply define a PStatTimer object at the
+beginning of the block of code you wish to time. If you are programming in
+Python, you must call start() and stop() explicitly.</p>
+<p>When you call start() and there was another collector already started, that
+previous collector is paused until you call the matching stop() (at which time
+the previous collector is resumed). That is, time is accumulated only towards
+the collector indicated by the innermost start() .. stop() pair.</p>
+<p>Time accumulated towards any collector is also counted towards that collector’s
+parent, as defined in the collector’s constructor (described above).</p>
+<p>It is important to understand the difference between collectors nested
+implicitly by runtime start/stop invocations, and the static hierarchy implicit
+in the collector definition. Time is accumulated in parent collectors according
+to the statically-defined parents of the innermost active collector only,
+without regard to the runtime stack of paused collectors.</p>
+<p>For example, suppose you are in the middle of processing the “Draw” task and
+have therefore called start() on the “Draw” collector. While in the middle of
+processing this block of code, you call a function that has its own collector
+called “Cull:Sort”. As soon as you start the new collector, you have paused the
+“Draw” collector and are now accumulating time in the “Cull:Sort” collector.
+Once this new collector stops, you will automatically return to accumulating
+time in the “Draw” collector. The time spent within the nested “Cull:Sort”
+collector will be counted towards the “Cull” total time, not the “Draw” total
+time.</p>
+<p>If you wish to collect the time data for functions, a simple decorator pattern
+can be used below, as below:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">PStatCollector</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">pstat</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+    <span class="n">collectorName</span> <span class="o">=</span> <span class="s2">"Debug:</span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s1">'custom_collectors'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">collectorName</span> <span class="ow">in</span> <span class="n">base</span><span class="o">.</span><span class="n">custom_collectors</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="n">pstat</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">custom_collectors</span><span class="p">[</span><span class="n">collectorName</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">base</span><span class="o">.</span><span class="n">custom_collectors</span><span class="p">[</span><span class="n">collectorName</span><span class="p">]</span> <span class="o">=</span> <span class="n">PStatCollector</span><span class="p">(</span><span class="n">collectorName</span><span class="p">)</span>
+            <span class="n">pstat</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">custom_collectors</span><span class="p">[</span><span class="n">collectorName</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">base</span><span class="o">.</span><span class="n">custom_collectors</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">base</span><span class="o">.</span><span class="n">custom_collectors</span><span class="p">[</span><span class="n">collectorName</span><span class="p">]</span> <span class="o">=</span> <span class="n">PStatCollector</span><span class="p">(</span><span class="n">collectorName</span><span class="p">)</span>
+        <span class="n">pstat</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">custom_collectors</span><span class="p">[</span><span class="n">collectorName</span><span class="p">]</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">doPstat</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="n">pstat</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+        <span class="n">returned</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="n">pstat</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">returned</span>
+    <span class="n">doPstat</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span>
+    <span class="n">doPstat</span><span class="o">.</span><span class="vm">__dict__</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__dict__</span>
+    <span class="n">doPstat</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__doc__</span>
+    <span class="k">return</span> <span class="n">doPstat</span>
+</pre></div>
+</div>
+<p>To use it, either save the function to a file and import it into the script you
+wish to debug. Then use it as a decorator on the function you wish to time. A
+collection named Debug will appear in the Pstats server with the function as its
+child.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pstat_debug</span><span class="w"> </span><span class="kn">import</span> <span class="n">pstat</span>
+
+<span class="nd">@pstat</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">myLongRunFunction</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">""" This function does something long """</span>
+</pre></div>
+</div>
+</section>
+<section id="how-it-works-what-s-actually-happening">
+<h2>HOW IT WORKS (What’s actually happening)<a class="headerlink" href="#how-it-works-what-s-actually-happening" title="Permalink to this heading"></a></h2>
+<p>The PStats code is divided into two main parts: the client code and the server
+code.</p>
+<section id="the-pstats-client">
+<h3>The PStats Client<a class="headerlink" href="#the-pstats-client" title="Permalink to this heading"></a></h3>
+<p>The client code is in panda/src/pstatclient, and is available to run in every
+Panda client unless it is compiled out. (It will be compiled out if OPTIMIZE is
+set to level 4, unless DO_PSTATS is also explicitly set to non-empty.)</p>
+<p>The client code is designed for minimal runtime overhead when it is compiled in
+but not enabled (that is, when the client is not in contact with a PStats
+server), as well as when it is enabled (when the client is in contact with a
+PStats server). It is also designed for zero runtime overhead when it is
+compiled out.</p>
+<p>There is one global <a class="reference internal" href="../reference/panda3d.core.PStatClient.html#panda3d.core.PStatClient" title="panda3d.core.PStatClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">PStatClient</span></code></a> class object, which manages all of the
+communications on the client side. Each PStatCollector is simply an index into
+an array stored within the PStatClient object, although the interface is
+intended to hide this detail from the programmer.</p>
+<p>Initially, before the PStatClient has established a connection, calls to start()
+and stop() simply return immediately.</p>
+<p>When you call <a class="reference internal" href="../reference/panda3d.core.PStatClient.html#panda3d.core.PStatClient.connect" title="panda3d.core.PStatClient.connect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">PStatClient.connect()</span></code></a>, the client attempts to contact the
+PStatServer via a TCP connection to the hostname and port named in the pstats-
+host and pstats-port Config.prc variables, respectively. (The default hostname
+and port are localhost and 5185.) You can also pass in a specific hostname
+and/or port to the connect() call. Upon successful connection and handshake with
+the server, the PStatClient sends a list of the available collectors, along with
+their names, colors, and hierarchical relationships, on the TCP channel.</p>
+<p>Once connected, each call to start() and stop() adds a collector number and
+timestamp to an array maintained by the PStatClient. At the end of each frame,
+the PStatClient boils this array into a datagram for shipping to the server.
+Each start() and stop() event requires 6 bytes; if the resulting datagram will
+fit within a UDP packet (1K bytes, or about 84 start/stop pairs), it is sent
+via UDP; otherwise, it is sent on the TCP channel. (Some fraction of the
+packets that are eligible for UDP, from 0% to 100%, may be sent via TCP
+instead; you can specify this with the pstats-tcp-ratio Config.prc variable.)</p>
+<p>Also, to prevent flooding the network and/or overwhelming the PStats server,
+only so many frames of data will be sent per second. This parameter is
+controlled by the pstats-max-rate Config.prc variable and is set to 30 by
+default. (If the packets are larger than 1K, the max transmission rate is also
+automatically reduced further in proportion.) If the frame rate is higher than
+this limit, some frames will simply not be transmitted. The server is designed
+to cope with missing frames and will assume missing frames are similar to their
+neighbors.</p>
+<p>The server does all the work of analyzing the data after that. The client’s next
+job is simply to clear its array and prepare itself for the next frame.</p>
+</section>
+<section id="the-pstats-server">
+<h3>The PStats Server<a class="headerlink" href="#the-pstats-server" title="Permalink to this heading"></a></h3>
+<p>The generic server code is in pandatool/src/pstatserver, and the GUI-specific
+server code is in pandatool/src/gtk-stats and pandatool/src/win-stats, for Unix
+and Windows, respectively. (There is also an OS-independent text-stats
+subdirectory, which builds a trivial PStats server that presents a scrolling-
+text interface. This is mainly useful as a proof of technology rather than as a
+usable tool.)</p>
+<p>The GUI-specific code is the part that manages the interaction with the user via
+the creation of windows and the handling of mouse input, etc.; most of the real
+work of interpreting the data is done in the generic code in the pstatserver
+directory.</p>
+<p>The PStatServer owns all of the connections, and uses network sockets to
+communicate with the clients. It listens on the specified port for new
+connections, using the pstats-port Config.prc variable to determine the port
+number (this is the same variable that specifies the port to the client).
+Usually you can leave this at its default value of 5185, but there may be some
+cases in which that port is already in use on a particular machine (for
+instance, maybe someone else is running another PStats server on another display
+of the same machine).</p>
+<p>Once a connection is received, it creates a PStatMonitor class (this class is
+specialized for each of the different GUI variants) that handles all the data
+for this particular connection. In the case of the windows pstats.exe program,
+each new monitor instance is represented by a new toplevel window. Multiple
+monitors can be active at once.</p>
+<p>The work of digesting the data from the client is performed by the PStatView
+class, which analyzes the pattern of start and stop timestamps, along with the
+relationship data of the various collectors, and boils it down into a list of
+the amount of time spent in each collector per frame.</p>
+<p>Finally, a PStatStripChart or PStatPianoRoll class object defines the actual
+graph output of colored lines and bars; the generic versions of these include
+virtual functions to do the actual drawing (the GUI specializations of these
+redefine these methods to make the appropriate calls).</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="basic-performance-diagnostics.html" class="btn btn-neutral float-left" title="Basic Performance Diagnostics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="performance-issues/index.html" class="btn btn-neutral float-right" title="Common Performance Issues" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

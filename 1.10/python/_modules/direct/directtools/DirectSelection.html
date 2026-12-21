@@ -1,0 +1,1405 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>direct.directtools.DirectSelection &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/python/_modules/direct/directtools/DirectSelection.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+      <script src="../../../../_static/jquery.js"></script>
+      <script src="../../../../_static/underscore.js"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../../../_static/doctools.js"></script>
+      <script src="../../../../_static/sphinx_highlight.js"></script>
+      <script src="../../../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../../index.html">
+          
+
+          
+            
+            <img src="../../../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <span class="sidebar-curr-variation">Python</span>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <a class="sidebar-variation-link" href="../../../../cpp/_modules/direct/directtools/DirectSelection.html">C++</a>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../../index.html">Module code</a> &raquo;</li>
+      <li>direct.directtools.DirectSelection</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for direct.directtools.DirectSelection</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase.DirectObject</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectObject</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.DirectGlobals</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.DirectUtil</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.DirectGeometry</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">COA_ORIGIN</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">COA_CENTER</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="c1"># MRM: To do: handle broken node paths in selected and deselected dicts</span>
+<div class="viewcode-block" id="DirectNodePath"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectNodePath">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">DirectNodePath</span><span class="p">(</span><span class="n">NodePath</span><span class="p">):</span>
+    <span class="c1"># A node path augmented with info, bounding box, and utility methods</span>
+<div class="viewcode-block" id="DirectNodePath.__init__"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectNodePath.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">,</span> <span class="n">bboxColor</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># Initialize the superclass</span>
+        <span class="n">NodePath</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span>
+        <span class="c1"># Create a bounding box</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span> <span class="o">=</span> <span class="n">DirectBoundingBox</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bboxColor</span><span class="p">)</span>
+        <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">getCenter</span><span class="p">()</span>
+        <span class="c1"># Create matrix to hold the offset between the nodepath</span>
+        <span class="c1"># and its center of action (COA)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mCoa2Dnp</span> <span class="o">=</span> <span class="n">Mat4</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">identMat</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">coaMode</span> <span class="o">==</span> <span class="n">COA_CENTER</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mCoa2Dnp</span><span class="o">.</span><span class="n">setRow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">Vec4</span><span class="p">(</span><span class="n">center</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">center</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">center</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mi">1</span><span class="p">))</span>
+
+        <span class="c1"># Transform from nodePath to widget</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tDnp2Widget</span> <span class="o">=</span> <span class="n">TransformState</span><span class="o">.</span><span class="n">makeIdentity</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DirectNodePath.highlight"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectNodePath.highlight">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">highlight</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fRecompute</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">fRecompute</span><span class="p">:</span>
+            <span class="k">pass</span>
+            <span class="c1">#self.bbox.recompute()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DirectNodePath.dehighlight"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectNodePath.dehighlight">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">dehighlight</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DirectNodePath.getCenter"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectNodePath.getCenter">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCenter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">getCenter</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DirectNodePath.getRadius"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectNodePath.getRadius">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getRadius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">getRadius</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DirectNodePath.getMin"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectNodePath.getMin">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getMin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">getMin</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DirectNodePath.getMax"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectNodePath.getMax">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getMax</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">getMax</span><span class="p">()</span></div></div>
+
+<div class="viewcode-block" id="SelectedNodePaths"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">SelectedNodePaths</span><span class="p">(</span><span class="n">DirectObject</span><span class="p">):</span>
+<div class="viewcode-block" id="SelectedNodePaths.__init__"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tagList</span> <span class="o">=</span> <span class="p">[]</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.addTag"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.addTag">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">addTag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tagList</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tagList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.removeTag"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.removeTag">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">removeTag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tagList</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.reset"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.reset">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">selectedDict</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">selectedList</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># [gjeon] to maintain selected order</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">deselectedDict</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">__builtins__</span><span class="p">[</span><span class="s2">"last"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.select"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.select">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">,</span> <span class="n">fMultiSelect</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">fSelectTag</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Select the specified node path.  Multiselect as required """</span>
+        <span class="c1"># Do nothing if nothing selected</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">nodePath</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Nothing selected!!'</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="c1"># Reset selected objects and highlight if multiSelect is false</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">fMultiSelect</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">deselectAll</span><span class="p">()</span>
+
+        <span class="c1"># Select tagged object if present</span>
+        <span class="k">if</span> <span class="n">fSelectTag</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tagList</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">hasNetTag</span><span class="p">(</span><span class="n">tag</span><span class="p">):</span>
+                    <span class="n">nodePath</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">findNetTag</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+                    <span class="k">break</span>
+
+        <span class="c1"># Get this pointer</span>
+        <span class="nb">id</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">get_key</span><span class="p">()</span>
+        <span class="c1"># First see if its already in the selected dictionary</span>
+        <span class="n">dnp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSelectedDict</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+        <span class="c1"># If so, deselect it</span>
+        <span class="k">if</span> <span class="n">dnp</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">deselect</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># See if it is in the deselected dictionary</span>
+            <span class="n">dnp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDeselectedDict</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">dnp</span><span class="p">:</span>
+                <span class="c1"># Remove it from the deselected dictionary</span>
+                <span class="k">del</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">deselectedDict</span><span class="p">[</span><span class="nb">id</span><span class="p">])</span>
+                <span class="c1"># Show its bounding box</span>
+                <span class="n">dnp</span><span class="o">.</span><span class="n">highlight</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Didn't find it, create a new selectedNodePath instance</span>
+                <span class="n">dnp</span> <span class="o">=</span> <span class="n">DirectNodePath</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span>
+                <span class="c1"># Show its bounding box</span>
+                <span class="n">dnp</span><span class="o">.</span><span class="n">highlight</span><span class="p">(</span><span class="n">fRecompute</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="c1"># Add it to the selected dictionary</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">selectedDict</span><span class="p">[</span><span class="n">dnp</span><span class="o">.</span><span class="n">get_key</span><span class="p">()]</span> <span class="o">=</span> <span class="n">dnp</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">selectedList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dnp</span><span class="p">)</span> <span class="c1"># [gjeon]</span>
+
+        <span class="c1"># And update last</span>
+        <span class="n">__builtins__</span><span class="p">[</span><span class="s2">"last"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="n">dnp</span>
+        <span class="c1"># Update cluster servers if this is a cluster client</span>
+        <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">clusterMode</span> <span class="o">==</span> <span class="s1">'client'</span><span class="p">:</span>
+            <span class="n">cluster</span><span class="o">.</span><span class="n">selectNodePath</span><span class="p">(</span><span class="n">dnp</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">dnp</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.deselect"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.deselect">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">deselect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Deselect the specified node path """</span>
+        <span class="c1"># Get this pointer</span>
+        <span class="nb">id</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">get_key</span><span class="p">()</span>
+        <span class="c1"># See if it is in the selected dictionary</span>
+        <span class="n">dnp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSelectedDict</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dnp</span><span class="p">:</span>
+            <span class="c1"># It was selected:</span>
+            <span class="c1"># Hide its bounding box</span>
+            <span class="n">dnp</span><span class="o">.</span><span class="n">dehighlight</span><span class="p">()</span>
+            <span class="c1"># Remove it from the selected dictionary</span>
+            <span class="k">del</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">selectedDict</span><span class="p">[</span><span class="nb">id</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">dnp</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectedList</span><span class="p">:</span> <span class="c1"># [gjeon]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">selectedList</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">dnp</span><span class="p">)</span>
+            <span class="c1"># And keep track of it in the deselected dictionary</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">deselectedDict</span><span class="p">[</span><span class="nb">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">dnp</span>
+            <span class="c1"># Send a message</span>
+            <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'DIRECT_deselectedNodePath'</span><span class="p">,</span> <span class="p">[</span><span class="n">dnp</span><span class="p">])</span>
+            <span class="c1"># Update cluster servers if this is a cluster client</span>
+            <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">clusterMode</span> <span class="o">==</span> <span class="s1">'client'</span><span class="p">:</span>
+                <span class="n">cluster</span><span class="o">.</span><span class="n">deselectNodePath</span><span class="p">(</span><span class="n">dnp</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">dnp</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.getSelectedAsList"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.getSelectedAsList">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getSelectedAsList</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return a list of all selected node paths.  No verification of</span>
+<span class="sd">        connectivity is performed on the members of the list</span>
+<span class="sd">        """</span>
+        <span class="c1">#return self.selectedDict.values()[:]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectedList</span><span class="p">[:]</span> <span class="c1"># [gjeon] now return the list with selected order</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSelectedAsList</span><span class="p">()[</span><span class="n">index</span><span class="p">]</span>
+
+<div class="viewcode-block" id="SelectedNodePaths.getSelectedDict"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.getSelectedDict">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getSelectedDict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Search selectedDict for node path, try to repair broken node paths.</span>
+<span class="sd">        """</span>
+        <span class="n">dnp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectedDict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dnp</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dnp</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Not in selected dictionary</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.getDeselectedAsList"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.getDeselectedAsList">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getDeselectedAsList</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">deselectedDict</span><span class="o">.</span><span class="n">values</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.getDeselectedDict"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.getDeselectedDict">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getDeselectedDict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Search deselectedDict for node path, try to repair broken node paths.</span>
+<span class="sd">        """</span>
+        <span class="n">dnp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">deselectedDict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dnp</span><span class="p">:</span>
+            <span class="c1"># Yes</span>
+            <span class="k">return</span> <span class="n">dnp</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Not in deselected dictionary</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.forEachSelectedNodePathDo"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.forEachSelectedNodePathDo">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">forEachSelectedNodePathDo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Perform given func on selected node paths.  No node path</span>
+<span class="sd">        connectivity verification performed</span>
+<span class="sd">        """</span>
+        <span class="n">selectedNodePaths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSelectedAsList</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">nodePath</span> <span class="ow">in</span> <span class="n">selectedNodePaths</span><span class="p">:</span>
+            <span class="n">func</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.forEachDeselectedNodePathDo"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.forEachDeselectedNodePathDo">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">forEachDeselectedNodePathDo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Perform given func on deselected node paths.  No node path</span>
+<span class="sd">        connectivity verification performed</span>
+<span class="sd">        """</span>
+        <span class="n">deselectedNodePaths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDeselectedAsList</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">nodePath</span> <span class="ow">in</span> <span class="n">deselectedNodePaths</span><span class="p">:</span>
+            <span class="n">func</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.getWrtAll"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.getWrtAll">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getWrtAll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">forEachSelectedNodePathDo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getWrt</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.getWrt"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.getWrt">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getWrt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">):</span>
+        <span class="n">nodePath</span><span class="o">.</span><span class="n">tDnp2Widget</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">getTransform</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">widget</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.moveWrtWidgetAll"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.moveWrtWidgetAll">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">moveWrtWidgetAll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">forEachSelectedNodePathDo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">moveWrtWidget</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.moveWrtWidget"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.moveWrtWidget">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">moveWrtWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">):</span>
+        <span class="n">nodePath</span><span class="o">.</span><span class="n">setTransform</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">widget</span><span class="p">,</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">tDnp2Widget</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.deselectAll"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.deselectAll">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">deselectAll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">forEachSelectedNodePathDo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">deselect</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.highlightAll"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.highlightAll">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">highlightAll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">forEachSelectedNodePathDo</span><span class="p">(</span><span class="n">DirectNodePath</span><span class="o">.</span><span class="n">highlight</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.dehighlightAll"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.dehighlightAll">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">dehighlightAll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">forEachSelectedNodePathDo</span><span class="p">(</span><span class="n">DirectNodePath</span><span class="o">.</span><span class="n">dehighlight</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.removeSelected"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.removeSelected">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">removeSelected</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">selected</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last</span>
+        <span class="k">if</span> <span class="n">selected</span><span class="p">:</span>
+            <span class="n">selected</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+        <span class="n">__builtins__</span><span class="p">[</span><span class="s2">"last"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.removeAll"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.removeAll">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">removeAll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Remove all selected nodePaths from the Scene Graph</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">forEachSelectedNodePathDo</span><span class="p">(</span><span class="n">NodePath</span><span class="o">.</span><span class="n">remove</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.toggleVisSelected"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.toggleVisSelected">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">toggleVisSelected</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">selected</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last</span>
+        <span class="c1"># Toggle visibility of selected node paths</span>
+        <span class="k">if</span> <span class="n">selected</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">selected</span><span class="o">.</span><span class="n">isHidden</span><span class="p">():</span>
+                <span class="n">selected</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">selected</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.toggleVisAll"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.toggleVisAll">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">toggleVisAll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Toggle viz for all selected node paths</span>
+        <span class="n">selectedNodePaths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSelectedAsList</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">nodePath</span> <span class="ow">in</span> <span class="n">selectedNodePaths</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">isHidden</span><span class="p">():</span>
+                <span class="n">nodePath</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">nodePath</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.isolateSelected"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.isolateSelected">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">isolateSelected</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">selected</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last</span>
+        <span class="k">if</span> <span class="n">selected</span><span class="p">:</span>
+            <span class="n">selected</span><span class="o">.</span><span class="n">showAllDescendents</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">sib</span> <span class="ow">in</span> <span class="n">selected</span><span class="o">.</span><span class="n">getParent</span><span class="p">()</span><span class="o">.</span><span class="n">getChildren</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">sib</span><span class="o">.</span><span class="n">node</span><span class="p">()</span> <span class="o">!=</span> <span class="n">selected</span><span class="o">.</span><span class="n">node</span><span class="p">():</span>
+                    <span class="n">sib</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.getDirectNodePath"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.getDirectNodePath">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getDirectNodePath</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">):</span>
+        <span class="c1"># Get this pointer</span>
+        <span class="nb">id</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">get_key</span><span class="p">()</span>
+        <span class="c1"># First check selected dict</span>
+        <span class="n">dnp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getSelectedDict</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dnp</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dnp</span>
+        <span class="c1"># Otherwise return result of deselected search</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDeselectedDict</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectedNodePaths.getNumSelected"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectedNodePaths.getNumSelected">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getNumSelected</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">selectedDict</span><span class="p">)</span></div></div>
+
+
+<div class="viewcode-block" id="DirectBoundingBox"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">DirectBoundingBox</span><span class="p">:</span>
+<div class="viewcode-block" id="DirectBoundingBox.__init__"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">,</span> <span class="n">bboxColor</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># Record the node path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nodePath</span> <span class="o">=</span> <span class="n">nodePath</span>
+        <span class="c1"># Compute bounds, min, max, etc.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">computeTightBounds</span><span class="p">()</span>
+        <span class="c1"># Generate the bounding box</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lines</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">createBBoxLines</span><span class="p">(</span><span class="n">bboxColor</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.recompute"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.recompute">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">recompute</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Compute bounds, min, max, etc.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">computeTightBounds</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">updateBBoxLines</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.computeTightBounds"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.computeTightBounds">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">computeTightBounds</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Compute bounding box using tighter calcTightBounds function</span>
+        <span class="c1"># Need to clear out existing transform on node path</span>
+        <span class="n">tMat</span> <span class="o">=</span> <span class="n">Mat4</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nodePath</span><span class="o">.</span><span class="n">getMat</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nodePath</span><span class="o">.</span><span class="n">clearMat</span><span class="p">()</span>
+        <span class="c1"># Get bounds</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min</span> <span class="o">=</span> <span class="n">Point3</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max</span> <span class="o">=</span> <span class="n">Point3</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nodePath</span><span class="o">.</span><span class="n">calcTightBounds</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">)</span>
+        <span class="c1"># Calc center and radius</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">Point3</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">min</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">)</span><span class="o">/</span><span class="mf">2.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">max</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="p">)</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+        <span class="c1"># Restore transform</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nodePath</span><span class="o">.</span><span class="n">setMat</span><span class="p">(</span><span class="n">tMat</span><span class="p">)</span>
+        <span class="k">del</span> <span class="n">tMat</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.computeBounds"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.computeBounds">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">computeBounds</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getBounds</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span><span class="o">.</span><span class="n">isEmpty</span><span class="p">()</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span><span class="o">.</span><span class="n">isInfinite</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">Point3</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span><span class="o">.</span><span class="n">getCenter</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span><span class="o">.</span><span class="n">getRadius</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min</span> <span class="o">=</span> <span class="n">Point3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">center</span> <span class="o">-</span> <span class="n">Point3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max</span> <span class="o">=</span> <span class="n">Point3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">center</span> <span class="o">+</span> <span class="n">Point3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.createBBoxLines"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.createBBoxLines">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">createBBoxLines</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bboxColor</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># Create a line segments object for the bbox</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="n">LineNodePath</span><span class="p">(</span><span class="n">hidden</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">node</span><span class="p">()</span><span class="o">.</span><span class="n">setName</span><span class="p">(</span><span class="s1">'bboxLines'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">bboxColor</span><span class="p">):</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">setColor</span><span class="p">(</span><span class="n">VBase4</span><span class="p">(</span><span class="o">*</span><span class="n">bboxColor</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">setColor</span><span class="p">(</span><span class="n">VBase4</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">))</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">setThickness</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+
+        <span class="n">minX</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">minY</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">minZ</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">maxX</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">maxY</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">maxZ</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+
+        <span class="c1"># Bottom face</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">moveTo</span><span class="p">(</span><span class="n">minX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">maxX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">maxX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">minX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">minX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+
+        <span class="c1"># Front Edge/Top face</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">minX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">maxX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">maxX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">minX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">minX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+
+        <span class="c1"># Three remaining edges</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">moveTo</span><span class="p">(</span><span class="n">maxX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">maxX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">moveTo</span><span class="p">(</span><span class="n">maxX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">maxX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">moveTo</span><span class="p">(</span><span class="n">minX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">drawTo</span><span class="p">(</span><span class="n">minX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+
+        <span class="c1"># Create and return bbox lines</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
+
+        <span class="c1"># Make sure bbox is never lit or drawn in wireframe</span>
+        <span class="n">useDirectRenderStyle</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">lines</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.setBoxColorScale"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.setBoxColorScale">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setBoxColorScale</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lines</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lines</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lines</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lines</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">createBBoxLines</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.updateBBoxLines"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.updateBBoxLines">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">updateBBoxLines</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">ls</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lines</span><span class="o">.</span><span class="n">lineSegs</span>
+
+        <span class="n">minX</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">minY</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">minZ</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">maxX</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">maxY</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">maxZ</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+
+        <span class="c1"># Bottom face</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">minX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">maxX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">maxX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">minX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">minX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+
+        <span class="c1"># Front Edge/Top face</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">minX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">maxX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">maxX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">minX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="n">minX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+
+        <span class="c1"># Three remaining edges</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">maxX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="n">maxX</span><span class="p">,</span> <span class="n">minY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">maxX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="n">maxX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="n">minX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">minZ</span><span class="p">)</span>
+        <span class="n">ls</span><span class="o">.</span><span class="n">setVertex</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">minX</span><span class="p">,</span> <span class="n">maxY</span><span class="p">,</span> <span class="n">maxZ</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.getBounds"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.getBounds">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getBounds</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Get a node path's bounds</span>
+        <span class="n">nodeBounds</span> <span class="o">=</span> <span class="n">BoundingSphere</span><span class="p">()</span>
+        <span class="n">nodeBounds</span><span class="o">.</span><span class="n">extendBy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nodePath</span><span class="o">.</span><span class="n">node</span><span class="p">()</span><span class="o">.</span><span class="n">getInternalBound</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodePath</span><span class="o">.</span><span class="n">getChildren</span><span class="p">():</span>
+            <span class="n">nodeBounds</span><span class="o">.</span><span class="n">extendBy</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">getBounds</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">nodeBounds</span><span class="o">.</span><span class="n">makeCopy</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.show"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.show">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lines</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nodePath</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.hide"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.hide">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">hide</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lines</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">hidden</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.getCenter"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.getCenter">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCenter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">center</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.getRadius"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.getRadius">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getRadius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.getMin"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.getMin">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getMin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.getMax"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.getMax">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getMax</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span></div>
+
+<div class="viewcode-block" id="DirectBoundingBox.vecAsString"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.DirectBoundingBox.vecAsString">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">vecAsString</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vec</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">'</span><span class="si">%.2f</span><span class="s1"> </span><span class="si">%.2f</span><span class="s1"> </span><span class="si">%.2f</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">vec</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">vec</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">vec</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">)</span> <span class="o">+</span>
+                <span class="s1">'</span><span class="se">\n</span><span class="s1">NodePath:</span><span class="se">\t</span><span class="si">%s</span><span class="se">\n</span><span class="s1">'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodePath</span><span class="o">.</span><span class="n">getName</span><span class="p">()</span> <span class="o">+</span>
+                <span class="s1">'Min:</span><span class="se">\t\t</span><span class="si">%s</span><span class="se">\n</span><span class="s1">'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">vecAsString</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="p">)</span> <span class="o">+</span>
+                <span class="s1">'Max:</span><span class="se">\t\t</span><span class="si">%s</span><span class="se">\n</span><span class="s1">'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">vecAsString</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">)</span> <span class="o">+</span>
+                <span class="s1">'Center:</span><span class="se">\t\t</span><span class="si">%s</span><span class="se">\n</span><span class="s1">'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">vecAsString</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">center</span><span class="p">)</span> <span class="o">+</span>
+                <span class="s1">'Radius:</span><span class="se">\t\t</span><span class="si">%.2f</span><span class="s1">'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span>
+               <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SelectionQueue"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">SelectionQueue</span><span class="p">(</span><span class="n">CollisionHandlerQueue</span><span class="p">):</span>
+<div class="viewcode-block" id="SelectionQueue.__init__"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentNP</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">parentNP</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parentNP</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="c1"># Initialize the superclass</span>
+        <span class="n">CollisionHandlerQueue</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="c1"># Current index and entry in collision queue</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">entry</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_NONE</span>
+        <span class="c1"># Create a collision node path attached to the given NP</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNodePath</span> <span class="o">=</span> <span class="n">NodePath</span><span class="p">(</span><span class="n">CollisionNode</span><span class="p">(</span><span class="s2">"collisionNP"</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setParentNP</span><span class="p">(</span><span class="n">parentNP</span><span class="p">)</span>
+        <span class="c1"># Don't pay the penalty of drawing this collision ray</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNodePath</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">collisionNodePath</span><span class="o">.</span><span class="n">node</span><span class="p">()</span>
+        <span class="c1"># Intersect with geometry to begin with</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithGeom</span><span class="p">()</span>
+        <span class="c1"># And a traverser to do the actual collision tests</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ct</span> <span class="o">=</span> <span class="n">CollisionTraverser</span><span class="p">(</span><span class="s2">"DirectSelection"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ct</span><span class="o">.</span><span class="n">setRespectPrevTransform</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+        <span class="c1"># Let the traverser know about the collision node and the queue</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ct</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">collisionNodePath</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+        <span class="c1"># List of objects that can't be selected</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unpickable</span> <span class="o">=</span> <span class="n">UNPICKABLE</span></div>
+        <span class="c1"># Derived class must add Collider to complete initialization</span>
+
+<div class="viewcode-block" id="SelectionQueue.setParentNP"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.setParentNP">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setParentNP</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentNP</span><span class="p">):</span>
+        <span class="c1"># Update collisionNodePath's parent</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNodePath</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">parentNP</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.addCollider"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.addCollider">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">collider</span><span class="p">):</span>
+        <span class="c1"># Inherited class must call this function to specify collider object</span>
+        <span class="c1"># Record collision object</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collider</span> <span class="o">=</span> <span class="n">collider</span>
+        <span class="c1"># Add the collider to the collision Node</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span><span class="o">.</span><span class="n">addSolid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">collider</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.collideWithBitMask"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.collideWithBitMask">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">collideWithBitMask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bitMask</span><span class="p">):</span>
+        <span class="c1"># The into collide mask is the bit pattern colliders look at</span>
+        <span class="c1"># when deciding whether or not to test for a collision "into"</span>
+        <span class="c1"># this collision solid.  Set to all Off so this collision solid</span>
+        <span class="c1"># will not be considered in any collision tests</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span><span class="o">.</span><span class="n">setIntoCollideMask</span><span class="p">(</span><span class="n">BitMask32</span><span class="p">()</span><span class="o">.</span><span class="n">allOff</span><span class="p">())</span>
+        <span class="c1"># The from collide mask is the bit pattern *this* collision solid</span>
+        <span class="c1"># compares against the into collide mask of candidate collision solids</span>
+        <span class="c1"># Turn this mask all off since we're not testing for collisions against</span>
+        <span class="c1"># collision solids</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span><span class="o">.</span><span class="n">setFromCollideMask</span><span class="p">(</span><span class="n">bitMask</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.collideWithGeom"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.collideWithGeom">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">collideWithGeom</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># The into collide mask is the bit pattern colliders look at</span>
+        <span class="c1"># when deciding whether or not to test for a collision "into"</span>
+        <span class="c1"># this collision solid.  Set to all Off so this collision solid</span>
+        <span class="c1"># will not be considered in any collision tests</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span><span class="o">.</span><span class="n">setIntoCollideMask</span><span class="p">(</span><span class="n">BitMask32</span><span class="p">()</span><span class="o">.</span><span class="n">allOff</span><span class="p">())</span>
+        <span class="c1"># The from collide mask is the bit pattern *this* collision solid</span>
+        <span class="c1"># compares against the into collide mask of candidate collision solids</span>
+        <span class="c1"># Turn this mask all off since we're not testing for collisions against</span>
+        <span class="c1"># collision solids</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span><span class="o">.</span><span class="n">setFromCollideMask</span><span class="p">(</span><span class="n">GeomNode</span><span class="o">.</span><span class="n">getDefaultCollideMask</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.collideWithWidget"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.collideWithWidget">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">collideWithWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># This collision node should not be tested against by any other</span>
+        <span class="c1"># collision solids</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span><span class="o">.</span><span class="n">setIntoCollideMask</span><span class="p">(</span><span class="n">BitMask32</span><span class="p">()</span><span class="o">.</span><span class="n">allOff</span><span class="p">())</span>
+        <span class="c1"># This collision node will test for collisions with any collision</span>
+        <span class="c1"># solids with a bit mask set to 0x80000000</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">BitMask32</span><span class="p">()</span>
+        <span class="n">mask</span><span class="o">.</span><span class="n">setWord</span><span class="p">(</span><span class="mh">0x80000000</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span><span class="o">.</span><span class="n">setFromCollideMask</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.addUnpickable"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.addUnpickable">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">addUnpickable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">item</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">unpickable</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">unpickable</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.removeUnpickable"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.removeUnpickable">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">removeUnpickable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">unpickable</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">unpickable</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.setCurrentIndex"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.setCurrentIndex">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setCurrentIndex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">index</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">index</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getNumEntries</span><span class="p">()):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">index</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.setCurrentEntry"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.setCurrentEntry">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setCurrentEntry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">entry</span> <span class="o">=</span> <span class="n">entry</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.getCurrentEntry"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.getCurrentEntry">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCurrentEntry</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.isEntryBackfacing"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.isEntryBackfacing">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">isEntryBackfacing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">):</span>
+        <span class="c1"># If dot product of collision point surface normal and</span>
+        <span class="c1"># ray from camera to collision point is positive, we are</span>
+        <span class="c1"># looking at the backface of the polygon</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">entry</span><span class="o">.</span><span class="n">hasSurfaceNormal</span><span class="p">():</span>
+            <span class="c1"># Well, no way to tell.  Assume we're not backfacing.</span>
+            <span class="k">return</span> <span class="mi">0</span>
+
+        <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="p">:</span>
+            <span class="n">cam</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">cam</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">cam</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">cam</span>
+
+        <span class="n">fromNodePath</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">getFromNodePath</span><span class="p">()</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">getSurfacePoint</span><span class="p">(</span><span class="n">fromNodePath</span><span class="p">))</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">getSurfaceNormal</span><span class="p">(</span><span class="n">fromNodePath</span><span class="p">)</span>
+        <span class="c1"># Convert to camera space for backfacing test</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">collisionNodePath</span><span class="o">.</span><span class="n">getParent</span><span class="p">()</span> <span class="o">!=</span> <span class="n">cam</span><span class="p">:</span>
+            <span class="c1"># Problem: assumes base.cam is the camera in question</span>
+            <span class="n">p2cam</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">collisionNodePath</span><span class="o">.</span><span class="n">getParent</span><span class="p">()</span><span class="o">.</span><span class="n">getMat</span><span class="p">(</span><span class="n">cam</span><span class="p">)</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">p2cam</span><span class="o">.</span><span class="n">xformPoint</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="n">p2cam</span><span class="o">.</span><span class="n">xformVec</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="c1"># Normalize and check angle between to vectors</span>
+        <span class="n">v</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">v</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.findNextCollisionEntry"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.findNextCollisionEntry">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">findNextCollisionEntry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_NONE</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findCollisionEntry</span><span class="p">(</span><span class="n">skipFlags</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionQueue.findCollisionEntry"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionQueue.findCollisionEntry">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">findCollisionEntry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_NONE</span><span class="p">,</span> <span class="n">startIndex</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="c1"># Init self.index and self.entry</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setCurrentIndex</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setCurrentEntry</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        <span class="c1"># Pick out the closest object that isn't a widget</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">startIndex</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">getNumEntries</span><span class="p">()):</span>
+            <span class="n">entry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getEntry</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">nodePath</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">getIntoNodePath</span><span class="p">()</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">skipFlags</span> <span class="o">&amp;</span> <span class="n">SKIP_HIDDEN</span><span class="p">)</span> <span class="ow">and</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">isHidden</span><span class="p">():</span>
+                <span class="c1"># Skip if hidden node</span>
+                <span class="k">pass</span>
+            <span class="k">elif</span> <span class="p">(</span><span class="n">skipFlags</span> <span class="o">&amp;</span> <span class="n">SKIP_BACKFACE</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">isEntryBackfacing</span><span class="p">(</span><span class="n">entry</span><span class="p">):</span>
+                <span class="c1"># Skip, if backfacing poly</span>
+                <span class="k">pass</span>
+            <span class="k">elif</span> <span class="p">((</span><span class="n">skipFlags</span> <span class="o">&amp;</span> <span class="n">SKIP_CAMERA</span><span class="p">)</span> <span class="ow">and</span>
+                  <span class="p">(</span><span class="n">camera</span> <span class="ow">in</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">getAncestors</span><span class="p">())):</span>
+                <span class="c1"># Skip if parented to a camera.</span>
+                <span class="k">pass</span>
+            <span class="c1"># Can pick unpickable, use the first visible node</span>
+            <span class="k">elif</span> <span class="p">((</span><span class="n">skipFlags</span> <span class="o">&amp;</span> <span class="n">SKIP_UNPICKABLE</span><span class="p">)</span> <span class="ow">and</span>
+                  <span class="p">(</span><span class="n">nodePath</span><span class="o">.</span><span class="n">getName</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">unpickable</span><span class="p">)):</span>
+                <span class="c1"># Skip if in unpickable list</span>
+                <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span> <span class="ow">and</span>\
+                 <span class="p">((</span><span class="n">skipFlags</span> <span class="o">&amp;</span> <span class="n">SKIP_WIDGET</span><span class="p">)</span> <span class="ow">and</span>
+                <span class="p">(</span><span class="n">nodePath</span><span class="o">.</span><span class="n">getTag</span><span class="p">(</span><span class="s1">'WidgetName'</span><span class="p">)</span> <span class="o">!=</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">widget</span><span class="o">.</span><span class="n">getName</span><span class="p">())):</span>
+                <span class="c1"># Skip if this widget part is not belong to current widget</span>
+                <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span> <span class="ow">and</span>\
+                 <span class="p">((</span><span class="n">skipFlags</span> <span class="o">&amp;</span> <span class="n">SKIP_WIDGET</span><span class="p">)</span> <span class="ow">and</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">fControl</span> <span class="ow">and</span>
+                <span class="p">(</span><span class="n">nodePath</span><span class="o">.</span><span class="n">getName</span><span class="p">()[</span><span class="mi">2</span><span class="p">:]</span> <span class="o">==</span> <span class="s1">'ring'</span><span class="p">)):</span>
+                <span class="c1"># Skip when ununiformly scale in ortho view</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">setCurrentIndex</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">setCurrentEntry</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+                <span class="k">break</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getCurrentEntry</span><span class="p">()</span></div></div>
+
+<div class="viewcode-block" id="SelectionRay"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionRay">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">SelectionRay</span><span class="p">(</span><span class="n">SelectionQueue</span><span class="p">):</span>
+<div class="viewcode-block" id="SelectionRay.__init__"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionRay.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentNP</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">parentNP</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parentNP</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="c1"># Initialize the superclass</span>
+        <span class="n">SelectionQueue</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentNP</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="n">CollisionRay</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="SelectionRay.pick"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionRay.pick">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">targetNodePath</span><span class="p">,</span> <span class="n">xy</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># Determine ray direction based upon the mouse coordinates</span>
+        <span class="k">if</span> <span class="n">xy</span><span class="p">:</span>
+            <span class="n">mx</span> <span class="o">=</span> <span class="n">xy</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">my</span> <span class="o">=</span> <span class="n">xy</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="p">:</span>
+            <span class="n">mx</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">dr</span><span class="o">.</span><span class="n">mouseX</span>
+            <span class="n">my</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">dr</span><span class="o">.</span><span class="n">mouseY</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">base</span><span class="o">.</span><span class="n">mouseWatcherNode</span><span class="o">.</span><span class="n">hasMouse</span><span class="p">():</span>
+                <span class="c1"># No mouse in window.</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">clearEntries</span><span class="p">()</span>
+                <span class="k">return</span>
+            <span class="n">mx</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">mouseWatcherNode</span><span class="o">.</span><span class="n">getMouseX</span><span class="p">()</span>
+            <span class="n">my</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">mouseWatcherNode</span><span class="o">.</span><span class="n">getMouseY</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">collider</span><span class="o">.</span><span class="n">setFromLens</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">direct</span><span class="o">.</span><span class="n">camNode</span><span class="p">,</span> <span class="n">mx</span><span class="p">,</span> <span class="n">my</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">collider</span><span class="o">.</span><span class="n">setFromLens</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">camNode</span><span class="p">,</span> <span class="n">mx</span><span class="p">,</span> <span class="n">my</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ct</span><span class="o">.</span><span class="n">traverse</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sortEntries</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="SelectionRay.pickBitMask"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionRay.pickBitMask">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pickBitMask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bitMask</span> <span class="o">=</span> <span class="n">BitMask32</span><span class="o">.</span><span class="n">allOff</span><span class="p">(),</span>
+                    <span class="n">targetNodePath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_ALL</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">targetNodePath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">targetNodePath</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithBitMask</span><span class="p">(</span><span class="n">bitMask</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">)</span>
+        <span class="c1"># Determine collision entry</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findCollisionEntry</span><span class="p">(</span><span class="n">skipFlags</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionRay.pickGeom"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionRay.pickGeom">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pickGeom</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">targetNodePath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_ALL</span><span class="p">,</span>
+                 <span class="n">xy</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">targetNodePath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">targetNodePath</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithGeom</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">,</span> <span class="n">xy</span> <span class="o">=</span> <span class="n">xy</span><span class="p">)</span>
+        <span class="c1"># Determine collision entry</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findCollisionEntry</span><span class="p">(</span><span class="n">skipFlags</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionRay.pickWidget"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionRay.pickWidget">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pickWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">targetNodePath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_NONE</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">targetNodePath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">targetNodePath</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithWidget</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">)</span>
+        <span class="c1"># Determine collision entry</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findCollisionEntry</span><span class="p">(</span><span class="n">skipFlags</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionRay.pick3D"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionRay.pick3D">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pick3D</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">targetNodePath</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="nb">dir</span><span class="p">):</span>
+        <span class="c1"># Determine ray direction based upon the mouse coordinates</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collider</span><span class="o">.</span><span class="n">setOrigin</span><span class="p">(</span><span class="n">origin</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collider</span><span class="o">.</span><span class="n">setDirection</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ct</span><span class="o">.</span><span class="n">traverse</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sortEntries</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="SelectionRay.pickGeom3D"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionRay.pickGeom3D">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pickGeom3D</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">targetNodePath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">origin</span> <span class="o">=</span> <span class="n">Point3</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nb">dir</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+                   <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_HIDDEN</span> <span class="o">|</span> <span class="n">SKIP_CAMERA</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">targetNodePath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">targetNodePath</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithGeom</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pick3D</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span>
+        <span class="c1"># Determine collision entry</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findCollisionEntry</span><span class="p">(</span><span class="n">skipFlags</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionRay.pickBitMask3D"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionRay.pickBitMask3D">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pickBitMask3D</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bitMask</span> <span class="o">=</span> <span class="n">BitMask32</span><span class="o">.</span><span class="n">allOff</span><span class="p">(),</span>
+                      <span class="n">targetNodePath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">origin</span> <span class="o">=</span> <span class="n">Point3</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nb">dir</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+                      <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_ALL</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">targetNodePath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">targetNodePath</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithBitMask</span><span class="p">(</span><span class="n">bitMask</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pick3D</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span>
+        <span class="c1"># Determine collision entry</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findCollisionEntry</span><span class="p">(</span><span class="n">skipFlags</span><span class="p">)</span></div></div>
+
+
+<div class="viewcode-block" id="SelectionSegment"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSegment">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">SelectionSegment</span><span class="p">(</span><span class="n">SelectionQueue</span><span class="p">):</span>
+    <span class="c1"># Like a selection ray but with two endpoints instead of an endpoint</span>
+    <span class="c1"># and a direction</span>
+<div class="viewcode-block" id="SelectionSegment.__init__"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSegment.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentNP</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">numSegments</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">parentNP</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parentNP</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="c1"># Initialize the superclass</span>
+        <span class="n">SelectionQueue</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentNP</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">colliders</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numColliders</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">numSegments</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="n">CollisionSegment</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="SelectionSegment.addCollider"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSegment.addCollider">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">collider</span><span class="p">):</span>
+        <span class="c1"># Record new collision object</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">colliders</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">collider</span><span class="p">)</span>
+        <span class="c1"># Add the collider to the collision Node</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span><span class="o">.</span><span class="n">addSolid</span><span class="p">(</span><span class="n">collider</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numColliders</span> <span class="o">+=</span> <span class="mi">1</span></div>
+
+<div class="viewcode-block" id="SelectionSegment.pickGeom"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSegment.pickGeom">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pickGeom</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">targetNodePath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">endPointList</span> <span class="o">=</span> <span class="p">[],</span>
+                 <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_HIDDEN</span> <span class="o">|</span> <span class="n">SKIP_CAMERA</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">targetNodePath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">targetNodePath</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithGeom</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">endPointList</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">numColliders</span><span class="p">)):</span>
+            <span class="n">pointA</span><span class="p">,</span> <span class="n">pointB</span> <span class="o">=</span> <span class="n">endPointList</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">collider</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">colliders</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">collider</span><span class="o">.</span><span class="n">setPointA</span><span class="p">(</span><span class="n">pointA</span><span class="p">)</span>
+            <span class="n">collider</span><span class="o">.</span><span class="n">setPointB</span><span class="p">(</span><span class="n">pointB</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ct</span><span class="o">.</span><span class="n">traverse</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">)</span>
+        <span class="c1"># Determine collision entry</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findCollisionEntry</span><span class="p">(</span><span class="n">skipFlags</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionSegment.pickBitMask"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSegment.pickBitMask">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pickBitMask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bitMask</span> <span class="o">=</span> <span class="n">BitMask32</span><span class="o">.</span><span class="n">allOff</span><span class="p">(),</span>
+                    <span class="n">targetNodePath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">endPointList</span> <span class="o">=</span> <span class="p">[],</span>
+                 <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_HIDDEN</span> <span class="o">|</span> <span class="n">SKIP_CAMERA</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">targetNodePath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">targetNodePath</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithBitMask</span><span class="p">(</span><span class="n">bitMask</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">endPointList</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">numColliders</span><span class="p">)):</span>
+            <span class="n">pointA</span><span class="p">,</span> <span class="n">pointB</span> <span class="o">=</span> <span class="n">endPointList</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">collider</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">colliders</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">collider</span><span class="o">.</span><span class="n">setPointA</span><span class="p">(</span><span class="n">pointA</span><span class="p">)</span>
+            <span class="n">collider</span><span class="o">.</span><span class="n">setPointB</span><span class="p">(</span><span class="n">pointB</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ct</span><span class="o">.</span><span class="n">traverse</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">)</span>
+        <span class="c1"># Determine collision entry</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findCollisionEntry</span><span class="p">(</span><span class="n">skipFlags</span><span class="p">)</span></div></div>
+
+
+<div class="viewcode-block" id="SelectionSphere"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">SelectionSphere</span><span class="p">(</span><span class="n">SelectionQueue</span><span class="p">):</span>
+    <span class="c1"># Wrapper around collision sphere</span>
+<div class="viewcode-block" id="SelectionSphere.__init__"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentNP</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">numSpheres</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">parentNP</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parentNP</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="c1"># Initialize the superclass</span>
+        <span class="n">SelectionQueue</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentNP</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">colliders</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numColliders</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">numSpheres</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="n">CollisionSphere</span><span class="p">(</span><span class="n">Point3</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="SelectionSphere.addCollider"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere.addCollider">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">collider</span><span class="p">):</span>
+        <span class="c1"># Record new collision object</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">colliders</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">collider</span><span class="p">)</span>
+        <span class="c1"># Add the collider to the collision Node</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collisionNode</span><span class="o">.</span><span class="n">addSolid</span><span class="p">(</span><span class="n">collider</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numColliders</span> <span class="o">+=</span> <span class="mi">1</span></div>
+
+<div class="viewcode-block" id="SelectionSphere.setCenter"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere.setCenter">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setCenter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">center</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">colliders</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">setCenter</span><span class="p">(</span><span class="n">center</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionSphere.setRadius"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere.setRadius">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setRadius</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">colliders</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">setRadius</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionSphere.setCenterRadius"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere.setCenterRadius">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setCenterRadius</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">colliders</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">setCenter</span><span class="p">(</span><span class="n">center</span><span class="p">)</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">setRadius</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionSphere.isEntryBackfacing"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere.isEntryBackfacing">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">isEntryBackfacing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">):</span>
+        <span class="c1"># If dot product of collision point surface normal and</span>
+        <span class="c1"># ray from sphere origin to collision point is positive,</span>
+        <span class="c1"># center is on the backside of the polygon</span>
+        <span class="n">fromNodePath</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">getFromNodePath</span><span class="p">()</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">getSurfacePoint</span><span class="p">(</span><span class="n">fromNodePath</span><span class="p">)</span> <span class="o">-</span>
+                 <span class="n">entry</span><span class="o">.</span><span class="n">getFrom</span><span class="p">()</span><span class="o">.</span><span class="n">getCenter</span><span class="p">())</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">getSurfaceNormal</span><span class="p">(</span><span class="n">fromNodePath</span><span class="p">)</span>
+        <span class="c1"># If points almost on top of each other, reject face</span>
+        <span class="c1"># (treat as backfacing)</span>
+        <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">length</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">1</span>
+        <span class="c1"># Normalize and check angle between to vectors</span>
+        <span class="n">v</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">v</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span></div>
+
+<div class="viewcode-block" id="SelectionSphere.pick"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere.pick">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">targetNodePath</span><span class="p">,</span> <span class="n">skipFlags</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ct</span><span class="o">.</span><span class="n">traverse</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sortEntries</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findCollisionEntry</span><span class="p">(</span><span class="n">skipFlags</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionSphere.pickGeom"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere.pickGeom">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pickGeom</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">targetNodePath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_HIDDEN</span> <span class="o">|</span> <span class="n">SKIP_CAMERA</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">targetNodePath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">targetNodePath</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithGeom</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">,</span> <span class="n">skipFlags</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SelectionSphere.pickBitMask"><a class="viewcode-back" href="../../../reference/direct.directtools.DirectSelection.html#direct.directtools.DirectSelection.SelectionSphere.pickBitMask">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pickBitMask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bitMask</span> <span class="o">=</span> <span class="n">BitMask32</span><span class="o">.</span><span class="n">allOff</span><span class="p">(),</span>
+                    <span class="n">targetNodePath</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="n">skipFlags</span> <span class="o">=</span> <span class="n">SKIP_HIDDEN</span> <span class="o">|</span> <span class="n">SKIP_CAMERA</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">targetNodePath</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">targetNodePath</span> <span class="o">=</span> <span class="n">render</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">collideWithBitMask</span><span class="p">(</span><span class="n">bitMask</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">targetNodePath</span><span class="p">,</span> <span class="n">skipFlags</span><span class="p">)</span></div></div>
+
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

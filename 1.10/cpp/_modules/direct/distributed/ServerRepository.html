@@ -1,0 +1,1339 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>direct.distributed.ServerRepository &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/_modules/direct/distributed/ServerRepository.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+      <script src="../../../../_static/jquery.js"></script>
+      <script src="../../../../_static/underscore.js"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../../../_static/doctools.js"></script>
+      <script src="../../../../_static/sphinx_highlight.js"></script>
+      <script src="../../../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../../index.html">
+          
+
+          
+            
+            <img src="../../../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../../../python/_modules/direct/distributed/ServerRepository.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../../index.html">Module code</a> &raquo;</li>
+      <li>direct.distributed.ServerRepository</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for direct.distributed.ServerRepository</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""ServerRepository module: contains the ServerRepository class"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.direct</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.distributed.MsgTypesCMU</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.task</span><span class="w"> </span><span class="kn">import</span> <span class="n">Task</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.directnotify</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectNotifyGlobal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.distributed.PyDatagram</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyDatagram</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+
+
+<div class="viewcode-block" id="ServerRepository"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ServerRepository</span><span class="p">:</span>
+
+<span class="w">    </span><span class="sd">""" This maintains the server-side connection with a Panda server.</span>
+<span class="sd">    It is only for use with the Panda LAN server provided by CMU."""</span>
+
+    <span class="n">notify</span> <span class="o">=</span> <span class="n">DirectNotifyGlobal</span><span class="o">.</span><span class="n">directNotify</span><span class="o">.</span><span class="n">newCategory</span><span class="p">(</span><span class="s2">"ServerRepository"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ServerRepository.Client"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.Client">[docs]</a>    <span class="k">class</span><span class="w"> </span><span class="nc">Client</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">""" This internal class keeps track of the data associated</span>
+<span class="sd">        with each connected client. """</span>
+<div class="viewcode-block" id="ServerRepository.Client.__init__"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.Client.__init__">[docs]</a>        <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">connection</span><span class="p">,</span> <span class="n">netAddress</span><span class="p">,</span> <span class="n">doIdBase</span><span class="p">):</span>
+            <span class="c1"># The connection used to communicate with the client.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">connection</span> <span class="o">=</span> <span class="n">connection</span>
+
+            <span class="c1"># The net address to the client, including IP address.</span>
+            <span class="c1"># Used for reporting purposes only.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">netAddress</span> <span class="o">=</span> <span class="n">netAddress</span>
+
+            <span class="c1"># The first doId in the range assigned to the client.</span>
+            <span class="c1"># This also serves as a unique numeric ID for this client.</span>
+            <span class="c1"># (It is sometimes called "avatarId" in some update</span>
+            <span class="c1"># messages, even though the client is not required to use</span>
+            <span class="c1"># this particular number as an avatar ID.)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">doIdBase</span> <span class="o">=</span> <span class="n">doIdBase</span>
+
+            <span class="c1"># The set of zoneIds that the client explicitly has</span>
+            <span class="c1"># interest in.  The client will receive updates for all</span>
+            <span class="c1"># distributed objects appearing in one of these zones.</span>
+            <span class="c1"># (The client will also receive updates for all zones in</span>
+            <span class="c1"># which any one of the distributed obejcts that it has</span>
+            <span class="c1"># created still exist.)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">explicitInterestZoneIds</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+            <span class="c1"># The set of interest zones sent to the client at the last</span>
+            <span class="c1"># update.  This is the actual set of zones the client is</span>
+            <span class="c1"># informed of.  Changing the explicitInterestZoneIds,</span>
+            <span class="c1"># above, creating or deleting objects in different zones,</span>
+            <span class="c1"># or moving objects between zones, might influence this</span>
+            <span class="c1"># set.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">currentInterestZoneIds</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+            <span class="c1"># A dictionary of doId -&gt; Object, for distributed objects</span>
+            <span class="c1"># currently in existence that were created by the client.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectsByDoId</span> <span class="o">=</span> <span class="p">{}</span>
+
+            <span class="c1"># A dictionary of zoneId -&gt; set([Object]), listing the</span>
+            <span class="c1"># distributed objects assigned to each zone, of the</span>
+            <span class="c1"># objects created by this client.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span> <span class="o">=</span> <span class="p">{}</span></div></div>
+
+<div class="viewcode-block" id="ServerRepository.Object"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.Object">[docs]</a>    <span class="k">class</span><span class="w"> </span><span class="nc">Object</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">""" This internal class keeps track of the data associated</span>
+<span class="sd">        with each extent distributed object. """</span>
+<div class="viewcode-block" id="ServerRepository.Object.__init__"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.Object.__init__">[docs]</a>        <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">,</span> <span class="n">dclass</span><span class="p">):</span>
+            <span class="c1"># The object's distributed ID.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">doId</span> <span class="o">=</span> <span class="n">doId</span>
+
+            <span class="c1"># The object's current zone.  Each object is associated</span>
+            <span class="c1"># with only one zone.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">zoneId</span> <span class="o">=</span> <span class="n">zoneId</span>
+
+            <span class="c1"># The object's class type.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dclass</span> <span class="o">=</span> <span class="n">dclass</span></div></div>
+
+            <span class="c1"># Note that the server does not store any other data about</span>
+            <span class="c1"># the distributed objects; in particular, it doesn't</span>
+            <span class="c1"># record its current fields.  That is left to the clients.</span>
+
+
+<div class="viewcode-block" id="ServerRepository.__init__"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tcpPort</span><span class="p">,</span> <span class="n">serverAddress</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">udpPort</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dcFileNames</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">threadedNet</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">threadedNet</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Default value.</span>
+            <span class="n">threadedNet</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">GetBool</span><span class="p">(</span><span class="s1">'threaded-net'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+        <span class="c1"># Set up networking interfaces.</span>
+        <span class="n">numThreads</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">threadedNet</span><span class="p">:</span>
+            <span class="n">numThreads</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qcm</span> <span class="o">=</span> <span class="n">QueuedConnectionManager</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qcl</span> <span class="o">=</span> <span class="n">QueuedConnectionListener</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qcm</span><span class="p">,</span> <span class="n">numThreads</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span> <span class="o">=</span> <span class="n">QueuedConnectionReader</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qcm</span><span class="p">,</span> <span class="n">numThreads</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span> <span class="o">=</span> <span class="n">ConnectionWriter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qcm</span><span class="p">,</span> <span class="n">numThreads</span><span class="p">)</span>
+
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">setupTaskChain</span><span class="p">(</span><span class="s1">'flushTask'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">threadedNet</span><span class="p">:</span>
+            <span class="n">taskMgr</span><span class="o">.</span><span class="n">setupTaskChain</span><span class="p">(</span><span class="s1">'flushTask'</span><span class="p">,</span> <span class="n">numThreads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                                   <span class="n">threadPriority</span> <span class="o">=</span> <span class="n">TPLow</span><span class="p">,</span> <span class="n">frameSync</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">tcpRendezvous</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">qcm</span><span class="o">.</span><span class="n">openTCPServerRendezvous</span><span class="p">(</span>
+            <span class="n">serverAddress</span> <span class="ow">or</span> <span class="s1">''</span><span class="p">,</span> <span class="n">tcpPort</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qcl</span><span class="o">.</span><span class="n">addConnection</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tcpRendezvous</span><span class="p">)</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">listenerPoll</span><span class="p">,</span> <span class="s2">"serverListenerPollTask"</span><span class="p">)</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">readerPollUntilEmpty</span><span class="p">,</span> <span class="s2">"serverReaderPollTask"</span><span class="p">)</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clientHardDisconnectTask</span><span class="p">,</span> <span class="s2">"clientHardDisconnect"</span><span class="p">)</span>
+
+        <span class="c1"># A set of clients that have recently been written to and may</span>
+        <span class="c1"># need to be flushed.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+        <span class="n">collectTcpInterval</span> <span class="o">=</span> <span class="n">ConfigVariableDouble</span><span class="p">(</span><span class="s1">'collect-tcp-interval'</span><span class="p">)</span><span class="o">.</span><span class="n">getValue</span><span class="p">()</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">doMethodLater</span><span class="p">(</span><span class="n">collectTcpInterval</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">flushTask</span><span class="p">,</span> <span class="s1">'flushTask'</span><span class="p">,</span>
+                              <span class="n">taskChain</span> <span class="o">=</span> <span class="s1">'flushTask'</span><span class="p">)</span>
+
+        <span class="c1"># A dictionary of connection -&gt; Client object, tracking all of</span>
+        <span class="c1"># the clients we currently have connected.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># A similar dictionary of doIdBase -&gt; Client object, indexing</span>
+        <span class="c1"># by the client's doIdBase number instead.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clientsByDoIdBase</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># A dictionary of zoneId -&gt; set([Client]), listing the clients</span>
+        <span class="c1"># that have an interest in each zoneId.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">zonesToClients</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># A dictionary of zoneId -&gt; set([Object]), listing the</span>
+        <span class="c1"># distributed objects assigned to each zone, globally.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># The number of doId's to assign to each client.  Must remain</span>
+        <span class="c1"># constant during server lifetime.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">doIdRange</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">GetInt</span><span class="p">(</span><span class="s1">'server-doid-range'</span><span class="p">,</span> <span class="mi">1000000</span><span class="p">)</span>
+
+        <span class="c1"># An allocator object that assigns the next doIdBase to each</span>
+        <span class="c1"># client.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">idAllocator</span> <span class="o">=</span> <span class="n">UniqueIdAllocator</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mh">0xffffffff</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">doIdRange</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">dcFile</span> <span class="o">=</span> <span class="n">DCFile</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dcSuffix</span> <span class="o">=</span> <span class="s1">''</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">readDCFile</span><span class="p">(</span><span class="n">dcFileNames</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ServerRepository.flushTask"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.flushTask">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">flushTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" This task is run periodically to flush any connections</span>
+<span class="sd">        that might need it.  It's only necessary in cases where</span>
+<span class="sd">        collect-tcp is set true (if this is false, messages are sent</span>
+<span class="sd">        immediately and do not require periodic flushing). """</span>
+
+        <span class="n">flush</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">client</span> <span class="ow">in</span> <span class="n">flush</span><span class="p">:</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">again</span></div>
+
+<div class="viewcode-block" id="ServerRepository.setTcpHeaderSize"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.setTcpHeaderSize">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setTcpHeaderSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">headerSize</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Sets the header size of TCP packets.  At the present, legal</span>
+<span class="sd">        values for this are 0, 2, or 4; this specifies the number of</span>
+<span class="sd">        bytes to use encode the datagram length at the start of each</span>
+<span class="sd">        TCP datagram.  Sender and receiver must independently agree on</span>
+<span class="sd">        this."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="o">.</span><span class="n">setTcpHeaderSize</span><span class="p">(</span><span class="n">headerSize</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">setTcpHeaderSize</span><span class="p">(</span><span class="n">headerSize</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ServerRepository.getTcpHeaderSize"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.getTcpHeaderSize">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getTcpHeaderSize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Returns the current setting of TCP header size. See</span>
+<span class="sd">        setTcpHeaderSize(). """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="o">.</span><span class="n">getTcpHeaderSize</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ServerRepository.importModule"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.importModule">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">importModule</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dcImports</span><span class="p">,</span> <span class="n">moduleName</span><span class="p">,</span> <span class="n">importSymbols</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Imports the indicated moduleName and all of its symbols</span>
+<span class="sd">        into the current namespace.  This more-or-less reimplements</span>
+<span class="sd">        the Python import command. """</span>
+
+        <span class="n">module</span> <span class="o">=</span> <span class="nb">__import__</span><span class="p">(</span><span class="n">moduleName</span><span class="p">,</span> <span class="nb">globals</span><span class="p">(),</span> <span class="nb">locals</span><span class="p">(),</span> <span class="n">importSymbols</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">importSymbols</span><span class="p">:</span>
+            <span class="c1"># "from moduleName import symbolName, symbolName, ..."</span>
+            <span class="c1"># Copy just the named symbols into the dictionary.</span>
+            <span class="k">if</span> <span class="n">importSymbols</span> <span class="o">==</span> <span class="p">[</span><span class="s1">'*'</span><span class="p">]:</span>
+                <span class="c1"># "from moduleName import *"</span>
+                <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="s2">"__all__"</span><span class="p">):</span>
+                    <span class="n">importSymbols</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">__all__</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">importSymbols</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+
+            <span class="k">for</span> <span class="n">symbolName</span> <span class="ow">in</span> <span class="n">importSymbols</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">symbolName</span><span class="p">):</span>
+                    <span class="n">dcImports</span><span class="p">[</span><span class="n">symbolName</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">symbolName</span><span class="p">)</span>
+
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'Symbol </span><span class="si">%s</span><span class="s1"> not defined in module </span><span class="si">%s</span><span class="s1">.'</span> <span class="o">%</span> <span class="p">(</span><span class="n">symbolName</span><span class="p">,</span> <span class="n">moduleName</span><span class="p">))</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># "import moduleName"</span>
+
+            <span class="c1"># Copy the root module name into the dictionary.</span>
+
+            <span class="c1"># Follow the dotted chain down to the actual module.</span>
+            <span class="n">components</span> <span class="o">=</span> <span class="n">moduleName</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
+            <span class="n">dcImports</span><span class="p">[</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="n">module</span></div>
+
+<div class="viewcode-block" id="ServerRepository.readDCFile"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.readDCFile">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">readDCFile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dcFileNames</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Reads in the dc files listed in dcFileNames, or if</span>
+<span class="sd">        dcFileNames is None, reads in all of the dc files listed in</span>
+<span class="sd">        the Configrc file.</span>
+<span class="sd">        """</span>
+        <span class="n">dcFile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dcFile</span>
+        <span class="n">dcFile</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dclassesByName</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dclassesByNumber</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hashVal</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">dcImports</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">dcFileNames</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">readResult</span> <span class="o">=</span> <span class="n">dcFile</span><span class="o">.</span><span class="n">readAll</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">readResult</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Could not read dc file."</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">searchPath</span> <span class="o">=</span> <span class="n">getModelPath</span><span class="p">()</span><span class="o">.</span><span class="n">getValue</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">dcFileName</span> <span class="ow">in</span> <span class="n">dcFileNames</span><span class="p">:</span>
+                <span class="n">pathname</span> <span class="o">=</span> <span class="n">Filename</span><span class="p">(</span><span class="n">dcFileName</span><span class="p">)</span>
+                <span class="n">vfs</span> <span class="o">=</span> <span class="n">VirtualFileSystem</span><span class="o">.</span><span class="n">getGlobalPtr</span><span class="p">()</span>
+                <span class="n">vfs</span><span class="o">.</span><span class="n">resolveFilename</span><span class="p">(</span><span class="n">pathname</span><span class="p">,</span> <span class="n">searchPath</span><span class="p">)</span>
+                <span class="n">readResult</span> <span class="o">=</span> <span class="n">dcFile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">pathname</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">readResult</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Could not read dc file: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">pathname</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">hashVal</span> <span class="o">=</span> <span class="n">dcFile</span><span class="o">.</span><span class="n">getHash</span><span class="p">()</span>
+
+        <span class="c1"># Now import all of the modules required by the DC file.</span>
+        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">dcFile</span><span class="o">.</span><span class="n">getNumImportModules</span><span class="p">()):</span>
+            <span class="n">moduleName</span> <span class="o">=</span> <span class="n">dcFile</span><span class="o">.</span><span class="n">getImportModule</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+            <span class="c1"># Maybe the module name is represented as "moduleName/AI".</span>
+            <span class="n">suffix</span> <span class="o">=</span> <span class="n">moduleName</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span>
+            <span class="n">moduleName</span> <span class="o">=</span> <span class="n">suffix</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dcSuffix</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">dcSuffix</span> <span class="ow">in</span> <span class="n">suffix</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+                <span class="n">moduleName</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dcSuffix</span>
+
+            <span class="n">importSymbols</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">dcFile</span><span class="o">.</span><span class="n">getNumImportSymbols</span><span class="p">(</span><span class="n">n</span><span class="p">)):</span>
+                <span class="n">symbolName</span> <span class="o">=</span> <span class="n">dcFile</span><span class="o">.</span><span class="n">getImportSymbol</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+
+                <span class="c1"># Maybe the symbol name is represented as "symbolName/AI".</span>
+                <span class="n">suffix</span> <span class="o">=</span> <span class="n">symbolName</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span>
+                <span class="n">symbolName</span> <span class="o">=</span> <span class="n">suffix</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dcSuffix</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">dcSuffix</span> <span class="ow">in</span> <span class="n">suffix</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+                    <span class="n">symbolName</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dcSuffix</span>
+
+                <span class="n">importSymbols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">symbolName</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">importModule</span><span class="p">(</span><span class="n">dcImports</span><span class="p">,</span> <span class="n">moduleName</span><span class="p">,</span> <span class="n">importSymbols</span><span class="p">)</span>
+
+        <span class="c1"># Now get the class definition for the classes named in the DC</span>
+        <span class="c1"># file.</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">dcFile</span><span class="o">.</span><span class="n">getNumClasses</span><span class="p">()):</span>
+            <span class="n">dclass</span> <span class="o">=</span> <span class="n">dcFile</span><span class="o">.</span><span class="n">getClass</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">number</span> <span class="o">=</span> <span class="n">dclass</span><span class="o">.</span><span class="n">getNumber</span><span class="p">()</span>
+            <span class="n">className</span> <span class="o">=</span> <span class="n">dclass</span><span class="o">.</span><span class="n">getName</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">dcSuffix</span>
+
+            <span class="c1"># Does the class have a definition defined in the newly</span>
+            <span class="c1"># imported namespace?</span>
+            <span class="n">classDef</span> <span class="o">=</span> <span class="n">dcImports</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">className</span><span class="p">)</span>
+
+            <span class="c1"># Also try it without the dcSuffix.</span>
+            <span class="k">if</span> <span class="n">classDef</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">className</span> <span class="o">=</span> <span class="n">dclass</span><span class="o">.</span><span class="n">getName</span><span class="p">()</span>
+                <span class="n">classDef</span> <span class="o">=</span> <span class="n">dcImports</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">className</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">classDef</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"No class definition for </span><span class="si">%s</span><span class="s2">."</span> <span class="o">%</span> <span class="p">(</span><span class="n">className</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">inspect</span><span class="o">.</span><span class="n">ismodule</span><span class="p">(</span><span class="n">classDef</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">classDef</span><span class="p">,</span> <span class="n">className</span><span class="p">):</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Module </span><span class="si">%s</span><span class="s2"> does not define class </span><span class="si">%s</span><span class="s2">."</span> <span class="o">%</span> <span class="p">(</span><span class="n">className</span><span class="p">,</span> <span class="n">className</span><span class="p">))</span>
+                    <span class="n">classDef</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">classDef</span><span class="p">,</span> <span class="n">className</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">inspect</span><span class="o">.</span><span class="n">isclass</span><span class="p">(</span><span class="n">classDef</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Symbol </span><span class="si">%s</span><span class="s2"> is not a class name."</span> <span class="o">%</span> <span class="p">(</span><span class="n">className</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">dclass</span><span class="o">.</span><span class="n">setClassDef</span><span class="p">(</span><span class="n">classDef</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">dclassesByName</span><span class="p">[</span><span class="n">className</span><span class="p">]</span> <span class="o">=</span> <span class="n">dclass</span>
+            <span class="k">if</span> <span class="n">number</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dclassesByNumber</span><span class="p">[</span><span class="n">number</span><span class="p">]</span> <span class="o">=</span> <span class="n">dclass</span></div>
+
+
+<span class="c1"># listens for new clients</span>
+
+<div class="viewcode-block" id="ServerRepository.listenerPoll"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.listenerPoll">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">listenerPoll</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">qcl</span><span class="o">.</span><span class="n">newConnectionAvailable</span><span class="p">():</span>
+            <span class="n">rendezvous</span> <span class="o">=</span> <span class="n">PointerToConnection</span><span class="p">()</span>
+            <span class="n">netAddress</span> <span class="o">=</span> <span class="n">NetAddress</span><span class="p">()</span>
+            <span class="n">newConnection</span> <span class="o">=</span> <span class="n">PointerToConnection</span><span class="p">()</span>
+            <span class="n">retVal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">qcl</span><span class="o">.</span><span class="n">getNewConnection</span><span class="p">(</span><span class="n">rendezvous</span><span class="p">,</span> <span class="n">netAddress</span><span class="p">,</span>
+                                               <span class="n">newConnection</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">retVal</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span>
+
+            <span class="c1"># Crazy dereferencing</span>
+            <span class="n">newConnection</span> <span class="o">=</span> <span class="n">newConnection</span><span class="o">.</span><span class="n">p</span><span class="p">()</span>
+
+            <span class="c1">#  Add clients information to dictionary</span>
+            <span class="nb">id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">idAllocator</span><span class="o">.</span><span class="n">allocate</span><span class="p">()</span>
+            <span class="n">doIdBase</span> <span class="o">=</span> <span class="nb">id</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">doIdRange</span> <span class="o">+</span> <span class="mi">1</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="s2">"Got client </span><span class="si">%s</span><span class="s2"> from </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">doIdBase</span><span class="p">,</span> <span class="n">netAddress</span><span class="p">))</span>
+
+            <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="n">newConnection</span><span class="p">,</span> <span class="n">netAddress</span><span class="p">,</span> <span class="n">doIdBase</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span><span class="p">[</span><span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">]</span> <span class="o">=</span> <span class="n">client</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">clientsByDoIdBase</span><span class="p">[</span><span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">]</span> <span class="o">=</span> <span class="n">client</span>
+
+            <span class="c1"># Now we can start listening to that new connection.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="o">.</span><span class="n">addConnection</span><span class="p">(</span><span class="n">newConnection</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">lastConnection</span> <span class="o">=</span> <span class="n">newConnection</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sendDoIdRange</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+<div class="viewcode-block" id="ServerRepository.readerPollUntilEmpty"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.readerPollUntilEmpty">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">readerPollUntilEmpty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" continuously polls for new messages on the server """</span>
+        <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">readerPollOnce</span><span class="p">():</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+<div class="viewcode-block" id="ServerRepository.readerPollOnce"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.readerPollOnce">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">readerPollOnce</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" checks for available messages to the server """</span>
+
+        <span class="n">availGetVal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="o">.</span><span class="n">dataAvailable</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">availGetVal</span><span class="p">:</span>
+            <span class="n">datagram</span> <span class="o">=</span> <span class="n">NetDatagram</span><span class="p">()</span>
+            <span class="n">readRetVal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="o">.</span><span class="n">getData</span><span class="p">(</span><span class="n">datagram</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">readRetVal</span><span class="p">:</span>
+                <span class="c1"># need to send to message processing unit</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">handleDatagram</span><span class="p">(</span><span class="n">datagram</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">availGetVal</span></div>
+
+<div class="viewcode-block" id="ServerRepository.handleDatagram"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.handleDatagram">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handleDatagram</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">datagram</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" switching station for messages """</span>
+
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">datagram</span><span class="o">.</span><span class="n">getConnection</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">client</span><span class="p">:</span>
+            <span class="c1"># This shouldn't be possible, though it appears to happen</span>
+            <span class="c1"># sometimes?</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"Ignoring datagram from unknown connection </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">datagram</span><span class="o">.</span><span class="n">getConnection</span><span class="p">()))</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">getDebug</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s2">"ServerRepository received datagram from </span><span class="si">%s</span><span class="s2">:"</span> <span class="o">%</span> <span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+            <span class="c1">#datagram.dumpHex(ostream)</span>
+
+        <span class="n">dgi</span> <span class="o">=</span> <span class="n">DatagramIterator</span><span class="p">(</span><span class="n">datagram</span><span class="p">)</span>
+
+        <span class="nb">type</span> <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint16</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">CLIENT_DISCONNECT_CMU</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleClientDisconnect</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">CLIENT_SET_INTEREST_CMU</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleClientSetInterest</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">dgi</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">CLIENT_OBJECT_GENERATE_CMU</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleClientCreateObject</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">CLIENT_OBJECT_UPDATE_FIELD</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleClientObjectUpdateField</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">CLIENT_OBJECT_UPDATE_FIELD_TARGETED_CMU</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleClientObjectUpdateField</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="p">,</span> <span class="n">targeted</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">OBJECT_DELETE_CMU</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleClientDeleteObject</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint32</span><span class="p">())</span>
+        <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">OBJECT_SET_ZONE_CMU</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleClientObjectSetZone</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleMessageType</span><span class="p">(</span><span class="nb">type</span><span class="p">,</span> <span class="n">dgi</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ServerRepository.handleMessageType"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.handleMessageType">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handleMessageType</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msgType</span><span class="p">,</span> <span class="n">di</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"unrecognized message type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">msgType</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="ServerRepository.handleClientCreateObject"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.handleClientCreateObject">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handleClientCreateObject</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" client wants to create an object, so we store appropriate</span>
+<span class="sd">        data, and then pass message along to corresponding zones """</span>
+
+        <span class="n">connection</span> <span class="o">=</span> <span class="n">datagram</span><span class="o">.</span><span class="n">getConnection</span><span class="p">()</span>
+        <span class="n">zoneId</span>  <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint32</span><span class="p">()</span>
+        <span class="n">classId</span> <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint16</span><span class="p">()</span>
+        <span class="n">doId</span>    <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint32</span><span class="p">()</span>
+
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span><span class="p">[</span><span class="n">connection</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDoIdBase</span><span class="p">(</span><span class="n">doId</span><span class="p">)</span> <span class="o">!=</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"Ignoring attempt to create invalid doId </span><span class="si">%s</span><span class="s2"> from client </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">doId</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+            <span class="k">return</span>
+
+        <span class="n">dclass</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dclassesByNumber</span><span class="p">[</span><span class="n">classId</span><span class="p">]</span>
+
+        <span class="nb">object</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">objectsByDoId</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doId</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">object</span><span class="p">:</span>
+            <span class="c1"># This doId is already in use; thus, this message is</span>
+            <span class="c1"># really just an update.</span>
+            <span class="k">if</span> <span class="nb">object</span><span class="o">.</span><span class="n">dclass</span> <span class="o">!=</span> <span class="n">dclass</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="s2">"Ignoring attempt to change object </span><span class="si">%s</span><span class="s2"> from </span><span class="si">%s</span><span class="s2"> to </span><span class="si">%s</span><span class="s2"> by client </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span>
+                    <span class="n">doId</span><span class="p">,</span> <span class="nb">object</span><span class="o">.</span><span class="n">dclass</span><span class="o">.</span><span class="n">getName</span><span class="p">(),</span> <span class="n">dclass</span><span class="o">.</span><span class="n">getName</span><span class="p">(),</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+                <span class="k">return</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setObjectZone</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="nb">object</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">getDebug</span><span class="p">():</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                    <span class="s2">"Creating object </span><span class="si">%s</span><span class="s2"> of type </span><span class="si">%s</span><span class="s2"> by client </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span>
+                    <span class="n">doId</span><span class="p">,</span> <span class="n">dclass</span><span class="o">.</span><span class="n">getName</span><span class="p">(),</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+
+            <span class="nb">object</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Object</span><span class="p">(</span><span class="n">doId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">,</span> <span class="n">dclass</span><span class="p">)</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">objectsByDoId</span><span class="p">[</span><span class="n">doId</span><span class="p">]</span> <span class="o">=</span> <span class="nb">object</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">updateClientInterestZones</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+
+
+        <span class="c1"># Rebuild the new datagram that we'll send on.  We shim in the</span>
+        <span class="c1"># doIdBase of the owner.</span>
+        <span class="n">dg</span> <span class="o">=</span> <span class="n">PyDatagram</span><span class="p">()</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">addUint16</span><span class="p">(</span><span class="n">OBJECT_GENERATE_CMU</span><span class="p">)</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">)</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="n">zoneId</span><span class="p">)</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">addUint16</span><span class="p">(</span><span class="n">classId</span><span class="p">)</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="n">doId</span><span class="p">)</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">appendData</span><span class="p">(</span><span class="n">dgi</span><span class="o">.</span><span class="n">getRemainingBytes</span><span class="p">())</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">sendToZoneExcept</span><span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="n">dg</span><span class="p">,</span> <span class="p">[</span><span class="n">client</span><span class="p">])</span></div>
+
+<div class="viewcode-block" id="ServerRepository.handleClientObjectUpdateField"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.handleClientObjectUpdateField">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handleClientObjectUpdateField</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="p">,</span> <span class="n">targeted</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Received an update request from a client. """</span>
+        <span class="n">connection</span> <span class="o">=</span> <span class="n">datagram</span><span class="o">.</span><span class="n">getConnection</span><span class="p">()</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span><span class="p">[</span><span class="n">connection</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">targeted</span><span class="p">:</span>
+            <span class="n">targetId</span> <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint32</span><span class="p">()</span>
+        <span class="n">doId</span> <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint32</span><span class="p">()</span>
+        <span class="n">fieldId</span> <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint16</span><span class="p">()</span>
+
+        <span class="n">doIdBase</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getDoIdBase</span><span class="p">(</span><span class="n">doId</span><span class="p">)</span>
+        <span class="n">owner</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByDoIdBase</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doIdBase</span><span class="p">)</span>
+        <span class="nb">object</span> <span class="o">=</span> <span class="n">owner</span> <span class="ow">and</span> <span class="n">owner</span><span class="o">.</span><span class="n">objectsByDoId</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doId</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">object</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"Ignoring update for unknown object </span><span class="si">%s</span><span class="s2"> from client </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span>
+                <span class="n">doId</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+            <span class="k">return</span>
+
+        <span class="n">dcfield</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="n">dclass</span><span class="o">.</span><span class="n">getFieldByIndex</span><span class="p">(</span><span class="n">fieldId</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dcfield</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"Ignoring update for field </span><span class="si">%s</span><span class="s2"> on object </span><span class="si">%s</span><span class="s2"> from client </span><span class="si">%s</span><span class="s2">; no such field for class </span><span class="si">%s</span><span class="s2">."</span> <span class="o">%</span> <span class="p">(</span>
+                <span class="n">fieldId</span><span class="p">,</span> <span class="n">doId</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">,</span> <span class="nb">object</span><span class="o">.</span><span class="n">dclass</span><span class="o">.</span><span class="n">getName</span><span class="p">()))</span>
+
+        <span class="k">if</span> <span class="n">client</span> <span class="o">!=</span> <span class="n">owner</span><span class="p">:</span>
+            <span class="c1"># This message was not sent by the object's owner.</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">dcfield</span><span class="o">.</span><span class="n">hasKeyword</span><span class="p">(</span><span class="s1">'clsend'</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">dcfield</span><span class="o">.</span><span class="n">hasKeyword</span><span class="p">(</span><span class="s1">'p2p'</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="s2">"Ignoring update for </span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2"> on object </span><span class="si">%s</span><span class="s2"> from client </span><span class="si">%s</span><span class="s2">: not owner"</span> <span class="o">%</span> <span class="p">(</span>
+                    <span class="nb">object</span><span class="o">.</span><span class="n">dclass</span><span class="o">.</span><span class="n">getName</span><span class="p">(),</span> <span class="n">dcfield</span><span class="o">.</span><span class="n">getName</span><span class="p">(),</span> <span class="n">doId</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+                <span class="k">return</span>
+
+        <span class="c1"># We reformat the message slightly to insert the sender's</span>
+        <span class="c1"># doIdBase.</span>
+        <span class="n">dg</span> <span class="o">=</span> <span class="n">PyDatagram</span><span class="p">()</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">addUint16</span><span class="p">(</span><span class="n">OBJECT_UPDATE_FIELD_CMU</span><span class="p">)</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">)</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="n">doId</span><span class="p">)</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">addUint16</span><span class="p">(</span><span class="n">fieldId</span><span class="p">)</span>
+        <span class="n">dg</span><span class="o">.</span><span class="n">appendData</span><span class="p">(</span><span class="n">dgi</span><span class="o">.</span><span class="n">getRemainingBytes</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="n">targeted</span><span class="p">:</span>
+            <span class="c1"># A targeted update: only to the indicated client.</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByDoIdBase</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">targetId</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">target</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="s2">"Ignoring targeted update to </span><span class="si">%s</span><span class="s2"> for </span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2"> on object </span><span class="si">%s</span><span class="s2"> from client </span><span class="si">%s</span><span class="s2">: target not known"</span> <span class="o">%</span> <span class="p">(</span>
+                    <span class="n">targetId</span><span class="p">,</span>
+                    <span class="n">dclass</span><span class="o">.</span><span class="n">getName</span><span class="p">(),</span> <span class="n">dcfield</span><span class="o">.</span><span class="n">getName</span><span class="p">(),</span> <span class="n">doId</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+                <span class="k">return</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">dg</span><span class="p">,</span> <span class="n">target</span><span class="o">.</span><span class="n">connection</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">dcfield</span><span class="o">.</span><span class="n">hasKeyword</span><span class="p">(</span><span class="s1">'p2p'</span><span class="p">):</span>
+            <span class="c1"># p2p: to object owner only</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">dg</span><span class="p">,</span> <span class="n">owner</span><span class="o">.</span><span class="n">connection</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">dcfield</span><span class="o">.</span><span class="n">hasKeyword</span><span class="p">(</span><span class="s1">'broadcast'</span><span class="p">):</span>
+            <span class="c1"># Broadcast: to everyone except orig sender</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sendToZoneExcept</span><span class="p">(</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">,</span> <span class="n">dg</span><span class="p">,</span> <span class="p">[</span><span class="n">client</span><span class="p">])</span>
+
+        <span class="k">elif</span> <span class="n">dcfield</span><span class="o">.</span><span class="n">hasKeyword</span><span class="p">(</span><span class="s1">'reflect'</span><span class="p">):</span>
+            <span class="c1"># Reflect: broadcast to everyone including orig sender</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sendToZoneExcept</span><span class="p">(</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">,</span> <span class="n">dg</span><span class="p">,</span> <span class="p">[])</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"Message is not broadcast or p2p"</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ServerRepository.getDoIdBase"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.getDoIdBase">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getDoIdBase</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doId</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Given a doId, return the corresponding doIdBase.  This</span>
+<span class="sd">        will be the owner of the object (clients may only create</span>
+<span class="sd">        object doId's within their assigned range). """</span>
+
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">doId</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">doIdRange</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">doIdRange</span> <span class="o">+</span> <span class="mi">1</span></div>
+
+<div class="viewcode-block" id="ServerRepository.handleClientDeleteObject"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.handleClientDeleteObject">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handleClientDeleteObject</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">datagram</span><span class="p">,</span> <span class="n">doId</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" client deletes an object, let everyone who has interest in</span>
+<span class="sd">        the object's zone know about it. """</span>
+
+        <span class="n">connection</span> <span class="o">=</span> <span class="n">datagram</span><span class="o">.</span><span class="n">getConnection</span><span class="p">()</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span><span class="p">[</span><span class="n">connection</span><span class="p">]</span>
+        <span class="nb">object</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">objectsByDoId</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doId</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">object</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"Ignoring update for unknown object </span><span class="si">%s</span><span class="s2"> from client </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span>
+                <span class="n">doId</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+            <span class="k">return</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">sendToZoneExcept</span><span class="p">(</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">,</span> <span class="n">datagram</span><span class="p">,</span> <span class="p">[])</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]:</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span>
+        <span class="n">client</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">client</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]:</span>
+            <span class="k">del</span> <span class="n">client</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span>
+        <span class="k">del</span> <span class="n">client</span><span class="o">.</span><span class="n">objectsByDoId</span><span class="p">[</span><span class="n">doId</span><span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">updateClientInterestZones</span><span class="p">(</span><span class="n">client</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ServerRepository.handleClientObjectSetZone"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.handleClientObjectSetZone">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handleClientObjectSetZone</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" The client is telling us the object is changing to a new</span>
+<span class="sd">        zone. """</span>
+        <span class="n">doId</span> <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint32</span><span class="p">()</span>
+        <span class="n">zoneId</span> <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint32</span><span class="p">()</span>
+
+        <span class="n">connection</span> <span class="o">=</span> <span class="n">datagram</span><span class="o">.</span><span class="n">getConnection</span><span class="p">()</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span><span class="p">[</span><span class="n">connection</span><span class="p">]</span>
+        <span class="nb">object</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">objectsByDoId</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">doId</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">object</span><span class="p">:</span>
+            <span class="c1"># Don't know this object.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Ignoring object location for </span><span class="si">%s</span><span class="s2">: unknown"</span> <span class="o">%</span> <span class="p">(</span><span class="n">doId</span><span class="p">))</span>
+            <span class="k">return</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">setObjectZone</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="nb">object</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ServerRepository.setObjectZone"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.setObjectZone">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setObjectZone</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="nb">object</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span> <span class="o">==</span> <span class="n">zoneId</span><span class="p">:</span>
+            <span class="c1"># No change.</span>
+            <span class="k">return</span>
+
+        <span class="n">oldZoneId</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]:</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span>
+        <span class="n">owner</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">owner</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]:</span>
+            <span class="k">del</span> <span class="n">owner</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span>
+
+        <span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span> <span class="o">=</span> <span class="n">zoneId</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+        <span class="n">owner</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">updateClientInterestZones</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span>
+
+        <span class="c1"># Any clients that are listening to oldZoneId but not zoneId</span>
+        <span class="c1"># should receive a disable message: this object has just gone</span>
+        <span class="c1"># out of scope for you.</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="n">PyDatagram</span><span class="p">()</span>
+        <span class="n">datagram</span><span class="o">.</span><span class="n">addUint16</span><span class="p">(</span><span class="n">OBJECT_DISABLE_CMU</span><span class="p">)</span>
+        <span class="n">datagram</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="nb">object</span><span class="o">.</span><span class="n">doId</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">client</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">zonesToClients</span><span class="p">[</span><span class="n">oldZoneId</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">client</span> <span class="o">!=</span> <span class="n">owner</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">zoneId</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">currentInterestZoneIds</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">client</span><span class="p">)</span></div>
+
+        <span class="c1"># The client is now responsible for sending a generate for the</span>
+        <span class="c1"># object that just switched zones, to inform the clients that</span>
+        <span class="c1"># are listening to the new zoneId but not the old zoneId.</span>
+
+<div class="viewcode-block" id="ServerRepository.sendDoIdRange"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.sendDoIdRange">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">sendDoIdRange</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" sends the client the range of doid's that the client can</span>
+<span class="sd">        use """</span>
+
+        <span class="n">datagram</span> <span class="o">=</span> <span class="n">NetDatagram</span><span class="p">()</span>
+        <span class="n">datagram</span><span class="o">.</span><span class="n">addUint16</span><span class="p">(</span><span class="n">SET_DOID_RANGE_CMU</span><span class="p">)</span>
+        <span class="n">datagram</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">)</span>
+        <span class="n">datagram</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doIdRange</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">client</span><span class="p">)</span></div>
+
+    <span class="c1"># a client disconnected from us, we need to update our data, also</span>
+    <span class="c1"># tell other clients to remove the disconnected clients objects</span>
+<div class="viewcode-block" id="ServerRepository.handleClientDisconnect"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.handleClientDisconnect">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handleClientDisconnect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">zoneId</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">currentInterestZoneIds</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">zonesToClients</span><span class="p">[</span><span class="n">zoneId</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">zonesToClients</span><span class="p">[</span><span class="n">zoneId</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">zonesToClients</span><span class="p">[</span><span class="n">zoneId</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="nb">object</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">objectsByDoId</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="c1">#create and send delete message</span>
+            <span class="n">datagram</span> <span class="o">=</span> <span class="n">NetDatagram</span><span class="p">()</span>
+            <span class="n">datagram</span><span class="o">.</span><span class="n">addUint16</span><span class="p">(</span><span class="n">OBJECT_DELETE_CMU</span><span class="p">)</span>
+            <span class="n">datagram</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="nb">object</span><span class="o">.</span><span class="n">doId</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sendToZoneExcept</span><span class="p">(</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">,</span> <span class="n">datagram</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]:</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="p">[</span><span class="nb">object</span><span class="o">.</span><span class="n">zoneId</span><span class="p">]</span>
+
+        <span class="n">client</span><span class="o">.</span><span class="n">objectsByDoId</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">client</span><span class="o">.</span><span class="n">objectsByZoneId</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span><span class="p">[</span><span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">]</span>
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByDoIdBase</span><span class="p">[</span><span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">]</span>
+
+        <span class="nb">id</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">doIdRange</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">idAllocator</span><span class="o">.</span><span class="n">free</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="o">.</span><span class="n">removeConnection</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qcm</span><span class="o">.</span><span class="n">closeConnection</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ServerRepository.handleClientSetInterest"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.handleClientSetInterest">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handleClientSetInterest</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="n">dgi</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" The client is specifying a particular set of zones it is</span>
+<span class="sd">        interested in. """</span>
+
+        <span class="n">zoneIds</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">while</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getRemainingSize</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">zoneId</span> <span class="o">=</span> <span class="n">dgi</span><span class="o">.</span><span class="n">getUint32</span><span class="p">()</span>
+            <span class="n">zoneIds</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">zoneId</span><span class="p">)</span>
+
+        <span class="n">client</span><span class="o">.</span><span class="n">explicitInterestZoneIds</span> <span class="o">=</span> <span class="n">zoneIds</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">updateClientInterestZones</span><span class="p">(</span><span class="n">client</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ServerRepository.updateClientInterestZones"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.updateClientInterestZones">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">updateClientInterestZones</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Something about the client has caused its set of interest</span>
+<span class="sd">        zones to potentially change.  Recompute them. """</span>
+
+        <span class="n">origZoneIds</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">currentInterestZoneIds</span>
+        <span class="n">newZoneIds</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">explicitInterestZoneIds</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">origZoneIds</span> <span class="o">==</span> <span class="n">newZoneIds</span><span class="p">:</span>
+            <span class="c1"># No change.</span>
+            <span class="k">return</span>
+
+        <span class="n">client</span><span class="o">.</span><span class="n">currentInterestZoneIds</span> <span class="o">=</span> <span class="n">newZoneIds</span>
+        <span class="n">addedZoneIds</span> <span class="o">=</span> <span class="n">newZoneIds</span> <span class="o">-</span> <span class="n">origZoneIds</span>
+        <span class="n">removedZoneIds</span> <span class="o">=</span> <span class="n">origZoneIds</span> <span class="o">-</span> <span class="n">newZoneIds</span>
+
+        <span class="k">for</span> <span class="n">zoneId</span> <span class="ow">in</span> <span class="n">addedZoneIds</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">zonesToClients</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+
+            <span class="c1"># The client is opening interest in this zone. Need to get</span>
+            <span class="c1"># all of the data from clients who may have objects in</span>
+            <span class="c1"># this zone</span>
+            <span class="n">datagram</span> <span class="o">=</span> <span class="n">NetDatagram</span><span class="p">()</span>
+            <span class="n">datagram</span><span class="o">.</span><span class="n">addUint16</span><span class="p">(</span><span class="n">REQUEST_GENERATES_CMU</span><span class="p">)</span>
+            <span class="n">datagram</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="n">zoneId</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sendToZoneExcept</span><span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="n">datagram</span><span class="p">,</span> <span class="p">[</span><span class="n">client</span><span class="p">])</span>
+
+        <span class="n">datagram</span> <span class="o">=</span> <span class="n">PyDatagram</span><span class="p">()</span>
+        <span class="n">datagram</span><span class="o">.</span><span class="n">addUint16</span><span class="p">(</span><span class="n">OBJECT_DISABLE_CMU</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">zoneId</span> <span class="ow">in</span> <span class="n">removedZoneIds</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">zonesToClients</span><span class="p">[</span><span class="n">zoneId</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+
+            <span class="c1"># The client is abandoning interest in this zone.  Any</span>
+            <span class="c1"># objects in this zone should be disabled for the client.</span>
+            <span class="k">for</span> <span class="nb">object</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectsByZoneId</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="p">[]):</span>
+                <span class="n">datagram</span><span class="o">.</span><span class="n">addUint32</span><span class="p">(</span><span class="nb">object</span><span class="o">.</span><span class="n">doId</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">client</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ServerRepository.clientHardDisconnectTask"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.clientHardDisconnectTask">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">clientHardDisconnectTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" client did not tell us he was leaving but we lost connection to</span>
+<span class="sd">        him, so we need to update our data and tell others """</span>
+        <span class="k">for</span> <span class="n">client</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="o">.</span><span class="n">isConnectionOk</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">handleClientDisconnect</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+<div class="viewcode-block" id="ServerRepository.sendToZoneExcept"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.sendToZoneExcept">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">sendToZoneExcept</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">,</span> <span class="n">datagram</span><span class="p">,</span> <span class="n">exceptionList</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""sends a message to everyone who has interest in the</span>
+<span class="sd">        indicated zone, except for the clients on exceptionList."""</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">getDebug</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s2">"ServerRepository sending to all in zone </span><span class="si">%s</span><span class="s2"> except </span><span class="si">%s</span><span class="s2">:"</span> <span class="o">%</span> <span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">doIdBase</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">exceptionList</span><span class="p">]))</span>
+            <span class="c1">#datagram.dumpHex(ostream)</span>
+
+        <span class="k">for</span> <span class="n">client</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">zonesToClients</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">zoneId</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="k">if</span> <span class="n">client</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exceptionList</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">getDebug</span><span class="p">():</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                        <span class="s2">"  -&gt; </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">client</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ServerRepository.sendToAllExcept"><a class="viewcode-back" href="../../../reference/direct.distributed.ServerRepository.html#direct.distributed.ServerRepository.ServerRepository.sendToAllExcept">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">sendToAllExcept</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">datagram</span><span class="p">,</span> <span class="n">exceptionList</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" sends a message to all connected clients, except for</span>
+<span class="sd">        clients on exceptionList. """</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">getDebug</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s2">"ServerRepository sending to all except </span><span class="si">%s</span><span class="s2">:"</span> <span class="o">%</span> <span class="p">([</span><span class="n">c</span><span class="o">.</span><span class="n">doIdBase</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">exceptionList</span><span class="p">],))</span>
+            <span class="c1">#datagram.dumpHex(ostream)</span>
+
+        <span class="k">for</span> <span class="n">client</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">clientsByConnection</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">client</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exceptionList</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">getDebug</span><span class="p">():</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                        <span class="s2">"  -&gt; </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">doIdBase</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">connection</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">needsFlush</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">client</span><span class="p">)</span></div></div>
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

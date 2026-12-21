@@ -1,0 +1,943 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>direct.distributed.ClockDelta &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/_modules/direct/distributed/ClockDelta.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+      <script src="../../../../_static/jquery.js"></script>
+      <script src="../../../../_static/underscore.js"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../../../_static/doctools.js"></script>
+      <script src="../../../../_static/sphinx_highlight.js"></script>
+      <script src="../../../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../../index.html">
+          
+
+          
+            
+            <img src="../../../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../../../python/_modules/direct/distributed/ClockDelta.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../../index.html">Module code</a> &raquo;</li>
+      <li>direct.distributed.ClockDelta</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for direct.distributed.ClockDelta</h1><div class="highlight"><pre>
+<span></span><span class="c1"># ClockDelta provides the ability to use clock synchronization for</span>
+<span class="c1"># distributed objects</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClockObject</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.directnotify</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectNotifyGlobal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectObject</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="c1"># The following two parameters, NetworkTimeBits and</span>
+<span class="c1"># NetworkTimePrecision, define the number of bits required to store a</span>
+<span class="c1"># network time, and the number of ticks per second it represents,</span>
+<span class="c1"># respectively.  The tradeoff is the longest period of elapsed time we</span>
+<span class="c1"># can measure, vs. the precision with which we can measure it.</span>
+
+<span class="c1"># 16 and 100 give us precision to 1/100th of a second, with a range of</span>
+<span class="c1"># +/- 5 minutes in a 16-bit integer.  These are eminently tweakable,</span>
+<span class="c1"># but the parameter types in toon.dc must match the number of bits</span>
+<span class="c1"># specified here (i.e. int16 if NetworkTimeBits is 16; int32 if</span>
+<span class="c1"># NetworkTimeBits is 32).</span>
+<span class="n">NetworkTimeBits</span> <span class="o">=</span> <span class="mi">16</span>
+<span class="n">NetworkTimePrecision</span> <span class="o">=</span> <span class="mf">100.0</span>
+
+
+<span class="c1"># These values are derived from the above.</span>
+<span class="n">NetworkTimeMask</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">NetworkTimeBits</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">NetworkTimeSignedMask</span> <span class="o">=</span> <span class="n">NetworkTimeMask</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span> <span class="c1"># the max absolute value bits.</span>
+<span class="n">NetworkTimeTopBits</span> <span class="o">=</span> <span class="mi">32</span> <span class="o">-</span> <span class="n">NetworkTimeBits</span>
+<span class="n">MaxTimeDelta</span> <span class="o">=</span> <span class="n">NetworkTimeSignedMask</span> <span class="o">/</span> <span class="n">NetworkTimePrecision</span>
+
+<span class="c1"># This is the maximum number of seconds by which we expect our clock</span>
+<span class="c1"># (or the server's clock) to drift over an hour.</span>
+<span class="n">ClockDriftPerHour</span> <span class="o">=</span> <span class="mf">1.0</span>   <span class="c1"># Is this generous enough?</span>
+
+<span class="c1"># And the above, scaled into a per-second value.</span>
+<span class="n">ClockDriftPerSecond</span> <span class="o">=</span> <span class="n">ClockDriftPerHour</span> <span class="o">/</span> <span class="mf">3600.0</span>
+
+<span class="c1"># How many seconds to insist on waiting before accepting a second</span>
+<span class="c1"># resync request from another client.</span>
+<span class="n">P2PResyncDelay</span> <span class="o">=</span> <span class="mf">10.0</span>
+
+<div class="viewcode-block" id="ClockDelta"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ClockDelta</span><span class="p">(</span><span class="n">DirectObject</span><span class="o">.</span><span class="n">DirectObject</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The ClockDelta object converts between universal ("network") time,</span>
+<span class="sd">    which is used for all network traffic, and local time (e.g. as</span>
+<span class="sd">    returned by getFrameTime() or getRealTime()), which is used for</span>
+<span class="sd">    everything else.</span>
+<span class="sd">    """</span>
+
+    <span class="n">notify</span> <span class="o">=</span> <span class="n">DirectNotifyGlobal</span><span class="o">.</span><span class="n">directNotify</span><span class="o">.</span><span class="n">newCategory</span><span class="p">(</span><span class="s1">'ClockDelta'</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ClockDelta.__init__"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span> <span class="o">=</span> <span class="n">ClockObject</span><span class="o">.</span><span class="n">getGlobalClock</span><span class="p">()</span>
+
+        <span class="c1"># self.delta is the relative delta from our clock to the</span>
+        <span class="c1"># server's clock.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="c1"># self.uncertainty represents the number of seconds plus or</span>
+        <span class="c1"># minus in which we are confident our delta matches the</span>
+        <span class="c1"># server's actual time.  The initial value, None, represents</span>
+        <span class="c1"># infinity--we have no idea.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">uncertainty</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># self.lastResync is the time at which self.uncertainty</span>
+        <span class="c1"># was measured.  It is important to remember because our</span>
+        <span class="c1"># uncertainty increases over time (due to relative clock</span>
+        <span class="c1"># drift).</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lastResync</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"resetClock"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__resetClock</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ClockDelta.getDelta"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.getDelta">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getDelta</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">delta</span></div>
+
+<div class="viewcode-block" id="ClockDelta.getUncertainty"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.getUncertainty">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getUncertainty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Returns our current uncertainty with our clock measurement,</span>
+        <span class="c1"># as a number of seconds plus or minus.  Returns None,</span>
+        <span class="c1"># representing infinite uncertainty, if we have never received</span>
+        <span class="c1"># a time measurement.</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">uncertainty</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getRealTime</span><span class="p">()</span>
+        <span class="n">elapsed</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">lastResync</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">uncertainty</span> <span class="o">+</span> <span class="n">elapsed</span> <span class="o">*</span> <span class="n">ClockDriftPerSecond</span></div>
+
+<div class="viewcode-block" id="ClockDelta.getLastResync"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.getLastResync">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getLastResync</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Returns the local time at which we last resynchronized the</span>
+        <span class="c1"># clock delta.</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lastResync</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__resetClock</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeDelta</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        this is called when the global clock gets adjusted</span>
+<span class="sd">        timeDelta is equal to the amount of time, in seconds,</span>
+<span class="sd">        that has been added to the global clock</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+            <span class="s2">"adjusting timebase by </span><span class="si">%f</span><span class="s2"> seconds"</span> <span class="o">%</span> <span class="n">timeDelta</span><span class="p">)</span>
+        <span class="c1"># adjust our timebase by the same amount</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">+=</span> <span class="n">timeDelta</span>
+
+<div class="viewcode-block" id="ClockDelta.clear"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.clear">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">clear</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Throws away any previous synchronization information.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">uncertainty</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lastResync</span> <span class="o">=</span> <span class="mf">0.0</span></div>
+
+<div class="viewcode-block" id="ClockDelta.resynchronize"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.resynchronize">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">resynchronize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">localTime</span><span class="p">,</span> <span class="n">networkTime</span><span class="p">,</span> <span class="n">newUncertainty</span><span class="p">,</span>
+                      <span class="n">trustNew</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""resynchronize(self, float localTime, int32 networkTime,</span>
+<span class="sd">                         float newUncertainty)</span>
+
+<span class="sd">        Accepts a new networkTime value, which is understood to</span>
+<span class="sd">        represent the same moment as localTime, plus or minus</span>
+<span class="sd">        uncertainty seconds.  Improves our current notion of the time</span>
+<span class="sd">        delta accordingly.</span>
+<span class="sd">        """</span>
+        <span class="n">newDelta</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">localTime</span><span class="p">)</span> <span class="o">-</span>
+            <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">networkTime</span><span class="p">)</span> <span class="o">/</span> <span class="n">NetworkTimePrecision</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">newDelta</span><span class="p">(</span>
+            <span class="n">localTime</span><span class="p">,</span> <span class="n">newDelta</span><span class="p">,</span> <span class="n">newUncertainty</span><span class="p">,</span> <span class="n">trustNew</span> <span class="o">=</span> <span class="n">trustNew</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ClockDelta.peerToPeerResync"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.peerToPeerResync">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">peerToPeerResync</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">avId</span><span class="p">,</span> <span class="n">timestamp</span><span class="p">,</span> <span class="n">serverTime</span><span class="p">,</span> <span class="n">uncertainty</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Accepts an AI time and uncertainty value from another client,</span>
+<span class="sd">        along with a local timestamp value of the message from this</span>
+<span class="sd">        client which prompted the other client to send us its delta</span>
+<span class="sd">        information.</span>
+
+<span class="sd">        The return value is true if the other client's measurement was</span>
+<span class="sd">        reasonably close to our own, or false if the other client's</span>
+<span class="sd">        time estimate was wildly divergent from our own; the return</span>
+<span class="sd">        value is negative if the test was not even considered (because</span>
+<span class="sd">        it happened too soon after another recent request).</span>
+<span class="sd">        """</span>
+
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getRealTime</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">now</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">lastResync</span> <span class="o">&lt;</span> <span class="n">P2PResyncDelay</span><span class="p">:</span>
+            <span class="c1"># We can't process this request; it came in on the heels</span>
+            <span class="c1"># of some other request, and our local timestamp may have</span>
+            <span class="c1"># been resynced since then: ergo, the timestamp in this</span>
+            <span class="c1"># request is meaningless.</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s2">"Ignoring request for resync from </span><span class="si">%s</span><span class="s2"> within </span><span class="si">%.3f</span><span class="s2"> s."</span> <span class="o">%</span>
+                <span class="p">(</span><span class="n">avId</span><span class="p">,</span> <span class="n">now</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">lastResync</span><span class="p">))</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+
+        <span class="c1"># The timestamp value will be a timestamp that we sent out</span>
+        <span class="c1"># previously, echoed back to us.  Therefore we can confidently</span>
+        <span class="c1"># convert it back into our local time, even though we suspect</span>
+        <span class="c1"># our clock delta might be off.</span>
+        <span class="n">local</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">networkToLocalTime</span><span class="p">(</span><span class="n">timestamp</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+        <span class="n">elapsed</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="n">local</span>
+        <span class="n">delta</span> <span class="o">=</span> <span class="p">(</span><span class="n">local</span> <span class="o">+</span> <span class="n">now</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">-</span> <span class="n">serverTime</span>
+
+        <span class="n">gotSync</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">elapsed</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">elapsed</span> <span class="o">&gt;</span> <span class="n">P2PResyncDelay</span><span class="p">:</span>
+            <span class="c1"># The elapsed time must be positive (the local timestamp</span>
+            <span class="c1"># must be in the past), and shouldn't be more than</span>
+            <span class="c1"># P2PResyncDelay.  If it does not meet these requirements,</span>
+            <span class="c1"># it must be very old indeed, or someone is playing tricks</span>
+            <span class="c1"># on us.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="s2">"Ignoring old request for resync from </span><span class="si">%s</span><span class="s2">."</span> <span class="o">%</span> <span class="p">(</span><span class="n">avId</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Now the other client has told us his delta and uncertainty</span>
+            <span class="c1"># information, which was generated somewhere in the range</span>
+            <span class="c1"># [-elapsed, 0] seconds ago.  That means our complete window</span>
+            <span class="c1"># is wider by that amount.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="s2">"Got sync +/- </span><span class="si">%.3f</span><span class="s2"> s, elapsed </span><span class="si">%.3f</span><span class="s2"> s, from </span><span class="si">%s</span><span class="s2">."</span> <span class="o">%</span>
+                <span class="p">(</span><span class="n">uncertainty</span><span class="p">,</span> <span class="n">elapsed</span><span class="p">,</span> <span class="n">avId</span><span class="p">))</span>
+            <span class="n">delta</span> <span class="o">-=</span> <span class="n">elapsed</span> <span class="o">/</span> <span class="mf">2.0</span>
+            <span class="n">uncertainty</span> <span class="o">+=</span> <span class="n">elapsed</span> <span class="o">/</span> <span class="mf">2.0</span>
+
+            <span class="n">gotSync</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">newDelta</span><span class="p">(</span><span class="n">local</span><span class="p">,</span> <span class="n">delta</span><span class="p">,</span> <span class="n">uncertainty</span><span class="p">,</span> <span class="n">trustNew</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">gotSync</span></div>
+
+<div class="viewcode-block" id="ClockDelta.newDelta"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.newDelta">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">newDelta</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">localTime</span><span class="p">,</span> <span class="n">newDelta</span><span class="p">,</span> <span class="n">newUncertainty</span><span class="p">,</span>
+                 <span class="n">trustNew</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Accepts a new delta and uncertainty pair, understood to</span>
+<span class="sd">        represent time as of localTime.  Improves our current notion</span>
+<span class="sd">        of the time delta accordingly.  The return value is true if</span>
+<span class="sd">        the new measurement was used, false if it was discarded.</span>
+<span class="sd">        """</span>
+        <span class="n">oldUncertainty</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getUncertainty</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">oldUncertainty</span> <span class="o">!=</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="s1">'previous delta at </span><span class="si">%.3f</span><span class="s1"> s, +/- </span><span class="si">%.3f</span><span class="s1"> s.'</span> <span class="o">%</span>
+                <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">,</span> <span class="n">oldUncertainty</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="s1">'new delta at </span><span class="si">%.3f</span><span class="s1"> s, +/- </span><span class="si">%.3f</span><span class="s1"> s.'</span> <span class="o">%</span>
+                <span class="p">(</span><span class="n">newDelta</span><span class="p">,</span> <span class="n">newUncertainty</span><span class="p">))</span>
+            <span class="c1"># Our previous measurement was self.delta +/- oldUncertainty;</span>
+            <span class="c1"># our new measurement is newDelta +/- newUncertainty.  Take</span>
+            <span class="c1"># the intersection of both.</span>
+
+            <span class="n">oldLow</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">-</span> <span class="n">oldUncertainty</span>
+            <span class="n">oldHigh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">+</span> <span class="n">oldUncertainty</span>
+            <span class="n">newLow</span> <span class="o">=</span> <span class="n">newDelta</span> <span class="o">-</span> <span class="n">newUncertainty</span>
+            <span class="n">newHigh</span> <span class="o">=</span> <span class="n">newDelta</span> <span class="o">+</span> <span class="n">newUncertainty</span>
+
+            <span class="n">low</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">oldLow</span><span class="p">,</span> <span class="n">newLow</span><span class="p">)</span>
+            <span class="n">high</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">oldHigh</span><span class="p">,</span> <span class="n">newHigh</span><span class="p">)</span>
+
+            <span class="c1"># If there is no intersection, whoops!  Either the old</span>
+            <span class="c1"># measurement or the new measurement is completely wrong.</span>
+            <span class="k">if</span> <span class="n">low</span> <span class="o">&gt;</span> <span class="n">high</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">trustNew</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'discarding new delta.'</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="mi">0</span>
+
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'discarding previous delta.'</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">newDelta</span> <span class="o">=</span> <span class="p">(</span><span class="n">low</span> <span class="o">+</span> <span class="n">high</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+                <span class="n">newUncertainty</span> <span class="o">=</span> <span class="p">(</span><span class="n">high</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                    <span class="s1">'intersection at </span><span class="si">%.3f</span><span class="s1"> s, +/- </span><span class="si">%.3f</span><span class="s1"> s.'</span> <span class="o">%</span>
+                    <span class="p">(</span><span class="n">newDelta</span><span class="p">,</span> <span class="n">newUncertainty</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">=</span> <span class="n">newDelta</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">uncertainty</span> <span class="o">=</span> <span class="n">newUncertainty</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lastResync</span> <span class="o">=</span> <span class="n">localTime</span>
+
+        <span class="k">return</span> <span class="mi">1</span></div>
+
+    <span class="c1">### Primary interface functions ###</span>
+
+<div class="viewcode-block" id="ClockDelta.networkToLocalTime"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.networkToLocalTime">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">networkToLocalTime</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">networkTime</span><span class="p">,</span> <span class="n">now</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">bits</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span>
+                           <span class="n">ticksPerSec</span><span class="o">=</span><span class="n">NetworkTimePrecision</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""networkToLocalTime(self, int networkTime)</span>
+
+<span class="sd">        Converts the indicated networkTime to the corresponding</span>
+<span class="sd">        localTime value.  The time is assumed to be within +/- 5</span>
+<span class="sd">        minutes of the current local time given in now, or</span>
+<span class="sd">        getRealTime() if now is not specified.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">now</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getRealTime</span><span class="p">()</span>
+
+        <span class="c1"># Are we in non-real-time mode (i.e. filming a movie)?  If you</span>
+        <span class="c1"># set movie-network-time 1, then we'll circumvent this logic</span>
+        <span class="c1"># and always return now.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getMode</span><span class="p">()</span> <span class="o">==</span> <span class="n">ClockObject</span><span class="o">.</span><span class="n">MNonRealTime</span> <span class="ow">and</span> \
+           <span class="n">base</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">GetBool</span><span class="p">(</span><span class="s1">'movie-network-time'</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">now</span>
+
+        <span class="c1"># First, determine what network time we have for 'now'.</span>
+        <span class="n">ntime</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(((</span><span class="n">now</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">)</span> <span class="o">*</span> <span class="n">ticksPerSec</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span>
+
+        <span class="c1"># The signed difference between these is the number of ticks</span>
+        <span class="c1"># by which the network time differs from 'now'.</span>
+        <span class="k">if</span> <span class="n">bits</span> <span class="o">==</span> <span class="mi">16</span><span class="p">:</span>
+            <span class="n">diff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__signExtend</span><span class="p">(</span><span class="n">networkTime</span> <span class="o">-</span> <span class="n">ntime</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Assume the bits is either 16 or 32.  If it's 32, no need</span>
+            <span class="c1"># to sign-extend.  32 bits gives us about 227 days of</span>
+            <span class="c1"># continuous timestamp.</span>
+
+            <span class="n">diff</span> <span class="o">=</span> <span class="n">networkTime</span> <span class="o">-</span> <span class="n">ntime</span>
+
+        <span class="k">return</span> <span class="n">now</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span> <span class="o">/</span> <span class="n">ticksPerSec</span></div>
+
+<div class="viewcode-block" id="ClockDelta.localToNetworkTime"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.localToNetworkTime">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">localToNetworkTime</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">localTime</span><span class="p">,</span> <span class="n">bits</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span>
+                           <span class="n">ticksPerSec</span><span class="o">=</span><span class="n">NetworkTimePrecision</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""localToNetworkTime(self, float localTime)</span>
+
+<span class="sd">        Converts the indicated localTime to the corresponding</span>
+<span class="sd">        networkTime value.</span>
+<span class="sd">        """</span>
+        <span class="n">ntime</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(((</span><span class="n">localTime</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">)</span> <span class="o">*</span> <span class="n">ticksPerSec</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">bits</span> <span class="o">==</span> <span class="mi">16</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__signExtend</span><span class="p">(</span><span class="n">ntime</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Assume the bits is either 16 or 32.  If it's 32, no need</span>
+            <span class="c1"># to sign-extend.  32 bits gives us about 227 days of</span>
+            <span class="c1"># continuous timestamp.</span>
+            <span class="k">return</span> <span class="n">ntime</span></div>
+
+
+    <span class="c1">### Convenience functions ###</span>
+
+<div class="viewcode-block" id="ClockDelta.getRealNetworkTime"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.getRealNetworkTime">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getRealNetworkTime</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+                           <span class="n">ticksPerSec</span><span class="o">=</span><span class="n">NetworkTimePrecision</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Returns the current getRealTime() expressed as a network time.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">localToNetworkTime</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getRealTime</span><span class="p">(),</span>
+                                       <span class="n">bits</span><span class="o">=</span><span class="n">bits</span><span class="p">,</span>
+                                       <span class="n">ticksPerSec</span><span class="o">=</span><span class="n">ticksPerSec</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ClockDelta.getFrameNetworkTime"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.getFrameNetworkTime">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getFrameNetworkTime</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+                            <span class="n">ticksPerSec</span><span class="o">=</span><span class="n">NetworkTimePrecision</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Returns the current getFrameTime() expressed as a network time.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">localToNetworkTime</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getFrameTime</span><span class="p">(),</span>
+                                       <span class="n">bits</span><span class="o">=</span><span class="n">bits</span><span class="p">,</span>
+                                       <span class="n">ticksPerSec</span><span class="o">=</span><span class="n">ticksPerSec</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ClockDelta.localElapsedTime"><a class="viewcode-back" href="../../../reference/direct.distributed.ClockDelta.html#direct.distributed.ClockDelta.ClockDelta.localElapsedTime">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">localElapsedTime</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">networkTime</span><span class="p">,</span> <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+                         <span class="n">ticksPerSec</span><span class="o">=</span><span class="n">NetworkTimePrecision</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""localElapsedTime(self, int networkTime)</span>
+
+<span class="sd">        Returns the amount of time elapsed (in seconds) on the client</span>
+<span class="sd">        since the server message was sent.  Negative values are</span>
+<span class="sd">        clamped to zero.</span>
+<span class="sd">        """</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getFrameTime</span><span class="p">()</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">networkToLocalTime</span><span class="p">(</span><span class="n">networkTime</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">bits</span><span class="o">=</span><span class="n">bits</span><span class="p">,</span>
+                                           <span class="n">ticksPerSec</span><span class="o">=</span><span class="n">ticksPerSec</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span></div>
+
+    <span class="c1">### Private functions ###</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__signExtend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">networkTime</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""__signExtend(self, int networkTime)</span>
+
+<span class="sd">        Preserves the lower NetworkTimeBits of the networkTime value,</span>
+<span class="sd">        and extends the sign bit all the way up.</span>
+<span class="sd">        """</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="p">((</span><span class="n">networkTime</span><span class="o">+</span><span class="mi">32768</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">NetworkTimeMask</span><span class="p">)</span> <span class="o">-</span> <span class="mi">32768</span>
+        <span class="k">assert</span> <span class="o">-</span><span class="mi">32768</span> <span class="o">&lt;=</span> <span class="n">r</span> <span class="o">&lt;=</span> <span class="mi">32767</span>
+        <span class="k">return</span> <span class="n">r</span></div>
+
+
+<span class="n">globalClockDelta</span> <span class="o">=</span> <span class="n">ClockDelta</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

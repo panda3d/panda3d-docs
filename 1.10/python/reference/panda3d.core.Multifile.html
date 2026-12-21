@@ -1,0 +1,1329 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multifile &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/python/reference/panda3d.core.Multifile.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MultiplexStream" href="panda3d.core.MultiplexStream.html" />
+    <link rel="prev" title="MovingPart_ACScalarSwitchType" href="panda3d.core.MovingPart_ACScalarSwitchType.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <span class="sidebar-curr-variation">Python</span>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <a class="sidebar-variation-link" href="../../cpp/reference/panda3d.core.Multifile.html">C++</a>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.core.html">panda3d.core</a> &raquo;</li>
+      <li>Multifile</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.core.Multifile.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.MovingPart_ACScalarSwitchType.html" class="btn btn-neutral float-left" title="MovingPart_ACScalarSwitchType" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.MultiplexStream.html" class="btn btn-neutral float-right" title="MultiplexStream" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="multifile">
+<h1>Multifile<a class="headerlink" href="#multifile" title="Permalink to this heading"></a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Multifile</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="panda3d.core.Multifile">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Multifile</span></span><a class="headerlink" href="#panda3d.core.Multifile" title="Permalink to this definition"></a></dt>
+<dd><p>Bases:</p>
+<p>Bases: <a class="reference internal" href="panda3d.core.ReferenceCount.html#panda3d.core.ReferenceCount" title="panda3d.core.ReferenceCount"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReferenceCount</span></code></a></p>
+<p>A file that contains a set of files.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-88c87512b55c1da50c9ab0785a6f722b72e45952.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of Multifile</p></object></div>
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.__init__" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.addSignature">
+<span class="sig-name descname"><span class="pre">addSignature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">certificate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pkey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">password</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.addSignature" title="Permalink to this definition"></a></dt>
+<dd><p>Adds a new signature to the Multifile.  This signature associates the
+indicated certificate with the current contents of the Multifile.  When the
+Multifile is read later, the signature will still be present only if the
+Multifile is unchanged; any subsequent changes to the Multifile will
+automatically invalidate and remove the signature.</p>
+<p>The chain filename may be empty if the certificate does not require an
+authenticating certificate chain (e.g.  because it is self-signed).</p>
+<p>The specified private key must match the certificate, and the Multifile
+must be open in read-write mode.  The private key is only used for
+generating the signature; it is not written to the Multifile and cannot be
+retrieved from the Multifile later.  (However, the certificate <em>can</em> be
+retrieved from the Multifile later, to identify the entity that created the
+signature.)</p>
+<p>This implicitly causes a <a class="reference internal" href="#panda3d.core.Multifile.repack" title="panda3d.core.Multifile.repack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repack()</span></code></a> operation if one is needed.  Returns true
+on success, false on failure.</p>
+<p>This flavor of <a class="reference internal" href="#panda3d.core.Multifile.addSignature" title="panda3d.core.Multifile.addSignature"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addSignature()</span></code></a> reads the certificate and private key from a
+PEM-formatted file, for instance as generated by the openssl command.  If
+the private key file is password-encrypted, the third parameter will be
+used as the password to decrypt it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">addSignature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">composite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">password</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Adds a new signature to the Multifile.  This signature associates the
+indicated certificate with the current contents of the Multifile.  When the
+Multifile is read later, the signature will still be present only if the
+Multifile is unchanged; any subsequent changes to the Multifile will
+automatically invalidate and remove the signature.</p>
+<p>This flavor of <a class="reference internal" href="#panda3d.core.Multifile.addSignature" title="panda3d.core.Multifile.addSignature"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addSignature()</span></code></a> reads the certificate, private key, and
+certificate chain from the same PEM-formatted file.  It takes the first
+private key found as the intended key, and then uses the first certificate
+found that matches that key as the signing certificate.  Any other
+certificates in the file are taken to be part of the chain.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.addSubfile">
+<span class="sig-name descname"><span class="pre">addSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subfile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.addSubfile" title="Permalink to this definition"></a></dt>
+<dd><p>Adds a file on disk as a subfile to the Multifile.  The file named by
+filename will be read and added to the Multifile at the next call to
+<a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a>.  If there already exists a subfile with the indicated name, it is
+replaced without examining its contents (but see also <a class="reference internal" href="#panda3d.core.Multifile.updateSubfile" title="panda3d.core.Multifile.updateSubfile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">updateSubfile()</span></code></a>).</p>
+<p>Either Filename:::set_binary() or set_text() must have been called
+previously to specify the nature of the source file.  If set_text() was
+called, the text flag will be set on the subfile.</p>
+<p>Returns the subfile name on success (it might have been modified slightly),
+or empty string on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">addSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subfile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">subfile_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.istream.html#panda3d.core.istream" title="panda3d.core.istream"><span class="pre">istream</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span></dt>
+<dd><p>Adds a file from a stream as a subfile to the Multifile.  The indicated
+istream will be read and its contents added to the Multifile at the next
+call to <a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a>. The file will be added as a binary subfile.</p>
+<p>Note that the istream must remain untouched and unused by any other code
+until <a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a> is called.  At that time, the Multifile will read the entire
+contents of the istream from the current file position to the end of the
+file.  Subsequently, the Multifile will <em>not</em> close or delete the istream.
+It is the caller’s responsibility to ensure that the istream pointer does
+not destruct during the lifetime of the Multifile.</p>
+<p>Returns the subfile name on success (it might have been modified slightly),
+or empty string on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.close" title="Permalink to this definition"></a></dt>
+<dd><p>Closes the Multifile if it is open.  All changes are flushed to disk, and
+the file becomes invalid for further operations until the next call to
+open().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.closeReadSubfile">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">closeReadSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.istream.html#panda3d.core.istream" title="panda3d.core.istream"><span class="pre">istream</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.closeReadSubfile" title="Permalink to this definition"></a></dt>
+<dd><p>Closes a file opened by a previous call to <a class="reference internal" href="#panda3d.core.Multifile.openReadSubfile" title="panda3d.core.Multifile.openReadSubfile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">openReadSubfile()</span></code></a>.  This
+really just deletes the istream pointer, but it is recommended to use this
+interface instead of deleting it explicitly, to help work around compiler
+issues.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.compareSubfile">
+<span class="sig-name descname"><span class="pre">compareSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.compareSubfile" title="Permalink to this definition"></a></dt>
+<dd><p>Performs a byte-for-byte comparison of the indicated file on disk with the
+nth subfile.  Returns true if the files are equivalent, or false if they
+are different (or the file is missing).</p>
+<p>If <a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename.setBinary" title="panda3d.core.Filename.setBinary"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Filename.setBinary()</span></code></a> or set_text() has already been called, it
+specifies the nature of the source file.  If this is different from the
+text flag of the subfile, the comparison will always return false.  If this
+has not been specified, it will be set from the text flag of the subfile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.extractSubfile">
+<span class="sig-name descname"><span class="pre">extractSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.extractSubfile" title="Permalink to this definition"></a></dt>
+<dd><p>Extracts the nth subfile into a file with the given name.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.extractSubfileTo">
+<span class="sig-name descname"><span class="pre">extractSubfileTo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.extractSubfileTo" title="Permalink to this definition"></a></dt>
+<dd><p>Extracts the nth subfile to the indicated ostream.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.findSubfile">
+<span class="sig-name descname"><span class="pre">findSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subfile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.findSubfile" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the index of the subfile with the indicated name, or -1 if the
+named subfile is not within the Multifile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.flush">
+<span class="sig-name descname"><span class="pre">flush</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.flush" title="Permalink to this definition"></a></dt>
+<dd><p>Writes all contents of the Multifile to disk.  Until flush() is called,
+<a class="reference internal" href="#panda3d.core.Multifile.addSubfile" title="panda3d.core.Multifile.addSubfile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addSubfile()</span></code></a> and <a class="reference internal" href="#panda3d.core.Multifile.removeSubfile" title="panda3d.core.Multifile.removeSubfile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">removeSubfile()</span></code></a> do not actually do anything to disk.  At
+this point, all of the recently-added subfiles are read and their contents
+are added to the end of the Multifile, and the recently-removed subfiles
+are marked gone from the Multifile.</p>
+<p>This may result in a suboptimal index.  To guarantee that the index is
+written at the beginning of the file, call <a class="reference internal" href="#panda3d.core.Multifile.repack" title="panda3d.core.Multifile.repack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repack()</span></code></a> instead of flush().</p>
+<p>It is not necessary to call flush() explicitly unless you are concerned
+about reading the recently-added subfiles immediately.</p>
+<p>Returns true on success, false on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getEncryptionAlgorithm">
+<span class="sig-name descname"><span class="pre">getEncryptionAlgorithm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getEncryptionAlgorithm" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the encryption algorithm that was specified by
+<a class="reference internal" href="#panda3d.core.Multifile.setEncryptionAlgorithm" title="panda3d.core.Multifile.setEncryptionAlgorithm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEncryptionAlgorithm()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getEncryptionFlag">
+<span class="sig-name descname"><span class="pre">getEncryptionFlag</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getEncryptionFlag" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the flag indicating whether subsequently-added subfiles should be
+encrypted before writing them to the multifile.  See <a class="reference internal" href="#panda3d.core.Multifile.setEncryptionFlag" title="panda3d.core.Multifile.setEncryptionFlag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEncryptionFlag()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getEncryptionIterationCount">
+<span class="sig-name descname"><span class="pre">getEncryptionIterationCount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getEncryptionIterationCount" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the value that was specified by <a class="reference internal" href="#panda3d.core.Multifile.setEncryptionIterationCount" title="panda3d.core.Multifile.setEncryptionIterationCount"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEncryptionIterationCount()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getEncryptionKeyLength">
+<span class="sig-name descname"><span class="pre">getEncryptionKeyLength</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getEncryptionKeyLength" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the encryption key length, in bits, that was specified by
+<a class="reference internal" href="#panda3d.core.Multifile.setEncryptionKeyLength" title="panda3d.core.Multifile.setEncryptionKeyLength"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEncryptionKeyLength()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getEncryptionPassword">
+<span class="sig-name descname"><span class="pre">getEncryptionPassword</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getEncryptionPassword" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the password that will be used to encrypt subfiles subsequently
+added to the multifile.  See <a class="reference internal" href="#panda3d.core.Multifile.setEncryptionPassword" title="panda3d.core.Multifile.setEncryptionPassword"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEncryptionPassword()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getHeaderPrefix">
+<span class="sig-name descname"><span class="pre">getHeaderPrefix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getHeaderPrefix" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the string that preceded the Multifile header on the file, if any.
+See <a class="reference internal" href="#panda3d.core.Multifile.setHeaderPrefix" title="panda3d.core.Multifile.setHeaderPrefix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setHeaderPrefix()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getIndexEnd">
+<span class="sig-name descname"><span class="pre">getIndexEnd</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getIndexEnd" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the first byte that is guaranteed to follow any index byte already
+written to disk in the Multifile.</p>
+<p>This number is largely meaningless in many cases, but if <a class="reference internal" href="#panda3d.core.Multifile.needsRepack" title="panda3d.core.Multifile.needsRepack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">needsRepack()</span></code></a> is
+false, and the file is flushed, this will indicate the number of bytes in
+the header + index.  Everything at this byte position and later will be
+actual data.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getMagicNumber">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">getMagicNumber</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getMagicNumber" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a string with the first n bytes written to a Multifile, to identify
+it as a Multifile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getMultifileName">
+<span class="sig-name descname"><span class="pre">getMultifileName</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getMultifileName" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the filename of the Multifile, if it is available.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getNumSignatures">
+<span class="sig-name descname"><span class="pre">getNumSignatures</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getNumSignatures" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of matching signatures found on the Multifile.  These
+signatures may be iterated via get_signature() and related methods.</p>
+<p>A signature on this list is guaranteed to match the Multifile contents,
+proving that the Multifile has been unmodified since the signature was
+applied.  However, this does not guarantee that the certificate itself is
+actually from who it says it is from; only that it matches the Multifile
+contents.  See <a class="reference internal" href="#panda3d.core.Multifile.validateSignatureCertificate" title="panda3d.core.Multifile.validateSignatureCertificate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">validateSignatureCertificate()</span></code></a> to authenticate a
+particular certificate.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getNumSubfiles">
+<span class="sig-name descname"><span class="pre">getNumSubfiles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getNumSubfiles" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of subfiles within the Multifile.  The subfiles may be
+accessed in alphabetical order by iterating through [0 ..
+<a class="reference internal" href="#panda3d.core.Multifile.getNumSubfiles" title="panda3d.core.Multifile.getNumSubfiles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumSubfiles()</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getRecordTimestamp">
+<span class="sig-name descname"><span class="pre">getRecordTimestamp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getRecordTimestamp" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the flag indicating whether timestamps should be recorded within
+the Multifile or not.  See <a class="reference internal" href="#panda3d.core.Multifile.setRecordTimestamp" title="panda3d.core.Multifile.setRecordTimestamp"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setRecordTimestamp()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getScaleFactor">
+<span class="sig-name descname"><span class="pre">getScaleFactor</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getScaleFactor" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the internal scale factor for this Multifile.  See
+<a class="reference internal" href="#panda3d.core.Multifile.setScaleFactor" title="panda3d.core.Multifile.setScaleFactor"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setScaleFactor()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getSignatureFriendlyName">
+<span class="sig-name descname"><span class="pre">getSignatureFriendlyName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getSignatureFriendlyName" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a “friendly name” for the nth signature found on the Multifile.
+This attempts to extract out the most meaningful part of the subject name.
+It returns the emailAddress, if it is defined; otherwise, it returns the
+commonName.</p>
+<p>See the comments in <a class="reference internal" href="#panda3d.core.Multifile.getNumSignatures" title="panda3d.core.Multifile.getNumSignatures"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumSignatures()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getSignaturePublicKey">
+<span class="sig-name descname"><span class="pre">getSignaturePublicKey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getSignaturePublicKey" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the public key used for the nth signature found on the Multifile.
+This is encoded in DER form and returned as a string of hex digits.</p>
+<p>This can be used, in conjunction with the subject name (see
+<a class="reference internal" href="#panda3d.core.Multifile.getSignatureSubjectName" title="panda3d.core.Multifile.getSignatureSubjectName"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getSignatureSubjectName()</span></code></a>), to uniquely identify a particular
+certificate and its subsequent reissues.  See the comments in
+<a class="reference internal" href="#panda3d.core.Multifile.getNumSignatures" title="panda3d.core.Multifile.getNumSignatures"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumSignatures()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getSignatureSubjectName">
+<span class="sig-name descname"><span class="pre">getSignatureSubjectName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getSignatureSubjectName" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the “subject name” for the nth signature found on the Multifile.
+This is a string formatted according to RFC2253 that should more-or-less
+identify a particular certificate; when paired with the public key (see
+<a class="reference internal" href="#panda3d.core.Multifile.getSignaturePublicKey" title="panda3d.core.Multifile.getSignaturePublicKey"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getSignaturePublicKey()</span></code></a>), it can uniquely identify a certificate.  See
+the comments in <a class="reference internal" href="#panda3d.core.Multifile.getNumSignatures" title="panda3d.core.Multifile.getNumSignatures"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumSignatures()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getSubfileInternalLength">
+<span class="sig-name descname"><span class="pre">getSubfileInternalLength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getSubfileInternalLength" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of bytes the indicated subfile consumes within the
+archive.  For compressed subfiles, this will generally be smaller than
+<a class="reference internal" href="#panda3d.core.Multifile.getSubfileLength" title="panda3d.core.Multifile.getSubfileLength"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getSubfileLength()</span></code></a>; for encrypted (but noncompressed) subfiles, it may be
+slightly different, for noncompressed and nonencrypted subfiles, it will be
+equal.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getSubfileInternalStart">
+<span class="sig-name descname"><span class="pre">getSubfileInternalStart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getSubfileInternalStart" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the starting byte position within the Multifile at which the
+indicated subfile begins.  This may be used, with
+<a class="reference internal" href="#panda3d.core.Multifile.getSubfileInternalLength" title="panda3d.core.Multifile.getSubfileInternalLength"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getSubfileInternalLength()</span></code></a>, for low-level access to the subfile, but
+usually it is better to use <a class="reference internal" href="#panda3d.core.Multifile.openReadSubfile" title="panda3d.core.Multifile.openReadSubfile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">openReadSubfile()</span></code></a> instead (which
+automatically decrypts and/or uncompresses the subfile data).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getSubfileLength">
+<span class="sig-name descname"><span class="pre">getSubfileLength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getSubfileLength" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the uncompressed data length of the nth subfile.  This might return
+0 if the subfile has recently been added and <a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a> has not yet been
+called.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getSubfileName">
+<span class="sig-name descname"><span class="pre">getSubfileName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getSubfileName" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the name of the nth subfile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getSubfileNames">
+<span class="sig-name descname"><span class="pre">getSubfileNames</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getSubfileNames" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getSubfileTimestamp">
+<span class="sig-name descname"><span class="pre">getSubfileTimestamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getSubfileTimestamp" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the modification time of the nth subfile.  If this is called on an
+older .mf file, which did not store individual timestamps in the file (or
+if <a class="reference internal" href="#panda3d.core.Multifile.getRecordTimestamp" title="panda3d.core.Multifile.getRecordTimestamp"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getRecordTimestamp()</span></code></a> is false), this will return the modification time
+of the overall multifile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.getTimestamp">
+<span class="sig-name descname"><span class="pre">getTimestamp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.getTimestamp" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the modification timestamp of the overall Multifile.  This
+indicates the most recent date at which subfiles were added or removed from
+the Multifile.  Note that it is logically possible for an individual
+subfile to have a more recent timestamp than the overall timestamp.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.hasDirectory">
+<span class="sig-name descname"><span class="pre">hasDirectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subfile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.hasDirectory" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the indicated subfile name is the directory prefix to one
+or more files within the Multifile.  That is, the Multifile contains at
+least one file named “subfile_name/…”.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.isReadValid">
+<span class="sig-name descname"><span class="pre">isReadValid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.isReadValid" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the Multifile has been opened for read mode and there have
+been no errors, and individual Subfile contents may be extracted.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.isSubfileCompressed">
+<span class="sig-name descname"><span class="pre">isSubfileCompressed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.isSubfileCompressed" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the indicated subfile has been compressed when stored
+within the archive, false otherwise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.isSubfileEncrypted">
+<span class="sig-name descname"><span class="pre">isSubfileEncrypted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.isSubfileEncrypted" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the indicated subfile has been encrypted when stored within
+the archive, false otherwise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.isSubfileText">
+<span class="sig-name descname"><span class="pre">isSubfileText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.isSubfileText" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the indicated subfile represents text data, or false if it
+represents binary data.  If the file is text data, it may have been
+processed by end-of-line conversion when it was added.  (But the actual
+bits in the multifile will represent the standard Unix end-of-line
+convention, e.g.  n instead of rn.)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.isWriteValid">
+<span class="sig-name descname"><span class="pre">isWriteValid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.isWriteValid" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the Multifile has been opened for write mode and there have
+been no errors, and Subfiles may be added or removed from the Multifile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.ls">
+<span class="sig-name descname"><span class="pre">ls</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.ls" title="Permalink to this definition"></a></dt>
+<dd><p>Shows a list of all subfiles within the Multifile.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.magic_number">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">magic_number</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">string</span></span></span><a class="headerlink" href="#panda3d.core.Multifile.magic_number" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a string with the first n bytes written to a Multifile, to identify
+it as a Multifile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.needsRepack">
+<span class="sig-name descname"><span class="pre">needsRepack</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.needsRepack" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the Multifile index is suboptimal and should be repacked.
+Call <a class="reference internal" href="#panda3d.core.Multifile.repack" title="panda3d.core.Multifile.repack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repack()</span></code></a> to achieve this.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.openRead">
+<span class="sig-name descname"><span class="pre">openRead</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multifile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.openRead" title="Permalink to this definition"></a></dt>
+<dd><p>Opens the named Multifile on disk for reading.  The Multifile index is read
+in, and the list of subfiles becomes available; individual subfiles may
+then be extracted or read, but the list of subfiles may not be modified.</p>
+<p>Also see the version of <a class="reference internal" href="#panda3d.core.Multifile.openRead" title="panda3d.core.Multifile.openRead"><code class="xref py py-meth docutils literal notranslate"><span class="pre">openRead()</span></code></a> which accepts an istream.  Returns true
+on success, false on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">openRead</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multifile_stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.IStreamWrapper.html#panda3d.core.IStreamWrapper" title="panda3d.core.IStreamWrapper"><span class="pre">IStreamWrapper</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">owns_pointer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Opens an anonymous Multifile for reading using an istream.  There must be
+seek functionality via seekg() and tellg() on the istream.</p>
+<p>If owns_pointer is true, then the Multifile assumes ownership of the stream
+pointer and will delete it when the multifile is closed, including if this
+function returns false.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.openReadSubfile">
+<span class="sig-name descname"><span class="pre">openReadSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.istream.html#panda3d.core.istream" title="panda3d.core.istream"><span class="pre">istream</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.openReadSubfile" title="Permalink to this definition"></a></dt>
+<dd><p>Returns an istream that may be used to read the indicated subfile.  You may
+seek() within this istream to your heart’s content; even though it will be
+a reference to the already-opened pfstream of the Multifile itself, byte 0
+appears to be the beginning of the subfile and EOF appears to be the end of
+the subfile.</p>
+<p>The returned istream will have been allocated via new; you should pass the
+pointer to <a class="reference internal" href="#panda3d.core.Multifile.closeReadSubfile" title="panda3d.core.Multifile.closeReadSubfile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">closeReadSubfile()</span></code></a> when you are finished with it to delete it
+and release its resources.</p>
+<p>Any future calls to <a class="reference internal" href="#panda3d.core.Multifile.repack" title="panda3d.core.Multifile.repack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repack()</span></code></a> or <a class="reference internal" href="#panda3d.core.Multifile.close" title="panda3d.core.Multifile.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">close()</span></code></a> (or the Multifile destructor) will
+invalidate all currently open subfile pointers.</p>
+<p>The return value will be NULL if the stream cannot be opened for some
+reason.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.openReadWrite">
+<span class="sig-name descname"><span class="pre">openReadWrite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multifile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.openReadWrite" title="Permalink to this definition"></a></dt>
+<dd><p>Opens the named Multifile on disk for reading and writing.  If there
+already exists a file by that name, its index is read.  Subfiles may be
+added or removed, and the resulting changes will be written to the named
+file.</p>
+<p>Also see the version of <a class="reference internal" href="#panda3d.core.Multifile.openReadWrite" title="panda3d.core.Multifile.openReadWrite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">openReadWrite()</span></code></a> which accepts an iostream.
+Returns true on success, false on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">openReadWrite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multifile_stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.iostream.html#panda3d.core.iostream" title="panda3d.core.iostream"><span class="pre">iostream</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">owns_pointer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Opens an anonymous Multifile for reading and writing using an iostream.
+There must be seek functionality via seekg()/seekp() and tellg()/tellp() on
+the iostream.</p>
+<p>If owns_pointer is true, then the Multifile assumes ownership of the stream
+pointer and will delete it when the multifile is closed, including if this
+function returns false.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.openWrite">
+<span class="sig-name descname"><span class="pre">openWrite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multifile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.openWrite" title="Permalink to this definition"></a></dt>
+<dd><p>Opens the named Multifile on disk for writing.  If there already exists a
+file by that name, it is truncated.  The Multifile is then prepared for
+accepting a brand new set of subfiles, which will be written to the
+indicated filename.  Individual subfiles may not be extracted or read.</p>
+<p>Also see the version of <a class="reference internal" href="#panda3d.core.Multifile.openWrite" title="panda3d.core.Multifile.openWrite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">openWrite()</span></code></a> which accepts an ostream.  Returns
+true on success, false on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">openWrite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multifile_stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">owns_pointer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Opens an anonymous Multifile for writing using an ostream.  There must be
+seek functionality via seekp() and tellp() on the pstream.</p>
+<p>If owns_pointer is true, then the Multifile assumes ownership of the stream
+pointer and will delete it when the multifile is closed, including if this
+function returns false.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.output">
+<span class="sig-name descname"><span class="pre">output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.output" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.printSignatureCertificate">
+<span class="sig-name descname"><span class="pre">printSignatureCertificate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.printSignatureCertificate" title="Permalink to this definition"></a></dt>
+<dd><p>Writes the certificate for the nth signature, in user-readable verbose
+form, to the indicated stream.  See the comments in <a class="reference internal" href="#panda3d.core.Multifile.getNumSignatures" title="panda3d.core.Multifile.getNumSignatures"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumSignatures()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.readSubfile">
+<span class="sig-name descname"><span class="pre">readSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.readSubfile" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a vector_uchar that contains the entire contents of the indicated
+subfile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.removeSubfile">
+<span class="sig-name descname"><span class="pre">removeSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.removeSubfile" title="Permalink to this definition"></a></dt>
+<dd><p>Removes the nth subfile from the Multifile.  This will cause all subsequent
+index numbers to decrease by one.  The file will not actually be removed
+from the disk until the next call to <a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+<p>Note that this does not actually remove the data from the indicated
+subfile; it simply removes it from the index.  The Multifile will not be
+reduced in size after this operation, until the next call to <a class="reference internal" href="#panda3d.core.Multifile.repack" title="panda3d.core.Multifile.repack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repack()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">removeSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subfile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Removes the named subfile from the Multifile, if it exists; returns true if
+successfully removed, or false if it did not exist in the first place.  The
+file will not actually be removed from the disk until the next call to
+<a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+<p>Note that this does not actually remove the data from the indicated
+subfile; it simply removes it from the index.  The Multifile will not be
+reduced in size after this operation, until the next call to <a class="reference internal" href="#panda3d.core.Multifile.repack" title="panda3d.core.Multifile.repack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repack()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.repack">
+<span class="sig-name descname"><span class="pre">repack</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.repack" title="Permalink to this definition"></a></dt>
+<dd><p>Forces a complete rewrite of the Multifile and all of its contents, so that
+its index will appear at the beginning of the file with all of the subfiles
+listed in alphabetical order.  This is considered optimal for reading, and
+is the standard configuration; but it is not essential to do this.</p>
+<p>It is only valid to call this if the Multifile was opened using
+<a class="reference internal" href="#panda3d.core.Multifile.openReadWrite" title="panda3d.core.Multifile.openReadWrite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">openReadWrite()</span></code></a> and an explicit filename, rather than an iostream.  Also,
+we must have write permission to the directory containing the Multifile.</p>
+<p>Returns true on success, false on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.scanDirectory">
+<span class="sig-name descname"><span class="pre">scanDirectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">contents</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">vector_string</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subfile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.scanDirectory" title="Permalink to this definition"></a></dt>
+<dd><p>Considers subfile_name to be the name of a subdirectory within the
+Multifile, but not a file itself; fills the given vector up with the sorted
+list of subdirectories or files within the named directory.</p>
+<p>Note that directories do not exist explicitly within a Multifile; this just
+checks for the existence of files with the given initial prefix.</p>
+<p>Returns true if successful, false otherwise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setEncryptionAlgorithm">
+<span class="sig-name descname"><span class="pre">setEncryptionAlgorithm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encryption_algorithm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setEncryptionAlgorithm" title="Permalink to this definition"></a></dt>
+<dd><p>Specifies the encryption algorithm that should be used for future calls to
+<a class="reference internal" href="#panda3d.core.Multifile.addSubfile" title="panda3d.core.Multifile.addSubfile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addSubfile()</span></code></a>.  The default is whatever is specified by the encryption-
+algorithm config variable.  The complete set of available algorithms is
+defined by the current version of OpenSSL.</p>
+<p>If an invalid algorithm is specified, there is no immediate error return
+code, but <a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a> will fail and the file will be invalid.</p>
+<p>It is possible to apply a different encryption algorithm to different
+files, and unlike the password, this does not interfere with mounting the
+multifile via VFS.  Changing this value may cause an implicit call to
+<a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setEncryptionFlag">
+<span class="sig-name descname"><span class="pre">setEncryptionFlag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setEncryptionFlag" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the flag indicating whether subsequently-added subfiles should be
+encrypted before writing them to the multifile.  If true, subfiles will be
+encrypted; if false (the default), they will be written without encryption.</p>
+<p>When true, subfiles will be encrypted with the password specified by
+<a class="reference internal" href="#panda3d.core.Multifile.setEncryptionPassword" title="panda3d.core.Multifile.setEncryptionPassword"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEncryptionPassword()</span></code></a>.  It is possible to apply a different password to
+different files, but the resulting file can’t be mounted via VFS.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setEncryptionIterationCount">
+<span class="sig-name descname"><span class="pre">setEncryptionIterationCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encryption_iteration_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setEncryptionIterationCount" title="Permalink to this definition"></a></dt>
+<dd><p>Specifies the number of times to repeatedly hash the key before writing it
+to the stream in future calls to <a class="reference internal" href="#panda3d.core.Multifile.addSubfile" title="panda3d.core.Multifile.addSubfile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addSubfile()</span></code></a>.  Its purpose is to make it
+computationally more expensive for an attacker to search the key space
+exhaustively.  This should be a multiple of 1,000 and should not exceed
+about 65 million; the value 0 indicates just one application of the hashing
+algorithm.</p>
+<p>The default is whatever is specified by the multifile-encryption-iteration-
+count config variable.</p>
+<p>It is possible to apply a different iteration count to different files, and
+unlike the password, this does not interfere with mounting the multifile
+via VFS.  Changing this value causes an implicit call to <a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setEncryptionKeyLength">
+<span class="sig-name descname"><span class="pre">setEncryptionKeyLength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encryption_key_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setEncryptionKeyLength" title="Permalink to this definition"></a></dt>
+<dd><p>Specifies the length of the key, in bits, that should be used to encrypt
+the stream in future calls to <a class="reference internal" href="#panda3d.core.Multifile.addSubfile" title="panda3d.core.Multifile.addSubfile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addSubfile()</span></code></a>.  The default is whatever is
+specified by the encryption-key-length config variable.</p>
+<p>If an invalid key_length for the chosen algorithm is specified, there is no
+immediate error return code, but <a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a> will fail and the file will be
+invalid.</p>
+<p>It is possible to apply a different key length to different files, and
+unlike the password, this does not interfere with mounting the multifile
+via VFS. Changing this value may cause an implicit call to <a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setEncryptionPassword">
+<span class="sig-name descname"><span class="pre">setEncryptionPassword</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encryption_password</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setEncryptionPassword" title="Permalink to this definition"></a></dt>
+<dd><p>Specifies the password that will be used to encrypt subfiles subsequently
+added to the multifile, if the encryption flag is also set true (see
+<a class="reference internal" href="#panda3d.core.Multifile.setEncryptionFlag" title="panda3d.core.Multifile.setEncryptionFlag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEncryptionFlag()</span></code></a>).</p>
+<p>It is possible to apply a different password to different files, but the
+resulting file can’t be mounted via VFS.  Changing this value may cause an
+implicit call to <a class="reference internal" href="#panda3d.core.Multifile.flush" title="panda3d.core.Multifile.flush"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setHeaderPrefix">
+<span class="sig-name descname"><span class="pre">setHeaderPrefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">header_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setHeaderPrefix" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the string which is written to the Multifile before the Multifile
+header.  This string must begin with a hash mark and end with a newline
+character; and if it includes embedded newline characters, each one must be
+followed by a hash mark.  If these conditions are not initially true, the
+string will be modified as necessary to make it so.</p>
+<p>This is primarily useful as a simple hack to allow p3d applications to be
+run directly from the command line on Unix-like systems.</p>
+<p>The return value is true if successful, or false on failure (for instance,
+because the header prefix violates the above rules).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setMultifileName">
+<span class="sig-name descname"><span class="pre">setMultifileName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multifile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setMultifileName" title="Permalink to this definition"></a></dt>
+<dd><p>Replaces the filename of the Multifile.  This is primarily used for
+documentation purposes only; changing this name does not open the indicated
+file.  See <a class="reference internal" href="#panda3d.core.Multifile.openRead" title="panda3d.core.Multifile.openRead"><code class="xref py py-meth docutils literal notranslate"><span class="pre">openRead()</span></code></a> or <a class="reference internal" href="#panda3d.core.Multifile.openWrite" title="panda3d.core.Multifile.openWrite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">openWrite()</span></code></a> for that.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setRecordTimestamp">
+<span class="sig-name descname"><span class="pre">setRecordTimestamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record_timestamp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setRecordTimestamp" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the flag indicating whether timestamps should be recorded within the
+Multifile or not.  The default is true, indicating the Multifile will
+record timestamps for the overall file and also for each subfile.</p>
+<p>If this is false, the Multifile will not record timestamps internally.  In
+this case, the return value from <a class="reference internal" href="#panda3d.core.Multifile.getTimestamp" title="panda3d.core.Multifile.getTimestamp"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getTimestamp()</span></code></a> or <a class="reference internal" href="#panda3d.core.Multifile.getSubfileTimestamp" title="panda3d.core.Multifile.getSubfileTimestamp"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getSubfileTimestamp()</span></code></a>
+will be estimations.</p>
+<p>You may want to set this false to minimize the bitwise difference between
+independently-generated Multifiles.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setScaleFactor">
+<span class="sig-name descname"><span class="pre">setScaleFactor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scale_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setScaleFactor" title="Permalink to this definition"></a></dt>
+<dd><p>Changes the internal scale factor for this Multifile.</p>
+<p>This is normally 1, but it may be set to any arbitrary value (greater than
+zero) to support Multifile archives that exceed 4GB, if necessary.
+(Individual subfiles may still not exceed 4GB.)</p>
+<p>All addresses within the file are rounded up to the next multiple of
+_scale_factor, and zeros are written to the file to fill the resulting
+gaps.  Then the address is divided by _scale_factor and written out as a
+32-bit integer.  Thus, setting a scale factor of 2 supports up to 8GB
+files, 3 supports 12GB files, etc.</p>
+<p>Calling this function on an already-existing Multifile will have no
+immediate effect until a future call to <a class="reference internal" href="#panda3d.core.Multifile.repack" title="panda3d.core.Multifile.repack"><code class="xref py py-meth docutils literal notranslate"><span class="pre">repack()</span></code></a> or <a class="reference internal" href="#panda3d.core.Multifile.close" title="panda3d.core.Multifile.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">close()</span></code></a> (or until the
+Multifile is destructed).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.setTimestamp">
+<span class="sig-name descname"><span class="pre">setTimestamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestamp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.setTimestamp" title="Permalink to this definition"></a></dt>
+<dd><p>Changes the overall modification timestamp of the multifile.  Note that this
+will be reset to the current time every time you modify a subfile.
+Only set this if you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.updateSubfile">
+<span class="sig-name descname"><span class="pre">updateSubfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subfile_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.updateSubfile" title="Permalink to this definition"></a></dt>
+<dd><p>Adds a file on disk to the subfile.  If a subfile already exists with the
+same name, its contents are compared byte-for-byte to the disk file, and it
+is replaced only if it is different; otherwise, the multifile is left
+unchanged.</p>
+<p>Either Filename:::set_binary() or set_text() must have been called
+previously to specify the nature of the source file.  If set_text() was
+called, the text flag will be set on the subfile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.validateSignatureCertificate">
+<span class="sig-name descname"><span class="pre">validateSignatureCertificate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.Multifile.validateSignatureCertificate" title="Permalink to this definition"></a></dt>
+<dd><p>Checks that the certificate used for the nth signature is a valid,
+authorized certificate with some known certificate authority.  Returns 0 if
+it is valid, -1 if there is some error, or the corresponding OpenSSL error
+code if it is invalid, out-of-date, or self-signed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.Multifile.writeSignatureCertificate">
+<span class="sig-name descname"><span class="pre">writeSignatureCertificate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.Multifile.writeSignatureCertificate" title="Permalink to this definition"></a></dt>
+<dd><p>Writes the certificate for the nth signature, in PEM form, to the indicated
+stream.  See the comments in <a class="reference internal" href="#panda3d.core.Multifile.getNumSignatures" title="panda3d.core.Multifile.getNumSignatures"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumSignatures()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.MovingPart_ACScalarSwitchType.html" class="btn btn-neutral float-left" title="MovingPart_ACScalarSwitchType" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.MultiplexStream.html" class="btn btn-neutral float-right" title="MultiplexStream" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

@@ -1,0 +1,969 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PfmVizzer &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/reference/panda3d.core.PfmVizzer.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Pfstream" href="panda3d.core.Pfstream.html" />
+    <link rel="prev" title="PfmFile" href="panda3d.core.PfmFile.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.PfmVizzer.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.core.html">panda3d.core</a> &raquo;</li>
+      <li>PfmVizzer</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.core.PfmVizzer.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.PfmFile.html" class="btn btn-neutral float-left" title="PfmFile" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.Pfstream.html" class="btn btn-neutral float-right" title="Pfstream" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="pfmvizzer">
+<h1>PfmVizzer<a class="headerlink" href="#pfmvizzer" title="Permalink to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv49PfmVizzer">
+<span id="_CPPv39PfmVizzer"></span><span id="_CPPv29PfmVizzer"></span><span id="PfmVizzer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PfmVizzer</span></span></span><a class="headerlink" href="#_CPPv49PfmVizzer" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This class aids in the visualization and manipulation of <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> objects.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-cd7e24621a4c5f52577088e9dddac60ce60d93df.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of PfmVizzer</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnTypeE">
+<span id="_CPPv3N9PfmVizzer10ColumnTypeE"></span><span id="_CPPv2N9PfmVizzer10ColumnTypeE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ColumnType</span></span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnTypeE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType12CT_texcoord2E">
+<span id="_CPPv3N9PfmVizzer10ColumnType12CT_texcoord2E"></span><span id="_CPPv2N9PfmVizzer10ColumnType12CT_texcoord2E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_texcoord2</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType12CT_texcoord2E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType12CT_texcoord3E">
+<span id="_CPPv3N9PfmVizzer10ColumnType12CT_texcoord3E"></span><span id="_CPPv2N9PfmVizzer10ColumnType12CT_texcoord3E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_texcoord3</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType12CT_texcoord3E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType10CT_vertex1E">
+<span id="_CPPv3N9PfmVizzer10ColumnType10CT_vertex1E"></span><span id="_CPPv2N9PfmVizzer10ColumnType10CT_vertex1E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_vertex1</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType10CT_vertex1E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType10CT_vertex2E">
+<span id="_CPPv3N9PfmVizzer10ColumnType10CT_vertex2E"></span><span id="_CPPv2N9PfmVizzer10ColumnType10CT_vertex2E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_vertex2</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType10CT_vertex2E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType10CT_vertex3E">
+<span id="_CPPv3N9PfmVizzer10ColumnType10CT_vertex3E"></span><span id="_CPPv2N9PfmVizzer10ColumnType10CT_vertex3E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_vertex3</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType10CT_vertex3E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType10CT_normal3E">
+<span id="_CPPv3N9PfmVizzer10ColumnType10CT_normal3E"></span><span id="_CPPv2N9PfmVizzer10ColumnType10CT_normal3E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_normal3</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType10CT_normal3E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType9CT_blend1E">
+<span id="_CPPv3N9PfmVizzer10ColumnType9CT_blend1E"></span><span id="_CPPv2N9PfmVizzer10ColumnType9CT_blend1E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_blend1</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType9CT_blend1E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType14CT_aux_vertex1E">
+<span id="_CPPv3N9PfmVizzer10ColumnType14CT_aux_vertex1E"></span><span id="_CPPv2N9PfmVizzer10ColumnType14CT_aux_vertex1E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_aux_vertex1</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">7</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType14CT_aux_vertex1E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType14CT_aux_vertex2E">
+<span id="_CPPv3N9PfmVizzer10ColumnType14CT_aux_vertex2E"></span><span id="_CPPv2N9PfmVizzer10ColumnType14CT_aux_vertex2E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_aux_vertex2</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType14CT_aux_vertex2E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10ColumnType14CT_aux_vertex3E">
+<span id="_CPPv3N9PfmVizzer10ColumnType14CT_aux_vertex3E"></span><span id="_CPPv2N9PfmVizzer10ColumnType14CT_aux_vertex3E"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CT_aux_vertex3</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">9</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer10ColumnType14CT_aux_vertex3E" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer8MeshFaceE">
+<span id="_CPPv3N9PfmVizzer8MeshFaceE"></span><span id="_CPPv2N9PfmVizzer8MeshFaceE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MeshFace</span></span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer8MeshFaceE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer8MeshFace8MF_frontE">
+<span id="_CPPv3N9PfmVizzer8MeshFace8MF_frontE"></span><span id="_CPPv2N9PfmVizzer8MeshFace8MF_frontE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MF_front</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer8MeshFace8MF_frontE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer8MeshFace7MF_backE">
+<span id="_CPPv3N9PfmVizzer8MeshFace7MF_backE"></span><span id="_CPPv2N9PfmVizzer8MeshFace7MF_backE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MF_back</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer8MeshFace7MF_backE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer8MeshFace7MF_bothE">
+<span id="_CPPv3N9PfmVizzer8MeshFace7MF_bothE"></span><span id="_CPPv2N9PfmVizzer8MeshFace7MF_bothE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MF_both</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer8MeshFace7MF_bothE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer9PfmVizzerER7PfmFile">
+<span id="_CPPv3N9PfmVizzer9PfmVizzerER7PfmFile"></span><span id="_CPPv2N9PfmVizzer9PfmVizzerER7PfmFile"></span><span id="PfmVizzer::PfmVizzer__PfmFileR"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PfmVizzer</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><span class="n"><span class="pre">PfmFile</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pfm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer9PfmVizzerER7PfmFile" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer9PfmVizzerERK9PfmVizzer">
+<span id="_CPPv3N9PfmVizzer9PfmVizzerERK9PfmVizzer"></span><span id="_CPPv2N9PfmVizzer9PfmVizzerERK9PfmVizzer"></span><span id="PfmVizzer::PfmVizzer__PfmVizzerCR"></span><span class="sig-name descname"><span class="n"><span class="pre">PfmVizzer</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N9PfmVizzer9PfmVizzerERK9PfmVizzer" title="PfmVizzer::PfmVizzer"><span class="n"><span class="pre">PfmVizzer</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N9PfmVizzer9PfmVizzerERK9PfmVizzer" title="Permalink to this definition"></a><br /></dt>
+<dd><p>The <a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a> constructor receives a reference to a <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> which it will
+operate on.  It does not keep ownership of this reference; it is your
+responsibility to ensure the <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> does not destruct during the lifetime
+of the <a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile">
+<span id="_CPPv3N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile"></span><span id="_CPPv2N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile"></span><span id="PfmVizzer::add_vis_column__PfmVizzer::ColumnType.ColumnType.InternalNameP.TransformStateCP.LensCP.PfmFileCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_vis_column</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><span class="n"><span class="pre">PfmVizzer</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N9PfmVizzer10ColumnTypeE" title="PfmVizzer::ColumnType"><span class="n"><span class="pre">ColumnType</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">source</span></span>, <a class="reference internal" href="#_CPPv4N9PfmVizzer10ColumnTypeE" title="PfmVizzer::ColumnType"><span class="n"><span class="pre">ColumnType</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">target</span></span>, <a class="reference internal" href="panda3d.core.InternalName.html#_CPPv412InternalName" title="InternalName"><span class="n"><span class="pre">InternalName</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <a class="reference internal" href="panda3d.core.TransformState.html#_CPPv414TransformState" title="TransformState"><span class="n"><span class="pre">TransformState</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">transform</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span>, <a class="reference internal" href="panda3d.core.Lens.html#_CPPv44Lens" title="Lens"><span class="n"><span class="pre">Lens</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">lens</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span>, <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><span class="n"><span class="pre">PfmFile</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">undist_lut</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Adds a new vis column specification to the list of vertex data columns that
+will be generated at the next call to <a class="reference internal" href="#_CPPv4NK9PfmVizzer19generate_vis_pointsEv" title="PfmVizzer::generate_vis_points"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate_vis_points()</span></code></a> or
+<a class="reference internal" href="#_CPPv4NK9PfmVizzer17generate_vis_meshEN9PfmVizzer8MeshFaceE" title="PfmVizzer::generate_vis_mesh"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate_vis_mesh()</span></code></a>.  This advanced interface supercedes the higher-level
+<a class="reference internal" href="#_CPPv4N9PfmVizzer15set_vis_inverseEb" title="PfmVizzer::set_vis_inverse"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_vis_inverse()</span></code></a>, <a class="reference internal" href="#_CPPv4N9PfmVizzer22set_flat_texcoord_nameEP12InternalName" title="PfmVizzer::set_flat_texcoord_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_flat_texcoord_name()</span></code></a>, and <a class="reference internal" href="#_CPPv4N9PfmVizzer10set_vis_2dEb" title="PfmVizzer::set_vis_2d"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_vis_2d()</span></code></a>.</p>
+<p>If you use this advanced interface, you must specify explicitly the
+complete list of data columns to be created in the resulting
+<a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>, by calling add_vis_column() each time.  For each column,
+you specify the source of the column in the PFMFile, the target column and
+name in the <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>, and an optional transform matrix and/or lens to
+transform and project the point before generating it.</p>
+<p>The private implementation of the public add_vis_column(), this adds the
+column to the indicated specific vector.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer23calc_max_u_displacementEv">
+<span id="_CPPv3NK9PfmVizzer23calc_max_u_displacementEv"></span><span id="_CPPv2NK9PfmVizzer23calc_max_u_displacementEv"></span><span id="PfmVizzer::calc_max_u_displacement__voidC"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_max_u_displacement</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer23calc_max_u_displacementEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Computes the maximum amount of shift, in pixels either left or right, of
+any pixel in the distortion map.  This can be passed to
+<a class="reference internal" href="#_CPPv4NK9PfmVizzer17make_displacementER8PNMImageddb" title="PfmVizzer::make_displacement"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">make_displacement()</span></code></a>; see that function for more information.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer23calc_max_v_displacementEv">
+<span id="_CPPv3NK9PfmVizzer23calc_max_v_displacementEv"></span><span id="_CPPv2NK9PfmVizzer23calc_max_v_displacementEv"></span><span id="PfmVizzer::calc_max_v_displacement__voidC"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_max_v_displacement</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer23calc_max_v_displacementEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Computes the maximum amount of shift, in pixels either up or down, of any
+pixel in the distortion map.  This can be passed to <a class="reference internal" href="#_CPPv4NK9PfmVizzer17make_displacementER8PNMImageddb" title="PfmVizzer::make_displacement"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">make_displacement()</span></code></a>;
+see that function for more information.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer13clear_aux_pfmEv">
+<span id="_CPPv3N9PfmVizzer13clear_aux_pfmEv"></span><span id="_CPPv2N9PfmVizzer13clear_aux_pfmEv"></span><span id="PfmVizzer::clear_aux_pfm__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_aux_pfm</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer13clear_aux_pfmEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Removes the auxiliary <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> from this <a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer24clear_flat_texcoord_nameEv">
+<span id="_CPPv3N9PfmVizzer24clear_flat_texcoord_nameEv"></span><span id="_CPPv2N9PfmVizzer24clear_flat_texcoord_nameEv"></span><span id="PfmVizzer::clear_flat_texcoord_name__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_flat_texcoord_name</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer24clear_flat_texcoord_nameEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Resets the flat_texcoord_name to empty, so that additional texture
+coordinates are not created.</p>
+<p>This may be used in lieu of the lower-level <a class="reference internal" href="#_CPPv4N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile" title="PfmVizzer::add_vis_column"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_vis_column()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer15clear_vis_blendEv">
+<span id="_CPPv3N9PfmVizzer15clear_vis_blendEv"></span><span id="_CPPv2N9PfmVizzer15clear_vis_blendEv"></span><span id="PfmVizzer::clear_vis_blend__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_vis_blend</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer15clear_vis_blendEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Removes the blending map set by a prior call to <a class="reference internal" href="#_CPPv4N9PfmVizzer13set_vis_blendEPK8PNMImage" title="PfmVizzer::set_vis_blend"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_vis_blend()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer17clear_vis_columnsEv">
+<span id="_CPPv3N9PfmVizzer17clear_vis_columnsEv"></span><span id="_CPPv2N9PfmVizzer17clear_vis_columnsEv"></span><span id="PfmVizzer::clear_vis_columns__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_vis_columns</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer17clear_vis_columnsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Removes all of the previously-added vis columns in preparation for building
+a new list.  See <a class="reference internal" href="#_CPPv4N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile" title="PfmVizzer::add_vis_column"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_vis_column()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer7extrudeEPK4Lens">
+<span id="_CPPv3N9PfmVizzer7extrudeEPK4Lens"></span><span id="_CPPv2N9PfmVizzer7extrudeEPK4Lens"></span><span id="PfmVizzer::extrude__LensCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">extrude</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Lens.html#_CPPv44Lens" title="Lens"><span class="n"><span class="pre">Lens</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">lens</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer7extrudeEPK4Lens" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Converts each (u, v, depth) point of the Pfm file to an (x, y, z) point, by
+reversing <a class="reference internal" href="#_CPPv4N9PfmVizzer7projectEPK4LensPK7PfmFile" title="PfmVizzer::project"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">project()</span></code></a>.  If the original file is only a 1-d file, assumes that
+it is a depth map with implicit (u, v) coordinates.</p>
+<p>This method is only valid for a linear lens (e.g.  a <a class="reference internal" href="panda3d.core.PerspectiveLens.html#_CPPv415PerspectiveLens" title="PerspectiveLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PerspectiveLens</span></code></a> or
+<a class="reference internal" href="panda3d.core.OrthographicLens.html#_CPPv416OrthographicLens" title="OrthographicLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">OrthographicLens</span></code></a>).  Non-linear lenses don’t necessarily compute a sensible
+depth coordinate.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer17generate_vis_meshEN9PfmVizzer8MeshFaceE">
+<span id="_CPPv3NK9PfmVizzer17generate_vis_meshEN9PfmVizzer8MeshFaceE"></span><span id="_CPPv2NK9PfmVizzer17generate_vis_meshEN9PfmVizzer8MeshFaceE"></span><span id="PfmVizzer::generate_vis_mesh__PfmVizzer::MeshFaceC"></span><a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">generate_vis_mesh</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><span class="n"><span class="pre">PfmVizzer</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N9PfmVizzer8MeshFaceE" title="PfmVizzer::MeshFace"><span class="n"><span class="pre">MeshFace</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">face</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9PfmVizzer8MeshFace8MF_frontE" title="PfmVizzer::MF_front"><span class="n"><span class="pre">MF_front</span></span></a><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer17generate_vis_meshEN9PfmVizzer8MeshFaceE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Creates a triangle mesh with the points of the pfm as 3-d coordinates in
+space, and texture coordinates ranging from 0 .. 1 based on the position
+within the pfm grid.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer19generate_vis_pointsEv">
+<span id="_CPPv3NK9PfmVizzer19generate_vis_pointsEv"></span><span id="_CPPv2NK9PfmVizzer19generate_vis_pointsEv"></span><span id="PfmVizzer::generate_vis_points__voidC"></span><a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">generate_vis_points</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer19generate_vis_pointsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Creates a point cloud with the points of the pfm as 3-d coordinates in
+space, and texture coordinates ranging from 0 .. 1 based on the position
+within the pfm grid.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer11get_aux_pfmEv">
+<span id="_CPPv3NK9PfmVizzer11get_aux_pfmEv"></span><span id="_CPPv2NK9PfmVizzer11get_aux_pfmEv"></span><span id="PfmVizzer::get_aux_pfm__voidC"></span><a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><span class="n"><span class="pre">PfmFile</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_aux_pfm</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer11get_aux_pfmEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the reference to the auxiliary <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> queried by this <a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a>.
+This contains the values that will be reflected in CT_aux_vertex3 etc.  See
+<a class="reference internal" href="#_CPPv4N9PfmVizzer11set_aux_pfmEPK7PfmFile" title="PfmVizzer::set_aux_pfm"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_aux_pfm()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer22get_flat_texcoord_nameEv">
+<span id="_CPPv3NK9PfmVizzer22get_flat_texcoord_nameEv"></span><span id="_CPPv2NK9PfmVizzer22get_flat_texcoord_nameEv"></span><span id="PfmVizzer::get_flat_texcoord_name__voidC"></span><a class="reference internal" href="panda3d.core.InternalName.html#_CPPv412InternalName" title="InternalName"><span class="n"><span class="pre">InternalName</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_flat_texcoord_name</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer22get_flat_texcoord_nameEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the flat_texcoord_name.  See <a class="reference internal" href="#_CPPv4N9PfmVizzer22set_flat_texcoord_nameEP12InternalName" title="PfmVizzer::set_flat_texcoord_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_flat_texcoord_name()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer20get_keep_beyond_lensEv">
+<span id="_CPPv3NK9PfmVizzer20get_keep_beyond_lensEv"></span><span id="_CPPv2NK9PfmVizzer20get_keep_beyond_lensEv"></span><span id="PfmVizzer::get_keep_beyond_lens__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_keep_beyond_lens</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer20get_keep_beyond_lensEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the keep_beyond_lens flag.  See <a class="reference internal" href="#_CPPv4N9PfmVizzer20set_keep_beyond_lensEb" title="PfmVizzer::set_keep_beyond_lens"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_keep_beyond_lens()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer7get_pfmEv">
+<span id="_CPPv3N9PfmVizzer7get_pfmEv"></span><span id="_CPPv2N9PfmVizzer7get_pfmEv"></span><span id="PfmVizzer::get_pfm__void"></span><a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><span class="n"><span class="pre">PfmFile</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_pfm</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer7get_pfmEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer7get_pfmEv">
+<span id="_CPPv3NK9PfmVizzer7get_pfmEv"></span><span id="_CPPv2NK9PfmVizzer7get_pfmEv"></span><span id="PfmVizzer::get_pfm__voidC"></span><a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><span class="n"><span class="pre">PfmFile</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_pfm</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer7get_pfmEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the reference to the <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> manipulated by this <a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer10get_vis_2dEv">
+<span id="_CPPv3NK9PfmVizzer10get_vis_2dEv"></span><span id="_CPPv2NK9PfmVizzer10get_vis_2dEv"></span><span id="PfmVizzer::get_vis_2d__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_vis_2d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer10get_vis_2dEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the vis_2d flag.  See <a class="reference internal" href="#_CPPv4N9PfmVizzer10set_vis_2dEb" title="PfmVizzer::set_vis_2d"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_vis_2d()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer13get_vis_blendEv">
+<span id="_CPPv3NK9PfmVizzer13get_vis_blendEv"></span><span id="_CPPv2NK9PfmVizzer13get_vis_blendEv"></span><span id="PfmVizzer::get_vis_blend__voidC"></span><a class="reference internal" href="panda3d.core.PNMImage.html#_CPPv48PNMImage" title="PNMImage"><span class="n"><span class="pre">PNMImage</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_vis_blend</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer13get_vis_blendEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the blending map set by the most recent call to <a class="reference internal" href="#_CPPv4N9PfmVizzer13set_vis_blendEPK8PNMImage" title="PfmVizzer::set_vis_blend"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_vis_blend()</span></code></a>, or
+NULL if there is no blending map in effect.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer15get_vis_inverseEv">
+<span id="_CPPv3NK9PfmVizzer15get_vis_inverseEv"></span><span id="_CPPv2NK9PfmVizzer15get_vis_inverseEv"></span><span id="PfmVizzer::get_vis_inverse__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_vis_inverse</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer15get_vis_inverseEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the vis_inverse flag.  See <a class="reference internal" href="#_CPPv4N9PfmVizzer15set_vis_inverseEb" title="PfmVizzer::set_vis_inverse"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_vis_inverse()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer17make_displacementER8PNMImageddb">
+<span id="_CPPv3NK9PfmVizzer17make_displacementER8PNMImageddb"></span><span id="_CPPv2NK9PfmVizzer17make_displacementER8PNMImageddb"></span><span id="PfmVizzer::make_displacement__PNMImageR.double.double.bC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_displacement</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.PNMImage.html#_CPPv48PNMImage" title="PNMImage"><span class="n"><span class="pre">PNMImage</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">result</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_u</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_v</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">for_32bit</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer17make_displacementER8PNMImageddb" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9PfmVizzer17make_displacementER7PfmFileddb">
+<span id="_CPPv3NK9PfmVizzer17make_displacementER7PfmFileddb"></span><span id="_CPPv2NK9PfmVizzer17make_displacementER7PfmFileddb"></span><span id="PfmVizzer::make_displacement__PfmFileR.double.double.bC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_displacement</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><span class="n"><span class="pre">PfmFile</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">result</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_u</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_v</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">for_32bit</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9PfmVizzer17make_displacementER7PfmFileddb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Assuming the underlying <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> is a 2-d distortion mesh, with the U and V
+in the first two components and the third component unused, this computes
+an AfterEffects-style displacement map that represents the same distortion.
+The indicated <a class="reference internal" href="panda3d.core.PNMImage.html#_CPPv48PNMImage" title="PNMImage"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PNMImage</span></code></a> will be filled in with a displacement map image,
+with horizontal shift in the red channel and vertical shift in the green
+channel, where a fully bright (or fully black) pixel indicates a shift of
+max_u or max_v pixels.</p>
+<p>Use <a class="reference internal" href="#_CPPv4NK9PfmVizzer23calc_max_u_displacementEv" title="PfmVizzer::calc_max_u_displacement"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">calc_max_u_displacement()</span></code></a> and <a class="reference internal" href="#_CPPv4NK9PfmVizzer23calc_max_v_displacementEv" title="PfmVizzer::calc_max_v_displacement"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">calc_max_v_displacement()</span></code></a> to compute
+suitable values for max_u and max_v.</p>
+<p>This generates an integer 16-bit displacement image.  It is a good idea,
+though not necessarily essential, to check “Preserve RGB” in the interpret
+footage section for each displacement image.  Set for_32bit true if this is
+meant to be used in a 32-bit project file, and false if it is meant to be
+used in a 16-bit project file.</p>
+<p>Assuming the underlying <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> is a 2-d distortion mesh, with the U and V
+in the first two components and the third component unused, this computes
+an AfterEffects-style displacement map that represents the same distortion.
+The indicated <a class="reference internal" href="panda3d.core.PNMImage.html#_CPPv48PNMImage" title="PNMImage"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PNMImage</span></code></a> will be filled in with a displacement map image,
+with horizontal shift in the red channel and vertical shift in the green
+channel, where a fully bright (or fully black) pixel indicates a shift of
+max_u or max_v pixels.</p>
+<p>Use <a class="reference internal" href="#_CPPv4NK9PfmVizzer23calc_max_u_displacementEv" title="PfmVizzer::calc_max_u_displacement"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">calc_max_u_displacement()</span></code></a> and <a class="reference internal" href="#_CPPv4NK9PfmVizzer23calc_max_v_displacementEv" title="PfmVizzer::calc_max_v_displacement"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">calc_max_v_displacement()</span></code></a> to compute
+suitable values for max_u and max_v.</p>
+<p>This generates a 32-bit floating-point displacement image.  It is essential
+to check “Preserve RGB” in the interpret footage section for each
+displacement image.  Set for_32bit true if this is meant to be used in a
+32-bit project file, and false if it is meant to be used in a 16-bit
+project file.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer7projectEPK4LensPK7PfmFile">
+<span id="_CPPv3N9PfmVizzer7projectEPK4LensPK7PfmFile"></span><span id="_CPPv2N9PfmVizzer7projectEPK4LensPK7PfmFile"></span><span id="PfmVizzer::project__LensCP.PfmFileCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">project</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Lens.html#_CPPv44Lens" title="Lens"><span class="n"><span class="pre">Lens</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">lens</span></span>, <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><span class="n"><span class="pre">PfmFile</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">undist_lut</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer7projectEPK4LensPK7PfmFile" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Adjusts each (x, y, z) point of the Pfm file by projecting it through the
+indicated lens, converting each point to a (u, v, w) texture coordinate.
+The resulting file can be generated to a mesh (with set_vis_inverse(true)
+and <a class="reference internal" href="#_CPPv4NK9PfmVizzer17generate_vis_meshEN9PfmVizzer8MeshFaceE" title="PfmVizzer::generate_vis_mesh"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate_vis_mesh()</span></code></a>) that will apply the lens distortion to an
+arbitrary texture image.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer11set_aux_pfmEPK7PfmFile">
+<span id="_CPPv3N9PfmVizzer11set_aux_pfmEPK7PfmFile"></span><span id="_CPPv2N9PfmVizzer11set_aux_pfmEPK7PfmFile"></span><span id="PfmVizzer::set_aux_pfm__PfmFileCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_aux_pfm</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><span class="n"><span class="pre">PfmFile</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pfm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer11set_aux_pfmEPK7PfmFile" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Assigns an auxiliary <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> to this <a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a>.  This file will be queried
+by column types CT_aux_vertex1/2/3, but has no other meaning to the vizzer.
+This size of this <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> should exactly match the base <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a>.  No
+reference count is held and no copy is made; the caller is responsible for
+ensuring that the auxiliary <a class="reference internal" href="panda3d.core.PfmFile.html#_CPPv47PfmFile" title="PfmFile"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> will persist throughout the lifetime of
+the <a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a> it is assigned to.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer22set_flat_texcoord_nameEP12InternalName">
+<span id="_CPPv3N9PfmVizzer22set_flat_texcoord_nameEP12InternalName"></span><span id="_CPPv2N9PfmVizzer22set_flat_texcoord_nameEP12InternalName"></span><span id="PfmVizzer::set_flat_texcoord_name__InternalNameP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_flat_texcoord_name</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.InternalName.html#_CPPv412InternalName" title="InternalName"><span class="n"><span class="pre">InternalName</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">flat_texcoord_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer22set_flat_texcoord_nameEP12InternalName" title="Permalink to this definition"></a><br /></dt>
+<dd><p>If the flat_texcoord_name is specified, it is the name of an additional
+vertex column that will be created for the “flat” texture coordinates, i.e.
+the original 0..1 values that correspond to the 2-D index position of each
+point in the original pfm file.</p>
+<p>These are the same values that will be assigned to the default texture
+coordinates if the vis_inverse flag is <em>not</em> true.</p>
+<p>This may be used in lieu of the lower-level <a class="reference internal" href="#_CPPv4N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile" title="PfmVizzer::add_vis_column"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_vis_column()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer20set_keep_beyond_lensEb">
+<span id="_CPPv3N9PfmVizzer20set_keep_beyond_lensEb"></span><span id="_CPPv2N9PfmVizzer20set_keep_beyond_lensEb"></span><span id="PfmVizzer::set_keep_beyond_lens__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_keep_beyond_lens</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">keep_beyond_lens</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer20set_keep_beyond_lensEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the keep_beyond_lens flag.  When this flag is true, points that fall
+outside of the normal lens range in <a class="reference internal" href="#_CPPv4N9PfmVizzer7projectEPK4LensPK7PfmFile" title="PfmVizzer::project"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">project()</span></code></a> or in <a class="reference internal" href="#_CPPv4N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile" title="PfmVizzer::add_vis_column"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_vis_column()</span></code></a> will
+be retained anyway; when it is false, these points will be discarded.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer10set_vis_2dEb">
+<span id="_CPPv3N9PfmVizzer10set_vis_2dEb"></span><span id="_CPPv2N9PfmVizzer10set_vis_2dEb"></span><span id="PfmVizzer::set_vis_2d__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_vis_2d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">vis_2d</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer10set_vis_2dEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the vis_2d flag.  When this flag is true, only the first two (x, y)
+value of each depth point is considered meaningful; the z component is
+ignored.  This is only relevant for generating visualizations.</p>
+<p>This may be used in lieu of the lower-level <a class="reference internal" href="#_CPPv4N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile" title="PfmVizzer::add_vis_column"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_vis_column()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer13set_vis_blendEPK8PNMImage">
+<span id="_CPPv3N9PfmVizzer13set_vis_blendEPK8PNMImage"></span><span id="_CPPv2N9PfmVizzer13set_vis_blendEPK8PNMImage"></span><span id="PfmVizzer::set_vis_blend__PNMImageCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_vis_blend</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.PNMImage.html#_CPPv48PNMImage" title="PNMImage"><span class="n"><span class="pre">PNMImage</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">vis_blend</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer13set_vis_blendEPK8PNMImage" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies a blending map–a grayscale image–that will be applied to the
+vertex color during <a class="reference internal" href="#_CPPv4NK9PfmVizzer17generate_vis_meshEN9PfmVizzer8MeshFaceE" title="PfmVizzer::generate_vis_mesh"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate_vis_mesh()</span></code></a> and <a class="reference internal" href="#_CPPv4NK9PfmVizzer19generate_vis_pointsEv" title="PfmVizzer::generate_vis_points"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate_vis_points()</span></code></a>.  The
+image size must exactly match the mesh size of the <a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a>.</p>
+<p>Ownership of the pointer is not kept by the <a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a>; it is your
+responsibility to ensure it does not destruct during the lifetime of the
+<a class="reference internal" href="#_CPPv49PfmVizzer" title="PfmVizzer"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PfmVizzer</span></code></a> (or at least not before your subsequent call to
+<a class="reference internal" href="#_CPPv4NK9PfmVizzer17generate_vis_meshEN9PfmVizzer8MeshFaceE" title="PfmVizzer::generate_vis_mesh"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate_vis_mesh()</span></code></a>).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9PfmVizzer15set_vis_inverseEb">
+<span id="_CPPv3N9PfmVizzer15set_vis_inverseEb"></span><span id="_CPPv2N9PfmVizzer15set_vis_inverseEb"></span><span id="PfmVizzer::set_vis_inverse__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_vis_inverse</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">vis_inverse</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9PfmVizzer15set_vis_inverseEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the vis_inverse flag.  When this flag is true, vis meshes and point
+clouds are generated with the 3-d depth value in the texture coordinates,
+and the 2-d index value in the vertex position.  When it is false, meshes
+are generated normally, with the 3-d depth value in the vertex position and
+the 2-d index value in the texture coordinates.</p>
+<p>This may be used in lieu of the lower-level <a class="reference internal" href="#_CPPv4N9PfmVizzer14add_vis_columnEN9PfmVizzer10ColumnTypeE10ColumnTypeP12InternalNamePK14TransformStatePK4LensPK7PfmFile" title="PfmVizzer::add_vis_column"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_vis_column()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.PfmFile.html" class="btn btn-neutral float-left" title="PfmFile" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.Pfstream.html" class="btn btn-neutral float-right" title="Pfstream" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

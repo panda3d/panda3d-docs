@@ -1,0 +1,1368 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lens &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/reference/panda3d.core.Lens.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LensNode" href="panda3d.core.LensNode.html" />
+    <link rel="prev" title="LVertexf" href="panda3d.core.LVertexf.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.Lens.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.core.html">panda3d.core</a> &raquo;</li>
+      <li>Lens</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.core.Lens.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.LVertexf.html" class="btn btn-neutral float-left" title="LVertexf" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.LensNode.html" class="btn btn-neutral float-right" title="LensNode" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="lens">
+<h1>Lens<a class="headerlink" href="#lens" title="Permalink to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv44Lens">
+<span id="_CPPv34Lens"></span><span id="_CPPv24Lens"></span><span id="Lens"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Lens</span></span></span><a class="headerlink" href="#_CPPv44Lens" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.core.TypedWritableReferenceCount.html#_CPPv427TypedWritableReferenceCount" title="TypedWritableReferenceCount"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TypedWritableReferenceCount</span></code></a></p>
+<p>A base class for any number of different kinds of lenses, linear and
+otherwise.  Presently, this includes perspective and orthographic lenses.</p>
+<p>A Lens object is the main part of a Camera node, which defines the
+fundamental interface to point-of-view for rendering.  Lenses are also used
+in other contexts, however; for instance, a Spotlight is also defined using
+a lens.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-12f75af7b8942db6c5a9f4b5b495854d4ecade21.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of Lens</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens11FromCornersE">
+<span id="_CPPv3N4Lens11FromCornersE"></span><span id="_CPPv2N4Lens11FromCornersE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FromCorners</span></span></span><a class="headerlink" href="#_CPPv4N4Lens11FromCornersE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>These flags are passed in as the last parameter to control the behavior
+of <a class="reference internal" href="#_CPPv4N4Lens24set_frustum_from_cornersERK9LVecBase3RK9LVecBase3RK9LVecBase3RK9LVecBase3i" title="Lens::set_frustum_from_corners"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_frustum_from_corners()</span></code></a>.  See the documentation for that method for
+an explanation of each flag.</p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens11FromCorners7FC_rollE">
+<span id="_CPPv3N4Lens11FromCorners7FC_rollE"></span><span id="_CPPv2N4Lens11FromCorners7FC_rollE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FC_roll</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N4Lens11FromCorners7FC_rollE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens11FromCorners15FC_camera_planeE">
+<span id="_CPPv3N4Lens11FromCorners15FC_camera_planeE"></span><span id="_CPPv2N4Lens11FromCorners15FC_camera_planeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FC_camera_plane</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N4Lens11FromCorners15FC_camera_planeE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens11FromCorners11FC_off_axisE">
+<span id="_CPPv3N4Lens11FromCorners11FC_off_axisE"></span><span id="_CPPv2N4Lens11FromCorners11FC_off_axisE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FC_off_axis</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N4Lens11FromCorners11FC_off_axisE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens11FromCorners15FC_aspect_ratioE">
+<span id="_CPPv3N4Lens11FromCorners15FC_aspect_ratioE"></span><span id="_CPPv2N4Lens11FromCorners15FC_aspect_ratioE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FC_aspect_ratio</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><a class="headerlink" href="#_CPPv4N4Lens11FromCorners15FC_aspect_ratioE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens11FromCorners8FC_shearE">
+<span id="_CPPv3N4Lens11FromCorners8FC_shearE"></span><span id="_CPPv2N4Lens11FromCorners8FC_shearE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FC_shear</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">16</span></span><a class="headerlink" href="#_CPPv4N4Lens11FromCorners8FC_shearE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens11FromCorners11FC_keystoneE">
+<span id="_CPPv3N4Lens11FromCorners11FC_keystoneE"></span><span id="_CPPv2N4Lens11FromCorners11FC_keystoneE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FC_keystone</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">32</span></span><a class="headerlink" href="#_CPPv4N4Lens11FromCorners11FC_keystoneE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13StereoChannelE">
+<span id="_CPPv3N4Lens13StereoChannelE"></span><span id="_CPPv2N4Lens13StereoChannelE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">StereoChannel</span></span></span><a class="headerlink" href="#_CPPv4N4Lens13StereoChannelE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13StereoChannel7SC_monoE">
+<span id="_CPPv3N4Lens13StereoChannel7SC_monoE"></span><span id="_CPPv2N4Lens13StereoChannel7SC_monoE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SC_mono</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N4Lens13StereoChannel7SC_monoE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13StereoChannel7SC_leftE">
+<span id="_CPPv3N4Lens13StereoChannel7SC_leftE"></span><span id="_CPPv2N4Lens13StereoChannel7SC_leftE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SC_left</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N4Lens13StereoChannel7SC_leftE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13StereoChannel8SC_rightE">
+<span id="_CPPv3N4Lens13StereoChannel8SC_rightE"></span><span id="_CPPv2N4Lens13StereoChannel8SC_rightE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SC_right</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N4Lens13StereoChannel8SC_rightE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13StereoChannel9SC_stereoE">
+<span id="_CPPv3N4Lens13StereoChannel9SC_stereoE"></span><span id="_CPPv2N4Lens13StereoChannel9SC_stereoE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SC_stereo</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N4Lens13StereoChannel9SC_stereoE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>== SC_left | SC_right</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens5clearEv">
+<span id="_CPPv3N4Lens5clearEv"></span><span id="_CPPv2N4Lens5clearEv"></span><span id="Lens::clear__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens5clearEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Resets all lens parameters to their initial default settings.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens21clear_custom_film_matEv">
+<span id="_CPPv3N4Lens21clear_custom_film_matEv"></span><span id="_CPPv2N4Lens21clear_custom_film_matEv"></span><span id="Lens::clear_custom_film_mat__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_custom_film_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens21clear_custom_film_matEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Disables the lens custom_film_mat correction.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens14clear_keystoneEv">
+<span id="_CPPv3N4Lens14clear_keystoneEv"></span><span id="_CPPv2N4Lens14clear_keystoneEv"></span><span id="Lens::clear_keystone__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_keystone</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens14clear_keystoneEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Disables the lens keystone correction.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens14clear_view_matEv">
+<span id="_CPPv3N4Lens14clear_view_matEv"></span><span id="_CPPv2N4Lens14clear_view_matEv"></span><span id="Lens::clear_view_mat__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_view_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens14clear_view_matEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Resets the lens transform to identity.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens7extrudeERK7LPoint2R7LPoint3R7LPoint3">
+<span id="_CPPv3NK4Lens7extrudeERK7LPoint2R7LPoint3R7LPoint3"></span><span id="_CPPv2NK4Lens7extrudeERK7LPoint2R7LPoint3R7LPoint3"></span><span id="Lens::extrude__LPoint2CR.LPoint3R.LPoint3RC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">extrude</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LPoint2.html#_CPPv47LPoint2" title="LPoint2"><span class="n"><span class="pre">LPoint2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point2d</span></span>, <a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">near_point</span></span>, <a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">far_point</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens7extrudeERK7LPoint2R7LPoint3R7LPoint3" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens7extrudeERK7LPoint3R7LPoint3R7LPoint3">
+<span id="_CPPv3NK4Lens7extrudeERK7LPoint3R7LPoint3R7LPoint3"></span><span id="_CPPv2NK4Lens7extrudeERK7LPoint3R7LPoint3R7LPoint3"></span><span id="Lens::extrude__LPoint3CR.LPoint3R.LPoint3RC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">extrude</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point2d</span></span>, <a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">near_point</span></span>, <a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">far_point</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens7extrudeERK7LPoint3R7LPoint3R7LPoint3" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Given a 2-d point in the range (-1,1) in both dimensions, where (0,0) is
+the center of the lens and (-1,-1) is the lower-left corner, compute the
+corresponding vector in space that maps to this point, if such a vector can
+be determined.  The vector is returned by indicating the points on the near
+plane and far plane that both map to the indicated 2-d point.</p>
+<p>Returns true if the vector is defined, or false otherwise.</p>
+<p>Given a 2-d point in the range (-1,1) in both dimensions, where (0,0) is
+the center of the lens and (-1,-1) is the lower-left corner, compute the
+corresponding vector in space that maps to this point, if such a vector can
+be determined.  The vector is returned by indicating the points on the near
+plane and far plane that both map to the indicated 2-d point.</p>
+<p>The z coordinate of the 2-d point is ignored.</p>
+<p>Returns true if the vector is defined, or false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens13extrude_depthERK7LPoint3R7LPoint3">
+<span id="_CPPv3NK4Lens13extrude_depthERK7LPoint3R7LPoint3"></span><span id="_CPPv2NK4Lens13extrude_depthERK7LPoint3R7LPoint3"></span><span id="Lens::extrude_depth__LPoint3CR.LPoint3RC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">extrude_depth</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point2d</span></span>, <a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point3d</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens13extrude_depthERK7LPoint3R7LPoint3" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Uses the depth component of the 3-d result from <a class="reference internal" href="#_CPPv4NK4Lens7projectERK7LPoint3R7LPoint3" title="Lens::project"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">project()</span></code></a> to compute the
+original point in 3-d space corresponding to a particular point on the
+lens.  This exactly reverses <a class="reference internal" href="#_CPPv4NK4Lens7projectERK7LPoint3R7LPoint3" title="Lens::project"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">project()</span></code></a>, assuming the point does fall
+legitimately within the lens.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens11extrude_vecERK7LPoint2R8LVector3">
+<span id="_CPPv3NK4Lens11extrude_vecERK7LPoint2R8LVector3"></span><span id="_CPPv2NK4Lens11extrude_vecERK7LPoint2R8LVector3"></span><span id="Lens::extrude_vec__LPoint2CR.LVector3RC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">extrude_vec</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LPoint2.html#_CPPv47LPoint2" title="LPoint2"><span class="n"><span class="pre">LPoint2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point2d</span></span>, <a class="reference internal" href="panda3d.core.LVector3.html#_CPPv48LVector3" title="LVector3"><span class="n"><span class="pre">LVector3</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">vec3d</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens11extrude_vecERK7LPoint2R8LVector3" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens11extrude_vecERK7LPoint3R8LVector3">
+<span id="_CPPv3NK4Lens11extrude_vecERK7LPoint3R8LVector3"></span><span id="_CPPv2NK4Lens11extrude_vecERK7LPoint3R8LVector3"></span><span id="Lens::extrude_vec__LPoint3CR.LVector3RC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">extrude_vec</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point2d</span></span>, <a class="reference internal" href="panda3d.core.LVector3.html#_CPPv48LVector3" title="LVector3"><span class="n"><span class="pre">LVector3</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">vec3d</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens11extrude_vecERK7LPoint3R8LVector3" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Given a 2-d point in the range (-1,1) in both dimensions, where (0,0) is
+the center of the lens and (-1,-1) is the lower-left corner, compute the
+vector that corresponds to the view direction.  This will be parallel to
+the normal on the surface (the far plane) corresponding to the lens shape
+at this point.</p>
+<p>See the comment block on Lens::extrude_vec_impl() for a more in-depth
+comment on the meaning of this vector.</p>
+<p>Returns true if the vector is defined, or false otherwise.</p>
+<p>Given a 2-d point in the range (-1,1) in both dimensions, where (0,0) is
+the center of the lens and (-1,-1) is the lower-left corner, compute the
+vector that corresponds to the view direction.  This will be parallel to
+the normal on the surface (the far plane) corresponding to the lens shape
+at this point.</p>
+<p>See the comment block on Lens::extrude_vec_impl() for a more in-depth
+comment on the meaning of this vector.</p>
+<p>The z coordinate of the 2-d point is ignored.</p>
+<p>Returns true if the vector is defined, or false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens16get_aspect_ratioEv">
+<span id="_CPPv3NK4Lens16get_aspect_ratioEv"></span><span id="_CPPv2NK4Lens16get_aspect_ratioEv"></span><span id="Lens::get_aspect_ratio__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_aspect_ratio</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens16get_aspect_ratioEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the aspect ratio of the Lens.  This is determined based on the
+indicated film size; see <a class="reference internal" href="#_CPPv4N4Lens13set_film_sizeE11PN_stdfloat" title="Lens::set_film_size"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_film_size()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens16get_change_eventEv">
+<span id="_CPPv3NK4Lens16get_change_eventEv"></span><span id="_CPPv2NK4Lens16get_change_eventEv"></span><span id="Lens::get_change_event__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_change_event</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens16get_change_eventEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the name of the event that will be generated whenever any
+properties of this particular Lens have changed.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens14get_class_typeEv">
+<span id="_CPPv3N4Lens14get_class_typeEv"></span><span id="_CPPv2N4Lens14get_class_typeEv"></span><span id="Lens::get_class_type__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.TypeHandle.html#_CPPv410TypeHandle" title="TypeHandle"><span class="n"><span class="pre">TypeHandle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_class_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens14get_class_typeEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens24get_convergence_distanceEv">
+<span id="_CPPv3NK4Lens24get_convergence_distanceEv"></span><span id="_CPPv2NK4Lens24get_convergence_distanceEv"></span><span id="Lens::get_convergence_distance__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_convergence_distance</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens24get_convergence_distanceEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>See <a class="reference internal" href="#_CPPv4N4Lens24set_convergence_distanceE11PN_stdfloat" title="Lens::set_convergence_distance"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_convergence_distance()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens21get_coordinate_systemEv">
+<span id="_CPPv3NK4Lens21get_coordinate_systemEv"></span><span id="_CPPv2NK4Lens21get_coordinate_systemEv"></span><span id="Lens::get_coordinate_system__voidC"></span><span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_coordinate_system</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens21get_coordinate_systemEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the coordinate system that all 3-d computations are performed
+within for this Lens.  Normally, this is CS_default.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens19get_custom_film_matEv">
+<span id="_CPPv3NK4Lens19get_custom_film_matEv"></span><span id="_CPPv2NK4Lens19get_custom_film_matEv"></span><span id="Lens::get_custom_film_mat__voidC"></span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_custom_film_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens19get_custom_film_matEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the custom_film_mat specified for the lens.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens15get_default_farEv">
+<span id="_CPPv3N4Lens15get_default_farEv"></span><span id="_CPPv2N4Lens15get_default_farEv"></span><span id="Lens::get_default_far__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_default_far</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens15get_default_farEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the default far plane distance that will be assigned to each newly-
+created lens.  This is read from the Config.prc file.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens16get_default_nearEv">
+<span id="_CPPv3N4Lens16get_default_nearEv"></span><span id="_CPPv2N4Lens16get_default_nearEv"></span><span id="Lens::get_default_near__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_default_near</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens16get_default_nearEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the default near plane distance that will be assigned to each
+newly-created lens.  This is read from the Config.prc file.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens7get_farEv">
+<span id="_CPPv3NK4Lens7get_farEv"></span><span id="_CPPv2NK4Lens7get_farEv"></span><span id="Lens::get_far__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_far</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens7get_farEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the position of the far plane (or cylinder, sphere, whatever).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens12get_film_matEv">
+<span id="_CPPv3NK4Lens12get_film_matEv"></span><span id="_CPPv2NK4Lens12get_film_matEv"></span><span id="Lens::get_film_mat__voidC"></span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_film_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens12get_film_matEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the matrix that transforms from a point behind the lens to a point
+on the film.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens16get_film_mat_invEv">
+<span id="_CPPv3NK4Lens16get_film_mat_invEv"></span><span id="_CPPv2NK4Lens16get_film_mat_invEv"></span><span id="Lens::get_film_mat_inv__voidC"></span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_film_mat_inv</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens16get_film_mat_invEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the matrix that transforms from a point on the film to a point
+behind the lens.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens15get_film_offsetEv">
+<span id="_CPPv3NK4Lens15get_film_offsetEv"></span><span id="_CPPv2NK4Lens15get_film_offsetEv"></span><span id="Lens::get_film_offset__voidC"></span><a class="reference internal" href="panda3d.core.LVector2.html#_CPPv48LVector2" title="LVector2"><span class="n"><span class="pre">LVector2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_film_offset</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens15get_film_offsetEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the horizontal and vertical offset amounts of this Lens.  See
+<a class="reference internal" href="#_CPPv4N4Lens15set_film_offsetE11PN_stdfloat11PN_stdfloat" title="Lens::set_film_offset"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_film_offset()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens13get_film_sizeEv">
+<span id="_CPPv3NK4Lens13get_film_sizeEv"></span><span id="_CPPv2NK4Lens13get_film_sizeEv"></span><span id="Lens::get_film_size__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_film_size</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens13get_film_sizeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the horizontal and vertical film size of the virtual film.  See
+<a class="reference internal" href="#_CPPv4N4Lens13set_film_sizeE11PN_stdfloat" title="Lens::set_film_size"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_film_size()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens16get_focal_lengthEv">
+<span id="_CPPv3NK4Lens16get_focal_lengthEv"></span><span id="_CPPv2NK4Lens16get_focal_lengthEv"></span><span id="Lens::get_focal_length__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_focal_length</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens16get_focal_lengthEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the focal length of the lens.  This may have been set explicitly by
+a previous call to <a class="reference internal" href="#_CPPv4N4Lens16set_focal_lengthE11PN_stdfloat" title="Lens::set_focal_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_focal_length()</span></code></a>, or it may be computed based on the
+lens’ fov and film_size.  For certain kinds of lenses, the focal length has
+no meaning.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens7get_fovEv">
+<span id="_CPPv3NK4Lens7get_fovEv"></span><span id="_CPPv2NK4Lens7get_fovEv"></span><span id="Lens::get_fov__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_fov</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens7get_fovEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the horizontal and vertical film size of the virtual film.  See
+<a class="reference internal" href="#_CPPv4N4Lens7set_fovE11PN_stdfloat" title="Lens::set_fov"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_fov()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens8get_hfovEv">
+<span id="_CPPv3NK4Lens8get_hfovEv"></span><span id="_CPPv2NK4Lens8get_hfovEv"></span><span id="Lens::get_hfov__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_hfov</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens8get_hfovEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the horizontal component of fov only.  See <a class="reference internal" href="#_CPPv4NK4Lens7get_fovEv" title="Lens::get_fov"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_fov()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens24get_interocular_distanceEv">
+<span id="_CPPv3NK4Lens24get_interocular_distanceEv"></span><span id="_CPPv2NK4Lens24get_interocular_distanceEv"></span><span id="Lens::get_interocular_distance__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_interocular_distance</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens24get_interocular_distanceEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>See <a class="reference internal" href="#_CPPv4N4Lens24set_interocular_distanceE11PN_stdfloat" title="Lens::set_interocular_distance"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_interocular_distance()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens12get_keystoneEv">
+<span id="_CPPv3NK4Lens12get_keystoneEv"></span><span id="_CPPv2NK4Lens12get_keystoneEv"></span><span id="Lens::get_keystone__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_keystone</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens12get_keystoneEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the keystone correction specified for the lens.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens15get_last_changeEv">
+<span id="_CPPv3NK4Lens15get_last_changeEv"></span><span id="_CPPv2NK4Lens15get_last_changeEv"></span><span id="Lens::get_last_change__voidC"></span><a class="reference internal" href="panda3d.core.UpdateSeq.html#_CPPv49UpdateSeq" title="UpdateSeq"><span class="n"><span class="pre">UpdateSeq</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_last_change</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens15get_last_changeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the <a class="reference internal" href="panda3d.core.UpdateSeq.html#_CPPv49UpdateSeq" title="UpdateSeq"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">UpdateSeq</span></code></a> that is incremented whenever the lens properties are
+changed.  As long as this number remains the same, you may assume the lens
+properties are unchanged.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens12get_lens_matEv">
+<span id="_CPPv3NK4Lens12get_lens_matEv"></span><span id="_CPPv2NK4Lens12get_lens_matEv"></span><span id="Lens::get_lens_mat__voidC"></span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_lens_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens12get_lens_matEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the matrix that transforms from a point in front of the lens to a
+point in space.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens16get_lens_mat_invEv">
+<span id="_CPPv3NK4Lens16get_lens_mat_invEv"></span><span id="_CPPv2NK4Lens16get_lens_mat_invEv"></span><span id="Lens::get_lens_mat_inv__voidC"></span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_lens_mat_inv</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens16get_lens_mat_invEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the matrix that transforms from a point in space to a point in
+front of the lens.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens11get_min_fovEv">
+<span id="_CPPv3NK4Lens11get_min_fovEv"></span><span id="_CPPv2NK4Lens11get_min_fovEv"></span><span id="Lens::get_min_fov__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_min_fov</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens11get_min_fovEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the field of view of the narrowest dimension of the window.  See
+<a class="reference internal" href="#_CPPv4N4Lens11set_min_fovE11PN_stdfloat" title="Lens::set_min_fov"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_min_fov()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens8get_nearEv">
+<span id="_CPPv3NK4Lens8get_nearEv"></span><span id="_CPPv2NK4Lens8get_nearEv"></span><span id="Lens::get_near__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_near</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens8get_nearEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the position of the near plane (or cylinder, sphere, whatever).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens15get_nodal_pointEv">
+<span id="_CPPv3NK4Lens15get_nodal_pointEv"></span><span id="_CPPv2NK4Lens15get_nodal_pointEv"></span><span id="Lens::get_nodal_point__voidC"></span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_nodal_point</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens15get_nodal_pointEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the center point of the lens: the point from which the lens is
+viewing.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens18get_projection_matEN4Lens13StereoChannelE">
+<span id="_CPPv3NK4Lens18get_projection_matEN4Lens13StereoChannelE"></span><span id="_CPPv2NK4Lens18get_projection_matEN4Lens13StereoChannelE"></span><span id="Lens::get_projection_mat__Lens::StereoChannelC"></span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_projection_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv44Lens" title="Lens"><span class="n"><span class="pre">Lens</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N4Lens13StereoChannelE" title="Lens::StereoChannel"><span class="n"><span class="pre">StereoChannel</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">channel</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4Lens13StereoChannel7SC_monoE" title="Lens::SC_mono"><span class="n"><span class="pre">SC_mono</span></span></a><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens18get_projection_matEN4Lens13StereoChannelE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the complete transformation matrix from a 3-d point in space to a
+point on the film, if such a matrix exists, or the identity matrix if the
+lens is nonlinear.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens22get_projection_mat_invEN4Lens13StereoChannelE">
+<span id="_CPPv3NK4Lens22get_projection_mat_invEN4Lens13StereoChannelE"></span><span id="_CPPv2NK4Lens22get_projection_mat_invEN4Lens13StereoChannelE"></span><span id="Lens::get_projection_mat_inv__Lens::StereoChannelC"></span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_projection_mat_inv</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv44Lens" title="Lens"><span class="n"><span class="pre">Lens</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N4Lens13StereoChannelE" title="Lens::StereoChannel"><span class="n"><span class="pre">StereoChannel</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">channel</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N4Lens13StereoChannel7SC_monoE" title="Lens::SC_mono"><span class="n"><span class="pre">SC_mono</span></span></a><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens22get_projection_mat_invEN4Lens13StereoChannelE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the matrix that transforms from a 2-d point on the film to a 3-d
+vector in space, if such a matrix exists.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens13get_up_vectorEv">
+<span id="_CPPv3NK4Lens13get_up_vectorEv"></span><span id="_CPPv2NK4Lens13get_up_vectorEv"></span><span id="Lens::get_up_vector__voidC"></span><a class="reference internal" href="panda3d.core.LVector3.html#_CPPv48LVector3" title="LVector3"><span class="n"><span class="pre">LVector3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_up_vector</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens13get_up_vectorEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the axis perpendicular to the camera’s view vector that indicates
+the “up” direction.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens8get_vfovEv">
+<span id="_CPPv3NK4Lens8get_vfovEv"></span><span id="_CPPv2NK4Lens8get_vfovEv"></span><span id="Lens::get_vfov__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_vfov</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens8get_vfovEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the vertical component of fov only.  See <a class="reference internal" href="#_CPPv4NK4Lens7get_fovEv" title="Lens::get_fov"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_fov()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens12get_view_hprEv">
+<span id="_CPPv3NK4Lens12get_view_hprEv"></span><span id="_CPPv2NK4Lens12get_view_hprEv"></span><span id="Lens::get_view_hpr__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_view_hpr</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens12get_view_hprEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the direction in which the lens is facing.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens12get_view_matEv">
+<span id="_CPPv3NK4Lens12get_view_matEv"></span><span id="_CPPv2NK4Lens12get_view_matEv"></span><span id="Lens::get_view_mat__voidC"></span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_view_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens12get_view_matEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the direction in which the lens is facing.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens15get_view_vectorEv">
+<span id="_CPPv3NK4Lens15get_view_vectorEv"></span><span id="_CPPv2NK4Lens15get_view_vectorEv"></span><span id="Lens::get_view_vector__voidC"></span><a class="reference internal" href="panda3d.core.LVector3.html#_CPPv48LVector3" title="LVector3"><span class="n"><span class="pre">LVector3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_view_vector</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens15get_view_vectorEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the axis along which the lens is facing.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens9is_linearEv">
+<span id="_CPPv3NK4Lens9is_linearEv"></span><span id="_CPPv2NK4Lens9is_linearEv"></span><span id="Lens::is_linear__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_linear</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens9is_linearEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if the lens represents a linear projection (e.g.
+<a class="reference internal" href="panda3d.core.PerspectiveLens.html#_CPPv415PerspectiveLens" title="PerspectiveLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PerspectiveLens</span></code></a>, <a class="reference internal" href="panda3d.core.OrthographicLens.html#_CPPv416OrthographicLens" title="OrthographicLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">OrthographicLens</span></code></a>), and therefore there is a valid matrix
+returned by <a class="reference internal" href="#_CPPv4NK4Lens18get_projection_matEN4Lens13StereoChannelE" title="Lens::get_projection_mat"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_projection_mat()</span></code></a>, or false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens15is_orthographicEv">
+<span id="_CPPv3NK4Lens15is_orthographicEv"></span><span id="_CPPv2NK4Lens15is_orthographicEv"></span><span id="Lens::is_orthographic__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_orthographic</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens15is_orthographicEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if the lens represents a orthographic projection (i.e.  it is
+a <a class="reference internal" href="panda3d.core.OrthographicLens.html#_CPPv416OrthographicLens" title="OrthographicLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">OrthographicLens</span></code></a>), false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens14is_perspectiveEv">
+<span id="_CPPv3NK4Lens14is_perspectiveEv"></span><span id="_CPPv2NK4Lens14is_perspectiveEv"></span><span id="Lens::is_perspective__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_perspective</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens14is_perspectiveEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if the lens represents a perspective projection (i.e.  it is a
+<a class="reference internal" href="panda3d.core.PerspectiveLens.html#_CPPv415PerspectiveLens" title="PerspectiveLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PerspectiveLens</span></code></a>), false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens11make_boundsEv">
+<span id="_CPPv3NK4Lens11make_boundsEv"></span><span id="_CPPv2NK4Lens11make_boundsEv"></span><span id="Lens::make_bounds__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.BoundingVolume.html#_CPPv414BoundingVolume" title="BoundingVolume"><span class="n"><span class="pre">BoundingVolume</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_bounds</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens11make_boundsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Allocates and returns a new <a class="reference internal" href="panda3d.core.BoundingVolume.html#_CPPv414BoundingVolume" title="BoundingVolume"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">BoundingVolume</span></code></a> that encloses the frustum used
+for this kind of lens, if possible.  If a suitable bounding volume cannot
+be created, returns NULL.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens9make_copyEv">
+<span id="_CPPv3NK4Lens9make_copyEv"></span><span id="_CPPv2NK4Lens9make_copyEv"></span><span id="Lens::make_copy__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Lens" title="Lens"><span class="n"><span class="pre">Lens</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_copy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4NK4Lens9make_copyEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13make_geometryEv">
+<span id="_CPPv3N4Lens13make_geometryEv"></span><span id="_CPPv2N4Lens13make_geometryEv"></span><span id="Lens::make_geometry__void"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.Geom.html#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_geometry</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens13make_geometryEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Allocates and returns a new Geom that can be rendered to show a visible
+representation of the frustum used for this kind of lens, if it makes sense
+to do so.  If a visible representation cannot be created, returns NULL.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens6outputERNSt7ostreamE">
+<span id="_CPPv3NK4Lens6outputERNSt7ostreamE"></span><span id="_CPPv2NK4Lens6outputERNSt7ostreamE"></span><span id="Lens::output__osRC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens6outputERNSt7ostreamE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens7projectERK7LPoint3R7LPoint3">
+<span id="_CPPv3NK4Lens7projectERK7LPoint3R7LPoint3"></span><span id="_CPPv2NK4Lens7projectERK7LPoint3R7LPoint3"></span><span id="Lens::project__LPoint3CR.LPoint3RC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">project</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point3d</span></span>, <a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point2d</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens7projectERK7LPoint3R7LPoint3" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens7projectERK7LPoint3R7LPoint2">
+<span id="_CPPv3NK4Lens7projectERK7LPoint3R7LPoint2"></span><span id="_CPPv2NK4Lens7projectERK7LPoint3R7LPoint2"></span><span id="Lens::project__LPoint3CR.LPoint2RC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">project</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point3d</span></span>, <a class="reference internal" href="panda3d.core.LPoint2.html#_CPPv47LPoint2" title="LPoint2"><span class="n"><span class="pre">LPoint2</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">point2d</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens7projectERK7LPoint3R7LPoint2" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Given a 3-d point in space, determine the 2-d point this maps to, in the
+range (-1,1) in both dimensions, where (0,0) is the center of the lens and
+(-1,-1) is the lower-left corner.</p>
+<p>Returns true if the 3-d point is in front of the lens and within the
+viewing frustum (in which case point2d is filled in), or false otherwise
+(in which case point2d will be filled in with something, which may or may
+not be meaningful).</p>
+<p>Given a 3-d point in space, determine the 2-d point this maps to, in the
+range (-1,1) in both dimensions, where (0,0) is the center of the lens and
+(-1,-1) is the lower-left corner.</p>
+<p>The z coordinate will also be set to a value in the range (-1, 1), where 1
+represents a point on the near plane, and -1 represents a point on the far
+plane.</p>
+<p>Returns true if the 3-d point is in front of the lens and within the
+viewing frustum (in which case point2d is filled in), or false otherwise
+(in which case point2d will be filled in with something, which may or may
+not be meaningful).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13recompute_allEv">
+<span id="_CPPv3N4Lens13recompute_allEv"></span><span id="_CPPv2N4Lens13recompute_allEv"></span><span id="Lens::recompute_all__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">recompute_all</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens13recompute_allEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Forces all internal parameters of the Lens to be recomputed.  Normally,
+this should never need to be called; it is provided only to assist in
+debugging.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens16set_aspect_ratioE11PN_stdfloat">
+<span id="_CPPv3N4Lens16set_aspect_ratioE11PN_stdfloat"></span><span id="_CPPv2N4Lens16set_aspect_ratioE11PN_stdfloat"></span><span id="Lens::set_aspect_ratio__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_aspect_ratio</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">aspect_ratio</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens16set_aspect_ratioE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the aspect ratio of the lens.  This is the ratio of the height to the
+width of the generated image.  Setting this overrides the two-parameter fov
+or film size setting.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens16set_change_eventERKNSt6stringE">
+<span id="_CPPv3N4Lens16set_change_eventERKNSt6stringE"></span><span id="_CPPv2N4Lens16set_change_eventERKNSt6stringE"></span><span id="Lens::set_change_event__ssCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_change_event</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">event</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens16set_change_eventERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the name of the event that will be generated whenever any properties
+of the Lens have changed.  If this is not set for a particular lens, no
+event will be generated.</p>
+<p>The event is thrown with one parameter, the lens itself.  This can be used
+to automatically track changes to camera fov, etc.  in the application.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens24set_convergence_distanceE11PN_stdfloat">
+<span id="_CPPv3N4Lens24set_convergence_distanceE11PN_stdfloat"></span><span id="_CPPv2N4Lens24set_convergence_distanceE11PN_stdfloat"></span><span id="Lens::set_convergence_distance__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_convergence_distance</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">convergence_distance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens24set_convergence_distanceE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the distance between between the camera plane and the point in the
+distance that the left and right eyes are both looking at.  This distance
+is used to apply a stereo effect when the lens is rendered on a stereo
+display region.  It only has an effect on a <a class="reference internal" href="panda3d.core.PerspectiveLens.html#_CPPv415PerspectiveLens" title="PerspectiveLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PerspectiveLens</span></code></a>.</p>
+<p>This parameter must be greater than 0, but may be as large as you like.  It
+controls the distance at which the two stereo images will appear to
+converge, which is a normal property of stereo vision.  Normally this
+should be set to the distance from the camera to the area of interest in
+your scene.  Anything beyond this distance will appear to go into the
+screen, and anything closer will appear to come out of the screen.  If you
+want to simulate parallel stereo, set this to infinity.</p>
+<p>Note that this creates an off-axis frustum, which means that the lenses are
+still pointing in the same direction, which is usually more desirable than
+the more naive toe-in approach, where the two lenses are simply tilted
+toward each other.</p>
+<p>Prior to Panda3D 1.9.0, the convergence was being calculated incorrectly.
+It has since been corrected.  To restore the legacy behavior you can set
+the stereo-lens-old-convergence variable to true.</p>
+<p>Also see <a class="reference internal" href="#_CPPv4N4Lens24set_interocular_distanceE11PN_stdfloat" title="Lens::set_interocular_distance"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_interocular_distance()</span></code></a>, which relates.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens21set_coordinate_systemE16CoordinateSystem">
+<span id="_CPPv3N4Lens21set_coordinate_systemE16CoordinateSystem"></span><span id="_CPPv2N4Lens21set_coordinate_systemE16CoordinateSystem"></span><span id="Lens::set_coordinate_system__CoordinateSystem"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_coordinate_system</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens21set_coordinate_systemE16CoordinateSystem" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the coordinate system that all 3-d computations are performed
+within for this Lens.  Normally, this is CS_default.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens19set_custom_film_matERK8LMatrix4">
+<span id="_CPPv3N4Lens19set_custom_film_matERK8LMatrix4"></span><span id="_CPPv2N4Lens19set_custom_film_matERK8LMatrix4"></span><span id="Lens::set_custom_film_mat__LMatrix4CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_custom_film_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">custom_film_mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens19set_custom_film_matERK8LMatrix4" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies a custom matrix to transform the points on the film after they
+have been converted into nominal film space (-1 .. 1 in U and V).  This can
+be used to introduce arbitrary scales, rotations, or other linear
+transforms to the media plane.  This is normally a 2-d matrix, but a full
+4x4 matrix may be specified.  This is applied on top of any film size, lens
+shift, and/or keystone correction.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens7set_farE11PN_stdfloat">
+<span id="_CPPv3N4Lens7set_farE11PN_stdfloat"></span><span id="_CPPv2N4Lens7set_farE11PN_stdfloat"></span><span id="Lens::set_far__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_far</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">far_distance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens7set_farE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Defines the position of the far plane (or cylinder, sphere, whatever).
+Points farther from the lens than this may not be rendered.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens15set_film_offsetE11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N4Lens15set_film_offsetE11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N4Lens15set_film_offsetE11PN_stdfloat11PN_stdfloat"></span><span id="Lens::set_film_offset__PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_film_offset</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens15set_film_offsetE11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens15set_film_offsetERK9LVecBase2">
+<span id="_CPPv3N4Lens15set_film_offsetERK9LVecBase2"></span><span id="_CPPv2N4Lens15set_film_offsetERK9LVecBase2"></span><span id="Lens::set_film_offset__LVecBase2CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_film_offset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">film_offset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens15set_film_offsetERK9LVecBase2" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the horizontal and vertical offset amounts of this Lens.  These are
+both in the same units specified in <a class="reference internal" href="#_CPPv4N4Lens13set_film_sizeE11PN_stdfloat" title="Lens::set_film_size"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_film_size()</span></code></a>.</p>
+<p>This can be used to establish an off-axis lens.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13set_film_sizeE11PN_stdfloat">
+<span id="_CPPv3N4Lens13set_film_sizeE11PN_stdfloat"></span><span id="_CPPv2N4Lens13set_film_sizeE11PN_stdfloat"></span><span id="Lens::set_film_size__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_film_size</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">width</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens13set_film_sizeE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13set_film_sizeE11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N4Lens13set_film_sizeE11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N4Lens13set_film_sizeE11PN_stdfloat11PN_stdfloat"></span><span id="Lens::set_film_size__PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_film_size</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">width</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">height</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens13set_film_sizeE11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens13set_film_sizeERK9LVecBase2">
+<span id="_CPPv3N4Lens13set_film_sizeERK9LVecBase2"></span><span id="_CPPv2N4Lens13set_film_sizeERK9LVecBase2"></span><span id="Lens::set_film_size__LVecBase2CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_film_size</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">film_size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens13set_film_sizeERK9LVecBase2" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the horizontal size of the film without changing its shape.  The
+aspect ratio remains unchanged; this computes the vertical size of the film
+to automatically maintain the aspect ratio.</p>
+<p>Sets the size and shape of the “film” within the lens.  This both
+establishes the units used by calls like <a class="reference internal" href="#_CPPv4N4Lens16set_focal_lengthE11PN_stdfloat" title="Lens::set_focal_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_focal_length()</span></code></a>, and
+establishes the aspect ratio of the frame.</p>
+<p>In a physical camera, the field of view of a lens is determined by the
+lens’ focal length and by the size of the film area exposed by the lens.
+For instance, a 35mm camera exposes a rectangle on the film about 24mm x
+36mm, which means a 50mm lens gives about a 40-degree horizontal field of
+view.</p>
+<p>In the virtual camera, you may set the film size to any units here, and
+specify a focal length in the same units to simulate the same effect.  Or,
+you may ignore this parameter, and specify the field of view and aspect
+ratio of the lens directly.</p>
+<p>Sets the size and shape of the “film” within the lens.  This both
+establishes the units used by calls like <a class="reference internal" href="#_CPPv4N4Lens16set_focal_lengthE11PN_stdfloat" title="Lens::set_focal_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_focal_length()</span></code></a>, and
+establishes the aspect ratio of the frame.</p>
+<p>In a physical camera, the field of view of a lens is determined by the
+lens’ focal length and by the size of the film area exposed by the lens.
+For instance, a 35mm camera exposes a rectangle on the film about 24mm x
+36mm, which means a 50mm lens gives about a 40-degree horizontal field of
+view.</p>
+<p>In the virtual camera, you may set the film size to any units here, and
+specify a focal length in the same units to simulate the same effect.  Or,
+you may ignore this parameter, and specify the field of view and aspect
+ratio of the lens directly.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens16set_focal_lengthE11PN_stdfloat">
+<span id="_CPPv3N4Lens16set_focal_lengthE11PN_stdfloat"></span><span id="_CPPv2N4Lens16set_focal_lengthE11PN_stdfloat"></span><span id="Lens::set_focal_length__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_focal_length</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">focal_length</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens16set_focal_lengthE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the focal length of the lens.  This may adjust the field-of-view
+correspondingly, and is an alternate way to specify field of view.</p>
+<p>For certain kinds of lenses (e.g.  <a class="reference internal" href="panda3d.core.OrthographicLens.html#_CPPv416OrthographicLens" title="OrthographicLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">OrthographicLens</span></code></a>), the focal length has
+no meaning.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens7set_fovE11PN_stdfloat">
+<span id="_CPPv3N4Lens7set_fovE11PN_stdfloat"></span><span id="_CPPv2N4Lens7set_fovE11PN_stdfloat"></span><span id="Lens::set_fov__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_fov</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fov</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens7set_fovE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens7set_fovE11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N4Lens7set_fovE11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N4Lens7set_fovE11PN_stdfloat11PN_stdfloat"></span><span id="Lens::set_fov__PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_fov</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">hfov</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">vfov</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens7set_fovE11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens7set_fovERK9LVecBase2">
+<span id="_CPPv3N4Lens7set_fovERK9LVecBase2"></span><span id="_CPPv2N4Lens7set_fovERK9LVecBase2"></span><span id="Lens::set_fov__LVecBase2CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_fov</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fov</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens7set_fovERK9LVecBase2" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the horizontal field of view of the lens without changing the aspect
+ratio.  The vertical field of view is adjusted to maintain the same aspect
+ratio.</p>
+<p>Sets the field of view of the lens in both dimensions.  This establishes
+both the field of view and the aspect ratio of the lens.  This is one way
+to specify the field of view of a lens; <a class="reference internal" href="#_CPPv4N4Lens16set_focal_lengthE11PN_stdfloat" title="Lens::set_focal_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_focal_length()</span></code></a> is another way.</p>
+<p>For certain kinds of lenses (like OrthoLens), the field of view has no
+meaning.</p>
+<p>Sets the field of view of the lens in both dimensions.  This establishes
+both the field of view and the aspect ratio of the lens.  This is one way
+to specify the field of view of a lens; <a class="reference internal" href="#_CPPv4N4Lens16set_focal_lengthE11PN_stdfloat" title="Lens::set_focal_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_focal_length()</span></code></a> is another way.</p>
+<p>For certain kinds of lenses (like <a class="reference internal" href="panda3d.core.OrthographicLens.html#_CPPv416OrthographicLens" title="OrthographicLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">OrthographicLens</span></code></a>), the field of view has
+no meaning.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens24set_frustum_from_cornersERK9LVecBase3RK9LVecBase3RK9LVecBase3RK9LVecBase3i">
+<span id="_CPPv3N4Lens24set_frustum_from_cornersERK9LVecBase3RK9LVecBase3RK9LVecBase3RK9LVecBase3i"></span><span id="_CPPv2N4Lens24set_frustum_from_cornersERK9LVecBase3RK9LVecBase3RK9LVecBase3RK9LVecBase3i"></span><span id="Lens::set_frustum_from_corners__LVecBase3CR.LVecBase3CR.LVecBase3CR.LVecBase3CR.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_frustum_from_corners</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ul</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ur</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ll</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">lr</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flags</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens24set_frustum_from_cornersERK9LVecBase3RK9LVecBase3RK9LVecBase3RK9LVecBase3i" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets up the lens to use the frustum defined by the four indicated points.
+This is most useful for a <a class="reference internal" href="panda3d.core.PerspectiveLens.html#_CPPv415PerspectiveLens" title="PerspectiveLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PerspectiveLens</span></code></a>, but it may be called for other
+kinds of lenses as well.</p>
+<p>The frustum will be rooted at the origin (or by whatever translation might
+have been specified in a previous call to <a class="reference internal" href="#_CPPv4N4Lens12set_view_matERK8LMatrix4" title="Lens::set_view_mat"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_view_mat</span></code></a>).</p>
+<p>It is legal for the four points not to be arranged in a rectangle; if this
+is the case, the frustum will be fitted as tightly as possible to cover all
+four points.</p>
+<p>The flags parameter contains the union of one or more of the following bits
+to control the behavior of this function:</p>
+<p>FC_roll - If this is included, the camera may be rotated so that its up
+vector is perpendicular to the top line.  Otherwise, the standard up vector
+is used.</p>
+<p>FC_camera_plane - This allows the camera plane to be adjusted to be as
+nearly perpendicular to the center of the frustum as possible.  Without
+this bit, the orientation camera plane is defined by position of the four
+points (which should all be coplanar).  With this bit, the camera plane is
+arbitrary, and may be chosen so that the four points do not themselves lie
+in the camera plane (but the points will still be within the frustum).</p>
+<p>FC_off_axis - This allows the resulting frustum to be off-axis to get the
+tightest possible fit.  Without this bit, the viewing axis will be centered
+within the frustum, but there may be more wasted space along the edges.</p>
+<p>FC_aspect_ratio - This allows the frustum to be scaled non-proportionately
+in the vertical and horizontal dimensions, if necessary, to get a tighter
+fit.  Without this bit, the current aspect ratio will be preserved.</p>
+<p>FC_shear - This allows the frustum to be sheared, if necessary, to get the
+tightest possible fit.  This may result in a parallelogram-based frustum,
+which will give a slanted appearance to the rendered image.  Without this
+bit, the frustum will be rectangle-based.</p>
+<p>In general, if 0 is passed in as the value for flags, the generated frustum
+will be a loose fit but sane; if -1 is passed in, it will be a tighter fit
+and possibly screwy.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens24set_interocular_distanceE11PN_stdfloat">
+<span id="_CPPv3N4Lens24set_interocular_distanceE11PN_stdfloat"></span><span id="_CPPv2N4Lens24set_interocular_distanceE11PN_stdfloat"></span><span id="Lens::set_interocular_distance__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_interocular_distance</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">interocular_distance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens24set_interocular_distanceE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the distance between the left and right eyes of a stereo camera.  This
+distance is used to apply a stereo effect when the lens is rendered on a
+stereo display region.  It only has an effect on a <a class="reference internal" href="panda3d.core.PerspectiveLens.html#_CPPv415PerspectiveLens" title="PerspectiveLens"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PerspectiveLens</span></code></a>.</p>
+<p>The left eye and the right eye are each offset along the X axis by half of
+this distance, so that this parameter specifies the total distance between
+them.</p>
+<p>Also see <a class="reference internal" href="#_CPPv4N4Lens24set_convergence_distanceE11PN_stdfloat" title="Lens::set_convergence_distance"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_convergence_distance()</span></code></a>, which relates.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens12set_keystoneERK9LVecBase2">
+<span id="_CPPv3N4Lens12set_keystoneERK9LVecBase2"></span><span id="_CPPv2N4Lens12set_keystoneERK9LVecBase2"></span><span id="Lens::set_keystone__LVecBase2CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_keystone</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">keystone</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens12set_keystoneERK9LVecBase2" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Indicates the ratio of keystone correction to perform on the lens, in each
+of three axes.  This will build a special non-affine scale factor into the
+projection matrix that will compensate for keystoning of a projected image;
+this can be used to compensate for a projector that for physical reasons
+cannot be aimed directly at its screen.</p>
+<p>The default value is taken from the default-keystone Config variable.  0, 0
+indicates no keystone correction; specify a small value (usually in the
+range -1 .. 1) in either the x or y position to generate a keystone
+correction in that axis.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens11set_min_fovE11PN_stdfloat">
+<span id="_CPPv3N4Lens11set_min_fovE11PN_stdfloat"></span><span id="_CPPv2N4Lens11set_min_fovE11PN_stdfloat"></span><span id="Lens::set_min_fov__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_min_fov</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">min_fov</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens11set_min_fovE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the field of view of the smallest dimension of the window.  If the
+window is wider than it is tall, this specifies the vertical field of view;
+if it is taller than it is wide, this specifies the horizontal field of
+view.</p>
+<p>In many cases, this is preferable to setting either the horizontal or
+vertical field of view explicitly.  Setting this parameter means that
+pulling the window wider will widen the field of view, which is usually
+what you expect to happen.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens8set_nearE11PN_stdfloat">
+<span id="_CPPv3N4Lens8set_nearE11PN_stdfloat"></span><span id="_CPPv2N4Lens8set_nearE11PN_stdfloat"></span><span id="Lens::set_near__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_near</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">near_distance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens8set_nearE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Defines the position of the near plane (or cylinder, sphere, whatever).
+Points closer to the lens than this may not be rendered.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens12set_near_farE11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N4Lens12set_near_farE11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N4Lens12set_near_farE11PN_stdfloat11PN_stdfloat"></span><span id="Lens::set_near_far__PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_near_far</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">near_distance</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">far_distance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens12set_near_farE11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Simultaneously changes the near and far planes.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens12set_view_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N4Lens12set_view_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N4Lens12set_view_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="Lens::set_view_hpr__PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_view_hpr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens12set_view_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens12set_view_hprERK9LVecBase3">
+<span id="_CPPv3N4Lens12set_view_hprERK9LVecBase3"></span><span id="_CPPv2N4Lens12set_view_hprERK9LVecBase3"></span><span id="Lens::set_view_hpr__LVecBase3CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_view_hpr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">view_hpr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens12set_view_hprERK9LVecBase3" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the direction in which the lens is facing.  Normally, this is down the
+forward axis (usually the Y axis), but it may be rotated.  This is only one
+way of specifying the rotation; you may also specify an explicit vector in
+which to look, or you may give a complete transformation matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens12set_view_matERK8LMatrix4">
+<span id="_CPPv3N4Lens12set_view_matERK8LMatrix4"></span><span id="_CPPv2N4Lens12set_view_matERK8LMatrix4"></span><span id="Lens::set_view_mat__LMatrix4CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_view_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">view_mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens12set_view_matERK8LMatrix4" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets an arbitrary transformation on the lens.  This replaces the individual
+transformation components like <a class="reference internal" href="#_CPPv4N4Lens12set_view_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Lens::set_view_hpr"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_view_hpr()</span></code></a>.</p>
+<p>Setting a transformation here will have a slightly different effect than
+putting one on the <a class="reference internal" href="panda3d.core.LensNode.html#_CPPv48LensNode" title="LensNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">LensNode</span></code></a> that contains this lens.  In particular,
+lighting and other effects computations will still be performed on the lens
+in its untransformed (facing forward) position, but the actual projection
+matrix will be transformed by this matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens15set_view_vectorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N4Lens15set_view_vectorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N4Lens15set_view_vectorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="Lens::set_view_vector__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_view_vector</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">j</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">k</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens15set_view_vectorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Lens15set_view_vectorERK8LVector3RK8LVector3">
+<span id="_CPPv3N4Lens15set_view_vectorERK8LVector3RK8LVector3"></span><span id="_CPPv2N4Lens15set_view_vectorERK8LVector3RK8LVector3"></span><span id="Lens::set_view_vector__LVector3CR.LVector3CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_view_vector</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVector3.html#_CPPv48LVector3" title="LVector3"><span class="n"><span class="pre">LVector3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">view_vector</span></span>, <a class="reference internal" href="panda3d.core.LVector3.html#_CPPv48LVector3" title="LVector3"><span class="n"><span class="pre">LVector3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">up_vector</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Lens15set_view_vectorERK8LVector3RK8LVector3" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the direction in which the lens is facing by giving an axis to
+look along, and a perpendicular (or at least non-parallel) up axis.</p>
+<p>See also <a class="reference internal" href="#_CPPv4N4Lens12set_view_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Lens::set_view_hpr"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_view_hpr()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Lens5writeERNSt7ostreamEi">
+<span id="_CPPv3NK4Lens5writeERNSt7ostreamEi"></span><span id="_CPPv2NK4Lens5writeERNSt7ostreamEi"></span><span id="Lens::write__osR.iC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">indent_level</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Lens5writeERNSt7ostreamEi" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.LVertexf.html" class="btn btn-neutral float-left" title="LVertexf" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.LensNode.html" class="btn btn-neutral float-right" title="LensNode" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

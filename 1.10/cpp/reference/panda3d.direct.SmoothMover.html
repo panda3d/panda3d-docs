@@ -1,0 +1,1144 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmoothMover &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/reference/panda3d.direct.SmoothMover.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="WaitInterval" href="panda3d.direct.WaitInterval.html" />
+    <link rel="prev" title="ShowInterval" href="panda3d.direct.ShowInterval.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.direct.SmoothMover.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.direct.html">panda3d.direct</a> &raquo;</li>
+      <li>SmoothMover</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.direct.SmoothMover.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.direct.ShowInterval.html" class="btn btn-neutral float-left" title="ShowInterval" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.direct.WaitInterval.html" class="btn btn-neutral float-right" title="WaitInterval" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="smoothmover">
+<h1>SmoothMover<a class="headerlink" href="#smoothmover" title="Permalink to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv411SmoothMover">
+<span id="_CPPv311SmoothMover"></span><span id="_CPPv211SmoothMover"></span><span id="SmoothMover"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SmoothMover</span></span></span><a class="headerlink" href="#_CPPv411SmoothMover" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This class handles smoothing of sampled motion points over time, e.g.  for
+smoothing the apparent movement of remote avatars, whose positions are sent
+via occasional telemetry updates.</p>
+<p>It can operate in any of three modes: off, in which it does not smooth any
+motion but provides the last position it was told; smoothing only, in which
+it smooths motion information but never tries to anticipate where the
+avatar might be going; or full prediction, in which it smooths motion as
+well as tries to predict the avatar’s position in lead of the last position
+update.  The assumption is that all SmoothMovers in the world will be
+operating in the same mode together.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-b4cd7d207b27a2c8afd43176d0983758800770bc.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of SmoothMover</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover14PredictionModeE">
+<span id="_CPPv3N11SmoothMover14PredictionModeE"></span><span id="_CPPv2N11SmoothMover14PredictionModeE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PredictionMode</span></span></span><a class="headerlink" href="#_CPPv4N11SmoothMover14PredictionModeE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover14PredictionMode6PM_offE">
+<span id="_CPPv3N11SmoothMover14PredictionMode6PM_offE"></span><span id="_CPPv2N11SmoothMover14PredictionMode6PM_offE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PM_off</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N11SmoothMover14PredictionMode6PM_offE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover14PredictionMode5PM_onE">
+<span id="_CPPv3N11SmoothMover14PredictionMode5PM_onE"></span><span id="_CPPv2N11SmoothMover14PredictionMode5PM_onE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PM_on</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N11SmoothMover14PredictionMode5PM_onE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover10SmoothModeE">
+<span id="_CPPv3N11SmoothMover10SmoothModeE"></span><span id="_CPPv2N11SmoothMover10SmoothModeE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SmoothMode</span></span></span><a class="headerlink" href="#_CPPv4N11SmoothMover10SmoothModeE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover10SmoothMode6SM_offE">
+<span id="_CPPv3N11SmoothMover10SmoothMode6SM_offE"></span><span id="_CPPv2N11SmoothMover10SmoothMode6SM_offE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_off</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N11SmoothMover10SmoothMode6SM_offE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover10SmoothMode5SM_onE">
+<span id="_CPPv3N11SmoothMover10SmoothMode5SM_onE"></span><span id="_CPPv2N11SmoothMover10SmoothMode5SM_onE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SM_on</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N11SmoothMover10SmoothMode5SM_onE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover11SmoothMoverEv">
+<span id="_CPPv3N11SmoothMover11SmoothMoverEv"></span><span id="_CPPv2N11SmoothMover11SmoothMoverEv"></span><span id="SmoothMover::SmoothMover__void"></span><span class="sig-name descname"><span class="n"><span class="pre">SmoothMover</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover11SmoothMoverEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover11SmoothMoverERK11SmoothMover">
+<span id="_CPPv3N11SmoothMover11SmoothMoverERK11SmoothMover"></span><span id="_CPPv2N11SmoothMover11SmoothMoverERK11SmoothMover"></span><span id="SmoothMover::SmoothMover__SmoothMoverCR"></span><span class="sig-name descname"><span class="n"><span class="pre">SmoothMover</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N11SmoothMover11SmoothMoverERK11SmoothMover" title="SmoothMover::SmoothMover"><span class="n"><span class="pre">SmoothMover</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N11SmoothMover11SmoothMoverERK11SmoothMover" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover16apply_smooth_hprER8NodePath">
+<span id="_CPPv3NK11SmoothMover16apply_smooth_hprER8NodePath"></span><span id="_CPPv2NK11SmoothMover16apply_smooth_hprER8NodePath"></span><span id="SmoothMover::apply_smooth_hpr__NodePathRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply_smooth_hpr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">node</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover16apply_smooth_hprER8NodePath" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Applies the smoothed orientation to the indicated <a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">NodePath</span></code></a>.  This is
+equivalent to calling node.set_hpr(smooth_mover-&gt;get_smooth_hpr()).  It
+exists as an optimization only, to avoid the overhead of passing the return
+value through Python.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover16apply_smooth_posER8NodePath">
+<span id="_CPPv3NK11SmoothMover16apply_smooth_posER8NodePath"></span><span id="_CPPv2NK11SmoothMover16apply_smooth_posER8NodePath"></span><span id="SmoothMover::apply_smooth_pos__NodePathRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply_smooth_pos</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">node</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover16apply_smooth_posER8NodePath" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Applies the smoothed position to the indicated <a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">NodePath</span></code></a>.  This is
+equivalent to calling node.set_pos(smooth_mover-&gt;get_smooth_pos()).  It
+exists as an optimization only, to avoid the overhead of passing the return
+value through Python.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover20apply_smooth_pos_hprER8NodePathR8NodePath">
+<span id="_CPPv3NK11SmoothMover20apply_smooth_pos_hprER8NodePathR8NodePath"></span><span id="_CPPv2NK11SmoothMover20apply_smooth_pos_hprER8NodePathR8NodePath"></span><span id="SmoothMover::apply_smooth_pos_hpr__NodePathR.NodePathRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply_smooth_pos_hpr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pos_node</span></span>, <a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">hpr_node</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover20apply_smooth_pos_hprER8NodePathR8NodePath" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Applies the smoothed position and orientation to the indicated <a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">NodePath</span></code></a>.
+This is equivalent to calling
+node.set_pos_hpr(smooth_mover-&gt;get_smooth_pos(),
+smooth_mover-&gt;get_smooth_hpr()).  It exists as an optimization only, to
+avoid the overhead of passing the return value through Python.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover15clear_positionsEb">
+<span id="_CPPv3N11SmoothMover15clear_positionsEb"></span><span id="_CPPv2N11SmoothMover15clear_positionsEb"></span><span id="SmoothMover::clear_positions__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_positions</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">reset_velocity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover15clear_positionsEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Erases all the old position reports.  This should be done, for instance,
+prior to teleporting the avatar to a new position; otherwise, the smoother
+might try to lerp the avatar there.  If reset_velocity is true, the
+velocity is also reset to 0.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover28compute_and_apply_smooth_hprER8NodePath">
+<span id="_CPPv3N11SmoothMover28compute_and_apply_smooth_hprER8NodePath"></span><span id="_CPPv2N11SmoothMover28compute_and_apply_smooth_hprER8NodePath"></span><span id="SmoothMover::compute_and_apply_smooth_hpr__NodePathR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compute_and_apply_smooth_hpr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">hpr_node</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover28compute_and_apply_smooth_hprER8NodePath" title="Permalink to this definition"></a><br /></dt>
+<dd><p>A further optimization to reduce Python calls.  This computes the smooth
+position and applies it to the indicated node or nodes in one call.  The
+pos_node and hpr_node might be the same <a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">NodePath</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover28compute_and_apply_smooth_posER8NodePath">
+<span id="_CPPv3N11SmoothMover28compute_and_apply_smooth_posER8NodePath"></span><span id="_CPPv2N11SmoothMover28compute_and_apply_smooth_posER8NodePath"></span><span id="SmoothMover::compute_and_apply_smooth_pos__NodePathR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compute_and_apply_smooth_pos</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">node</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover28compute_and_apply_smooth_posER8NodePath" title="Permalink to this definition"></a><br /></dt>
+<dd><p>A further optimization to reduce Python calls.  This computes the smooth
+position and applies it to the indicated node in one call.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover32compute_and_apply_smooth_pos_hprER8NodePathR8NodePath">
+<span id="_CPPv3N11SmoothMover32compute_and_apply_smooth_pos_hprER8NodePathR8NodePath"></span><span id="_CPPv2N11SmoothMover32compute_and_apply_smooth_pos_hprER8NodePathR8NodePath"></span><span id="SmoothMover::compute_and_apply_smooth_pos_hpr__NodePathR.NodePathR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compute_and_apply_smooth_pos_hpr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pos_node</span></span>, <a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">hpr_node</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover32compute_and_apply_smooth_pos_hprER8NodePathR8NodePath" title="Permalink to this definition"></a><br /></dt>
+<dd><p>A further optimization to reduce Python calls.  This computes the smooth
+position and applies it to the indicated node or nodes in one call.  The
+pos_node and hpr_node might be the same <a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">NodePath</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover23compute_smooth_positionEv">
+<span id="_CPPv3N11SmoothMover23compute_smooth_positionEv"></span><span id="_CPPv2N11SmoothMover23compute_smooth_positionEv"></span><span id="SmoothMover::compute_smooth_position__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compute_smooth_position</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover23compute_smooth_positionEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover23compute_smooth_positionEd">
+<span id="_CPPv3N11SmoothMover23compute_smooth_positionEd"></span><span id="_CPPv2N11SmoothMover23compute_smooth_positionEd"></span><span id="SmoothMover::compute_smooth_position__double"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compute_smooth_position</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timestamp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover23compute_smooth_positionEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Computes the smoothed position (and orientation) of the mover at the
+indicated point in time, based on the previous position reports.  After
+this call has been made, <a class="reference internal" href="#_CPPv4NK11SmoothMover14get_smooth_posEv" title="SmoothMover::get_smooth_pos"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_smooth_pos()</span></code></a> etc.  may be called to retrieve
+the smoothed position.</p>
+<p>With no parameter, the function uses <a class="reference internal" href="panda3d.core.ClockObject.html#_CPPv4NK11ClockObject14get_frame_timeEP6Thread" title="ClockObject::get_frame_time"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">ClockObject::get_frame_time()</span></code></a> as the
+default time.</p>
+<p>Computes the smoothed position (and orientation) of the mover at the
+indicated point in time, based on the previous position reports.  After
+this call has been made, <a class="reference internal" href="#_CPPv4NK11SmoothMover14get_smooth_posEv" title="SmoothMover::get_smooth_pos"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_smooth_pos()</span></code></a> etc.  may be called to retrieve
+the smoothed position.</p>
+<p>The return value is true if the value has changed (or might have changed)
+since the last call to compute_smooth_position(), or false if it remains
+the same.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover21get_accept_clock_skewEv">
+<span id="_CPPv3N11SmoothMover21get_accept_clock_skewEv"></span><span id="_CPPv2N11SmoothMover21get_accept_clock_skewEv"></span><span id="SmoothMover::get_accept_clock_skew__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_accept_clock_skew</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover21get_accept_clock_skewEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the current state of the ‘accept clock skew’ flag.  See
+<a class="reference internal" href="#_CPPv4N11SmoothMover21set_accept_clock_skewEb" title="SmoothMover::set_accept_clock_skew"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_accept_clock_skew()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover29get_default_to_standing_stillEv">
+<span id="_CPPv3N11SmoothMover29get_default_to_standing_stillEv"></span><span id="_CPPv2N11SmoothMover29get_default_to_standing_stillEv"></span><span id="SmoothMover::get_default_to_standing_still__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_default_to_standing_still</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover29get_default_to_standing_stillEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the current state of the ‘default to standing still’ flag.  See
+<a class="reference internal" href="#_CPPv4N11SmoothMover29set_default_to_standing_stillEb" title="SmoothMover::set_default_to_standing_still"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_default_to_standing_still()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover9get_delayEv">
+<span id="_CPPv3N11SmoothMover9get_delayEv"></span><span id="_CPPv2N11SmoothMover9get_delayEv"></span><span id="SmoothMover::get_delay__void"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_delay</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover9get_delayEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the amount of time, in seconds, to delay the computed position of a
+<a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMover</span></code></a>.  See <a class="reference internal" href="#_CPPv4N11SmoothMover9set_delayEd" title="SmoothMover::set_delay"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_delay()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover24get_directional_velocityEv">
+<span id="_CPPv3N11SmoothMover24get_directional_velocityEv"></span><span id="_CPPv2N11SmoothMover24get_directional_velocityEv"></span><span id="SmoothMover::get_directional_velocity__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_directional_velocity</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover24get_directional_velocityEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the current state of the ‘directional velocity’ flag.  See
+<a class="reference internal" href="#_CPPv4N11SmoothMover24set_directional_velocityEb" title="SmoothMover::set_directional_velocity"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_directional_velocity()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover29get_expected_broadcast_periodEv">
+<span id="_CPPv3N11SmoothMover29get_expected_broadcast_periodEv"></span><span id="_CPPv2N11SmoothMover29get_expected_broadcast_periodEv"></span><span id="SmoothMover::get_expected_broadcast_period__void"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_expected_broadcast_period</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover29get_expected_broadcast_periodEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the interval at which we expect the SmoothNodes to broadcast their
+position, in elapsed seconds.  See <a class="reference internal" href="#_CPPv4N11SmoothMover29set_expected_broadcast_periodEd" title="SmoothMover::set_expected_broadcast_period"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_expected_broadcast_period()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover16get_forward_axisEv">
+<span id="_CPPv3NK11SmoothMover16get_forward_axisEv"></span><span id="_CPPv2NK11SmoothMover16get_forward_axisEv"></span><span id="SmoothMover::get_forward_axis__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_forward_axis</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover16get_forward_axisEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the smoothed position as computed by a previous call to
+<a class="reference internal" href="#_CPPv4N11SmoothMover23compute_smooth_positionEv" title="SmoothMover::compute_smooth_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">compute_smooth_position()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover19get_latest_positionEv">
+<span id="_CPPv3N11SmoothMover19get_latest_positionEv"></span><span id="_CPPv2N11SmoothMover19get_latest_positionEv"></span><span id="SmoothMover::get_latest_position__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_latest_position</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover19get_latest_positionEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Updates the smooth_pos (and smooth_hpr, etc.) members to reflect the
+absolute latest position known for this avatar.  This may result in a pop
+to the most recent position.</p>
+<p>Returns true if the latest position is known, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover20get_max_position_ageEv">
+<span id="_CPPv3N11SmoothMover20get_max_position_ageEv"></span><span id="_CPPv2N11SmoothMover20get_max_position_ageEv"></span><span id="SmoothMover::get_max_position_age__void"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_position_age</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover20get_max_position_ageEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the maximum amount of time a position is allowed to remain
+unchanged before assuming it represents the avatar actually standing still.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover25get_most_recent_timestampEv">
+<span id="_CPPv3NK11SmoothMover25get_most_recent_timestampEv"></span><span id="_CPPv2NK11SmoothMover25get_most_recent_timestampEv"></span><span id="SmoothMover::get_most_recent_timestamp__voidC"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_most_recent_timestamp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover25get_most_recent_timestampEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns most recently recorded timestamp</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover19get_prediction_modeEv">
+<span id="_CPPv3N11SmoothMover19get_prediction_modeEv"></span><span id="_CPPv2N11SmoothMover19get_prediction_modeEv"></span><span id="SmoothMover::get_prediction_mode__void"></span><a class="reference internal" href="#_CPPv4N11SmoothMover14PredictionModeE" title="SmoothMover::PredictionMode"><span class="n"><span class="pre">PredictionMode</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_prediction_mode</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover19get_prediction_modeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the predictioning mode of all <a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMovers</span></code></a> in the world.  See
+<a class="reference internal" href="#_CPPv4N11SmoothMover19set_prediction_modeEN11SmoothMover14PredictionModeE" title="SmoothMover::set_prediction_mode"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_prediction_mode()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover22get_reset_velocity_ageEv">
+<span id="_CPPv3N11SmoothMover22get_reset_velocity_ageEv"></span><span id="_CPPv2N11SmoothMover22get_reset_velocity_ageEv"></span><span id="SmoothMover::get_reset_velocity_age__void"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_reset_velocity_age</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover22get_reset_velocity_ageEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the amount of time that should elapse after the last position
+report before the velocity is reset to 0.  See <a class="reference internal" href="#_CPPv4N11SmoothMover22set_reset_velocity_ageEd" title="SmoothMover::set_reset_velocity_age"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_reset_velocity_age()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover14get_sample_hprEv">
+<span id="_CPPv3NK11SmoothMover14get_sample_hprEv"></span><span id="_CPPv2NK11SmoothMover14get_sample_hprEv"></span><span id="SmoothMover::get_sample_hpr__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_sample_hpr</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover14get_sample_hprEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the current orientation of the working sample point.  This
+orientation is updated periodically by <a class="reference internal" href="#_CPPv4N11SmoothMover5set_hE11PN_stdfloat" title="SmoothMover::set_h"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_h()</span></code></a>, <a class="reference internal" href="#_CPPv4N11SmoothMover5set_pE11PN_stdfloat" title="SmoothMover::set_p"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_p()</span></code></a>, etc., and its
+current value is copied to the sample point table when <a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a> is
+called.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover14get_sample_posEv">
+<span id="_CPPv3NK11SmoothMover14get_sample_posEv"></span><span id="_CPPv2NK11SmoothMover14get_sample_posEv"></span><span id="SmoothMover::get_sample_pos__voidC"></span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_sample_pos</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover14get_sample_posEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the current position of the working sample point.  This position is
+updated periodically by <a class="reference internal" href="#_CPPv4N11SmoothMover5set_xE11PN_stdfloat" title="SmoothMover::set_x"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_x()</span></code></a>, <a class="reference internal" href="#_CPPv4N11SmoothMover5set_yE11PN_stdfloat" title="SmoothMover::set_y"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_y()</span></code></a>, etc., and its current value is
+copied to the sample point table when <a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a> is called.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover27get_smooth_forward_velocityEv">
+<span id="_CPPv3NK11SmoothMover27get_smooth_forward_velocityEv"></span><span id="_CPPv2NK11SmoothMover27get_smooth_forward_velocityEv"></span><span id="SmoothMover::get_smooth_forward_velocity__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_smooth_forward_velocity</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover27get_smooth_forward_velocityEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the speed at which the avatar is moving, in feet per second, along
+its own forward axis (after applying the avatar’s hpr).  This will be a
+positive number if the avatar is moving forward, and a negative number if
+it is moving backward.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover14get_smooth_hprEv">
+<span id="_CPPv3NK11SmoothMover14get_smooth_hprEv"></span><span id="_CPPv2NK11SmoothMover14get_smooth_hprEv"></span><span id="SmoothMover::get_smooth_hpr__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_smooth_hpr</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover14get_smooth_hprEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the smoothed orientation as computed by a previous call to
+<a class="reference internal" href="#_CPPv4N11SmoothMover23compute_smooth_positionEv" title="SmoothMover::compute_smooth_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">compute_smooth_position()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover27get_smooth_lateral_velocityEv">
+<span id="_CPPv3NK11SmoothMover27get_smooth_lateral_velocityEv"></span><span id="_CPPv2NK11SmoothMover27get_smooth_lateral_velocityEv"></span><span id="SmoothMover::get_smooth_lateral_velocity__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_smooth_lateral_velocity</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover27get_smooth_lateral_velocityEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the speed at which the avatar is moving, in feet per second, along
+its own lateral axis (after applying the avatar’s hpr).  This will be a
+positive number if the avatar is moving right, and a negative number if it
+is moving left.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover15get_smooth_modeEv">
+<span id="_CPPv3N11SmoothMover15get_smooth_modeEv"></span><span id="_CPPv2N11SmoothMover15get_smooth_modeEv"></span><span id="SmoothMover::get_smooth_mode__void"></span><a class="reference internal" href="#_CPPv4N11SmoothMover10SmoothModeE" title="SmoothMover::SmoothMode"><span class="n"><span class="pre">SmoothMode</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_smooth_mode</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover15get_smooth_modeEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the smoothing mode of all <a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMovers</span></code></a> in the world.  See
+<a class="reference internal" href="#_CPPv4N11SmoothMover15set_smooth_modeEN11SmoothMover10SmoothModeE" title="SmoothMover::set_smooth_mode"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_smooth_mode()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover14get_smooth_posEv">
+<span id="_CPPv3NK11SmoothMover14get_smooth_posEv"></span><span id="_CPPv2NK11SmoothMover14get_smooth_posEv"></span><span id="SmoothMover::get_smooth_pos__voidC"></span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_smooth_pos</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover14get_smooth_posEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the smoothed position as computed by a previous call to
+<a class="reference internal" href="#_CPPv4N11SmoothMover23compute_smooth_positionEv" title="SmoothMover::compute_smooth_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">compute_smooth_position()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover30get_smooth_rotational_velocityEv">
+<span id="_CPPv3NK11SmoothMover30get_smooth_rotational_velocityEv"></span><span id="_CPPv2NK11SmoothMover30get_smooth_rotational_velocityEv"></span><span id="SmoothMover::get_smooth_rotational_velocity__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_smooth_rotational_velocity</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover30get_smooth_rotational_velocityEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the speed at which the avatar is rotating in the horizontal plane
+(i.e.  heading), in degrees per second.  This may be positive or negative,
+according to the direction of rotation.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover19handle_wrt_reparentER8NodePathR8NodePath">
+<span id="_CPPv3N11SmoothMover19handle_wrt_reparentER8NodePathR8NodePath"></span><span id="_CPPv2N11SmoothMover19handle_wrt_reparentER8NodePathR8NodePath"></span><span id="SmoothMover::handle_wrt_reparent__NodePathR.NodePathR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">handle_wrt_reparent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">old_parent</span></span>, <a class="reference internal" href="panda3d.core.NodePath.html#_CPPv48NodePath" title="NodePath"><span class="n"><span class="pre">NodePath</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">new_parent</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover19handle_wrt_reparentER8NodePathR8NodePath" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Node is being wrtReparented, update recorded sample positions to reflect
+new parent</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover25has_most_recent_timestampEv">
+<span id="_CPPv3NK11SmoothMover25has_most_recent_timestampEv"></span><span id="_CPPv2NK11SmoothMover25has_most_recent_timestampEv"></span><span id="SmoothMover::has_most_recent_timestamp__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_most_recent_timestamp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover25has_most_recent_timestampEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if we have most recently recorded timestamp</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover13mark_positionEv">
+<span id="_CPPv3N11SmoothMover13mark_positionEv"></span><span id="_CPPv2N11SmoothMover13mark_positionEv"></span><span id="SmoothMover::mark_position__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mark_position</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover13mark_positionEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Stores the position, orientation, and timestamp (if relevant) indicated by
+previous calls to <a class="reference internal" href="#_CPPv4N11SmoothMover7set_posERK9LVecBase3" title="SmoothMover::set_pos"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_pos()</span></code></a>, <a class="reference internal" href="#_CPPv4N11SmoothMover7set_hprERK9LVecBase3" title="SmoothMover::set_hpr"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_hpr()</span></code></a>, and <a class="reference internal" href="#_CPPv4N11SmoothMover13set_timestampEd" title="SmoothMover::set_timestamp"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_timestamp()</span></code></a> in a new
+position report.</p>
+<p>When <a class="reference internal" href="#_CPPv4N11SmoothMover23compute_smooth_positionEv" title="SmoothMover::compute_smooth_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">compute_smooth_position()</span></code></a> is called, it uses these stored position
+reports to base its computation of the known position.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover6outputERNSt7ostreamE">
+<span id="_CPPv3NK11SmoothMover6outputERNSt7ostreamE"></span><span id="_CPPv2NK11SmoothMover6outputERNSt7ostreamE"></span><span id="SmoothMover::output__osRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover6outputERNSt7ostreamE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover21set_accept_clock_skewEb">
+<span id="_CPPv3N11SmoothMover21set_accept_clock_skewEb"></span><span id="_CPPv2N11SmoothMover21set_accept_clock_skewEb"></span><span id="SmoothMover::set_accept_clock_skew__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_accept_clock_skew</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover21set_accept_clock_skewEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the ‘accept clock skew’ flag.  When this flag is true, clock skew from
+the other clients will be tolerated by delaying each smooth mover’s
+position an additional amount, on top of that specified by <a class="reference internal" href="#_CPPv4N11SmoothMover9set_delayEd" title="SmoothMover::set_delay"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_delay()</span></code></a>,
+based on the measured average latency for timestamp messages received by
+the client.</p>
+<p>In this way, if the other client has significant clock skew with respect to
+our clock, it will be evident as a large positive or negative average
+latency for timestamps.  By subtracting out this average latency, we
+compensate for poor clock sync.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover29set_default_to_standing_stillEb">
+<span id="_CPPv3N11SmoothMover29set_default_to_standing_stillEb"></span><span id="_CPPv2N11SmoothMover29set_default_to_standing_stillEb"></span><span id="SmoothMover::set_default_to_standing_still__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_default_to_standing_still</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover29set_default_to_standing_stillEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the flag that indicates whether to assume that the node stopped moving
+during periods when we don’t get enough position updates.  If true, the
+object will stand still momentarily.  If false, the object will
+continuously lerp between the position updates that we did get.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover9set_delayEd">
+<span id="_CPPv3N11SmoothMover9set_delayEd"></span><span id="_CPPv2N11SmoothMover9set_delayEd"></span><span id="SmoothMover::set_delay__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_delay</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">delay</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover9set_delayEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the amount of time, in seconds, to delay the computed position of a
+<a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMover</span></code></a>.  This is particularly useful when the prediction mode is off,
+because it can allow the apparent motion of an avatar to appear smooth
+without relying on prediction, at the cost of introducing additional lag in
+the avatar’s apparent position.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover24set_directional_velocityEb">
+<span id="_CPPv3N11SmoothMover24set_directional_velocityEb"></span><span id="_CPPv2N11SmoothMover24set_directional_velocityEb"></span><span id="SmoothMover::set_directional_velocity__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_directional_velocity</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover24set_directional_velocityEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the flag that indicates whether the avatar’s direction is considered
+in computing the velocity.  When this is true, velocity is automatically
+decomposed into a forward and a lateral velocity (and both may be positive
+or negative); when it is false, all velocity is always returned as forward
+velocity (and it is always positive).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover29set_expected_broadcast_periodEd">
+<span id="_CPPv3N11SmoothMover29set_expected_broadcast_periodEd"></span><span id="_CPPv2N11SmoothMover29set_expected_broadcast_periodEd"></span><span id="SmoothMover::set_expected_broadcast_period__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_expected_broadcast_period</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">period</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover29set_expected_broadcast_periodEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the interval at which we expect the SmoothNodes to broadcast their
+position, in elapsed seconds.  This controls the length of time we assume
+the object has truly stopped, when we receive a long sequence of no
+updates.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover5set_hE11PN_stdfloat">
+<span id="_CPPv3N11SmoothMover5set_hE11PN_stdfloat"></span><span id="_CPPv2N11SmoothMover5set_hE11PN_stdfloat"></span><span id="SmoothMover::set_h__PN_stdfloat"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_h</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover5set_hE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the heading only.  See <a class="reference internal" href="#_CPPv4N11SmoothMover7set_hprERK9LVecBase3" title="SmoothMover::set_hpr"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_hpr()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover7set_hprERK9LVecBase3">
+<span id="_CPPv3N11SmoothMover7set_hprERK9LVecBase3"></span><span id="_CPPv2N11SmoothMover7set_hprERK9LVecBase3"></span><span id="SmoothMover::set_hpr__LVecBase3CR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_hpr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">hpr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover7set_hprERK9LVecBase3" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover7set_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N11SmoothMover7set_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N11SmoothMover7set_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="SmoothMover::set_hpr__PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_hpr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover7set_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the orientation of the <a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMover</span></code></a> at a particular time in the
+past.  When <a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a> is called, this will be recorded (along with
+hpr and timestamp) in a position report, which will then be used along with
+all other position reports to determine the smooth position at any
+particular instant.</p>
+<p>The return value is true if any parameter has changed since the last call
+to set_hpr(), or false if they are the same.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover20set_max_position_ageEd">
+<span id="_CPPv3N11SmoothMover20set_max_position_ageEd"></span><span id="_CPPv2N11SmoothMover20set_max_position_ageEd"></span><span id="SmoothMover::set_max_position_age__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_max_position_age</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">age</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover20set_max_position_ageEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the maximum amount of time a position is allowed to remain unchanged
+before assuming it represents the avatar actually standing still.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover5set_pE11PN_stdfloat">
+<span id="_CPPv3N11SmoothMover5set_pE11PN_stdfloat"></span><span id="_CPPv2N11SmoothMover5set_pE11PN_stdfloat"></span><span id="SmoothMover::set_p__PN_stdfloat"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_p</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover5set_pE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the pitch only.  See <a class="reference internal" href="#_CPPv4N11SmoothMover7set_hprERK9LVecBase3" title="SmoothMover::set_hpr"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_hpr()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover19set_phony_timestampEdb">
+<span id="_CPPv3N11SmoothMover19set_phony_timestampEdb"></span><span id="_CPPv2N11SmoothMover19set_phony_timestampEdb"></span><span id="SmoothMover::set_phony_timestamp__double.b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_phony_timestamp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timestamp</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.0</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">period_adjust</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover19set_phony_timestampEdb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Lies and specifies that the current position report was received now.  This
+is usually used for very old position reports for which we’re not sure of
+the actual receipt time.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover7set_posERK9LVecBase3">
+<span id="_CPPv3N11SmoothMover7set_posERK9LVecBase3"></span><span id="_CPPv2N11SmoothMover7set_posERK9LVecBase3"></span><span id="SmoothMover::set_pos__LVecBase3CR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_pos</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pos</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover7set_posERK9LVecBase3" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover7set_posE11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N11SmoothMover7set_posE11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N11SmoothMover7set_posE11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="SmoothMover::set_pos__PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_pos</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover7set_posE11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>These methods are used to specify each position update.  Call the
+appropriate set_* function(s), as needed, and then call <a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a>.
+The return value of each function is true if the parameter value has
+changed, or false if it remains the same as last time.</p>
+<p>Specifies the position of the <a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMover</span></code></a> at a particular time in the past.
+When <a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a> is called, this will be recorded (along with hpr and
+timestamp) in a position report, which will then be used along with all
+other position reports to determine the smooth position at any particular
+instant.</p>
+<p>The return value is true if any parameter has changed since the last call
+to set_pos(), or false if they are the same.</p>
+<p>Specifies the position of the <a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMover</span></code></a> at a particular time in the past.
+When <a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a> is called, this will be recorded (along with hpr and
+timestamp) in a position report, which will then be used along with all
+other position reports to determine the smooth position at any particular
+instant.</p>
+<p>The return value is true if any parameter has changed since the last call
+to set_pos(), or false if they are the same.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover11set_pos_hprERK9LVecBase3RK9LVecBase3">
+<span id="_CPPv3N11SmoothMover11set_pos_hprERK9LVecBase3RK9LVecBase3"></span><span id="_CPPv2N11SmoothMover11set_pos_hprERK9LVecBase3RK9LVecBase3"></span><span id="SmoothMover::set_pos_hpr__LVecBase3CR.LVecBase3CR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_pos_hpr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pos</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">hpr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover11set_pos_hprERK9LVecBase3RK9LVecBase3" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover11set_pos_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N11SmoothMover11set_pos_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N11SmoothMover11set_pos_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="SmoothMover::set_pos_hpr__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_pos_hpr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover11set_pos_hprE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the position and orientation of the <a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMover</span></code></a> at a particular
+time in the past.  When <a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a> is called, this will be recorded
+(along with timestamp) in a position report, which will then be used along
+with all other position reports to determine the smooth position at any
+particular instant.</p>
+<p>The return value is true if any parameter has changed since the last call
+to set_pos_hpr(), or false if they are the same.</p>
+<p>Specifies the position of the <a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMover</span></code></a> at a particular time in the past.
+When <a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a> is called, this will be recorded (along with
+timestamp) in a position report, which will then be used along with all
+other position reports to determine the smooth position at any particular
+instant.</p>
+<p>The return value is true if any parameter has changed since the last call
+to set_pos_hpr(), or false if they are the same.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover19set_prediction_modeEN11SmoothMover14PredictionModeE">
+<span id="_CPPv3N11SmoothMover19set_prediction_modeEN11SmoothMover14PredictionModeE"></span><span id="_CPPv2N11SmoothMover19set_prediction_modeEN11SmoothMover14PredictionModeE"></span><span id="SmoothMover::set_prediction_mode__SmoothMover::PredictionMode"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_prediction_mode</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><span class="n"><span class="pre">SmoothMover</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N11SmoothMover14PredictionModeE" title="SmoothMover::PredictionMode"><span class="n"><span class="pre">PredictionMode</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">mode</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover19set_prediction_modeEN11SmoothMover14PredictionModeE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the predictioning mode of all <a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMovers</span></code></a> in the world.  If this is
+PM_off, no prediction will be performed, but smoothing might still be
+performed.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover5set_rE11PN_stdfloat">
+<span id="_CPPv3N11SmoothMover5set_rE11PN_stdfloat"></span><span id="_CPPv2N11SmoothMover5set_rE11PN_stdfloat"></span><span id="SmoothMover::set_r__PN_stdfloat"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_r</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover5set_rE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the roll only.  See <a class="reference internal" href="#_CPPv4N11SmoothMover7set_hprERK9LVecBase3" title="SmoothMover::set_hpr"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_hpr()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover22set_reset_velocity_ageEd">
+<span id="_CPPv3N11SmoothMover22set_reset_velocity_ageEd"></span><span id="_CPPv2N11SmoothMover22set_reset_velocity_ageEd"></span><span id="SmoothMover::set_reset_velocity_age__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_reset_velocity_age</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">age</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover22set_reset_velocity_ageEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the amount of time that should elapse after the last position report
+before the velocity is reset to 0.  This is similar to max_position_age,
+but it is only used to determine the resetting of the reported velocity.
+It should always be greater than or equal to max_position_age.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover15set_smooth_modeEN11SmoothMover10SmoothModeE">
+<span id="_CPPv3N11SmoothMover15set_smooth_modeEN11SmoothMover10SmoothModeE"></span><span id="_CPPv2N11SmoothMover15set_smooth_modeEN11SmoothMover10SmoothModeE"></span><span id="SmoothMover::set_smooth_mode__SmoothMover::SmoothMode"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_smooth_mode</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><span class="n"><span class="pre">SmoothMover</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N11SmoothMover10SmoothModeE" title="SmoothMover::SmoothMode"><span class="n"><span class="pre">SmoothMode</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">mode</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover15set_smooth_modeEN11SmoothMover10SmoothModeE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the smoothing mode of all <a class="reference internal" href="#_CPPv411SmoothMover" title="SmoothMover"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">SmoothMovers</span></code></a> in the world.  If this is
+SM_off, no smoothing or prediction will be performed, and <a class="reference internal" href="#_CPPv4NK11SmoothMover14get_smooth_posEv" title="SmoothMover::get_smooth_pos"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_smooth_pos()</span></code></a>
+will simply return the position last set by <a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover13set_timestampEd">
+<span id="_CPPv3N11SmoothMover13set_timestampEd"></span><span id="_CPPv2N11SmoothMover13set_timestampEd"></span><span id="SmoothMover::set_timestamp__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_timestamp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timestamp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover13set_timestampEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the time that the current position report applies.  This should
+be called, along with <a class="reference internal" href="#_CPPv4N11SmoothMover7set_posERK9LVecBase3" title="SmoothMover::set_pos"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_pos()</span></code></a> and <a class="reference internal" href="#_CPPv4N11SmoothMover7set_hprERK9LVecBase3" title="SmoothMover::set_hpr"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_hpr()</span></code></a>, before a call to
+<a class="reference internal" href="#_CPPv4N11SmoothMover13mark_positionEv" title="SmoothMover::mark_position"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">mark_position()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover5set_xE11PN_stdfloat">
+<span id="_CPPv3N11SmoothMover5set_xE11PN_stdfloat"></span><span id="_CPPv2N11SmoothMover5set_xE11PN_stdfloat"></span><span id="SmoothMover::set_x__PN_stdfloat"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_x</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover5set_xE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the X position only.  See <a class="reference internal" href="#_CPPv4N11SmoothMover7set_posERK9LVecBase3" title="SmoothMover::set_pos"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_pos()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover5set_yE11PN_stdfloat">
+<span id="_CPPv3N11SmoothMover5set_yE11PN_stdfloat"></span><span id="_CPPv2N11SmoothMover5set_yE11PN_stdfloat"></span><span id="SmoothMover::set_y__PN_stdfloat"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_y</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover5set_yE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the Y position only.  See <a class="reference internal" href="#_CPPv4N11SmoothMover7set_posERK9LVecBase3" title="SmoothMover::set_pos"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_pos()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11SmoothMover5set_zE11PN_stdfloat">
+<span id="_CPPv3N11SmoothMover5set_zE11PN_stdfloat"></span><span id="_CPPv2N11SmoothMover5set_zE11PN_stdfloat"></span><span id="SmoothMover::set_z__PN_stdfloat"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_z</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11SmoothMover5set_zE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the Z position only.  See <a class="reference internal" href="#_CPPv4N11SmoothMover7set_posERK9LVecBase3" title="SmoothMover::set_pos"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_pos()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11SmoothMover5writeERNSt7ostreamE">
+<span id="_CPPv3NK11SmoothMover5writeERNSt7ostreamE"></span><span id="_CPPv2NK11SmoothMover5writeERNSt7ostreamE"></span><span id="SmoothMover::write__osRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11SmoothMover5writeERNSt7ostreamE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.direct.ShowInterval.html" class="btn btn-neutral float-left" title="ShowInterval" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.direct.WaitInterval.html" class="btn btn-neutral float-right" title="WaitInterval" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

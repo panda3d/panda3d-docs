@@ -1,0 +1,1280 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextProperties &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/reference/panda3d.core.TextProperties.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TextPropertiesManager" href="panda3d.core.TextPropertiesManager.html" />
+    <link rel="prev" title="TextNode" href="panda3d.core.TextNode.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.TextProperties.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.core.html">panda3d.core</a> &raquo;</li>
+      <li>TextProperties</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.core.TextProperties.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.TextNode.html" class="btn btn-neutral float-left" title="TextNode" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.TextPropertiesManager.html" class="btn btn-neutral float-right" title="TextPropertiesManager" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="textproperties">
+<h1>TextProperties<a class="headerlink" href="#textproperties" title="Permalink to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv414TextProperties">
+<span id="_CPPv314TextProperties"></span><span id="_CPPv214TextProperties"></span><span id="TextProperties"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TextProperties</span></span></span><a class="headerlink" href="#_CPPv414TextProperties" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This defines the set of visual properties that may be assigned to the
+individual characters of the text.  (Properties which affect the overall
+block of text can only be specified on the <a class="reference internal" href="panda3d.core.TextNode.html#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> directly).</p>
+<p>Typically, there is just one set of properties on a given block of text,
+which is set directly on the <a class="reference internal" href="panda3d.core.TextNode.html#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> (TextNode inherits from
+TextProperties). That makes all of the text within a particular block have
+the same appearance.</p>
+<p>This separate class exists in order to implement multiple different kinds
+of text appearing within one block.  The text string itself may reference a
+TextProperties structure by name using the 1 and 2 tokens embedded within
+the string; each nested TextProperties structure modifies the appearance of
+subsequent text within the block.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-4b7a353368e24e6726a2af9b6d6b793925a8ef1d.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of TextProperties</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9AlignmentE">
+<span id="_CPPv3N14TextProperties9AlignmentE"></span><span id="_CPPv2N14TextProperties9AlignmentE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Alignment</span></span></span><a class="headerlink" href="#_CPPv4N14TextProperties9AlignmentE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9Alignment6A_leftE">
+<span id="_CPPv3N14TextProperties9Alignment6A_leftE"></span><span id="_CPPv2N14TextProperties9Alignment6A_leftE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">A_left</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N14TextProperties9Alignment6A_leftE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9Alignment7A_rightE">
+<span id="_CPPv3N14TextProperties9Alignment7A_rightE"></span><span id="_CPPv2N14TextProperties9Alignment7A_rightE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">A_right</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N14TextProperties9Alignment7A_rightE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9Alignment8A_centerE">
+<span id="_CPPv3N14TextProperties9Alignment8A_centerE"></span><span id="_CPPv2N14TextProperties9Alignment8A_centerE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">A_center</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N14TextProperties9Alignment8A_centerE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9Alignment12A_boxed_leftE">
+<span id="_CPPv3N14TextProperties9Alignment12A_boxed_leftE"></span><span id="_CPPv2N14TextProperties9Alignment12A_boxed_leftE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">A_boxed_left</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N14TextProperties9Alignment12A_boxed_leftE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9Alignment13A_boxed_rightE">
+<span id="_CPPv3N14TextProperties9Alignment13A_boxed_rightE"></span><span id="_CPPv2N14TextProperties9Alignment13A_boxed_rightE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">A_boxed_right</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N14TextProperties9Alignment13A_boxed_rightE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9Alignment14A_boxed_centerE">
+<span id="_CPPv3N14TextProperties9Alignment14A_boxed_centerE"></span><span id="_CPPv2N14TextProperties9Alignment14A_boxed_centerE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">A_boxed_center</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N14TextProperties9Alignment14A_boxed_centerE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9DirectionE">
+<span id="_CPPv3N14TextProperties9DirectionE"></span><span id="_CPPv2N14TextProperties9DirectionE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Direction</span></span></span><a class="headerlink" href="#_CPPv4N14TextProperties9DirectionE" title="Permalink to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9Direction5D_ltrE">
+<span id="_CPPv3N14TextProperties9Direction5D_ltrE"></span><span id="_CPPv2N14TextProperties9Direction5D_ltrE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D_ltr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N14TextProperties9Direction5D_ltrE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9Direction5D_rtlE">
+<span id="_CPPv3N14TextProperties9Direction5D_rtlE"></span><span id="_CPPv2N14TextProperties9Direction5D_rtlE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D_rtl</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N14TextProperties9Direction5D_rtlE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14TextPropertiesEv">
+<span id="_CPPv3N14TextProperties14TextPropertiesEv"></span><span id="_CPPv2N14TextProperties14TextPropertiesEv"></span><span id="TextProperties::TextProperties__void"></span><span class="sig-name descname"><span class="n"><span class="pre">TextProperties</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14TextPropertiesEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14TextPropertiesERK14TextProperties">
+<span id="_CPPv3N14TextProperties14TextPropertiesERK14TextProperties"></span><span id="_CPPv2N14TextProperties14TextPropertiesERK14TextProperties"></span><span id="TextProperties::TextProperties__TextPropertiesCR"></span><span class="sig-name descname"><span class="n"><span class="pre">TextProperties</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N14TextProperties14TextPropertiesERK14TextProperties" title="TextProperties::TextProperties"><span class="n"><span class="pre">TextProperties</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">copy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14TextPropertiesERK14TextProperties" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14add_propertiesERK14TextProperties">
+<span id="_CPPv3N14TextProperties14add_propertiesERK14TextProperties"></span><span id="_CPPv2N14TextProperties14add_propertiesERK14TextProperties"></span><span id="TextProperties::add_properties__TextPropertiesCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_properties</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv414TextProperties" title="TextProperties"><span class="n"><span class="pre">TextProperties</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14add_propertiesERK14TextProperties" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets any properties that are explicitly specified in other on this object.
+Leaves other properties unchanged.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties5clearEv">
+<span id="_CPPv3N14TextProperties5clearEv"></span><span id="_CPPv2N14TextProperties5clearEv"></span><span id="TextProperties::clear__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties5clearEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Unsets all properties that have been specified so far, and resets the
+<a class="reference internal" href="#_CPPv414TextProperties" title="TextProperties"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextProperties</span></code></a> structure to its initial empty state.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties11clear_alignEv">
+<span id="_CPPv3N14TextProperties11clear_alignEv"></span><span id="_CPPv2N14TextProperties11clear_alignEv"></span><span id="TextProperties::clear_align__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_align</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties11clear_alignEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Restores the default alignment of the text.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9clear_binEv">
+<span id="_CPPv3N14TextProperties9clear_binEv"></span><span id="_CPPv2N14TextProperties9clear_binEv"></span><span id="TextProperties::clear_bin__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_bin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties9clear_binEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Removes the effect of a previous call to <a class="reference internal" href="#_CPPv4N14TextProperties7set_binERKNSt6stringE" title="TextProperties::set_bin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_bin()</span></code></a>.  Text will be drawn in
+whatever bin it would like to be drawn in, with no explicit ordering.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties15clear_directionEv">
+<span id="_CPPv3N14TextProperties15clear_directionEv"></span><span id="_CPPv2N14TextProperties15clear_directionEv"></span><span id="TextProperties::clear_direction__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_direction</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties15clear_directionEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Clears the text direction setting.  If no text direction is specified, it
+will be guessed based on the contents of the string.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.10.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties16clear_draw_orderEv">
+<span id="_CPPv3N14TextProperties16clear_draw_orderEv"></span><span id="_CPPv2N14TextProperties16clear_draw_orderEv"></span><span id="TextProperties::clear_draw_order__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_draw_order</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties16clear_draw_orderEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties10clear_fontEv">
+<span id="_CPPv3N14TextProperties10clear_fontEv"></span><span id="_CPPv2N14TextProperties10clear_fontEv"></span><span id="TextProperties::clear_font__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_font</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties10clear_fontEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Restores the default font to the text.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties17clear_glyph_scaleEv">
+<span id="_CPPv3N14TextProperties17clear_glyph_scaleEv"></span><span id="_CPPv2N14TextProperties17clear_glyph_scaleEv"></span><span id="TextProperties::clear_glyph_scale__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_glyph_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties17clear_glyph_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties17clear_glyph_shiftEv">
+<span id="_CPPv3N14TextProperties17clear_glyph_shiftEv"></span><span id="_CPPv2N14TextProperties17clear_glyph_shiftEv"></span><span id="TextProperties::clear_glyph_shift__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_glyph_shift</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties17clear_glyph_shiftEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties12clear_indentEv">
+<span id="_CPPv3N14TextProperties12clear_indentEv"></span><span id="_CPPv2N14TextProperties12clear_indentEv"></span><span id="TextProperties::clear_indent__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_indent</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties12clear_indentEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Removes the indent setting from the text.  Text will be as wide as it is.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties34clear_preserve_trailing_whitespaceEv">
+<span id="_CPPv3N14TextProperties34clear_preserve_trailing_whitespaceEv"></span><span id="_CPPv2N14TextProperties34clear_preserve_trailing_whitespaceEv"></span><span id="TextProperties::clear_preserve_trailing_whitespace__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_preserve_trailing_whitespace</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties34clear_preserve_trailing_whitespaceEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties12clear_shadowEv">
+<span id="_CPPv3N14TextProperties12clear_shadowEv"></span><span id="_CPPv2N14TextProperties12clear_shadowEv"></span><span id="TextProperties::clear_shadow__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_shadow</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties12clear_shadowEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies that a shadow will not be drawn behind the text.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties18clear_shadow_colorEv">
+<span id="_CPPv3N14TextProperties18clear_shadow_colorEv"></span><span id="_CPPv2N14TextProperties18clear_shadow_colorEv"></span><span id="TextProperties::clear_shadow_color__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_shadow_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties18clear_shadow_colorEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Removes the shadow color specification.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties11clear_slantEv">
+<span id="_CPPv3N14TextProperties11clear_slantEv"></span><span id="_CPPv2N14TextProperties11clear_slantEv"></span><span id="TextProperties::clear_slant__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_slant</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties11clear_slantEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties16clear_small_capsEv">
+<span id="_CPPv3N14TextProperties16clear_small_capsEv"></span><span id="_CPPv2N14TextProperties16clear_small_capsEv"></span><span id="TextProperties::clear_small_caps__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_small_caps</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties16clear_small_capsEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties22clear_small_caps_scaleEv">
+<span id="_CPPv3N14TextProperties22clear_small_caps_scaleEv"></span><span id="_CPPv2N14TextProperties22clear_small_caps_scaleEv"></span><span id="TextProperties::clear_small_caps_scale__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_small_caps_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties22clear_small_caps_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties15clear_tab_widthEv">
+<span id="_CPPv3N14TextProperties15clear_tab_widthEv"></span><span id="_CPPv2N14TextProperties15clear_tab_widthEv"></span><span id="TextProperties::clear_tab_width__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_tab_width</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties15clear_tab_widthEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties16clear_text_colorEv">
+<span id="_CPPv3N14TextProperties16clear_text_colorEv"></span><span id="_CPPv2N14TextProperties16clear_text_colorEv"></span><span id="TextProperties::clear_text_color__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_text_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties16clear_text_colorEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Removes the text color specification; the text will be colored whatever it
+was in the source font file.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties16clear_text_scaleEv">
+<span id="_CPPv3N14TextProperties16clear_text_scaleEv"></span><span id="_CPPv2N14TextProperties16clear_text_scaleEv"></span><span id="TextProperties::clear_text_scale__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_text_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties16clear_text_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties16clear_underscoreEv">
+<span id="_CPPv3N14TextProperties16clear_underscoreEv"></span><span id="_CPPv2N14TextProperties16clear_underscoreEv"></span><span id="TextProperties::clear_underscore__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_underscore</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties16clear_underscoreEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties23clear_underscore_heightEv">
+<span id="_CPPv3N14TextProperties23clear_underscore_heightEv"></span><span id="_CPPv2N14TextProperties23clear_underscore_heightEv"></span><span id="TextProperties::clear_underscore_height__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_underscore_height</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties23clear_underscore_heightEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14clear_wordwrapEv">
+<span id="_CPPv3N14TextProperties14clear_wordwrapEv"></span><span id="_CPPv2N14TextProperties14clear_wordwrapEv"></span><span id="TextProperties::clear_wordwrap__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_wordwrap</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14clear_wordwrapEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Removes the wordwrap setting from the text.  Text will be as wide as it is.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties9get_alignEv">
+<span id="_CPPv3NK14TextProperties9get_alignEv"></span><span id="_CPPv2NK14TextProperties9get_alignEv"></span><span id="TextProperties::get_align__voidC"></span><a class="reference internal" href="#_CPPv4N14TextProperties9AlignmentE" title="TextProperties::Alignment"><span class="n"><span class="pre">Alignment</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_align</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties9get_alignEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties7get_binEv">
+<span id="_CPPv3NK14TextProperties7get_binEv"></span><span id="_CPPv2NK14TextProperties7get_binEv"></span><span id="TextProperties::get_bin__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_bin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties7get_binEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the drawing bin set with <a class="reference internal" href="#_CPPv4N14TextProperties7set_binERKNSt6stringE" title="TextProperties::set_bin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_bin()</span></code></a>, or empty string if no bin has
+been set.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14get_class_typeEv">
+<span id="_CPPv3N14TextProperties14get_class_typeEv"></span><span id="_CPPv2N14TextProperties14get_class_typeEv"></span><span id="TextProperties::get_class_type__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.TypeHandle.html#_CPPv410TypeHandle" title="TypeHandle"><span class="n"><span class="pre">TypeHandle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_class_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14get_class_typeEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties16get_default_fontEv">
+<span id="_CPPv3N14TextProperties16get_default_fontEv"></span><span id="_CPPv2N14TextProperties16get_default_fontEv"></span><span id="TextProperties::get_default_font__void"></span><a class="reference internal" href="panda3d.core.TextFont.html#_CPPv48TextFont" title="TextFont"><span class="n"><span class="pre">TextFont</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_default_font</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties16get_default_fontEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the default font to be used for any <a class="reference internal" href="panda3d.core.TextNode.html#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> whose font is
+uninitialized or NULL.  See <a class="reference internal" href="#_CPPv4N14TextProperties8set_fontEP8TextFont" title="TextProperties::set_font"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_font()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties13get_directionEv">
+<span id="_CPPv3NK14TextProperties13get_directionEv"></span><span id="_CPPv2NK14TextProperties13get_directionEv"></span><span id="TextProperties::get_direction__voidC"></span><a class="reference internal" href="#_CPPv4N14TextProperties9DirectionE" title="TextProperties::Direction"><span class="n"><span class="pre">Direction</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_direction</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties13get_directionEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the direction of the text as specified by <a class="reference internal" href="#_CPPv4N14TextProperties13set_directionEN14TextProperties9DirectionE" title="TextProperties::set_direction"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_direction()</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.10.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14get_draw_orderEv">
+<span id="_CPPv3NK14TextProperties14get_draw_orderEv"></span><span id="_CPPv2NK14TextProperties14get_draw_orderEv"></span><span id="TextProperties::get_draw_order__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_draw_order</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14get_draw_orderEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the drawing order set with <a class="reference internal" href="#_CPPv4N14TextProperties14set_draw_orderEi" title="TextProperties::set_draw_order"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_draw_order()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties8get_fontEv">
+<span id="_CPPv3NK14TextProperties8get_fontEv"></span><span id="_CPPv2NK14TextProperties8get_fontEv"></span><span id="TextProperties::get_font__voidC"></span><a class="reference internal" href="panda3d.core.TextFont.html#_CPPv48TextFont" title="TextFont"><span class="n"><span class="pre">TextFont</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_font</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties8get_fontEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the font currently in use, if any.  If no font is in use, this
+returns the default font.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties15get_glyph_scaleEv">
+<span id="_CPPv3NK14TextProperties15get_glyph_scaleEv"></span><span id="_CPPv2NK14TextProperties15get_glyph_scaleEv"></span><span id="TextProperties::get_glyph_scale__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_glyph_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties15get_glyph_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the scale factor of each letter as specified by <a class="reference internal" href="#_CPPv4N14TextProperties15set_glyph_scaleE11PN_stdfloat" title="TextProperties::set_glyph_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_glyph_scale()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties15get_glyph_shiftEv">
+<span id="_CPPv3NK14TextProperties15get_glyph_shiftEv"></span><span id="_CPPv2NK14TextProperties15get_glyph_shiftEv"></span><span id="TextProperties::get_glyph_shift__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_glyph_shift</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties15get_glyph_shiftEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the vertical shift of each letter as specified by
+<a class="reference internal" href="#_CPPv4N14TextProperties15set_glyph_shiftE11PN_stdfloat" title="TextProperties::set_glyph_shift"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_glyph_shift()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties10get_indentEv">
+<span id="_CPPv3NK14TextProperties10get_indentEv"></span><span id="_CPPv2NK14TextProperties10get_indentEv"></span><span id="TextProperties::get_indent__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_indent</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties10get_indentEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties32get_preserve_trailing_whitespaceEv">
+<span id="_CPPv3NK14TextProperties32get_preserve_trailing_whitespaceEv"></span><span id="_CPPv2NK14TextProperties32get_preserve_trailing_whitespaceEv"></span><span id="TextProperties::get_preserve_trailing_whitespace__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_preserve_trailing_whitespace</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties32get_preserve_trailing_whitespaceEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the preserve_trailing_whitespace flag.  See
+<a class="reference internal" href="#_CPPv4N14TextProperties32set_preserve_trailing_whitespaceEb" title="TextProperties::set_preserve_trailing_whitespace"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_preserve_trailing_whitespace()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties10get_shadowEv">
+<span id="_CPPv3NK14TextProperties10get_shadowEv"></span><span id="_CPPv2NK14TextProperties10get_shadowEv"></span><span id="TextProperties::get_shadow__voidC"></span><a class="reference internal" href="panda3d.core.LVector2.html#_CPPv48LVector2" title="LVector2"><span class="n"><span class="pre">LVector2</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_shadow</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties10get_shadowEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the offset of the shadow as set by <a class="reference internal" href="#_CPPv4N14TextProperties10set_shadowE11PN_stdfloat11PN_stdfloat" title="TextProperties::set_shadow"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_shadow()</span></code></a>.  It is an error to
+call this if <a class="reference internal" href="#_CPPv4NK14TextProperties10has_shadowEv" title="TextProperties::has_shadow"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">has_shadow()</span></code></a> is false.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties16get_shadow_colorEv">
+<span id="_CPPv3NK14TextProperties16get_shadow_colorEv"></span><span id="_CPPv2NK14TextProperties16get_shadow_colorEv"></span><span id="TextProperties::get_shadow_color__voidC"></span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_shadow_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties16get_shadow_colorEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties9get_slantEv">
+<span id="_CPPv3NK14TextProperties9get_slantEv"></span><span id="_CPPv2NK14TextProperties9get_slantEv"></span><span id="TextProperties::get_slant__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_slant</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties9get_slantEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the factor by which the text is specified to slant to the right.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14get_small_capsEv">
+<span id="_CPPv3NK14TextProperties14get_small_capsEv"></span><span id="_CPPv2NK14TextProperties14get_small_capsEv"></span><span id="TextProperties::get_small_caps__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_small_caps</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14get_small_capsEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the small_caps flag.  See <a class="reference internal" href="#_CPPv4N14TextProperties14set_small_capsEb" title="TextProperties::set_small_caps"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_small_caps()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties20get_small_caps_scaleEv">
+<span id="_CPPv3NK14TextProperties20get_small_caps_scaleEv"></span><span id="_CPPv2NK14TextProperties20get_small_caps_scaleEv"></span><span id="TextProperties::get_small_caps_scale__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_small_caps_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties20get_small_caps_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the scale factor applied to lowercase letters from their uppercase
+equivalents, when the small_caps flag is in effect.  See <a class="reference internal" href="#_CPPv4N14TextProperties14set_small_capsEb" title="TextProperties::set_small_caps"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_small_caps()</span></code></a>
+and <a class="reference internal" href="#_CPPv4N14TextProperties20set_small_caps_scaleE11PN_stdfloat" title="TextProperties::set_small_caps_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_small_caps_scale()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties13get_tab_widthEv">
+<span id="_CPPv3NK14TextProperties13get_tab_widthEv"></span><span id="_CPPv2NK14TextProperties13get_tab_widthEv"></span><span id="TextProperties::get_tab_width__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_tab_width</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties13get_tab_widthEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the width set via <a class="reference internal" href="#_CPPv4N14TextProperties13set_tab_widthE11PN_stdfloat" title="TextProperties::set_tab_width"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_tab_width()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14get_text_colorEv">
+<span id="_CPPv3NK14TextProperties14get_text_colorEv"></span><span id="_CPPv2NK14TextProperties14get_text_colorEv"></span><span id="TextProperties::get_text_color__voidC"></span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_text_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14get_text_colorEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14get_text_scaleEv">
+<span id="_CPPv3NK14TextProperties14get_text_scaleEv"></span><span id="_CPPv2NK14TextProperties14get_text_scaleEv"></span><span id="TextProperties::get_text_scale__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_text_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14get_text_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the scale factor of the text as specified by <a class="reference internal" href="#_CPPv4N14TextProperties14set_text_scaleE11PN_stdfloat" title="TextProperties::set_text_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_text_scale()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14get_underscoreEv">
+<span id="_CPPv3NK14TextProperties14get_underscoreEv"></span><span id="_CPPv2NK14TextProperties14get_underscoreEv"></span><span id="TextProperties::get_underscore__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_underscore</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14get_underscoreEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the underscore flag.  See <a class="reference internal" href="#_CPPv4N14TextProperties14set_underscoreEb" title="TextProperties::set_underscore"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_underscore()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties21get_underscore_heightEv">
+<span id="_CPPv3NK14TextProperties21get_underscore_heightEv"></span><span id="_CPPv2NK14TextProperties21get_underscore_heightEv"></span><span id="TextProperties::get_underscore_height__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_underscore_height</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties21get_underscore_heightEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the vertical height of the underscore; see <a class="reference internal" href="#_CPPv4N14TextProperties21set_underscore_heightE11PN_stdfloat" title="TextProperties::set_underscore_height"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_underscore_height()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties12get_wordwrapEv">
+<span id="_CPPv3NK14TextProperties12get_wordwrapEv"></span><span id="_CPPv2NK14TextProperties12get_wordwrapEv"></span><span id="TextProperties::get_wordwrap__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_wordwrap</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties12get_wordwrapEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties9has_alignEv">
+<span id="_CPPv3NK14TextProperties9has_alignEv"></span><span id="_CPPv2NK14TextProperties9has_alignEv"></span><span id="TextProperties::has_align__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_align</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties9has_alignEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties7has_binEv">
+<span id="_CPPv3NK14TextProperties7has_binEv"></span><span id="_CPPv2NK14TextProperties7has_binEv"></span><span id="TextProperties::has_bin__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_bin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties7has_binEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if an explicit drawing bin has been set via <a class="reference internal" href="#_CPPv4N14TextProperties7set_binERKNSt6stringE" title="TextProperties::set_bin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_bin()</span></code></a>, false
+otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties13has_directionEv">
+<span id="_CPPv3NK14TextProperties13has_directionEv"></span><span id="_CPPv2NK14TextProperties13has_directionEv"></span><span id="TextProperties::has_direction__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_direction</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties13has_directionEv" title="Permalink to this definition"></a><br /></dt>
+<dd><div class="versionadded">
+<p><span class="versionmodified added">New in version 1.10.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14has_draw_orderEv">
+<span id="_CPPv3NK14TextProperties14has_draw_orderEv"></span><span id="_CPPv2NK14TextProperties14has_draw_orderEv"></span><span id="TextProperties::has_draw_order__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_draw_order</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14has_draw_orderEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties8has_fontEv">
+<span id="_CPPv3NK14TextProperties8has_fontEv"></span><span id="_CPPv2NK14TextProperties8has_fontEv"></span><span id="TextProperties::has_font__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_font</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties8has_fontEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties15has_glyph_scaleEv">
+<span id="_CPPv3NK14TextProperties15has_glyph_scaleEv"></span><span id="_CPPv2NK14TextProperties15has_glyph_scaleEv"></span><span id="TextProperties::has_glyph_scale__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_glyph_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties15has_glyph_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties15has_glyph_shiftEv">
+<span id="_CPPv3NK14TextProperties15has_glyph_shiftEv"></span><span id="_CPPv2NK14TextProperties15has_glyph_shiftEv"></span><span id="TextProperties::has_glyph_shift__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_glyph_shift</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties15has_glyph_shiftEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties10has_indentEv">
+<span id="_CPPv3NK14TextProperties10has_indentEv"></span><span id="_CPPv2NK14TextProperties10has_indentEv"></span><span id="TextProperties::has_indent__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_indent</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties10has_indentEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties32has_preserve_trailing_whitespaceEv">
+<span id="_CPPv3NK14TextProperties32has_preserve_trailing_whitespaceEv"></span><span id="_CPPv2NK14TextProperties32has_preserve_trailing_whitespaceEv"></span><span id="TextProperties::has_preserve_trailing_whitespace__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_preserve_trailing_whitespace</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties32has_preserve_trailing_whitespaceEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties10has_shadowEv">
+<span id="_CPPv3NK14TextProperties10has_shadowEv"></span><span id="_CPPv2NK14TextProperties10has_shadowEv"></span><span id="TextProperties::has_shadow__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_shadow</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties10has_shadowEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties16has_shadow_colorEv">
+<span id="_CPPv3NK14TextProperties16has_shadow_colorEv"></span><span id="_CPPv2NK14TextProperties16has_shadow_colorEv"></span><span id="TextProperties::has_shadow_color__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_shadow_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties16has_shadow_colorEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties9has_slantEv">
+<span id="_CPPv3NK14TextProperties9has_slantEv"></span><span id="_CPPv2NK14TextProperties9has_slantEv"></span><span id="TextProperties::has_slant__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_slant</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties9has_slantEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14has_small_capsEv">
+<span id="_CPPv3NK14TextProperties14has_small_capsEv"></span><span id="_CPPv2NK14TextProperties14has_small_capsEv"></span><span id="TextProperties::has_small_caps__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_small_caps</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14has_small_capsEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties20has_small_caps_scaleEv">
+<span id="_CPPv3NK14TextProperties20has_small_caps_scaleEv"></span><span id="_CPPv2NK14TextProperties20has_small_caps_scaleEv"></span><span id="TextProperties::has_small_caps_scale__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_small_caps_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties20has_small_caps_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties13has_tab_widthEv">
+<span id="_CPPv3NK14TextProperties13has_tab_widthEv"></span><span id="_CPPv2NK14TextProperties13has_tab_widthEv"></span><span id="TextProperties::has_tab_width__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_tab_width</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties13has_tab_widthEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14has_text_colorEv">
+<span id="_CPPv3NK14TextProperties14has_text_colorEv"></span><span id="_CPPv2NK14TextProperties14has_text_colorEv"></span><span id="TextProperties::has_text_color__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_text_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14has_text_colorEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if a text color was specified with <a class="reference internal" href="#_CPPv4N14TextProperties14set_text_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextProperties::set_text_color"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_text_color()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14has_text_scaleEv">
+<span id="_CPPv3NK14TextProperties14has_text_scaleEv"></span><span id="_CPPv2NK14TextProperties14has_text_scaleEv"></span><span id="TextProperties::has_text_scale__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_text_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14has_text_scaleEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties14has_underscoreEv">
+<span id="_CPPv3NK14TextProperties14has_underscoreEv"></span><span id="_CPPv2NK14TextProperties14has_underscoreEv"></span><span id="TextProperties::has_underscore__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_underscore</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties14has_underscoreEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties21has_underscore_heightEv">
+<span id="_CPPv3NK14TextProperties21has_underscore_heightEv"></span><span id="_CPPv2NK14TextProperties21has_underscore_heightEv"></span><span id="TextProperties::has_underscore_height__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_underscore_height</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties21has_underscore_heightEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties12has_wordwrapEv">
+<span id="_CPPv3NK14TextProperties12has_wordwrapEv"></span><span id="_CPPv2NK14TextProperties12has_wordwrapEv"></span><span id="TextProperties::has_wordwrap__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_wordwrap</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties12has_wordwrapEv" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties16is_any_specifiedEv">
+<span id="_CPPv3NK14TextProperties16is_any_specifiedEv"></span><span id="_CPPv2NK14TextProperties16is_any_specifiedEv"></span><span id="TextProperties::is_any_specified__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_any_specified</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties16is_any_specifiedEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if any properties have been specified, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9set_alignEN14TextProperties9AlignmentE">
+<span id="_CPPv3N14TextProperties9set_alignEN14TextProperties9AlignmentE"></span><span id="_CPPv2N14TextProperties9set_alignEN14TextProperties9AlignmentE"></span><span id="TextProperties::set_align__TextProperties::Alignment"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_align</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv414TextProperties" title="TextProperties"><span class="n"><span class="pre">TextProperties</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N14TextProperties9AlignmentE" title="TextProperties::Alignment"><span class="n"><span class="pre">Alignment</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">align_type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties9set_alignEN14TextProperties9AlignmentE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the alignment of the text within its margins.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties7set_binERKNSt6stringE">
+<span id="_CPPv3N14TextProperties7set_binERKNSt6stringE"></span><span id="_CPPv2N14TextProperties7set_binERKNSt6stringE"></span><span id="TextProperties::set_bin__ssCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_bin</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">bin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties7set_binERKNSt6stringE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Names the CullBin that the text geometry should be assigned to.  If this is
+set, then a <a class="reference internal" href="panda3d.core.CullBinAttrib.html#_CPPv413CullBinAttrib" title="CullBinAttrib"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CullBinAttrib</span></code></a> will be created to explicitly place each
+component in the named bin.</p>
+<p>The draw_order value will also be passed to each <a class="reference internal" href="panda3d.core.CullBinAttrib.html#_CPPv413CullBinAttrib" title="CullBinAttrib"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CullBinAttrib</span></code></a> as
+appropriate; this is particularly useful if this names a CullBinFixed, e.g.
+“fixed”.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties16set_default_fontEP8TextFont">
+<span id="_CPPv3N14TextProperties16set_default_fontEP8TextFont"></span><span id="_CPPv2N14TextProperties16set_default_fontEP8TextFont"></span><span id="TextProperties::set_default_font__TextFontP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_default_font</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.TextFont.html#_CPPv48TextFont" title="TextFont"><span class="n"><span class="pre">TextFont</span></span></a><span class="p"><span class="pre">*</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties16set_default_fontEP8TextFont" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the default font to be used for any <a class="reference internal" href="panda3d.core.TextNode.html#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> whose font is
+uninitialized or NULL.  See <a class="reference internal" href="#_CPPv4N14TextProperties8set_fontEP8TextFont" title="TextProperties::set_font"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_font()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties13set_directionEN14TextProperties9DirectionE">
+<span id="_CPPv3N14TextProperties13set_directionEN14TextProperties9DirectionE"></span><span id="_CPPv2N14TextProperties13set_directionEN14TextProperties9DirectionE"></span><span id="TextProperties::set_direction__TextProperties::Direction"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_direction</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv414TextProperties" title="TextProperties"><span class="n"><span class="pre">TextProperties</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N14TextProperties9DirectionE" title="TextProperties::Direction"><span class="n"><span class="pre">Direction</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">direction</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties13set_directionEN14TextProperties9DirectionE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the text direction.  If none is specified, it will be guessed
+based on the contents of the string.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.10.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14set_draw_orderEi">
+<span id="_CPPv3N14TextProperties14set_draw_orderEi"></span><span id="_CPPv2N14TextProperties14set_draw_orderEi"></span><span id="TextProperties::set_draw_order__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_draw_order</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">draw_order</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14set_draw_orderEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the drawing order of text created by the <a class="reference internal" href="panda3d.core.TextNode.html#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a>.  This is actually
+the draw order of the card and frame.  The shadow is drawn at
+_draw_order+1, and the text at _draw_order+2.</p>
+<p>This affects the sorting order assigned to the nodes as they are created,
+and also is passed to whatever bin may be assigned via <a class="reference internal" href="#_CPPv4N14TextProperties7set_binERKNSt6stringE" title="TextProperties::set_bin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_bin()</span></code></a>.</p>
+<p>The return value is the first unused draw_order number, e.g.  _draw_order +
+3.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties8set_fontEP8TextFont">
+<span id="_CPPv3N14TextProperties8set_fontEP8TextFont"></span><span id="_CPPv2N14TextProperties8set_fontEP8TextFont"></span><span id="TextProperties::set_font__TextFontP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_font</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.TextFont.html#_CPPv48TextFont" title="TextFont"><span class="n"><span class="pre">TextFont</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">font</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties8set_fontEP8TextFont" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the font that will be used when making text.  If this is set to NULL,
+the default font will be used, which can be set via <a class="reference internal" href="#_CPPv4N14TextProperties16set_default_fontEP8TextFont" title="TextProperties::set_default_font"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_default_font()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties15set_glyph_scaleE11PN_stdfloat">
+<span id="_CPPv3N14TextProperties15set_glyph_scaleE11PN_stdfloat"></span><span id="_CPPv2N14TextProperties15set_glyph_scaleE11PN_stdfloat"></span><span id="TextProperties::set_glyph_scale__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_glyph_scale</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">glyph_scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties15set_glyph_scaleE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the factor by which to scale each letter of the text as it is
+placed, in addition to any scales inherited from the node or from
+<a class="reference internal" href="#_CPPv4N14TextProperties14set_text_scaleE11PN_stdfloat" title="TextProperties::set_text_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_text_scale()</span></code></a>. This can be used (possibly in conjunction with
+<a class="reference internal" href="#_CPPv4N14TextProperties15set_glyph_shiftE11PN_stdfloat" title="TextProperties::set_glyph_shift"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_glyph_shift()</span></code></a>) to implement superscripting or subscripting.</p>
+<p>The glyph scale is cumulative when applied to nested <a class="reference internal" href="#_CPPv414TextProperties" title="TextProperties"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextProperties</span></code></a>.  It is
+intended primarily for implementing superscripts, not for scaling the text
+in general.  See also <a class="reference internal" href="#_CPPv4N14TextProperties14set_text_scaleE11PN_stdfloat" title="TextProperties::set_text_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_text_scale()</span></code></a>, which is intended primarily for
+scaling the text in general, and is not cumulative.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties15set_glyph_shiftE11PN_stdfloat">
+<span id="_CPPv3N14TextProperties15set_glyph_shiftE11PN_stdfloat"></span><span id="_CPPv2N14TextProperties15set_glyph_shiftE11PN_stdfloat"></span><span id="TextProperties::set_glyph_shift__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_glyph_shift</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">glyph_shift</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties15set_glyph_shiftE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies a vertical amount to shift each letter of the text as it is
+placed.  This can be used (possibly in conjunction with <a class="reference internal" href="#_CPPv4N14TextProperties15set_glyph_scaleE11PN_stdfloat" title="TextProperties::set_glyph_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_glyph_scale()</span></code></a>)
+to implement superscripting or subscripting.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties10set_indentE11PN_stdfloat">
+<span id="_CPPv3N14TextProperties10set_indentE11PN_stdfloat"></span><span id="_CPPv2N14TextProperties10set_indentE11PN_stdfloat"></span><span id="TextProperties::set_indent__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_indent</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">indent</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties10set_indentE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the amount of extra space that is inserted before the first
+character of each line.  This can be thought of as a left margin.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties32set_preserve_trailing_whitespaceEb">
+<span id="_CPPv3N14TextProperties32set_preserve_trailing_whitespaceEb"></span><span id="_CPPv2N14TextProperties32set_preserve_trailing_whitespaceEb"></span><span id="TextProperties::set_preserve_trailing_whitespace__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_preserve_trailing_whitespace</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">preserve_trailing_whitespace</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties32set_preserve_trailing_whitespaceEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the preserve_trailing_whitespace flag.  When this is set, trailing
+whitespace at the end of the line is not stripped when the text is
+wordwrapped (it is stripped by default).  Since the trailing whitespace is
+invisible, this is important primarily for determining the proper width of
+a frame or card behind the text.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties10set_shadowE11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N14TextProperties10set_shadowE11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N14TextProperties10set_shadowE11PN_stdfloat11PN_stdfloat"></span><span id="TextProperties::set_shadow__PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shadow</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">xoffset</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">yoffset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties10set_shadowE11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties10set_shadowERK9LVecBase2">
+<span id="_CPPv3N14TextProperties10set_shadowERK9LVecBase2"></span><span id="_CPPv2N14TextProperties10set_shadowERK9LVecBase2"></span><span id="TextProperties::set_shadow__LVecBase2CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shadow</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shadow_offset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties10set_shadowERK9LVecBase2" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies that the text should be drawn with a shadow, by creating a second
+copy of the text and offsetting it slightly behind the first.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties16set_shadow_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N14TextProperties16set_shadow_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N14TextProperties16set_shadow_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextProperties::set_shadow_color__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shadow_color</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">g</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties16set_shadow_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties16set_shadow_colorERK6LColor">
+<span id="_CPPv3N14TextProperties16set_shadow_colorERK6LColor"></span><span id="_CPPv2N14TextProperties16set_shadow_colorERK6LColor"></span><span id="TextProperties::set_shadow_color__LColorCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shadow_color</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shadow_color</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties16set_shadow_colorERK6LColor" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties9set_slantE11PN_stdfloat">
+<span id="_CPPv3N14TextProperties9set_slantE11PN_stdfloat"></span><span id="_CPPv2N14TextProperties9set_slantE11PN_stdfloat"></span><span id="TextProperties::set_slant__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_slant</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">slant</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties9set_slantE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the factor by which the text slants to the right.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14set_small_capsEb">
+<span id="_CPPv3N14TextProperties14set_small_capsEb"></span><span id="_CPPv2N14TextProperties14set_small_capsEb"></span><span id="TextProperties::set_small_caps__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_small_caps</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">small_caps</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14set_small_capsEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the small_caps flag.  When this is set, lowercase letters are
+generated as scaled-down versions of their uppercase equivalents.  This is
+particularly useful to set for fonts that do not have lowercase letters.</p>
+<p>It is also a good idea to set this for a (dynamic) font that has already
+implemented lowercase letters as scaled-down versions of their uppercase
+equivalents, since without this flag the texture memory may needlessly
+duplicate equivalent glyphs for upper and lowercase letters.  Setting this
+flag causes the texture memory to share the mixed-case letters.</p>
+<p>The amount by which the lowercase letters are scaled is specified by
+<a class="reference internal" href="#_CPPv4N14TextProperties20set_small_caps_scaleE11PN_stdfloat" title="TextProperties::set_small_caps_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_small_caps_scale()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties20set_small_caps_scaleE11PN_stdfloat">
+<span id="_CPPv3N14TextProperties20set_small_caps_scaleE11PN_stdfloat"></span><span id="_CPPv2N14TextProperties20set_small_caps_scaleE11PN_stdfloat"></span><span id="TextProperties::set_small_caps_scale__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_small_caps_scale</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">small_caps_scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties20set_small_caps_scaleE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the scale factor applied to lowercase letters from their uppercase
+equivalents, when the small_caps flag is in effect.  See <a class="reference internal" href="#_CPPv4N14TextProperties14set_small_capsEb" title="TextProperties::set_small_caps"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_small_caps()</span></code></a>.
+Normally, this will be a number less than one.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties13set_tab_widthE11PN_stdfloat">
+<span id="_CPPv3N14TextProperties13set_tab_widthE11PN_stdfloat"></span><span id="_CPPv2N14TextProperties13set_tab_widthE11PN_stdfloat"></span><span id="TextProperties::set_tab_width__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_tab_width</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tab_width</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties13set_tab_widthE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the width of each tab stop, in screen units.  A tab character embedded
+in the text will advance the horizontal position to the next tab stop.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14set_text_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N14TextProperties14set_text_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N14TextProperties14set_text_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextProperties::set_text_color__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_text_color</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">g</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14set_text_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14set_text_colorERK6LColor">
+<span id="_CPPv3N14TextProperties14set_text_colorERK6LColor"></span><span id="_CPPv2N14TextProperties14set_text_colorERK6LColor"></span><span id="TextProperties::set_text_color__LColorCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_text_color</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">text_color</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14set_text_colorERK6LColor" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the color of the text.  Note that this will modulate the color of all
+components of the text, including the shadow and outline.  If you wish to
+only set the foreground color, see <a class="reference internal" href="panda3d.core.DynamicTextFont.html#_CPPv4N15DynamicTextFont6set_fgERK6LColor" title="DynamicTextFont::set_fg"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">DynamicTextFont::set_fg()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14set_text_scaleE11PN_stdfloat">
+<span id="_CPPv3N14TextProperties14set_text_scaleE11PN_stdfloat"></span><span id="_CPPv2N14TextProperties14set_text_scaleE11PN_stdfloat"></span><span id="TextProperties::set_text_scale__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_text_scale</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">text_scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14set_text_scaleE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the factor by which to scale the text, in addition to any
+scalings imposed by the node, as well as in addition to the glyph scale.</p>
+<p>The text scale is not cumulative when applied to nested <a class="reference internal" href="#_CPPv414TextProperties" title="TextProperties"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextProperties</span></code></a>.
+See also <a class="reference internal" href="#_CPPv4N14TextProperties15set_glyph_scaleE11PN_stdfloat" title="TextProperties::set_glyph_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_glyph_scale()</span></code></a>, which is cumulative.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties14set_underscoreEb">
+<span id="_CPPv3N14TextProperties14set_underscoreEb"></span><span id="_CPPv2N14TextProperties14set_underscoreEb"></span><span id="TextProperties::set_underscore__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_underscore</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">underscore</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties14set_underscoreEb" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the underscore flag.  When this is set, the text is underscored with a
+one-pixel line the same color as the text foreground, drawn at the
+baseline.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties21set_underscore_heightE11PN_stdfloat">
+<span id="_CPPv3N14TextProperties21set_underscore_heightE11PN_stdfloat"></span><span id="_CPPv2N14TextProperties21set_underscore_heightE11PN_stdfloat"></span><span id="TextProperties::set_underscore_height__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_underscore_height</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">underscore_height</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties21set_underscore_heightE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Specifies the vertical height of the underscore, relative to the text
+baseline.  This only has meaning if the underscore mode is enabled with
+<a class="reference internal" href="#_CPPv4N14TextProperties14set_underscoreEb" title="TextProperties::set_underscore"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_underscore()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N14TextProperties12set_wordwrapE11PN_stdfloat">
+<span id="_CPPv3N14TextProperties12set_wordwrapE11PN_stdfloat"></span><span id="_CPPv2N14TextProperties12set_wordwrapE11PN_stdfloat"></span><span id="TextProperties::set_wordwrap__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_wordwrap</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">wordwrap</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N14TextProperties12set_wordwrapE11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the text up to automatically wordwrap when it exceeds the indicated
+width.  This can be thought of as a right margin or margin width.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK14TextProperties5writeERNSt7ostreamEi">
+<span id="_CPPv3NK14TextProperties5writeERNSt7ostreamEi"></span><span id="_CPPv2NK14TextProperties5writeERNSt7ostreamEi"></span><span id="TextProperties::write__osR.iC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">indent_level</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK14TextProperties5writeERNSt7ostreamEi" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.TextNode.html" class="btn btn-neutral float-left" title="TextNode" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.TextPropertiesManager.html" class="btn btn-neutral float-right" title="TextPropertiesManager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

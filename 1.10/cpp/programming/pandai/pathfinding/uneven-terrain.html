@@ -1,0 +1,994 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uneven Terrain &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/programming/pandai/pathfinding/uneven-terrain.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+      <script src="../../../../_static/jquery.js"></script>
+      <script src="../../../../_static/underscore.js"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../../../_static/doctools.js"></script>
+      <script src="../../../../_static/sphinx_highlight.js"></script>
+      <script src="../../../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Source Codes" href="../source-codes.html" />
+    <link rel="prev" title="Dynamic Obstacles" href="dynamic-obstacles.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../../index.html">
+          
+
+          
+            
+            <img src="../../../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../../../python/programming/pandai/pathfinding/uneven-terrain.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Programming with Panda3D</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Pathfinding using PandAI</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../../index.html">Programming with Panda3D</a> &raquo;</li>
+          <li><a href="../index.html">Pathfinding using PandAI</a> &raquo;</li>
+          <li><a href="index.html">Pathfinding</a> &raquo;</li>
+      <li>Uneven Terrain</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/programming/pandai/pathfinding/uneven-terrain.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="dynamic-obstacles.html" class="btn btn-neutral float-left" title="Dynamic Obstacles" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../source-codes.html" class="btn btn-neutral float-right" title="Source Codes" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="uneven-terrain">
+<span id="id1"></span><h1>Uneven Terrain<a class="headerlink" href="#uneven-terrain" title="Permalink to this heading"></a></h1>
+<p>UNEVEN TERRAIN PATHFINDING:</p>
+<p><a class="reference external" href="https://www.youtube.com/watch?v=ozja1l4rpo4">https://www.youtube.com/watch?v=ozja1l4rpo4</a></p>
+<hr class="docutils" />
+<p>The code for this tutorial:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="c1"># PandAI Author: Srinavin Nair</span>
+<span class="linenos">  2</span><span class="c1"># Original Author: Ryan Myers</span>
+<span class="linenos">  3</span><span class="c1"># Models: Jeff Styers, Reagan Heller</span>
+<span class="linenos">  4</span>
+<span class="linenos">  5</span><span class="c1"># Last Updated: 6/13/2005</span>
+<span class="linenos">  6</span><span class="c1">#</span>
+<span class="linenos">  7</span><span class="c1"># This tutorial provides an example of creating a character and having it walk</span>
+<span class="linenos">  8</span><span class="c1"># around on uneven terrain, as well as implementing a fully rotatable camera.</span>
+<span class="linenos">  9</span><span class="c1"># It uses PandAI pathfinding to move the character.</span>
+<span class="linenos"> 10</span>
+<span class="linenos"> 11</span><span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase.ShowBase</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShowBase</span>
+<span class="linenos"> 12</span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">CollisionTraverser</span><span class="p">,</span> <span class="n">CollisionNode</span>
+<span class="linenos"> 13</span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">CollisionHandlerQueue</span><span class="p">,</span> <span class="n">CollisionRay</span>
+<span class="linenos"> 14</span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Filename</span>
+<span class="linenos"> 15</span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">PandaNode</span><span class="p">,</span> <span class="n">NodePath</span><span class="p">,</span> <span class="n">TextNode</span>
+<span class="linenos"> 16</span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">BitMask32</span>
+<span class="linenos"> 17</span><span class="kn">from</span><span class="w"> </span><span class="nn">direct.gui.OnscreenText</span><span class="w"> </span><span class="kn">import</span> <span class="n">OnscreenText</span>
+<span class="linenos"> 18</span><span class="kn">from</span><span class="w"> </span><span class="nn">direct.actor.Actor</span><span class="w"> </span><span class="kn">import</span> <span class="n">Actor</span>
+<span class="linenos"> 19</span><span class="kn">from</span><span class="w"> </span><span class="nn">direct.task.Task</span><span class="w"> </span><span class="kn">import</span> <span class="n">Task</span>
+<span class="linenos"> 20</span><span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase.DirectObject</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectObject</span>
+<span class="linenos"> 21</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="linenos"> 22</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="linenos"> 23</span>
+<span class="linenos"> 24</span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.ai</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="linenos"> 25</span>
+<span class="linenos"> 26</span><span class="n">base</span> <span class="o">=</span> <span class="n">ShowBase</span><span class="p">()</span>
+<span class="linenos"> 27</span>
+<span class="linenos"> 28</span><span class="n">SPEED</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="linenos"> 29</span>
+<span class="linenos"> 30</span><span class="c1"># Figure out what directory this program is in.</span>
+<span class="linenos"> 31</span><span class="n">MYDIR</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos"> 32</span><span class="n">MYDIR</span> <span class="o">=</span> <span class="n">Filename</span><span class="o">.</span><span class="n">fromOsSpecific</span><span class="p">(</span><span class="n">MYDIR</span><span class="p">)</span><span class="o">.</span><span class="n">getFullpath</span><span class="p">()</span>
+<span class="linenos"> 33</span>
+<span class="linenos"> 34</span><span class="n">font</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">loadFont</span><span class="p">(</span><span class="s2">"cmss12"</span><span class="p">)</span>
+<span class="linenos"> 35</span>
+<span class="linenos"> 36</span>
+<span class="linenos"> 37</span><span class="c1"># Function to put instructions on the screen.</span>
+<span class="linenos"> 38</span><span class="k">def</span><span class="w"> </span><span class="nf">addInstructions</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">msg</span><span class="p">):</span>
+<span class="linenos"> 39</span>    <span class="k">return</span> <span class="n">OnscreenText</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">msg</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">fg</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">font</span><span class="o">=</span><span class="n">font</span><span class="p">,</span>
+<span class="linenos"> 40</span>                        <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">pos</span><span class="p">),</span> <span class="n">align</span><span class="o">=</span><span class="n">TextNode</span><span class="o">.</span><span class="n">ALeft</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">.05</span><span class="p">)</span>
+<span class="linenos"> 41</span>
+<span class="linenos"> 42</span>
+<span class="linenos"> 43</span><span class="c1"># Function to put title on the screen.</span>
+<span class="linenos"> 44</span><span class="k">def</span><span class="w"> </span><span class="nf">addTitle</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="linenos"> 45</span>    <span class="k">return</span> <span class="n">OnscreenText</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">fg</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">font</span><span class="o">=</span><span class="n">font</span><span class="p">,</span>
+<span class="linenos"> 46</span>                        <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="mf">1.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.95</span><span class="p">),</span> <span class="n">align</span><span class="o">=</span><span class="n">TextNode</span><span class="o">.</span><span class="n">ARight</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">.07</span><span class="p">)</span>
+<span class="linenos"> 47</span>
+<span class="linenos"> 48</span>
+<span class="linenos"> 49</span><span class="k">class</span><span class="w"> </span><span class="nc">World</span><span class="p">(</span><span class="n">DirectObject</span><span class="p">):</span>
+<span class="linenos"> 50</span>
+<span class="linenos"> 51</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 52</span>        <span class="bp">self</span><span class="o">.</span><span class="n">switchState</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos"> 53</span>        <span class="bp">self</span><span class="o">.</span><span class="n">switchCam</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos"> 54</span>        <span class="bp">self</span><span class="o">.</span><span class="n">path_no</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="linenos"> 55</span>        <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos"> 56</span>            <span class="s2">"left"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos"> 57</span>            <span class="s2">"right"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos"> 58</span>            <span class="s2">"forward"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos"> 59</span>            <span class="s2">"cam-left"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos"> 60</span>            <span class="s2">"cam-right"</span><span class="p">:</span> <span class="mi">0</span>
+<span class="linenos"> 61</span>        <span class="p">}</span>
+<span class="linenos"> 62</span>        <span class="n">base</span><span class="o">.</span><span class="n">win</span><span class="o">.</span><span class="n">setClearColor</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="linenos"> 63</span>        <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">setPosHpr</span><span class="p">(</span><span class="mf">17.79</span><span class="p">,</span> <span class="o">-</span><span class="mf">87.64</span><span class="p">,</span> <span class="mf">90.16</span><span class="p">,</span> <span class="mf">38.66</span><span class="p">,</span> <span class="mf">325.36</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos"> 64</span>        <span class="c1"># Post the instructions</span>
+<span class="linenos"> 65</span>
+<span class="linenos"> 66</span>        <span class="n">addTitle</span><span class="p">(</span><span class="s2">"Pandai Tutorial: Roaming Ralph (Walking on Uneven Terrain) "</span>
+<span class="linenos"> 67</span>                 <span class="s2">"working with pathfinding"</span><span class="p">)</span>
+<span class="linenos"> 68</span>        <span class="n">addInstructions</span><span class="p">(</span><span class="mf">0.95</span><span class="p">,</span> <span class="s2">"[ESC]: Quit"</span><span class="p">)</span>
+<span class="linenos"> 69</span>        <span class="n">addInstructions</span><span class="p">(</span><span class="mf">0.90</span><span class="p">,</span> <span class="s2">"[Space - do Only once]: Start Pathfinding"</span><span class="p">)</span>
+<span class="linenos"> 70</span>        <span class="n">addInstructions</span><span class="p">(</span><span class="mf">0.85</span><span class="p">,</span> <span class="s2">"[Enter]: Change camera view"</span><span class="p">)</span>
+<span class="linenos"> 71</span>        <span class="n">addInstructions</span><span class="p">(</span><span class="mf">0.80</span><span class="p">,</span> <span class="s2">"[Up Arrow]: Run Ralph Forward"</span><span class="p">)</span>
+<span class="linenos"> 72</span>        <span class="n">addInstructions</span><span class="p">(</span><span class="mf">0.70</span><span class="p">,</span> <span class="s2">"[A]: Rotate Camera Left"</span><span class="p">)</span>
+<span class="linenos"> 73</span>        <span class="n">addInstructions</span><span class="p">(</span><span class="mf">0.65</span><span class="p">,</span> <span class="s2">"[S]: Rotate Camera Right"</span><span class="p">)</span>
+<span class="linenos"> 74</span>
+<span class="linenos"> 75</span>        <span class="c1"># Set up the environment</span>
+<span class="linenos"> 76</span>        <span class="c1">#</span>
+<span class="linenos"> 77</span>        <span class="c1"># This environment model contains collision meshes.  If you look</span>
+<span class="linenos"> 78</span>        <span class="c1"># in the egg file, you will see the following:</span>
+<span class="linenos"> 79</span>        <span class="c1">#</span>
+<span class="linenos"> 80</span>        <span class="c1">#    &lt;Collide&gt; { Polyset keep descend }</span>
+<span class="linenos"> 81</span>        <span class="c1">#</span>
+<span class="linenos"> 82</span>        <span class="c1"># This tag causes the following mesh to be converted to a collision</span>
+<span class="linenos"> 83</span>        <span class="c1"># mesh -- a mesh which is optimized for collision, not rendering.</span>
+<span class="linenos"> 84</span>        <span class="c1"># It also keeps the original mesh, so there are now two copies ---</span>
+<span class="linenos"> 85</span>        <span class="c1"># one optimized for rendering, one for collisions.</span>
+<span class="linenos"> 86</span>
+<span class="linenos"> 87</span>        <span class="bp">self</span><span class="o">.</span><span class="n">environ</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">loadModel</span><span class="p">(</span><span class="s2">"models/world"</span><span class="p">)</span>
+<span class="linenos"> 88</span>        <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="linenos"> 89</span>        <span class="bp">self</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos"> 90</span>
+<span class="linenos"> 91</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">loadModel</span><span class="p">(</span><span class="s2">"models/box"</span><span class="p">)</span>
+<span class="linenos"> 92</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="linenos"> 93</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="o">-</span><span class="mf">29.83</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos"> 94</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">setScale</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos"> 95</span>
+<span class="linenos"> 96</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box1</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">loadModel</span><span class="p">(</span><span class="s2">"models/box"</span><span class="p">)</span>
+<span class="linenos"> 97</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box1</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="linenos"> 98</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box1</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="o">-</span><span class="mf">51.14</span><span class="p">,</span> <span class="o">-</span><span class="mf">17.90</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos"> 99</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box1</span><span class="o">.</span><span class="n">setScale</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">100</span>
+<span class="linenos">101</span>        <span class="c1"># Create the main character, Ralph</span>
+<span class="linenos">102</span>
+<span class="linenos">103</span>        <span class="c1">#ralphStartPos = self.environ.find("**/start_point").getPos()</span>
+<span class="linenos">104</span>        <span class="n">ralphStartPos</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">-</span><span class="mf">98.64</span><span class="p">,</span> <span class="o">-</span><span class="mf">20.60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">105</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span> <span class="o">=</span> <span class="n">Actor</span><span class="p">(</span><span class="s2">"models/ralph"</span><span class="p">,</span>
+<span class="linenos">106</span>                           <span class="p">{</span><span class="s2">"run"</span><span class="p">:</span> <span class="s2">"models/ralph-run"</span><span class="p">,</span>
+<span class="linenos">107</span>                            <span class="s2">"walk"</span><span class="p">:</span> <span class="s2">"models/ralph-walk"</span><span class="p">})</span>
+<span class="linenos">108</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="linenos">109</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">setScale</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">110</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="n">ralphStartPos</span><span class="p">)</span>
+<span class="linenos">111</span>
+<span class="linenos">112</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphai</span> <span class="o">=</span> <span class="n">Actor</span><span class="p">(</span><span class="s2">"models/ralph"</span><span class="p">,</span>
+<span class="linenos">113</span>                             <span class="p">{</span><span class="s2">"run"</span><span class="p">:</span> <span class="s2">"models/ralph-run"</span><span class="p">,</span>
+<span class="linenos">114</span>                              <span class="s2">"walk"</span><span class="p">:</span> <span class="s2">"models/ralph-walk"</span><span class="p">})</span>
+<span class="linenos">115</span>
+<span class="linenos">116</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pointer</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">loadModel</span><span class="p">(</span><span class="s2">"models/arrow"</span><span class="p">)</span>
+<span class="linenos">117</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pointer</span><span class="o">.</span><span class="n">setColor</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">118</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pointer</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="o">-</span><span class="mf">7.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">119</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pointer</span><span class="o">.</span><span class="n">setScale</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos">120</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pointer</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="linenos">121</span>
+<span class="linenos">122</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pointer1</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">loadModel</span><span class="p">(</span><span class="s2">"models/arrow"</span><span class="p">)</span>
+<span class="linenos">123</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pointer1</span><span class="o">.</span><span class="n">setColor</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">124</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pointer1</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="o">-</span><span class="mf">98.64</span><span class="p">,</span> <span class="o">-</span><span class="mf">20.60</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">125</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pointer1</span><span class="o">.</span><span class="n">setScale</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos">126</span>        <span class="c1">#self.pointer.reparentTo(render)</span>
+<span class="linenos">127</span>
+<span class="linenos">128</span>        <span class="c1"># Create a floater object.  We use the "floater" as a temporary</span>
+<span class="linenos">129</span>        <span class="c1"># variable in a variety of calculations.</span>
+<span class="linenos">130</span>
+<span class="linenos">131</span>        <span class="bp">self</span><span class="o">.</span><span class="n">floater</span> <span class="o">=</span> <span class="n">NodePath</span><span class="p">(</span><span class="n">PandaNode</span><span class="p">(</span><span class="s2">"floater"</span><span class="p">))</span>
+<span class="linenos">132</span>        <span class="bp">self</span><span class="o">.</span><span class="n">floater</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="linenos">133</span>
+<span class="linenos">134</span>        <span class="c1"># Accept the control keys for movement and rotation</span>
+<span class="linenos">135</span>
+<span class="linenos">136</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"escape"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">)</span>
+<span class="linenos">137</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"enter"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">activateCam</span><span class="p">)</span>
+<span class="linenos">138</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"arrow_left"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">139</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"arrow_right"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"right"</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">140</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"arrow_up"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"forward"</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">141</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"cam-left"</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">142</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"s"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"cam-right"</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">143</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"arrow_left-up"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="linenos">144</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"arrow_right-up"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"right"</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="linenos">145</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"arrow_up-up"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"forward"</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="linenos">146</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"a-up"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"cam-left"</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="linenos">147</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"s-up"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setKey</span><span class="p">,</span> <span class="p">[</span><span class="s2">"cam-right"</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="linenos">148</span>
+<span class="linenos">149</span>        <span class="c1">#taskMgr.add(self.move,"moveTask")</span>
+<span class="linenos">150</span>
+<span class="linenos">151</span>        <span class="c1"># Game state variables</span>
+<span class="linenos">152</span>        <span class="bp">self</span><span class="o">.</span><span class="n">isMoving</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">153</span>
+<span class="linenos">154</span>        <span class="c1"># Set up the camera</span>
+<span class="linenos">155</span>
+<span class="linenos">156</span>        <span class="c1">#base.disableMouse()</span>
+<span class="linenos">157</span>        <span class="c1">#base.camera.setPos(self.ralph.getX(), self.ralph.getY() + 10, 2)</span>
+<span class="linenos">158</span>
+<span class="linenos">159</span>        <span class="c1"># We will detect the height of the terrain by creating a collision</span>
+<span class="linenos">160</span>        <span class="c1"># ray and casting it downward toward the terrain.  One ray will</span>
+<span class="linenos">161</span>        <span class="c1"># start above ralph's head, and the other will start above the camera.</span>
+<span class="linenos">162</span>        <span class="c1"># A ray may hit the terrain, or it may hit a rock or a tree.  If it</span>
+<span class="linenos">163</span>        <span class="c1"># hits the terrain, we can detect the height.  If it hits anything</span>
+<span class="linenos">164</span>        <span class="c1"># else, we rule that the move is illegal.</span>
+<span class="linenos">165</span>
+<span class="linenos">166</span>        <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span> <span class="o">=</span> <span class="n">CollisionTraverser</span><span class="p">()</span>
+<span class="linenos">167</span>
+<span class="linenos">168</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundRay</span> <span class="o">=</span> <span class="n">CollisionRay</span><span class="p">()</span>
+<span class="linenos">169</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundRay</span><span class="o">.</span><span class="n">setOrigin</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="linenos">170</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundRay</span><span class="o">.</span><span class="n">setDirection</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">171</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundCol</span> <span class="o">=</span> <span class="n">CollisionNode</span><span class="p">(</span><span class="s1">'ralphRay'</span><span class="p">)</span>
+<span class="linenos">172</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundCol</span><span class="o">.</span><span class="n">addSolid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundRay</span><span class="p">)</span>
+<span class="linenos">173</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundCol</span><span class="o">.</span><span class="n">setFromCollideMask</span><span class="p">(</span><span class="n">BitMask32</span><span class="o">.</span><span class="n">bit</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="linenos">174</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundCol</span><span class="o">.</span><span class="n">setIntoCollideMask</span><span class="p">(</span><span class="n">BitMask32</span><span class="o">.</span><span class="n">allOff</span><span class="p">())</span>
+<span class="linenos">175</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundColNp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">attachNewNode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundCol</span><span class="p">)</span>
+<span class="linenos">176</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundHandler</span> <span class="o">=</span> <span class="n">CollisionHandlerQueue</span><span class="p">()</span>
+<span class="linenos">177</span>        <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundColNp</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundHandler</span><span class="p">)</span>
+<span class="linenos">178</span>
+<span class="linenos">179</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camGroundRay</span> <span class="o">=</span> <span class="n">CollisionRay</span><span class="p">()</span>
+<span class="linenos">180</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camGroundRay</span><span class="o">.</span><span class="n">setOrigin</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="linenos">181</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camGroundRay</span><span class="o">.</span><span class="n">setDirection</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">182</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camGroundCol</span> <span class="o">=</span> <span class="n">CollisionNode</span><span class="p">(</span><span class="s1">'camRay'</span><span class="p">)</span>
+<span class="linenos">183</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camGroundCol</span><span class="o">.</span><span class="n">addSolid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camGroundRay</span><span class="p">)</span>
+<span class="linenos">184</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camGroundCol</span><span class="o">.</span><span class="n">setFromCollideMask</span><span class="p">(</span><span class="n">BitMask32</span><span class="o">.</span><span class="n">bit</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="linenos">185</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camGroundCol</span><span class="o">.</span><span class="n">setIntoCollideMask</span><span class="p">(</span><span class="n">BitMask32</span><span class="o">.</span><span class="n">allOff</span><span class="p">())</span>
+<span class="linenos">186</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camGroundColNp</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">attachNewNode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camGroundCol</span><span class="p">)</span>
+<span class="linenos">187</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camGroundHandler</span> <span class="o">=</span> <span class="n">CollisionHandlerQueue</span><span class="p">()</span>
+<span class="linenos">188</span>        <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span><span class="o">.</span><span class="n">addCollider</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camGroundColNp</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">camGroundHandler</span><span class="p">)</span>
+<span class="linenos">189</span>
+<span class="linenos">190</span>        <span class="c1"># Uncomment this line to see the collision rays</span>
+<span class="linenos">191</span>        <span class="c1">#self.ralphGroundColNp.show()</span>
+<span class="linenos">192</span>        <span class="c1">#self.camGroundColNp.show()</span>
+<span class="linenos">193</span>
+<span class="linenos">194</span>        <span class="c1">#Uncomment this line to show a visual representation of the</span>
+<span class="linenos">195</span>        <span class="c1">#collisions occuring</span>
+<span class="linenos">196</span>        <span class="c1">#self.cTrav.showCollisions(render)</span>
+<span class="linenos">197</span>
+<span class="linenos">198</span>        <span class="bp">self</span><span class="o">.</span><span class="n">setAI</span><span class="p">()</span>
+<span class="linenos">199</span>
+<span class="linenos">200</span>    <span class="k">def</span><span class="w"> </span><span class="nf">activateCam</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">201</span>        <span class="bp">self</span><span class="o">.</span><span class="n">switchCam</span> <span class="o">=</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">switchCam</span>
+<span class="linenos">202</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">switchCam</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos">203</span>            <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">setPosHpr</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">204</span>            <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="p">)</span>
+<span class="linenos">205</span>            <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">setY</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">getY</span><span class="p">()</span> <span class="o">+</span> <span class="mi">30</span><span class="p">)</span>
+<span class="linenos">206</span>            <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">setZ</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span> <span class="o">+</span> <span class="mi">10</span><span class="p">)</span>
+<span class="linenos">207</span>            <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">setHpr</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="o">-</span><span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">208</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">209</span>            <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">reparentTo</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="linenos">210</span>            <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">setPosHpr</span><span class="p">(</span><span class="mf">17.79</span><span class="p">,</span> <span class="o">-</span><span class="mf">87.64</span><span class="p">,</span> <span class="mf">90.16</span><span class="p">,</span> <span class="mf">38.66</span><span class="p">,</span> <span class="mf">325.36</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">211</span>            <span class="c1">#base.camera.setPos(self.ralph.getX(),self.ralph.getY()+10,2)</span>
+<span class="linenos">212</span>
+<span class="linenos">213</span>    <span class="c1"># Records the state of the arrow keys</span>
+<span class="linenos">214</span>    <span class="k">def</span><span class="w"> </span><span class="nf">setKey</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="linenos">215</span>        <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+<span class="linenos">216</span>
+<span class="linenos">217</span>    <span class="c1"># Accepts arrow keys to move either the player or the menu cursor,</span>
+<span class="linenos">218</span>    <span class="c1"># Also deals with grid checking and collision detection</span>
+<span class="linenos">219</span>    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">220</span>
+<span class="linenos">221</span>        <span class="c1"># Get the time elapsed since last frame. We need this</span>
+<span class="linenos">222</span>        <span class="c1"># for framerate-independent movement.</span>
+<span class="linenos">223</span>        <span class="n">elapsed</span> <span class="o">=</span> <span class="n">globalClock</span><span class="o">.</span><span class="n">getDt</span><span class="p">()</span>
+<span class="linenos">224</span>
+<span class="linenos">225</span>        <span class="c1"># If the camera-left key is pressed, move camera left.</span>
+<span class="linenos">226</span>        <span class="c1"># If the camera-right key is pressed, move camera right.</span>
+<span class="linenos">227</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">switchState</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+<span class="linenos">228</span>            <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">lookAt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="p">)</span>
+<span class="linenos">229</span>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span><span class="p">[</span><span class="s2">"cam-left"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">230</span>                <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setX</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="n">elapsed</span> <span class="o">*</span> <span class="mi">20</span><span class="p">))</span>
+<span class="linenos">231</span>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span><span class="p">[</span><span class="s2">"cam-right"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">232</span>                <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setX</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="o">+</span><span class="p">(</span><span class="n">elapsed</span> <span class="o">*</span> <span class="mi">20</span><span class="p">))</span>
+<span class="linenos">233</span>
+<span class="linenos">234</span>        <span class="c1"># save ralph's initial position so that we can restore it,</span>
+<span class="linenos">235</span>        <span class="c1"># in case he falls off the map or runs into something.</span>
+<span class="linenos">236</span>
+<span class="linenos">237</span>        <span class="n">startpos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">getPos</span><span class="p">()</span>
+<span class="linenos">238</span>
+<span class="linenos">239</span>        <span class="c1"># If a move-key is pressed, move ralph in the specified direction.</span>
+<span class="linenos">240</span>
+<span class="linenos">241</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span><span class="p">[</span><span class="s2">"left"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">242</span>            <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">setH</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">getH</span><span class="p">()</span> <span class="o">+</span> <span class="n">elapsed</span> <span class="o">*</span> <span class="mi">300</span><span class="p">)</span>
+<span class="linenos">243</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span><span class="p">[</span><span class="s2">"right"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">244</span>            <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">setH</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">getH</span><span class="p">()</span> <span class="o">-</span> <span class="n">elapsed</span> <span class="o">*</span> <span class="mi">300</span><span class="p">)</span>
+<span class="linenos">245</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span><span class="p">[</span><span class="s2">"forward"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">246</span>            <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">setY</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="n">elapsed</span> <span class="o">*</span> <span class="mi">25</span><span class="p">))</span>
+<span class="linenos">247</span>
+<span class="linenos">248</span>        <span class="c1"># If ralph is moving, loop the run animation.</span>
+<span class="linenos">249</span>        <span class="c1"># If he is standing still, stop the animation.</span>
+<span class="linenos">250</span>
+<span class="linenos">251</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span><span class="p">[</span><span class="s2">"forward"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span><span class="p">[</span><span class="s2">"left"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyMap</span><span class="p">[</span><span class="s2">"right"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">252</span>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isMoving</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+<span class="linenos">253</span>                <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">loop</span><span class="p">(</span><span class="s2">"run"</span><span class="p">)</span>
+<span class="linenos">254</span>                <span class="bp">self</span><span class="o">.</span><span class="n">isMoving</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">255</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">256</span>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isMoving</span><span class="p">:</span>
+<span class="linenos">257</span>                <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+<span class="linenos">258</span>                <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">pose</span><span class="p">(</span><span class="s2">"walk"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="linenos">259</span>                <span class="bp">self</span><span class="o">.</span><span class="n">isMoving</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">260</span>
+<span class="linenos">261</span>        <span class="c1"># If the camera is too far from ralph, move it closer.</span>
+<span class="linenos">262</span>        <span class="c1"># If the camera is too close to ralph, move it farther.</span>
+<span class="linenos">263</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">switchState</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+<span class="linenos">264</span>            <span class="n">camvec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">getPos</span><span class="p">()</span> <span class="o">-</span> <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">getPos</span><span class="p">()</span>
+<span class="linenos">265</span>            <span class="n">camvec</span><span class="o">.</span><span class="n">setZ</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">266</span>            <span class="n">camdist</span> <span class="o">=</span> <span class="n">camvec</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+<span class="linenos">267</span>            <span class="n">camvec</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
+<span class="linenos">268</span>            <span class="k">if</span> <span class="n">camdist</span> <span class="o">&gt;</span> <span class="mf">10.0</span><span class="p">:</span>
+<span class="linenos">269</span>                <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">getPos</span><span class="p">()</span> <span class="o">+</span> <span class="n">camvec</span> <span class="o">*</span> <span class="p">(</span><span class="n">camdist</span> <span class="o">-</span> <span class="mi">10</span><span class="p">))</span>
+<span class="linenos">270</span>                <span class="n">camdist</span> <span class="o">=</span> <span class="mf">10.0</span>
+<span class="linenos">271</span>            <span class="k">if</span> <span class="n">camdist</span> <span class="o">&lt;</span> <span class="mf">5.0</span><span class="p">:</span>
+<span class="linenos">272</span>                <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">getPos</span><span class="p">()</span> <span class="o">-</span> <span class="n">camvec</span> <span class="o">*</span> <span class="p">(</span><span class="mi">5</span> <span class="o">-</span> <span class="n">camdist</span><span class="p">))</span>
+<span class="linenos">273</span>                <span class="n">camdist</span> <span class="o">=</span> <span class="mf">5.0</span>
+<span class="linenos">274</span>
+<span class="linenos">275</span>        <span class="c1"># Now check for collisions.</span>
+<span class="linenos">276</span>
+<span class="linenos">277</span>        <span class="bp">self</span><span class="o">.</span><span class="n">cTrav</span><span class="o">.</span><span class="n">traverse</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="linenos">278</span>
+<span class="linenos">279</span>        <span class="c1"># Adjust ralph's Z coordinate.  If ralph's ray hit terrain,</span>
+<span class="linenos">280</span>        <span class="c1"># update his Z. If it hit anything else, or didn't hit anything, put</span>
+<span class="linenos">281</span>        <span class="c1"># him back where he was last frame.</span>
+<span class="linenos">282</span>
+<span class="linenos">283</span>        <span class="c1">#print(self.ralphGroundHandler.getNumEntries())</span>
+<span class="linenos">284</span>
+<span class="linenos">285</span>        <span class="n">entries</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">286</span>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundHandler</span><span class="o">.</span><span class="n">getNumEntries</span><span class="p">()):</span>
+<span class="linenos">287</span>            <span class="n">entry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ralphGroundHandler</span><span class="o">.</span><span class="n">getEntry</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="linenos">288</span>            <span class="n">entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+<span class="linenos">289</span>        <span class="n">entries</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">cmp</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">getSurfacePoint</span><span class="p">(</span><span class="n">render</span><span class="p">)</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+<span class="linenos">290</span>                                      <span class="n">x</span><span class="o">.</span><span class="n">getSurfacePoint</span><span class="p">(</span><span class="n">render</span><span class="p">)</span><span class="o">.</span><span class="n">z</span><span class="p">))</span>
+<span class="linenos">291</span>        <span class="k">if</span> <span class="n">entries</span> <span class="ow">and</span> <span class="n">entries</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">getIntoNode</span><span class="p">()</span><span class="o">.</span><span class="n">getName</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"terrain"</span><span class="p">:</span>
+<span class="linenos">292</span>            <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">setZ</span><span class="p">(</span><span class="n">entries</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">getSurfacePoint</span><span class="p">(</span><span class="n">render</span><span class="p">)</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+<span class="linenos">293</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">294</span>            <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="n">startpos</span><span class="p">)</span>
+<span class="linenos">295</span>
+<span class="linenos">296</span>        <span class="c1"># Keep the camera at one foot above the terrain,</span>
+<span class="linenos">297</span>        <span class="c1"># or two feet above ralph, whichever is greater.</span>
+<span class="linenos">298</span>
+<span class="linenos">299</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">switchState</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+<span class="linenos">300</span>            <span class="n">entries</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">301</span>            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camGroundHandler</span><span class="o">.</span><span class="n">getNumEntries</span><span class="p">()):</span>
+<span class="linenos">302</span>                <span class="n">entry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camGroundHandler</span><span class="o">.</span><span class="n">getEntry</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="linenos">303</span>                <span class="n">entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+<span class="linenos">304</span>            <span class="n">entries</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">cmp</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">getSurfacePoint</span><span class="p">(</span><span class="n">render</span><span class="p">)</span><span class="o">.</span><span class="n">z</span><span class="p">,</span>
+<span class="linenos">305</span>                                          <span class="n">x</span><span class="o">.</span><span class="n">getSurfacePoint</span><span class="p">(</span><span class="n">render</span><span class="p">)</span><span class="o">.</span><span class="n">z</span><span class="p">))</span>
+<span class="linenos">306</span>            <span class="k">if</span> <span class="n">entries</span> <span class="ow">and</span> <span class="n">entries</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">getIntoNode</span><span class="p">()</span><span class="o">.</span><span class="n">getName</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"terrain"</span><span class="p">:</span>
+<span class="linenos">307</span>                <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setZ</span><span class="p">(</span><span class="n">entries</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">getSurfacePoint</span><span class="p">(</span><span class="n">render</span><span class="p">)</span><span class="o">.</span><span class="n">z</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="linenos">308</span>            <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span> <span class="o">+</span> <span class="mf">2.0</span><span class="p">:</span>
+<span class="linenos">309</span>                <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setZ</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span> <span class="o">+</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="linenos">310</span>
+<span class="linenos">311</span>            <span class="c1"># The camera should look in ralph's direction,</span>
+<span class="linenos">312</span>            <span class="c1"># but it should also try to stay horizontal, so look at</span>
+<span class="linenos">313</span>            <span class="c1"># a floater which hovers above ralph's head.</span>
+<span class="linenos">314</span>
+<span class="linenos">315</span>            <span class="bp">self</span><span class="o">.</span><span class="n">floater</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">getPos</span><span class="p">())</span>
+<span class="linenos">316</span>            <span class="bp">self</span><span class="o">.</span><span class="n">floater</span><span class="o">.</span><span class="n">setZ</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">getZ</span><span class="p">()</span> <span class="o">+</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="linenos">317</span>            <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setZ</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">getZ</span><span class="p">())</span>
+<span class="linenos">318</span>            <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">lookAt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">floater</span><span class="p">)</span>
+<span class="linenos">319</span>
+<span class="linenos">320</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">setP</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">321</span>        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span>
+<span class="linenos">322</span>
+<span class="linenos">323</span>    <span class="k">def</span><span class="w"> </span><span class="nf">setAI</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">324</span>        <span class="c1"># Creating AI World</span>
+<span class="linenos">325</span>        <span class="bp">self</span><span class="o">.</span><span class="n">AIworld</span> <span class="o">=</span> <span class="n">AIWorld</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+<span class="linenos">326</span>
+<span class="linenos">327</span>        <span class="bp">self</span><span class="o">.</span><span class="n">accept</span><span class="p">(</span><span class="s2">"space"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">setMove</span><span class="p">)</span>
+<span class="linenos">328</span>        <span class="bp">self</span><span class="o">.</span><span class="n">AIchar</span> <span class="o">=</span> <span class="n">AICharacter</span><span class="p">(</span><span class="s2">"ralph"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="linenos">329</span>        <span class="bp">self</span><span class="o">.</span><span class="n">AIworld</span><span class="o">.</span><span class="n">addAiChar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">AIchar</span><span class="p">)</span>
+<span class="linenos">330</span>        <span class="bp">self</span><span class="o">.</span><span class="n">AIbehaviors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">AIchar</span><span class="o">.</span><span class="n">getAiBehaviors</span><span class="p">()</span>
+<span class="linenos">331</span>
+<span class="linenos">332</span>        <span class="bp">self</span><span class="o">.</span><span class="n">AIbehaviors</span><span class="o">.</span><span class="n">initPathFind</span><span class="p">(</span><span class="s2">"models/navmesh.csv"</span><span class="p">)</span>
+<span class="linenos">333</span>
+<span class="linenos">334</span>        <span class="c1"># AI World update</span>
+<span class="linenos">335</span>        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">AIUpdate</span><span class="p">,</span> <span class="s2">"AIUpdate"</span><span class="p">)</span>
+<span class="linenos">336</span>
+<span class="linenos">337</span>    <span class="k">def</span><span class="w"> </span><span class="nf">setMove</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">338</span>        <span class="bp">self</span><span class="o">.</span><span class="n">AIbehaviors</span><span class="o">.</span><span class="n">addStaticObstacle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">)</span>
+<span class="linenos">339</span>        <span class="bp">self</span><span class="o">.</span><span class="n">AIbehaviors</span><span class="o">.</span><span class="n">addStaticObstacle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">box1</span><span class="p">)</span>
+<span class="linenos">340</span>        <span class="bp">self</span><span class="o">.</span><span class="n">AIbehaviors</span><span class="o">.</span><span class="n">pathFindTo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pointer</span><span class="p">)</span>
+<span class="linenos">341</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ralph</span><span class="o">.</span><span class="n">loop</span><span class="p">(</span><span class="s2">"run"</span><span class="p">)</span>
+<span class="linenos">342</span>
+<span class="linenos">343</span>    <span class="c1"># To update the AIWorld</span>
+<span class="linenos">344</span>    <span class="k">def</span><span class="w"> </span><span class="nf">AIUpdate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+<span class="linenos">345</span>        <span class="bp">self</span><span class="o">.</span><span class="n">AIworld</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+<span class="linenos">346</span>        <span class="bp">self</span><span class="o">.</span><span class="n">move</span><span class="p">()</span>
+<span class="linenos">347</span>
+<span class="linenos">348</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">path_no</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">AIbehaviors</span><span class="o">.</span><span class="n">behaviorStatus</span><span class="p">(</span><span class="s2">"pathfollow"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"done"</span><span class="p">:</span>
+<span class="linenos">349</span>            <span class="bp">self</span><span class="o">.</span><span class="n">path_no</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="linenos">350</span>            <span class="bp">self</span><span class="o">.</span><span class="n">AIbehaviors</span><span class="o">.</span><span class="n">pathFindTo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pointer1</span><span class="p">,</span> <span class="s2">"addPath"</span><span class="p">)</span>
+<span class="linenos">351</span>            <span class="nb">print</span><span class="p">(</span><span class="s2">"inside"</span><span class="p">)</span>
+<span class="linenos">352</span>
+<span class="linenos">353</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">path_no</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">AIbehaviors</span><span class="o">.</span><span class="n">behaviorStatus</span><span class="p">(</span><span class="s2">"pathfollow"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"done"</span><span class="p">:</span>
+<span class="linenos">354</span>            <span class="nb">print</span><span class="p">(</span><span class="s2">"inside2"</span><span class="p">)</span>
+<span class="linenos">355</span>            <span class="bp">self</span><span class="o">.</span><span class="n">path_no</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="linenos">356</span>            <span class="bp">self</span><span class="o">.</span><span class="n">AIbehaviors</span><span class="o">.</span><span class="n">pathFindTo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pointer</span><span class="p">,</span> <span class="s2">"addPath"</span><span class="p">)</span>
+<span class="linenos">357</span>
+<span class="linenos">358</span>        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span>
+<span class="linenos">359</span>
+<span class="linenos">360</span>
+<span class="linenos">361</span><span class="n">w</span> <span class="o">=</span> <span class="n">World</span><span class="p">()</span>
+<span class="linenos">362</span><span class="n">base</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+<hr class="docutils" />
+<p>The full working demo can be downloaded at:</p>
+<p><a class="reference external" href="https://sites.google.com/site/etcpandai/documentation/pathfinding/UnevenTerrainPathFinding.zip?attredirects=0&amp;d=1">https://sites.google.com/site/etcpandai/documentation/pathfinding/UnevenTerrainPathFinding.zip?attredirects=0&amp;d=1</a></p>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dynamic-obstacles.html" class="btn btn-neutral float-left" title="Dynamic Obstacles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../source-codes.html" class="btn btn-neutral float-right" title="Source Codes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

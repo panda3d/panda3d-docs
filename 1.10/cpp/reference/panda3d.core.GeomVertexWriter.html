@@ -1,0 +1,1345 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeomVertexWriter &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/reference/panda3d.core.GeomVertexWriter.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="GeometricBoundingVolume" href="panda3d.core.GeometricBoundingVolume.html" />
+    <link rel="prev" title="GeomVertexRewriter" href="panda3d.core.GeomVertexRewriter.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.GeomVertexWriter.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.core.html">panda3d.core</a> &raquo;</li>
+      <li>GeomVertexWriter</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.core.GeomVertexWriter.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.GeomVertexRewriter.html" class="btn btn-neutral float-left" title="GeomVertexRewriter" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GeometricBoundingVolume.html" class="btn btn-neutral float-right" title="GeometricBoundingVolume" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="geomvertexwriter">
+<h1>GeomVertexWriter<a class="headerlink" href="#geomvertexwriter" title="Permalink to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv416GeomVertexWriter">
+<span id="_CPPv316GeomVertexWriter"></span><span id="_CPPv216GeomVertexWriter"></span><span id="GeomVertexWriter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GeomVertexWriter</span></span></span><a class="headerlink" href="#_CPPv416GeomVertexWriter" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv49GeomEnums" title="GeomEnums"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomEnums</span></code></a></p>
+<p>This object provides a high-level interface for quickly writing a sequence
+of numeric values from a vertex table.</p>
+<p>This object can be used both to replace existing vertices in the table, or
+to extend the table with new vertices.  The set_data*() family of methods
+can only be used to replace existing data; it is an error to allow these to
+run past the end of the data.  The add_data*() family of methods, on the
+other hand, can be used to replace existing data or add new data; if you
+call <a class="reference internal" href="#_CPPv4N16GeomVertexWriter7set_rowEi" title="GeomVertexWriter::set_row"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_row()</span></code></a> into the middle of existing data the add_data*() methods
+will behave like the corresponding set_data*(), but if they run past the
+end of existing data they will quietly add new vertices.</p>
+<p>Like <a class="reference internal" href="panda3d.core.GeomVertexReader.html#_CPPv416GeomVertexReader" title="GeomVertexReader"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexReader</span></code></a>, the writer is particularly optimized for writing a
+single column of data values for a series of vertices, without changing
+columns between each number.  Although you can also use one
+GeomVertexWriter to write across the columns if it is convenient, by
+calling <a class="reference internal" href="#_CPPv4N16GeomVertexWriter10set_columnEi" title="GeomVertexWriter::set_column"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_column()</span></code></a> repeatedly at each vertex, it is faster to write down
+the columns, and to use a different GeomVertexWriter for each column.</p>
+<p>Note that, like a <a class="reference internal" href="panda3d.core.GeomVertexReader.html#_CPPv416GeomVertexReader" title="GeomVertexReader"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexReader</span></code></a>, a GeomVertexWriter does not keep a
+reference count to the actual vertex data buffer.  This means that it is
+important not to keep a GeomVertexWriter object around over a long period
+of time in which the data buffer is likely to be deallocated; it is
+intended for making a quick pass over the data in one session.</p>
+<p>It also means that you should create any GeomVertexWriters <em>before</em>
+creating <a class="reference internal" href="panda3d.core.GeomVertexReader.html#_CPPv416GeomVertexReader" title="GeomVertexReader"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexReaders</span></code></a> on the same data, since the writer itself might
+cause the vertex buffer to be deallocated.  Better yet, use a
+<a class="reference internal" href="panda3d.core.GeomVertexRewriter.html#_CPPv418GeomVertexRewriter" title="GeomVertexRewriter"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexRewriter</span></code></a> if you are going to create both of them anyway.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-1c78a984de7ded358d9cece47a4b44d3ce2995d3.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of GeomVertexWriter</p></object></div>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter16GeomVertexWriterEP6Thread">
+<span id="_CPPv3N16GeomVertexWriter16GeomVertexWriterEP6Thread"></span><span id="_CPPv2N16GeomVertexWriter16GeomVertexWriterEP6Thread"></span><span id="GeomVertexWriter::GeomVertexWriter__ThreadP"></span><span class="sig-name descname"><span class="n"><span class="pre">GeomVertexWriter</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter16GeomVertexWriterEP6Thread" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter16GeomVertexWriterEP14GeomVertexDataP6Thread">
+<span id="_CPPv3N16GeomVertexWriter16GeomVertexWriterEP14GeomVertexDataP6Thread"></span><span id="_CPPv2N16GeomVertexWriter16GeomVertexWriterEP14GeomVertexDataP6Thread"></span><span id="GeomVertexWriter::GeomVertexWriter__GeomVertexDataP.ThreadP"></span><span class="sig-name descname"><span class="n"><span class="pre">GeomVertexWriter</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">vertex_data</span></span>, <a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter16GeomVertexWriterEP14GeomVertexDataP6Thread" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter16GeomVertexWriterEP14GeomVertexData16CPT_InternalNameP6Thread">
+<span id="_CPPv3N16GeomVertexWriter16GeomVertexWriterEP14GeomVertexData16CPT_InternalNameP6Thread"></span><span id="_CPPv2N16GeomVertexWriter16GeomVertexWriterEP14GeomVertexData16CPT_InternalNameP6Thread"></span><span id="GeomVertexWriter::GeomVertexWriter__GeomVertexDataP.CPT_InternalName.ThreadP"></span><span class="sig-name descname"><span class="n"><span class="pre">GeomVertexWriter</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">vertex_data</span></span>, <span class="n"><span class="pre">CPT_InternalName</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter16GeomVertexWriterEP14GeomVertexData16CPT_InternalNameP6Thread" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter16GeomVertexWriterEP19GeomVertexArrayDataP6Thread">
+<span id="_CPPv3N16GeomVertexWriter16GeomVertexWriterEP19GeomVertexArrayDataP6Thread"></span><span id="_CPPv2N16GeomVertexWriter16GeomVertexWriterEP19GeomVertexArrayDataP6Thread"></span><span id="GeomVertexWriter::GeomVertexWriter__GeomVertexArrayDataP.ThreadP"></span><span class="sig-name descname"><span class="n"><span class="pre">GeomVertexWriter</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#_CPPv419GeomVertexArrayData" title="GeomVertexArrayData"><span class="n"><span class="pre">GeomVertexArrayData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">array_data</span></span>, <a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter16GeomVertexWriterEP19GeomVertexArrayDataP6Thread" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter16GeomVertexWriterEP19GeomVertexArrayDataiP6Thread">
+<span id="_CPPv3N16GeomVertexWriter16GeomVertexWriterEP19GeomVertexArrayDataiP6Thread"></span><span id="_CPPv2N16GeomVertexWriter16GeomVertexWriterEP19GeomVertexArrayDataiP6Thread"></span><span id="GeomVertexWriter::GeomVertexWriter__GeomVertexArrayDataP.i.ThreadP"></span><span class="sig-name descname"><span class="n"><span class="pre">GeomVertexWriter</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#_CPPv419GeomVertexArrayData" title="GeomVertexArrayData"><span class="n"><span class="pre">GeomVertexArrayData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">array_data</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">column</span></span>, <a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter16GeomVertexWriterEP19GeomVertexArrayDataiP6Thread" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter16GeomVertexWriterERK16GeomVertexWriter">
+<span id="_CPPv3N16GeomVertexWriter16GeomVertexWriterERK16GeomVertexWriter"></span><span id="_CPPv2N16GeomVertexWriter16GeomVertexWriterERK16GeomVertexWriter"></span><span id="GeomVertexWriter::GeomVertexWriter__GeomVertexWriterCR"></span><span class="sig-name descname"><span class="n"><span class="pre">GeomVertexWriter</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N16GeomVertexWriter16GeomVertexWriterERK16GeomVertexWriter" title="GeomVertexWriter::GeomVertexWriter"><span class="n"><span class="pre">GeomVertexWriter</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">copy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter16GeomVertexWriterERK16GeomVertexWriter" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Constructs an invalid <a class="reference internal" href="#_CPPv416GeomVertexWriter" title="GeomVertexWriter"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexWriter</span></code></a>.  You must use the assignment
+operator to assign a valid <a class="reference internal" href="#_CPPv416GeomVertexWriter" title="GeomVertexWriter"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexWriter</span></code></a> to this object before you can
+use it.</p>
+<p>Constructs a new writer to process the vertices of the indicated data
+object.</p>
+<p>Constructs a new writer to process the vertices of the indicated data
+object.  This flavor creates the writer specifically to process the named
+data type.</p>
+<p>Constructs a new writer to process the vertices of the indicated array
+only.</p>
+<p>Constructs a new writer to process the vertices of the indicated array
+only.</p>
+<p>Constructs a new writer to process the vertices of the indicated data
+object.  This flavor creates the writer specifically to process the named
+data type.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9add_data1E11PN_stdfloat">
+<span id="_CPPv3N16GeomVertexWriter9add_data1E11PN_stdfloat"></span><span id="_CPPv2N16GeomVertexWriter9add_data1E11PN_stdfloat"></span><span id="GeomVertexWriter::add_data1__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data1</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9add_data1E11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 1-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data1dEd">
+<span id="_CPPv3N16GeomVertexWriter10add_data1dEd"></span><span id="_CPPv2N16GeomVertexWriter10add_data1dEd"></span><span id="GeomVertexWriter::add_data1d__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data1d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data1dEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 1-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data1fEf">
+<span id="_CPPv3N16GeomVertexWriter10add_data1fEf"></span><span id="_CPPv2N16GeomVertexWriter10add_data1fEf"></span><span id="GeomVertexWriter::add_data1f__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data1f</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data1fEf" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 1-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data1iEi">
+<span id="_CPPv3N16GeomVertexWriter10add_data1iEi"></span><span id="_CPPv2N16GeomVertexWriter10add_data1iEi"></span><span id="GeomVertexWriter::add_data1i__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data1i</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data1iEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 1-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9add_data2E11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N16GeomVertexWriter9add_data2E11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N16GeomVertexWriter9add_data2E11PN_stdfloat11PN_stdfloat"></span><span id="GeomVertexWriter::add_data2__PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data2</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9add_data2E11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9add_data2ERK9LVecBase2">
+<span id="_CPPv3N16GeomVertexWriter9add_data2ERK9LVecBase2"></span><span id="_CPPv2N16GeomVertexWriter9add_data2ERK9LVecBase2"></span><span id="GeomVertexWriter::add_data2__LVecBase2CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data2</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9add_data2ERK9LVecBase2" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 2-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data2dEdd">
+<span id="_CPPv3N16GeomVertexWriter10add_data2dEdd"></span><span id="_CPPv2N16GeomVertexWriter10add_data2dEdd"></span><span id="GeomVertexWriter::add_data2d__double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data2d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data2dEdd" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data2dERK10LVecBase2d">
+<span id="_CPPv3N16GeomVertexWriter10add_data2dERK10LVecBase2d"></span><span id="_CPPv2N16GeomVertexWriter10add_data2dERK10LVecBase2d"></span><span id="GeomVertexWriter::add_data2d__LVecBase2dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data2d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data2dERK10LVecBase2d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 2-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data2fEff">
+<span id="_CPPv3N16GeomVertexWriter10add_data2fEff"></span><span id="_CPPv2N16GeomVertexWriter10add_data2fEff"></span><span id="GeomVertexWriter::add_data2f__float.float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data2f</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data2fEff" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data2fERK10LVecBase2f">
+<span id="_CPPv3N16GeomVertexWriter10add_data2fERK10LVecBase2f"></span><span id="_CPPv2N16GeomVertexWriter10add_data2fERK10LVecBase2f"></span><span id="GeomVertexWriter::add_data2f__LVecBase2fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data2f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2f.html#_CPPv410LVecBase2f" title="LVecBase2f"><span class="n"><span class="pre">LVecBase2f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data2fERK10LVecBase2f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 2-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data2iEii">
+<span id="_CPPv3N16GeomVertexWriter10add_data2iEii"></span><span id="_CPPv2N16GeomVertexWriter10add_data2iEii"></span><span id="GeomVertexWriter::add_data2i__i.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data2i</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data2iEii" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data2iERK10LVecBase2i">
+<span id="_CPPv3N16GeomVertexWriter10add_data2iERK10LVecBase2i"></span><span id="_CPPv2N16GeomVertexWriter10add_data2iERK10LVecBase2i"></span><span id="GeomVertexWriter::add_data2i__LVecBase2iCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data2i</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2i.html#_CPPv410LVecBase2i" title="LVecBase2i"><span class="n"><span class="pre">LVecBase2i</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data2iERK10LVecBase2i" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 2-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9add_data3E11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N16GeomVertexWriter9add_data3E11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N16GeomVertexWriter9add_data3E11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="GeomVertexWriter::add_data3__PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data3</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9add_data3E11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9add_data3ERK9LVecBase3">
+<span id="_CPPv3N16GeomVertexWriter9add_data3ERK9LVecBase3"></span><span id="_CPPv2N16GeomVertexWriter9add_data3ERK9LVecBase3"></span><span id="GeomVertexWriter::add_data3__LVecBase3CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data3</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9add_data3ERK9LVecBase3" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 3-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data3dEddd">
+<span id="_CPPv3N16GeomVertexWriter10add_data3dEddd"></span><span id="_CPPv2N16GeomVertexWriter10add_data3dEddd"></span><span id="GeomVertexWriter::add_data3d__double.double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data3d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data3dEddd" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data3dERK10LVecBase3d">
+<span id="_CPPv3N16GeomVertexWriter10add_data3dERK10LVecBase3d"></span><span id="_CPPv2N16GeomVertexWriter10add_data3dERK10LVecBase3d"></span><span id="GeomVertexWriter::add_data3d__LVecBase3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data3d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data3dERK10LVecBase3d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 3-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data3fEfff">
+<span id="_CPPv3N16GeomVertexWriter10add_data3fEfff"></span><span id="_CPPv2N16GeomVertexWriter10add_data3fEfff"></span><span id="GeomVertexWriter::add_data3f__float.float.float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data3f</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data3fEfff" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data3fERK10LVecBase3f">
+<span id="_CPPv3N16GeomVertexWriter10add_data3fERK10LVecBase3f"></span><span id="_CPPv2N16GeomVertexWriter10add_data3fERK10LVecBase3f"></span><span id="GeomVertexWriter::add_data3f__LVecBase3fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data3f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3f.html#_CPPv410LVecBase3f" title="LVecBase3f"><span class="n"><span class="pre">LVecBase3f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data3fERK10LVecBase3f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 3-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data3iEiii">
+<span id="_CPPv3N16GeomVertexWriter10add_data3iEiii"></span><span id="_CPPv2N16GeomVertexWriter10add_data3iEiii"></span><span id="GeomVertexWriter::add_data3i__i.i.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data3i</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">c</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data3iEiii" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data3iERK10LVecBase3i">
+<span id="_CPPv3N16GeomVertexWriter10add_data3iERK10LVecBase3i"></span><span id="_CPPv2N16GeomVertexWriter10add_data3iERK10LVecBase3i"></span><span id="GeomVertexWriter::add_data3i__LVecBase3iCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data3i</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3i.html#_CPPv410LVecBase3i" title="LVecBase3i"><span class="n"><span class="pre">LVecBase3i</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data3iERK10LVecBase3i" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 3-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9add_data4E11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N16GeomVertexWriter9add_data4E11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N16GeomVertexWriter9add_data4E11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="GeomVertexWriter::add_data4__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data4</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">w</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9add_data4E11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9add_data4ERK9LVecBase4">
+<span id="_CPPv3N16GeomVertexWriter9add_data4ERK9LVecBase4"></span><span id="_CPPv2N16GeomVertexWriter9add_data4ERK9LVecBase4"></span><span id="GeomVertexWriter::add_data4__LVecBase4CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data4</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase4.html#_CPPv49LVecBase4" title="LVecBase4"><span class="n"><span class="pre">LVecBase4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9add_data4ERK9LVecBase4" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 4-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data4dEdddd">
+<span id="_CPPv3N16GeomVertexWriter10add_data4dEdddd"></span><span id="_CPPv2N16GeomVertexWriter10add_data4dEdddd"></span><span id="GeomVertexWriter::add_data4d__double.double.double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data4d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">w</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data4dEdddd" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data4dERK10LVecBase4d">
+<span id="_CPPv3N16GeomVertexWriter10add_data4dERK10LVecBase4d"></span><span id="_CPPv2N16GeomVertexWriter10add_data4dERK10LVecBase4d"></span><span id="GeomVertexWriter::add_data4d__LVecBase4dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data4d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase4d.html#_CPPv410LVecBase4d" title="LVecBase4d"><span class="n"><span class="pre">LVecBase4d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data4dERK10LVecBase4d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 4-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data4fEffff">
+<span id="_CPPv3N16GeomVertexWriter10add_data4fEffff"></span><span id="_CPPv2N16GeomVertexWriter10add_data4fEffff"></span><span id="GeomVertexWriter::add_data4f__float.float.float.float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data4f</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">w</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data4fEffff" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data4fERK10LVecBase4f">
+<span id="_CPPv3N16GeomVertexWriter10add_data4fERK10LVecBase4f"></span><span id="_CPPv2N16GeomVertexWriter10add_data4fERK10LVecBase4f"></span><span id="GeomVertexWriter::add_data4f__LVecBase4fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data4f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase4f.html#_CPPv410LVecBase4f" title="LVecBase4f"><span class="n"><span class="pre">LVecBase4f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data4fERK10LVecBase4f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 4-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data4iEiiii">
+<span id="_CPPv3N16GeomVertexWriter10add_data4iEiiii"></span><span id="_CPPv2N16GeomVertexWriter10add_data4iEiiii"></span><span id="GeomVertexWriter::add_data4i__i.i.i.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data4i</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">c</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">d</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data4iEiiii" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10add_data4iERK10LVecBase4i">
+<span id="_CPPv3N16GeomVertexWriter10add_data4iERK10LVecBase4i"></span><span id="_CPPv2N16GeomVertexWriter10add_data4iERK10LVecBase4i"></span><span id="GeomVertexWriter::add_data4i__LVecBase4iCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_data4i</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase4i.html#_CPPv410LVecBase4i" title="LVecBase4i"><span class="n"><span class="pre">LVecBase4i</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10add_data4iERK10LVecBase4i" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 4-component value, and advances the
+write row.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter11add_matrix3ERK8LMatrix3">
+<span id="_CPPv3N16GeomVertexWriter11add_matrix3ERK8LMatrix3"></span><span id="_CPPv2N16GeomVertexWriter11add_matrix3ERK8LMatrix3"></span><span id="GeomVertexWriter::add_matrix3__LMatrix3CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_matrix3</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix3.html#_CPPv48LMatrix3" title="LMatrix3"><span class="n"><span class="pre">LMatrix3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter11add_matrix3ERK8LMatrix3" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 3-by-3 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter12add_matrix3dERK9LMatrix3d">
+<span id="_CPPv3N16GeomVertexWriter12add_matrix3dERK9LMatrix3d"></span><span id="_CPPv2N16GeomVertexWriter12add_matrix3dERK9LMatrix3d"></span><span id="GeomVertexWriter::add_matrix3d__LMatrix3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_matrix3d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix3d.html#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter12add_matrix3dERK9LMatrix3d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 3-by-3 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter12add_matrix3fERK9LMatrix3f">
+<span id="_CPPv3N16GeomVertexWriter12add_matrix3fERK9LMatrix3f"></span><span id="_CPPv2N16GeomVertexWriter12add_matrix3fERK9LMatrix3f"></span><span id="GeomVertexWriter::add_matrix3f__LMatrix3fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_matrix3f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix3f.html#_CPPv49LMatrix3f" title="LMatrix3f"><span class="n"><span class="pre">LMatrix3f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter12add_matrix3fERK9LMatrix3f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 3-by-3 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter11add_matrix4ERK8LMatrix4">
+<span id="_CPPv3N16GeomVertexWriter11add_matrix4ERK8LMatrix4"></span><span id="_CPPv2N16GeomVertexWriter11add_matrix4ERK8LMatrix4"></span><span id="GeomVertexWriter::add_matrix4__LMatrix4CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_matrix4</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter11add_matrix4ERK8LMatrix4" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 4-by-4 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter12add_matrix4dERK9LMatrix4d">
+<span id="_CPPv3N16GeomVertexWriter12add_matrix4dERK9LMatrix4d"></span><span id="_CPPv2N16GeomVertexWriter12add_matrix4dERK9LMatrix4d"></span><span id="GeomVertexWriter::add_matrix4d__LMatrix4dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_matrix4d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4d.html#_CPPv49LMatrix4d" title="LMatrix4d"><span class="n"><span class="pre">LMatrix4d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter12add_matrix4dERK9LMatrix4d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 4-by-4 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter12add_matrix4fERK9LMatrix4f">
+<span id="_CPPv3N16GeomVertexWriter12add_matrix4fERK9LMatrix4f"></span><span id="_CPPv2N16GeomVertexWriter12add_matrix4fERK9LMatrix4f"></span><span id="GeomVertexWriter::add_matrix4f__LMatrix4fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_matrix4f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4f.html#_CPPv49LMatrix4f" title="LMatrix4f"><span class="n"><span class="pre">LMatrix4f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter12add_matrix4fERK9LMatrix4f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 4-by-4 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>If the write row advances past the end of data, implicitly adds a new row
+to the data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter5clearEv">
+<span id="_CPPv3N16GeomVertexWriter5clearEv"></span><span id="_CPPv2N16GeomVertexWriter5clearEv"></span><span id="GeomVertexWriter::clear__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter5clearEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Resets the <a class="reference internal" href="#_CPPv416GeomVertexWriter" title="GeomVertexWriter"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexWriter</span></code></a> to the initial state.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter9get_arrayEv">
+<span id="_CPPv3NK16GeomVertexWriter9get_arrayEv"></span><span id="_CPPv2NK16GeomVertexWriter9get_arrayEv"></span><span id="GeomVertexWriter::get_array__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_array</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter9get_arrayEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the array index containing the data type that the writer is working
+on.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter14get_array_dataEv">
+<span id="_CPPv3NK16GeomVertexWriter14get_array_dataEv"></span><span id="_CPPv2NK16GeomVertexWriter14get_array_dataEv"></span><span id="GeomVertexWriter::get_array_data__voidC"></span><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#_CPPv419GeomVertexArrayData" title="GeomVertexArrayData"><span class="n"><span class="pre">GeomVertexArrayData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_array_data</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter14get_array_dataEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the particular array object that the writer is currently
+processing.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter16get_array_handleEv">
+<span id="_CPPv3NK16GeomVertexWriter16get_array_handleEv"></span><span id="_CPPv2NK16GeomVertexWriter16get_array_handleEv"></span><span id="GeomVertexWriter::get_array_handle__voidC"></span><a class="reference internal" href="panda3d.core.GeomVertexArrayDataHandle.html#_CPPv425GeomVertexArrayDataHandle" title="GeomVertexArrayDataHandle"><span class="n"><span class="pre">GeomVertexArrayDataHandle</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_array_handle</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter16get_array_handleEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the write handle to the array object that the writer is currently
+processing.  This low-level call should be used with caution; be careful
+with modifying the data in the handle out from under the <a class="reference internal" href="#_CPPv416GeomVertexWriter" title="GeomVertexWriter"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexWriter</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter10get_columnEv">
+<span id="_CPPv3NK16GeomVertexWriter10get_columnEv"></span><span id="_CPPv2NK16GeomVertexWriter10get_columnEv"></span><span id="GeomVertexWriter::get_column__voidC"></span><a class="reference internal" href="panda3d.core.GeomVertexColumn.html#_CPPv416GeomVertexColumn" title="GeomVertexColumn"><span class="n"><span class="pre">GeomVertexColumn</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_column</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter10get_columnEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the description of the data type that the writer is working on.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter18get_current_threadEv">
+<span id="_CPPv3NK16GeomVertexWriter18get_current_threadEv"></span><span id="_CPPv2NK16GeomVertexWriter18get_current_threadEv"></span><span id="GeomVertexWriter::get_current_thread__voidC"></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_current_thread</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter18get_current_threadEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the Thread pointer of the currently-executing thread, as passed to
+the constructor of this object.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter13get_start_rowEv">
+<span id="_CPPv3NK16GeomVertexWriter13get_start_rowEv"></span><span id="_CPPv2NK16GeomVertexWriter13get_start_rowEv"></span><span id="GeomVertexWriter::get_start_row__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_start_row</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter13get_start_rowEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the row index at which the writer started.  It will return to this
+row if you reset the current column.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter10get_strideEv">
+<span id="_CPPv3NK16GeomVertexWriter10get_strideEv"></span><span id="_CPPv2NK16GeomVertexWriter10get_strideEv"></span><span id="GeomVertexWriter::get_stride__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_stride</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter10get_strideEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the per-row stride (bytes between consecutive rows) of the
+underlying vertex array.  This low-level information is normally not needed
+to use the <a class="reference internal" href="#_CPPv416GeomVertexWriter" title="GeomVertexWriter"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexWriter</span></code></a> directly.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter15get_vertex_dataEv">
+<span id="_CPPv3NK16GeomVertexWriter15get_vertex_dataEv"></span><span id="_CPPv2NK16GeomVertexWriter15get_vertex_dataEv"></span><span id="GeomVertexWriter::get_vertex_data__voidC"></span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_vertex_data</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter15get_vertex_dataEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the vertex data object that the writer is processing.  This may
+return NULL if the writer was constructed with just an array pointer.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter13get_write_rowEv">
+<span id="_CPPv3NK16GeomVertexWriter13get_write_rowEv"></span><span id="_CPPv2NK16GeomVertexWriter13get_write_rowEv"></span><span id="GeomVertexWriter::get_write_row__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_write_row</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter13get_write_rowEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns the row index to which the data will be written at the next call to
+set_data*() or add_data*().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter10has_columnEv">
+<span id="_CPPv3NK16GeomVertexWriter10has_columnEv"></span><span id="_CPPv2NK16GeomVertexWriter10has_columnEv"></span><span id="GeomVertexWriter::has_column__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_column</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter10has_columnEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if a valid data type has been successfully set, or false if
+the data type does not exist.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter9is_at_endEv">
+<span id="_CPPv3NK16GeomVertexWriter9is_at_endEv"></span><span id="_CPPv2NK16GeomVertexWriter9is_at_endEv"></span><span id="GeomVertexWriter::is_at_end__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_at_end</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter9is_at_endEv" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Returns true if the writer is currently at the end of the list of vertices,
+false otherwise.  If this is true, another call to set_data*() will result
+in a crash, but another call to add_data*() will add a new row.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK16GeomVertexWriter6outputERNSt7ostreamE">
+<span id="_CPPv3NK16GeomVertexWriter6outputERNSt7ostreamE"></span><span id="_CPPv2NK16GeomVertexWriter6outputERNSt7ostreamE"></span><span id="GeomVertexWriter::output__osRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK16GeomVertexWriter6outputERNSt7ostreamE" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter16reserve_num_rowsEi">
+<span id="_CPPv3N16GeomVertexWriter16reserve_num_rowsEi"></span><span id="_CPPv2N16GeomVertexWriter16reserve_num_rowsEi"></span><span id="GeomVertexWriter::reserve_num_rows__i"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reserve_num_rows</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">num_rows</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter16reserve_num_rowsEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This ensures that enough memory space for num_rows is allocated, so that
+you may add up to num_rows rows without causing a new memory allocation.
+This is a performance optimization only; it is especially useful when you
+know the number of rows you will be adding ahead of time.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_columnEi">
+<span id="_CPPv3N16GeomVertexWriter10set_columnEi"></span><span id="_CPPv2N16GeomVertexWriter10set_columnEi"></span><span id="GeomVertexWriter::set_column__i"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_column</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">column</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_columnEi" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_columnE16CPT_InternalName">
+<span id="_CPPv3N16GeomVertexWriter10set_columnE16CPT_InternalName"></span><span id="_CPPv2N16GeomVertexWriter10set_columnE16CPT_InternalName"></span><span id="GeomVertexWriter::set_column__CPT_InternalName"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_column</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">CPT_InternalName</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_columnE16CPT_InternalName" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_columnEiPK16GeomVertexColumn">
+<span id="_CPPv3N16GeomVertexWriter10set_columnEiPK16GeomVertexColumn"></span><span id="_CPPv2N16GeomVertexWriter10set_columnEiPK16GeomVertexColumn"></span><span id="GeomVertexWriter::set_column__i.GeomVertexColumnCP"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_column</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">array</span></span>, <a class="reference internal" href="panda3d.core.GeomVertexColumn.html#_CPPv416GeomVertexColumn" title="GeomVertexColumn"><span class="n"><span class="pre">GeomVertexColumn</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">column</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_columnEiPK16GeomVertexColumn" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets up the writer to use the nth data type of the <a class="reference internal" href="panda3d.core.GeomVertexFormat.html#_CPPv416GeomVertexFormat" title="GeomVertexFormat"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexFormat</span></code></a>,
+numbering from 0.</p>
+<p>This also resets the write row number to the start row (the same value
+passed to a previous call to <a class="reference internal" href="#_CPPv4N16GeomVertexWriter7set_rowEi" title="GeomVertexWriter::set_row"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_row()</span></code></a>, or 0 if <a class="reference internal" href="#_CPPv4N16GeomVertexWriter7set_rowEi" title="GeomVertexWriter::set_row"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_row()</span></code></a> was never
+called.)</p>
+<p>The return value is true if the data type is valid, false otherwise.</p>
+<p>Sets up the writer to use the data type with the indicated name.</p>
+<p>This also resets the write number to the start row (the same value passed
+to a previous call to <a class="reference internal" href="#_CPPv4N16GeomVertexWriter7set_rowEi" title="GeomVertexWriter::set_row"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_row()</span></code></a>, or 0 if <a class="reference internal" href="#_CPPv4N16GeomVertexWriter7set_rowEi" title="GeomVertexWriter::set_row"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_row()</span></code></a> was never called.)</p>
+<p>The return value is true if the data type is valid, false otherwise.</p>
+<p>Sets up the writer to use the indicated column description on the given
+array.</p>
+<p>This also resets the current write row number to the start row (the same
+value passed to a previous call to <a class="reference internal" href="#_CPPv4N16GeomVertexWriter7set_rowEi" title="GeomVertexWriter::set_row"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_row()</span></code></a>, or 0 if <a class="reference internal" href="#_CPPv4N16GeomVertexWriter7set_rowEi" title="GeomVertexWriter::set_row"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_row()</span></code></a> was never
+called.)</p>
+<p>The return value is true if the data type is valid, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9set_data1E11PN_stdfloat">
+<span id="_CPPv3N16GeomVertexWriter9set_data1E11PN_stdfloat"></span><span id="_CPPv2N16GeomVertexWriter9set_data1E11PN_stdfloat"></span><span id="GeomVertexWriter::set_data1__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data1</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9set_data1E11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 1-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data1dEd">
+<span id="_CPPv3N16GeomVertexWriter10set_data1dEd"></span><span id="_CPPv2N16GeomVertexWriter10set_data1dEd"></span><span id="GeomVertexWriter::set_data1d__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data1d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data1dEd" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 1-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data1fEf">
+<span id="_CPPv3N16GeomVertexWriter10set_data1fEf"></span><span id="_CPPv2N16GeomVertexWriter10set_data1fEf"></span><span id="GeomVertexWriter::set_data1f__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data1f</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data1fEf" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 1-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data1iEi">
+<span id="_CPPv3N16GeomVertexWriter10set_data1iEi"></span><span id="_CPPv2N16GeomVertexWriter10set_data1iEi"></span><span id="GeomVertexWriter::set_data1i__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data1i</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data1iEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 1-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9set_data2E11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N16GeomVertexWriter9set_data2E11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N16GeomVertexWriter9set_data2E11PN_stdfloat11PN_stdfloat"></span><span id="GeomVertexWriter::set_data2__PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data2</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9set_data2E11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9set_data2ERK9LVecBase2">
+<span id="_CPPv3N16GeomVertexWriter9set_data2ERK9LVecBase2"></span><span id="_CPPv2N16GeomVertexWriter9set_data2ERK9LVecBase2"></span><span id="GeomVertexWriter::set_data2__LVecBase2CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data2</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9set_data2ERK9LVecBase2" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 2-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data2dEdd">
+<span id="_CPPv3N16GeomVertexWriter10set_data2dEdd"></span><span id="_CPPv2N16GeomVertexWriter10set_data2dEdd"></span><span id="GeomVertexWriter::set_data2d__double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data2d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data2dEdd" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data2dERK10LVecBase2d">
+<span id="_CPPv3N16GeomVertexWriter10set_data2dERK10LVecBase2d"></span><span id="_CPPv2N16GeomVertexWriter10set_data2dERK10LVecBase2d"></span><span id="GeomVertexWriter::set_data2d__LVecBase2dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data2d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data2dERK10LVecBase2d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 2-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data2fEff">
+<span id="_CPPv3N16GeomVertexWriter10set_data2fEff"></span><span id="_CPPv2N16GeomVertexWriter10set_data2fEff"></span><span id="GeomVertexWriter::set_data2f__float.float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data2f</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data2fEff" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data2fERK10LVecBase2f">
+<span id="_CPPv3N16GeomVertexWriter10set_data2fERK10LVecBase2f"></span><span id="_CPPv2N16GeomVertexWriter10set_data2fERK10LVecBase2f"></span><span id="GeomVertexWriter::set_data2f__LVecBase2fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data2f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2f.html#_CPPv410LVecBase2f" title="LVecBase2f"><span class="n"><span class="pre">LVecBase2f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data2fERK10LVecBase2f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 2-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data2iEii">
+<span id="_CPPv3N16GeomVertexWriter10set_data2iEii"></span><span id="_CPPv2N16GeomVertexWriter10set_data2iEii"></span><span id="GeomVertexWriter::set_data2i__i.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data2i</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data2iEii" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data2iERK10LVecBase2i">
+<span id="_CPPv3N16GeomVertexWriter10set_data2iERK10LVecBase2i"></span><span id="_CPPv2N16GeomVertexWriter10set_data2iERK10LVecBase2i"></span><span id="GeomVertexWriter::set_data2i__LVecBase2iCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data2i</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2i.html#_CPPv410LVecBase2i" title="LVecBase2i"><span class="n"><span class="pre">LVecBase2i</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data2iERK10LVecBase2i" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 2-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9set_data3E11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N16GeomVertexWriter9set_data3E11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N16GeomVertexWriter9set_data3E11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="GeomVertexWriter::set_data3__PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data3</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9set_data3E11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9set_data3ERK9LVecBase3">
+<span id="_CPPv3N16GeomVertexWriter9set_data3ERK9LVecBase3"></span><span id="_CPPv2N16GeomVertexWriter9set_data3ERK9LVecBase3"></span><span id="GeomVertexWriter::set_data3__LVecBase3CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data3</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3.html#_CPPv49LVecBase3" title="LVecBase3"><span class="n"><span class="pre">LVecBase3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9set_data3ERK9LVecBase3" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 3-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data3dEddd">
+<span id="_CPPv3N16GeomVertexWriter10set_data3dEddd"></span><span id="_CPPv2N16GeomVertexWriter10set_data3dEddd"></span><span id="GeomVertexWriter::set_data3d__double.double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data3d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data3dEddd" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data3dERK10LVecBase3d">
+<span id="_CPPv3N16GeomVertexWriter10set_data3dERK10LVecBase3d"></span><span id="_CPPv2N16GeomVertexWriter10set_data3dERK10LVecBase3d"></span><span id="GeomVertexWriter::set_data3d__LVecBase3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data3d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data3dERK10LVecBase3d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 3-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data3fEfff">
+<span id="_CPPv3N16GeomVertexWriter10set_data3fEfff"></span><span id="_CPPv2N16GeomVertexWriter10set_data3fEfff"></span><span id="GeomVertexWriter::set_data3f__float.float.float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data3f</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data3fEfff" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data3fERK10LVecBase3f">
+<span id="_CPPv3N16GeomVertexWriter10set_data3fERK10LVecBase3f"></span><span id="_CPPv2N16GeomVertexWriter10set_data3fERK10LVecBase3f"></span><span id="GeomVertexWriter::set_data3f__LVecBase3fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data3f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3f.html#_CPPv410LVecBase3f" title="LVecBase3f"><span class="n"><span class="pre">LVecBase3f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data3fERK10LVecBase3f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 3-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data3iEiii">
+<span id="_CPPv3N16GeomVertexWriter10set_data3iEiii"></span><span id="_CPPv2N16GeomVertexWriter10set_data3iEiii"></span><span id="GeomVertexWriter::set_data3i__i.i.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data3i</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">c</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data3iEiii" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data3iERK10LVecBase3i">
+<span id="_CPPv3N16GeomVertexWriter10set_data3iERK10LVecBase3i"></span><span id="_CPPv2N16GeomVertexWriter10set_data3iERK10LVecBase3i"></span><span id="GeomVertexWriter::set_data3i__LVecBase3iCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data3i</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3i.html#_CPPv410LVecBase3i" title="LVecBase3i"><span class="n"><span class="pre">LVecBase3i</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data3iERK10LVecBase3i" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 3-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9set_data4E11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N16GeomVertexWriter9set_data4E11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N16GeomVertexWriter9set_data4E11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="GeomVertexWriter::set_data4__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data4</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">w</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9set_data4E11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter9set_data4ERK9LVecBase4">
+<span id="_CPPv3N16GeomVertexWriter9set_data4ERK9LVecBase4"></span><span id="_CPPv2N16GeomVertexWriter9set_data4ERK9LVecBase4"></span><span id="GeomVertexWriter::set_data4__LVecBase4CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data4</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase4.html#_CPPv49LVecBase4" title="LVecBase4"><span class="n"><span class="pre">LVecBase4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter9set_data4ERK9LVecBase4" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 4-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data4dEdddd">
+<span id="_CPPv3N16GeomVertexWriter10set_data4dEdddd"></span><span id="_CPPv2N16GeomVertexWriter10set_data4dEdddd"></span><span id="GeomVertexWriter::set_data4d__double.double.double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data4d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">w</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data4dEdddd" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data4dERK10LVecBase4d">
+<span id="_CPPv3N16GeomVertexWriter10set_data4dERK10LVecBase4d"></span><span id="_CPPv2N16GeomVertexWriter10set_data4dERK10LVecBase4d"></span><span id="GeomVertexWriter::set_data4d__LVecBase4dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data4d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase4d.html#_CPPv410LVecBase4d" title="LVecBase4d"><span class="n"><span class="pre">LVecBase4d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data4dERK10LVecBase4d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 4-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data4fEffff">
+<span id="_CPPv3N16GeomVertexWriter10set_data4fEffff"></span><span id="_CPPv2N16GeomVertexWriter10set_data4fEffff"></span><span id="GeomVertexWriter::set_data4f__float.float.float.float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data4f</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">w</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data4fEffff" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data4fERK10LVecBase4f">
+<span id="_CPPv3N16GeomVertexWriter10set_data4fERK10LVecBase4f"></span><span id="_CPPv2N16GeomVertexWriter10set_data4fERK10LVecBase4f"></span><span id="GeomVertexWriter::set_data4f__LVecBase4fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data4f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase4f.html#_CPPv410LVecBase4f" title="LVecBase4f"><span class="n"><span class="pre">LVecBase4f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data4fERK10LVecBase4f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 4-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data4iEiiii">
+<span id="_CPPv3N16GeomVertexWriter10set_data4iEiiii"></span><span id="_CPPv2N16GeomVertexWriter10set_data4iEiiii"></span><span id="GeomVertexWriter::set_data4i__i.i.i.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data4i</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">c</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">d</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data4iEiiii" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter10set_data4iERK10LVecBase4i">
+<span id="_CPPv3N16GeomVertexWriter10set_data4iERK10LVecBase4i"></span><span id="_CPPv2N16GeomVertexWriter10set_data4iERK10LVecBase4i"></span><span id="GeomVertexWriter::set_data4i__LVecBase4iCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_data4i</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase4i.html#_CPPv410LVecBase4i" title="LVecBase4i"><span class="n"><span class="pre">LVecBase4i</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter10set_data4iERK10LVecBase4i" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a particular 4-component value, and advances the
+write row.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter11set_matrix3ERK8LMatrix3">
+<span id="_CPPv3N16GeomVertexWriter11set_matrix3ERK8LMatrix3"></span><span id="_CPPv2N16GeomVertexWriter11set_matrix3ERK8LMatrix3"></span><span id="GeomVertexWriter::set_matrix3__LMatrix3CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_matrix3</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix3.html#_CPPv48LMatrix3" title="LMatrix3"><span class="n"><span class="pre">LMatrix3</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter11set_matrix3ERK8LMatrix3" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 3-by-3 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter12set_matrix3dERK9LMatrix3d">
+<span id="_CPPv3N16GeomVertexWriter12set_matrix3dERK9LMatrix3d"></span><span id="_CPPv2N16GeomVertexWriter12set_matrix3dERK9LMatrix3d"></span><span id="GeomVertexWriter::set_matrix3d__LMatrix3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_matrix3d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix3d.html#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter12set_matrix3dERK9LMatrix3d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 3-by-3 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter12set_matrix3fERK9LMatrix3f">
+<span id="_CPPv3N16GeomVertexWriter12set_matrix3fERK9LMatrix3f"></span><span id="_CPPv2N16GeomVertexWriter12set_matrix3fERK9LMatrix3f"></span><span id="GeomVertexWriter::set_matrix3f__LMatrix3fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_matrix3f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix3f.html#_CPPv49LMatrix3f" title="LMatrix3f"><span class="n"><span class="pre">LMatrix3f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter12set_matrix3fERK9LMatrix3f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 3-by-3 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter11set_matrix4ERK8LMatrix4">
+<span id="_CPPv3N16GeomVertexWriter11set_matrix4ERK8LMatrix4"></span><span id="_CPPv2N16GeomVertexWriter11set_matrix4ERK8LMatrix4"></span><span id="GeomVertexWriter::set_matrix4__LMatrix4CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_matrix4</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter11set_matrix4ERK8LMatrix4" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 4-by-4 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter12set_matrix4dERK9LMatrix4d">
+<span id="_CPPv3N16GeomVertexWriter12set_matrix4dERK9LMatrix4d"></span><span id="_CPPv2N16GeomVertexWriter12set_matrix4dERK9LMatrix4d"></span><span id="GeomVertexWriter::set_matrix4d__LMatrix4dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_matrix4d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4d.html#_CPPv49LMatrix4d" title="LMatrix4d"><span class="n"><span class="pre">LMatrix4d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter12set_matrix4dERK9LMatrix4d" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 4-by-4 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter12set_matrix4fERK9LMatrix4f">
+<span id="_CPPv3N16GeomVertexWriter12set_matrix4fERK9LMatrix4f"></span><span id="_CPPv2N16GeomVertexWriter12set_matrix4fERK9LMatrix4f"></span><span id="GeomVertexWriter::set_matrix4f__LMatrix4fCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_matrix4f</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4f.html#_CPPv49LMatrix4f" title="LMatrix4f"><span class="n"><span class="pre">LMatrix4f</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter12set_matrix4fERK9LMatrix4f" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the write row to a 4-by-4 matrix, and advances the write row.  This is
+a special method that can only be used on matrix columns.</p>
+<p>It is an error for the write row to advance past the end of data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter7set_rowEi">
+<span id="_CPPv3N16GeomVertexWriter7set_rowEi"></span><span id="_CPPv2N16GeomVertexWriter7set_rowEi"></span><span id="GeomVertexWriter::set_row__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_row</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter7set_rowEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the start row to the indicated value.  The writer will begin writing
+to the indicated row; each subsequent set_data*() call will store the data
+into the subsequent row.  If <a class="reference internal" href="#_CPPv4N16GeomVertexWriter10set_columnEi" title="GeomVertexWriter::set_column"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_column()</span></code></a> is called, the writer will return
+to this row.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GeomVertexWriter14set_row_unsafeEi">
+<span id="_CPPv3N16GeomVertexWriter14set_row_unsafeEi"></span><span id="_CPPv2N16GeomVertexWriter14set_row_unsafeEi"></span><span id="GeomVertexWriter::set_row_unsafe__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_row_unsafe</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GeomVertexWriter14set_row_unsafeEi" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Sets the start row to the indicated value, without internal checks.  This
+is the same as <a class="reference internal" href="#_CPPv4N16GeomVertexWriter7set_rowEi" title="GeomVertexWriter::set_row"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_row()</span></code></a>, but it does not check for the possibility that
+the array has been reallocated internally for some reason; use only when
+you are confident that the array is unchanged and you really need every bit
+of available performance.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.GeomVertexRewriter.html" class="btn btn-neutral float-left" title="GeomVertexRewriter" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GeometricBoundingVolume.html" class="btn btn-neutral float-right" title="GeometricBoundingVolume" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

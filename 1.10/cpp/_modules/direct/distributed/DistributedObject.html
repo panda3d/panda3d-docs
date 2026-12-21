@@ -1,0 +1,1137 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>direct.distributed.DistributedObject &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/_modules/direct/distributed/DistributedObject.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+      <script src="../../../../_static/jquery.js"></script>
+      <script src="../../../../_static/underscore.js"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../../../_static/doctools.js"></script>
+      <script src="../../../../_static/sphinx_highlight.js"></script>
+      <script src="../../../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../../index.html">
+          
+
+          
+            
+            <img src="../../../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../../../python/_modules/direct/distributed/DistributedObject.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../../index.html">Module code</a> &raquo;</li>
+      <li>direct.distributed.DistributedObject</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for direct.distributed.DistributedObject</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""DistributedObject module: contains the DistributedObject class"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.direct</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.directnotify.DirectNotifyGlobal</span><span class="w"> </span><span class="kn">import</span> <span class="n">directNotify</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.distributed.DistributedObjectBase</span><span class="w"> </span><span class="kn">import</span> <span class="n">DistributedObjectBase</span>
+<span class="c1">#from PyDatagram import PyDatagram</span>
+<span class="c1">#from PyDatagramIterator import PyDatagramIterator</span>
+
+<span class="c1"># Values for DistributedObject.activeState</span>
+
+<span class="n">ESNew</span>          <span class="o">=</span> <span class="mi">1</span>
+<span class="n">ESDeleted</span>      <span class="o">=</span> <span class="mi">2</span>
+<span class="n">ESDisabling</span>    <span class="o">=</span> <span class="mi">3</span>
+<span class="n">ESDisabled</span>     <span class="o">=</span> <span class="mi">4</span>  <span class="c1"># values here and lower are considered "disabled"</span>
+<span class="n">ESGenerating</span>   <span class="o">=</span> <span class="mi">5</span>  <span class="c1"># values here and greater are considered "generated"</span>
+<span class="n">ESGenerated</span>    <span class="o">=</span> <span class="mi">6</span>
+
+<span class="c1"># update this table if the values above change</span>
+<span class="n">ESNum2Str</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">ESNew</span><span class="p">:</span> <span class="s1">'ESNew'</span><span class="p">,</span>
+    <span class="n">ESDeleted</span><span class="p">:</span> <span class="s1">'ESDeleted'</span><span class="p">,</span>
+    <span class="n">ESDisabling</span><span class="p">:</span> <span class="s1">'ESDisabling'</span><span class="p">,</span>
+    <span class="n">ESDisabled</span><span class="p">:</span> <span class="s1">'ESDisabled'</span><span class="p">,</span>
+    <span class="n">ESGenerating</span><span class="p">:</span> <span class="s1">'ESGenerating'</span><span class="p">,</span>
+    <span class="n">ESGenerated</span><span class="p">:</span> <span class="s1">'ESGenerated'</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<div class="viewcode-block" id="DistributedObject"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">DistributedObject</span><span class="p">(</span><span class="n">DistributedObjectBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The Distributed Object class is the base class for all network based</span>
+<span class="sd">    (i.e. distributed) objects.  These will usually (always?) have a</span>
+<span class="sd">    dclass entry in a \\*.dc file.</span>
+<span class="sd">    """</span>
+    <span class="n">notify</span> <span class="o">=</span> <span class="n">directNotify</span><span class="o">.</span><span class="n">newCategory</span><span class="p">(</span><span class="s2">"DistributedObject"</span><span class="p">)</span>
+
+    <span class="c1"># A few objects will set neverDisable to 1... Examples are</span>
+    <span class="c1"># localToon, and anything that lives in the UberZone. This</span>
+    <span class="c1"># keeps them from being disabled when you change zones,</span>
+    <span class="c1"># even to the quiet zone.</span>
+    <span class="n">neverDisable</span> <span class="o">=</span> <span class="mi">0</span>
+
+<div class="viewcode-block" id="DistributedObject.__init__"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cr</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debugStateCall</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">DistributedObject_initialized</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">DistributedObject_initialized</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">DistributedObjectBase</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cr</span><span class="p">)</span>
+
+            <span class="c1"># Most DistributedObjects are simple and require no real</span>
+            <span class="c1"># effort to load.  Some, particularly actors, may take</span>
+            <span class="c1"># some significant time to load; these we can optimize by</span>
+            <span class="c1"># caching them when they go away instead of necessarily</span>
+            <span class="c1"># deleting them.  The object should set cacheable to 1 if</span>
+            <span class="c1"># it needs to be optimized in this way.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setCacheable</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+            <span class="c1"># this is for Toontown only, see toontown.distributed.DelayDeletable</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_token2delayDeleteName</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_delayDeleteForceAllow</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_delayDeleted</span> <span class="o">=</span> <span class="mi">0</span>
+
+            <span class="c1"># Keep track of our state as a distributed object.  This</span>
+            <span class="c1"># is only trustworthy if the inheriting class properly</span>
+            <span class="c1"># calls up the chain for disable() and generate().</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">=</span> <span class="n">ESNew</span>
+
+            <span class="c1"># These are used by getCallbackContext() and doCallbackContext().</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__nextContext</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__callbacks</span> <span class="o">=</span> <span class="p">{}</span>
+
+            <span class="c1"># This is used by doneBarrier().</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__barrierContext</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+    <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+<div class="viewcode-block" id="DistributedObject.status"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.status">[docs]</a>        <span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">            </span><span class="sd">"""</span>
+<span class="sd">            print out "doId(parentId, zoneId) className</span>
+<span class="sd">                and conditionally show generated, disabled, neverDisable,</span>
+<span class="sd">                or cachable"</span>
+<span class="sd">            """</span>
+            <span class="n">spaces</span> <span class="o">=</span> <span class="s1">' '</span> <span class="o">*</span> <span class="p">(</span><span class="n">indent</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%s%s</span><span class="s2">:"</span> <span class="o">%</span> <span class="p">(</span><span class="s1">' '</span> <span class="o">*</span> <span class="n">indent</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>
+
+                <span class="n">flags</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">==</span> <span class="n">ESGenerated</span><span class="p">:</span>
+                    <span class="n">flags</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"generated"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">&lt;</span> <span class="n">ESGenerating</span><span class="p">:</span>
+                    <span class="n">flags</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"disabled"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">neverDisable</span><span class="p">:</span>
+                    <span class="n">flags</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"neverDisable"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cacheable</span><span class="p">:</span>
+                    <span class="n">flags</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"cacheable"</span><span class="p">)</span>
+
+                <span class="n">flagStr</span> <span class="o">=</span> <span class="s2">""</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">flags</span><span class="p">):</span>
+                    <span class="n">flagStr</span> <span class="o">=</span> <span class="s2">" (</span><span class="si">%s</span><span class="s2">)"</span> <span class="o">%</span> <span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">flags</span><span class="p">))</span>
+
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">from DistributedObject doId:</span><span class="si">%s</span><span class="s2">, parent:</span><span class="si">%s</span><span class="s2">, zone:</span><span class="si">%s%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span>
+                    <span class="n">spaces</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">parentId</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">zoneId</span><span class="p">,</span> <span class="n">flagStr</span><span class="p">))</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">error printing status </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">spaces</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getAutoInterests"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getAutoInterests">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getAutoInterests</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># returns the sub-zones under this object that are automatically</span>
+        <span class="c1"># opened for us by the server.</span>
+        <span class="c1"># have we already cached it?</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">_getAutoInterests</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+            <span class="c1"># returns set of auto-interests for this class and all derived</span>
+            <span class="c1"># have we already computed this class's autoInterests?</span>
+            <span class="k">if</span> <span class="s1">'autoInterests'</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
+                <span class="n">autoInterests</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">autoInterests</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">autoInterests</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+                <span class="c1"># grab autoInterests from base classes</span>
+                <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__bases__</span><span class="p">:</span>
+                    <span class="n">autoInterests</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">_getAutoInterests</span><span class="p">(</span><span class="n">base</span><span class="p">))</span>
+                <span class="c1"># grab autoInterests from this class</span>
+                <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">dclassesByName</span><span class="p">:</span>
+                    <span class="n">dclass</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">dclassesByName</span><span class="p">[</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">]</span>
+                    <span class="n">field</span> <span class="o">=</span> <span class="n">dclass</span><span class="o">.</span><span class="n">getFieldByName</span><span class="p">(</span><span class="s1">'AutoInterest'</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">field</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">p</span> <span class="o">=</span> <span class="n">DCPacker</span><span class="p">()</span>
+                        <span class="n">p</span><span class="o">.</span><span class="n">setUnpackData</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">getDefaultValue</span><span class="p">())</span>
+                        <span class="nb">len</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">rawUnpackUint16</span><span class="p">()</span> <span class="o">//</span> <span class="mi">4</span>
+                        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">):</span>
+                            <span class="n">zone</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">rawUnpackUint32</span><span class="p">())</span>
+                            <span class="n">autoInterests</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">zone</span><span class="p">)</span>
+                    <span class="n">autoInterests</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">autoInterests</span><span class="p">)</span>
+                    <span class="bp">cls</span><span class="o">.</span><span class="n">autoInterests</span> <span class="o">=</span> <span class="n">autoInterests</span>
+            <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">autoInterests</span><span class="p">)</span>
+        <span class="n">autoInterests</span> <span class="o">=</span> <span class="n">_getAutoInterests</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">)</span>
+        <span class="c1"># if the server starts supporting multiple auto-interest per class, this check</span>
+        <span class="c1"># should be removed</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">autoInterests</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                <span class="s1">'only one auto-interest allowed per DC class, </span><span class="si">%s</span><span class="s1"> has </span><span class="si">%s</span><span class="s1"> autoInterests (</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span>
+                <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dclass</span><span class="o">.</span><span class="n">getName</span><span class="p">(),</span> <span class="nb">len</span><span class="p">(</span><span class="n">autoInterests</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">autoInterests</span><span class="p">)))</span>
+        <span class="n">_getAutoInterests</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">autoInterests</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.setNeverDisable"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.setNeverDisable">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setNeverDisable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">bool</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">bool</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">neverDisable</span> <span class="o">=</span> <span class="nb">bool</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getNeverDisable"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getNeverDisable">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getNeverDisable</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">neverDisable</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_retrieveCachedData</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># once we know our doId, grab any data that might be stored in the data cache</span>
+        <span class="c1"># from the last time we were on the client</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">doDataCache</span><span class="o">.</span><span class="n">hasCachedData</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cachedData</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">doDataCache</span><span class="o">.</span><span class="n">popCachedData</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DistributedObject.setCachedData"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.setCachedData">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setCachedData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="nb">type</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+        <span class="c1"># ownership of the data passes to the repository data cache</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">doDataCache</span><span class="o">.</span><span class="n">setCachedData</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.hasCachedData"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.hasCachedData">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">hasCachedData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="nb">type</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'_cachedData'</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cachedData</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getCachedData"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getCachedData">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCachedData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="nb">type</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+        <span class="c1"># ownership of the data passes to the caller of this method</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cachedData</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cachedData</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">data</span></div>
+
+<div class="viewcode-block" id="DistributedObject.flushCachedData"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.flushCachedData">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">flushCachedData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="nb">type</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+        <span class="c1"># call this to throw out cached data from a previous instantiation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cachedData</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DistributedObject.setCacheable"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.setCacheable">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setCacheable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">bool</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">bool</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cacheable</span> <span class="o">=</span> <span class="nb">bool</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getCacheable"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getCacheable">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCacheable</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cacheable</span></div>
+
+<div class="viewcode-block" id="DistributedObject.deleteOrDelay"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.deleteOrDelay">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">deleteOrDelay</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_token2delayDeleteName</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_delayDeleted</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_delayDeleted</span> <span class="o">=</span> <span class="mi">1</span>
+                <span class="c1"># Object is delayDeleted. Clean up DistributedObject state,</span>
+                <span class="c1"># remove from repository tables, so that we won't crash if</span>
+                <span class="c1"># another instance of the same object gets generated while</span>
+                <span class="c1"># this instance is still delayDeleted.</span>
+                <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getDelayDeleteEvent</span><span class="p">())</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_token2delayDeleteName</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">delayDelete</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_token2delayDeleteName</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_deactivateDO</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">disableAnnounceAndDelete</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DistributedObject.disableAnnounceAndDelete"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.disableAnnounceAndDelete">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">disableAnnounceAndDelete</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">disableAndAnnounce</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_destroyDO</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getDelayDeleteCount"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getDelayDeleteCount">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getDelayDeleteCount</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_token2delayDeleteName</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getDelayDeleteEvent"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getDelayDeleteEvent">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getDelayDeleteEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">uniqueName</span><span class="p">(</span><span class="s2">"delayDelete"</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getDisableEvent"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getDisableEvent">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getDisableEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">uniqueName</span><span class="p">(</span><span class="s2">"disable"</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.disableAndAnnounce"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.disableAndAnnounce">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">disableAndAnnounce</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Inheritors should *not* redefine this function.</span>
+<span class="sd">        """</span>
+        <span class="c1"># We must send the disable announce message *before* we</span>
+        <span class="c1"># actually disable the object.  That way, the various cleanup</span>
+        <span class="c1"># tasks can run first and take care of restoring the object to</span>
+        <span class="c1"># a normal, nondisabled state; and *then* the disable function</span>
+        <span class="c1"># can properly disable it (for instance, by parenting it to</span>
+        <span class="c1"># hidden).</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">!=</span> <span class="n">ESDisabled</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">=</span> <span class="n">ESDisabling</span>
+            <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getDisableEvent</span><span class="p">())</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">disable</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">=</span> <span class="n">ESDisabled</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_delayDeleted</span><span class="p">:</span>
+                <span class="c1"># if the object is DelayDeleted, _deactivateDO has</span>
+                <span class="c1"># already been called</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_deactivateDO</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DistributedObject.announceGenerate"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.announceGenerate">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">announceGenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Sends a message to the world after the object has been</span>
+<span class="sd">        generated and all of its required fields filled in.</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'announceGenerate(): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">))</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_deactivateDO</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># after this is called, the object is no longer an active DistributedObject</span>
+        <span class="c1"># and it may be placed in the cache</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="p">:</span>
+            <span class="c1"># we are going to crash, output the destroyDo stacktrace</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'self.cr is none in _deactivateDO </span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'destroyDoStackTrace'</span><span class="p">):</span>
+                <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">destroyDoStackTrace</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__callbacks</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">closeAutoInterests</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setLocation</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">deleteObjectLocation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">parentId</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">zoneId</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_destroyDO</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># after this is called, the object is no longer a DistributedObject</span>
+        <span class="c1"># but may still be used as a DelayDeleted object</span>
+        <span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+            <span class="c1"># StackTrace is omitted in packed versions</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase.PythonUtil</span><span class="w"> </span><span class="kn">import</span> <span class="n">StackTrace</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">destroyDoStackTrace</span> <span class="o">=</span> <span class="n">StackTrace</span><span class="p">()</span>
+        <span class="c1"># check for leftover cached data that was not retrieved or flushed by this object</span>
+        <span class="c1"># this will catch typos in the data name in calls to get/setCachedData</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'_cachedData'</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">cachedData</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cachedData</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'flushing unretrieved cached data: </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">name</span><span class="p">)</span>
+                <span class="n">cachedData</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cachedData</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cr</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dclass</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="DistributedObject.disable"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.disable">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">disable</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Inheritors should redefine this to take appropriate action on disable</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'disable(): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">))</span>
+        <span class="k">pass</span></div>
+
+<div class="viewcode-block" id="DistributedObject.isDisabled"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.isDisabled">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">isDisabled</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Returns true if the object has been disabled and/or deleted,</span>
+<span class="sd">        or if it is brand new and hasn't yet been generated.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">&lt;</span> <span class="n">ESGenerating</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.isGenerated"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.isGenerated">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">isGenerated</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Returns true if the object has been fully generated by now,</span>
+<span class="sd">        and not yet disabled.</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debugStateCall</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">==</span> <span class="n">ESGenerated</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.delete"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.delete">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Inheritors should redefine this to take appropriate action on delete</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'delete(): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">))</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">DistributedObject_deleted</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">DistributedObject_deleted</span> <span class="o">=</span> <span class="mi">1</span></div>
+
+<div class="viewcode-block" id="DistributedObject.generate"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.generate">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Inheritors should redefine this to take appropriate action on generate</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debugStateCall</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">=</span> <span class="n">ESGenerating</span>
+        <span class="c1"># this has already been set at this point</span>
+        <span class="c1">#self.cr.storeObjectLocation(self, self.parentId, self.zoneId)</span>
+        <span class="c1"># semi-hack: we seem to be calling generate() more than once for objects that multiply-inherit</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'_autoInterestHandle'</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">openAutoInterests</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.generateInit"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.generateInit">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">generateInit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        This method is called when the DistributedObject is first introduced</span>
+<span class="sd">        to the world... Not when it is pulled from the cache.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">=</span> <span class="n">ESGenerating</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getDoId"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getDoId">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getDoId</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the distributed object id</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">doId</span></div>
+
+
+    <span class="c1">#This message was moved out of announce generate</span>
+    <span class="c1">#to avoid ordering issues.</span>
+<div class="viewcode-block" id="DistributedObject.postGenerateMessage"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.postGenerateMessage">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">postGenerateMessage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">!=</span> <span class="n">ESGenerated</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">activeState</span> <span class="o">=</span> <span class="n">ESGenerated</span>
+            <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">uniqueName</span><span class="p">(</span><span class="s2">"generate"</span><span class="p">),</span> <span class="p">[</span><span class="bp">self</span><span class="p">])</span></div>
+
+<div class="viewcode-block" id="DistributedObject.updateRequiredFields"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.updateRequiredFields">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">updateRequiredFields</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dclass</span><span class="p">,</span> <span class="n">di</span><span class="p">):</span>
+        <span class="n">dclass</span><span class="o">.</span><span class="n">receiveUpdateBroadcastRequired</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">di</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">announceGenerate</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">postGenerateMessage</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DistributedObject.updateAllRequiredFields"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.updateAllRequiredFields">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">updateAllRequiredFields</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dclass</span><span class="p">,</span> <span class="n">di</span><span class="p">):</span>
+        <span class="n">dclass</span><span class="o">.</span><span class="n">receiveUpdateAllRequired</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">di</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">announceGenerate</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">postGenerateMessage</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DistributedObject.updateRequiredOtherFields"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.updateRequiredOtherFields">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">updateRequiredOtherFields</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dclass</span><span class="p">,</span> <span class="n">di</span><span class="p">):</span>
+        <span class="c1"># First, update the required fields</span>
+        <span class="n">dclass</span><span class="o">.</span><span class="n">receiveUpdateBroadcastRequired</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">di</span><span class="p">)</span>
+
+        <span class="c1"># Announce generate after updating all the required fields,</span>
+        <span class="c1"># but before we update the non-required fields.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">announceGenerate</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">postGenerateMessage</span><span class="p">()</span>
+
+        <span class="n">dclass</span><span class="o">.</span><span class="n">receiveUpdateOther</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">di</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.sendUpdate"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.sendUpdate">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">sendUpdate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fieldName</span><span class="p">,</span> <span class="n">args</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">sendToId</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="p">:</span>
+            <span class="n">dg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dclass</span><span class="o">.</span><span class="n">clientFormatUpdate</span><span class="p">(</span>
+                <span class="n">fieldName</span><span class="p">,</span> <span class="n">sendToId</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">dg</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"sendUpdate failed, because self.cr is not set"</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.sendDisableMsg"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.sendDisableMsg">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">sendDisableMsg</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">sendDisableMsg</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.sendDeleteMsg"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.sendDeleteMsg">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">sendDeleteMsg</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">sendDeleteMsg</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.taskName"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.taskName">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">taskName</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskString</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">-</span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">taskString</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="DistributedObject.uniqueName"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.uniqueName">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">uniqueName</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idString</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">-</span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">idString</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getCallbackContext"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getCallbackContext">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCallbackContext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">callback</span><span class="p">,</span> <span class="n">extraArgs</span> <span class="o">=</span> <span class="p">[]):</span>
+        <span class="c1"># Some objects implement a back-and-forth handshake operation</span>
+        <span class="c1"># with the AI via an arbitrary context number.  This method</span>
+        <span class="c1"># (coupled with doCallbackContext(), below) maps a Python</span>
+        <span class="c1"># callback onto that context number so that client code may</span>
+        <span class="c1"># easily call the method and wait for a callback, rather than</span>
+        <span class="c1"># having to negotiate context numbers.</span>
+
+        <span class="c1"># This method generates a new context number and stores the</span>
+        <span class="c1"># callback so that it may later be called when the response is</span>
+        <span class="c1"># returned.</span>
+
+        <span class="c1"># This is intended to be called within derivations of</span>
+        <span class="c1"># DistributedObject, not directly by other objects.</span>
+
+        <span class="n">context</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__nextContext</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__callbacks</span><span class="p">[</span><span class="n">context</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">callback</span><span class="p">,</span> <span class="n">extraArgs</span><span class="p">)</span>
+        <span class="c1"># We assume the context number is passed as a uint16.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__nextContext</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__nextContext</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xffff</span>
+
+        <span class="k">return</span> <span class="n">context</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getCurrentContexts"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getCurrentContexts">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCurrentContexts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Returns a list of the currently outstanding contexts created</span>
+        <span class="c1"># by getCallbackContext().</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__callbacks</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getCallback"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getCallback">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCallback</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
+        <span class="c1"># Returns the callback that was passed in to the previous</span>
+        <span class="c1"># call to getCallbackContext.</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__callbacks</span><span class="p">[</span><span class="n">context</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getCallbackArgs"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getCallbackArgs">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getCallbackArgs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
+        <span class="c1"># Returns the extraArgs that were passed in to the previous</span>
+        <span class="c1"># call to getCallbackContext.</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__callbacks</span><span class="p">[</span><span class="n">context</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="DistributedObject.doCallbackContext"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.doCallbackContext">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">doCallbackContext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+        <span class="c1"># This is called after the AI has responded to the message</span>
+        <span class="c1"># sent via getCallbackContext(), above.  The context number is</span>
+        <span class="c1"># looked up in the table and the associated callback is</span>
+        <span class="c1"># issued.</span>
+
+        <span class="c1"># This is intended to be called within derivations of</span>
+        <span class="c1"># DistributedObject, not directly by other objects.</span>
+
+        <span class="nb">tuple</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__callbacks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">tuple</span><span class="p">:</span>
+            <span class="n">callback</span><span class="p">,</span> <span class="n">extraArgs</span> <span class="o">=</span> <span class="nb">tuple</span>
+            <span class="n">completeArgs</span> <span class="o">=</span> <span class="n">args</span> <span class="o">+</span> <span class="n">extraArgs</span>
+            <span class="k">if</span> <span class="n">callback</span> <span class="o">!=</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">callback</span><span class="p">(</span><span class="o">*</span><span class="n">completeArgs</span><span class="p">)</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">__callbacks</span><span class="p">[</span><span class="n">context</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Got unexpected context from AI: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">context</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="DistributedObject.setBarrierData"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.setBarrierData">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setBarrierData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="c1"># This message is sent by the AI to tell us the barriers and</span>
+        <span class="c1"># avIds for which the AI is currently waiting.  The client</span>
+        <span class="c1"># needs to look up its pending context in the table (and</span>
+        <span class="c1"># ignore the other contexts).  When the client is done</span>
+        <span class="c1"># handling whatever it should handle in its current state, it</span>
+        <span class="c1"># should call doneBarrier(), which will send the context</span>
+        <span class="c1"># number back to the AI.</span>
+        <span class="k">for</span> <span class="n">context</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">avIds</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">avId</span> <span class="ow">in</span> <span class="n">avIds</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">isLocalId</span><span class="p">(</span><span class="n">avId</span><span class="p">):</span>
+                    <span class="c1"># We found the local avatar's id; stop here.</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">__barrierContext</span> <span class="o">=</span> <span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+                    <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'setBarrierData(</span><span class="si">%s</span><span class="s1">, </span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+                    <span class="k">return</span>
+
+        <span class="c1"># This barrier didn't involve this client; ignore it.</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'setBarrierData(</span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="p">(</span><span class="kc">None</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__barrierContext</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getBarrierData"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getBarrierData">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getBarrierData</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Return a trivially-empty (context, name, avIds) value.</span>
+        <span class="k">return</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="p">[]),)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.doneBarrier"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.doneBarrier">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">doneBarrier</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># Tells the AI we have finished handling our task.  If the</span>
+        <span class="c1"># optional name parameter is specified, it must match the</span>
+        <span class="c1"># barrier name specified on the AI, or the barrier is ignored.</span>
+        <span class="c1"># This is used to ensure we are not clearing the wrong</span>
+        <span class="c1"># barrier.</span>
+
+        <span class="c1"># If this is None, it either means we have called</span>
+        <span class="c1"># doneBarrier() twice, or we have not received a barrier</span>
+        <span class="c1"># context from the AI.  I think in either case it's ok to</span>
+        <span class="c1"># silently ignore the error.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__barrierContext</span> <span class="o">!=</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">context</span><span class="p">,</span> <span class="n">aiName</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__barrierContext</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">name</span> <span class="o">==</span> <span class="n">aiName</span><span class="p">:</span>
+                <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'doneBarrier(</span><span class="si">%s</span><span class="s1">, </span><span class="si">%s</span><span class="s1">)'</span> <span class="o">%</span> <span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">aiName</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">sendUpdate</span><span class="p">(</span><span class="s2">"setBarrierReady"</span><span class="p">,</span> <span class="p">[</span><span class="n">context</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__barrierContext</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'doneBarrier(</span><span class="si">%s</span><span class="s1">) ignored; current barrier is </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">aiName</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'doneBarrier(</span><span class="si">%s</span><span class="s1">) ignored; no active barrier.'</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="DistributedObject.addInterest"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.addInterest">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">addInterest</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">event</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">addInterest</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getDoId</span><span class="p">(),</span> <span class="n">zoneId</span><span class="p">,</span> <span class="n">note</span><span class="p">,</span> <span class="n">event</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.removeInterest"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.removeInterest">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">removeInterest</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">handle</span><span class="p">,</span> <span class="n">event</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">removeInterest</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="n">event</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.b_setLocation"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.b_setLocation">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">b_setLocation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d_setLocation</span><span class="p">(</span><span class="n">parentId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setLocation</span><span class="p">(</span><span class="n">parentId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.d_setLocation"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.d_setLocation">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">d_setLocation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">sendSetLocation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">,</span> <span class="n">parentId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.setLocation"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.setLocation">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setLocation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">storeObjectLocation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parentId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getLocation"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getLocation">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getLocation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parentId</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">zoneId</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="c1"># This is a -1 stuffed into a uint32</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parentId</span> <span class="o">==</span> <span class="mh">0xffffffff</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">zoneId</span> <span class="o">==</span> <span class="mh">0xffffffff</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parentId</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">zoneId</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+<div class="viewcode-block" id="DistributedObject.getParentObj"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.getParentObj">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getParentObj</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parentId</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">doId2do</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parentId</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.isLocal"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.isLocal">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">isLocal</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># This returns true if the distributed object is "local,"</span>
+        <span class="c1"># which means the client created it instead of the AI, and it</span>
+        <span class="c1"># gets some other special handling.  Normally, only the local</span>
+        <span class="c1"># avatar class overrides this to return true.</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">cr</span><span class="o">.</span><span class="n">isLocalId</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">doId</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DistributedObject.isGridParent"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.isGridParent">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">isGridParent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># If this distributed object is a DistributedGrid return 1.  0 by default</span>
+        <span class="k">return</span> <span class="mi">0</span></div>
+
+<div class="viewcode-block" id="DistributedObject.execCommand"><a class="viewcode-back" href="../../../reference/direct.distributed.DistributedObject.html#direct.distributed.DistributedObject.DistributedObject.execCommand">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">execCommand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">string</span><span class="p">,</span> <span class="n">mwMgrId</span><span class="p">,</span> <span class="n">avId</span><span class="p">,</span> <span class="n">zoneId</span><span class="p">):</span>
+        <span class="k">pass</span></div></div>
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

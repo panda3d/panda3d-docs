@@ -1,0 +1,1504 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeomPrimitive &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/python/reference/panda3d.core.GeomPrimitive.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="GeomTextGlyph" href="panda3d.core.GeomTextGlyph.html" />
+    <link rel="prev" title="GeomPoints" href="panda3d.core.GeomPoints.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <span class="sidebar-curr-variation">Python</span>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <a class="sidebar-variation-link" href="../../cpp/reference/panda3d.core.GeomPrimitive.html">C++</a>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.core.html">panda3d.core</a> &raquo;</li>
+      <li>GeomPrimitive</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.core.GeomPrimitive.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.GeomPoints.html" class="btn btn-neutral float-left" title="GeomPoints" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GeomTextGlyph.html" class="btn btn-neutral float-right" title="GeomTextGlyph" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="geomprimitive">
+<h1>GeomPrimitive<a class="headerlink" href="#geomprimitive" title="Permalink to this heading"></a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeomPrimitive</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">GeomPrimitive</span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive" title="Permalink to this definition"></a></dt>
+<dd><p>Bases:</p>
+<p>Bases: <a class="reference internal" href="panda3d.core.CopyOnWriteObject.html#panda3d.core.CopyOnWriteObject" title="panda3d.core.CopyOnWriteObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">CopyOnWriteObject</span></code></a>, <a class="reference internal" href="panda3d.core.GeomEnums.html#panda3d.core.GeomEnums" title="panda3d.core.GeomEnums"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomEnums</span></code></a></p>
+<p>This is an abstract base class for a family of classes that represent the
+fundamental geometry primitives that may be stored in a Geom.</p>
+<p>They all have in common the fact that they are defined by tables of vertex
+data stored in a <a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a> object.  Each GeomPrimitive object contains
+an ordered list of integers, which index into the vertex array defined by
+the <a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a> and define the particular vertices of the <a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>
+that are used for this primitive.</p>
+<p>The meaning of a given arrangement of vertices is defined by each
+individual primitive type; for instance, a GeomTriangle renders a triangle
+from each three consecutive vertices, while a GeomTriangleStrip renders a
+strip of (n - 2) connected triangles from each sequence of n vertices.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-09acc3effbc3bbfb45448d6f3fd36b040b25dcb2.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of GeomPrimitive</p></object></div>
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.addConsecutiveVertices">
+<span class="sig-name descname"><span class="pre">addConsecutiveVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.addConsecutiveVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Adds a consecutive sequence of vertices, beginning at start, to the
+primitive.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.addNextVertices">
+<span class="sig-name descname"><span class="pre">addNextVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.addNextVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Adds the next n vertices in sequence, beginning from the last vertex added
+to the primitive + 1.</p>
+<p>This is most useful when you are building up a primitive and a
+<a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a> at the same time, and you just want the primitive to
+reference the first n vertices from the data, then the next n, and so on.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.addVertex">
+<span class="sig-name descname"><span class="pre">addVertex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vertex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.addVertex" title="Permalink to this definition"></a></dt>
+<dd><p>Adds the indicated vertex to the list of vertex indices used by the
+graphics primitive type.  To define a primitive, you must call <a class="reference internal" href="#panda3d.core.GeomPrimitive.addVertex" title="panda3d.core.GeomPrimitive.addVertex"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addVertex()</span></code></a>
+for each vertex of the new primitive, and then call <a class="reference internal" href="#panda3d.core.GeomPrimitive.closePrimitive" title="panda3d.core.GeomPrimitive.closePrimitive"><code class="xref py py-meth docutils literal notranslate"><span class="pre">closePrimitive()</span></code></a> after
+you have specified the last vertex of each primitive.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.addVertices">
+<span class="sig-name descname"><span class="pre">addVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.addVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Adds several vertices in a row.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">addVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Adds several vertices in a row.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">addVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Adds several vertices in a row.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.assign">
+<span class="sig-name descname"><span class="pre">assign</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.assign" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.checkValid">
+<span class="sig-name descname"><span class="pre">checkValid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vertex_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><span class="pre">GeomVertexData</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.checkValid" title="Permalink to this definition"></a></dt>
+<dd><p>Verifies that the primitive only references vertices that actually exist
+within the indicated <a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>.  Returns true if the primitive appears
+to be valid, false otherwise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">checkValid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_reader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">GeomVertexDataPipelineReader</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.clearMinmax">
+<span class="sig-name descname"><span class="pre">clearMinmax</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.clearMinmax" title="Permalink to this definition"></a></dt>
+<dd><p>Undoes a previous call to <a class="reference internal" href="#panda3d.core.GeomPrimitive.setMinmax" title="panda3d.core.GeomPrimitive.setMinmax"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setMinmax()</span></code></a>, and allows the minimum and maximum
+values to be recomputed normally.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.clearVertices">
+<span class="sig-name descname"><span class="pre">clearVertices</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.clearVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Removes all of the vertices and primitives from the object, so they can be
+re-added.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.closePrimitive">
+<span class="sig-name descname"><span class="pre">closePrimitive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.closePrimitive" title="Permalink to this definition"></a></dt>
+<dd><p>Indicates that the previous n calls to <a class="reference internal" href="#panda3d.core.GeomPrimitive.addVertex" title="panda3d.core.GeomPrimitive.addVertex"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addVertex()</span></code></a>, since the last call to
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.closePrimitive" title="panda3d.core.GeomPrimitive.closePrimitive"><code class="xref py py-meth docutils literal notranslate"><span class="pre">closePrimitive()</span></code></a>, have fully defined a new primitive.  Returns true if
+successful, false otherwise.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.data_size_bytes">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">data_size_bytes</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.data_size_bytes" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of bytes stored in the vertices array.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.decompose">
+<span class="sig-name descname"><span class="pre">decompose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.decompose" title="Permalink to this definition"></a></dt>
+<dd><p>Decomposes a complex primitive type into a simpler primitive type, for
+instance triangle strips to triangles, and returns a pointer to the new
+primitive definition.  If the decomposition cannot be performed, this might
+return the original object.</p>
+<p>This method is useful for application code that wants to iterate through
+the set of triangles on the primitive without having to write handlers for
+each possible kind of primitive type.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.doubleside">
+<span class="sig-name descname"><span class="pre">doubleside</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.doubleside" title="Permalink to this definition"></a></dt>
+<dd><p>Duplicates triangles in the primitive so that each triangle is back-to-back
+with another triangle facing in the opposite direction.  Note that this
+doesn’t affect vertex normals, so this operation alone won’t work in the
+presence of lighting (but see SceneGraphReducer::doubleside()).</p>
+<p>Also see <a class="reference internal" href="panda3d.core.CullFaceAttrib.html#panda3d.core.CullFaceAttrib" title="panda3d.core.CullFaceAttrib"><code class="xref py py-class docutils literal notranslate"><span class="pre">CullFaceAttrib</span></code></a>, which can enable rendering of both sides of a
+triangle without having to duplicate it (but which doesn’t necessarily work
+in the presence of lighting).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.geom_rendering">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">geom_rendering</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.geom_rendering" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the set of GeomRendering bits that represent the rendering
+properties required to properly render this primitive.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getClassType">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">getClassType</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.TypeHandle.html#panda3d.core.TypeHandle" title="panda3d.core.TypeHandle"><span class="pre">TypeHandle</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getClassType" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getDataSizeBytes">
+<span class="sig-name descname"><span class="pre">getDataSizeBytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getDataSizeBytes" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of bytes stored in the vertices array.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getEnds">
+<span class="sig-name descname"><span class="pre">getEnds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.CPTA_int.html#panda3d.core.CPTA_int" title="panda3d.core.CPTA_int"><span class="pre">CPTA_int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getEnds" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a const pointer to the primitive ends array so application code can
+read it directly.  Do not attempt to modify the returned array; use
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.modifyEnds" title="panda3d.core.GeomPrimitive.modifyEnds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">modifyEnds()</span></code></a> or <a class="reference internal" href="#panda3d.core.GeomPrimitive.setEnds" title="panda3d.core.GeomPrimitive.setEnds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEnds()</span></code></a> for this.</p>
+<p>Note that simple primitive types, like triangles, do not have a ends array:
+since all the primitives have the same number of vertices, it is not
+needed.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getFirstVertex">
+<span class="sig-name descname"><span class="pre">getFirstVertex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getFirstVertex" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the first vertex number referenced by the primitive.  This is
+particularly important in the case of a nonindexed primitive, in which case
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.getFirstVertex" title="panda3d.core.GeomPrimitive.getFirstVertex"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getFirstVertex()</span></code></a> and <a class="reference internal" href="#panda3d.core.GeomPrimitive.getNumVertices" title="panda3d.core.GeomPrimitive.getNumVertices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumVertices()</span></code></a> completely define the extent of
+the vertex range.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getGeomRendering">
+<span class="sig-name descname"><span class="pre">getGeomRendering</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getGeomRendering" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the set of GeomRendering bits that represent the rendering
+properties required to properly render this primitive.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getIndexStride">
+<span class="sig-name descname"><span class="pre">getIndexStride</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getIndexStride" title="Permalink to this definition"></a></dt>
+<dd><p>A convenience function to return the gap between successive index numbers,
+in bytes, of the index data.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getIndexType">
+<span class="sig-name descname"><span class="pre">getIndexType</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NumericType</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getIndexType" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the numeric type of the index column.  Normally, this will be
+either NT_uint16 or NT_uint32.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getMaxVertex">
+<span class="sig-name descname"><span class="pre">getMaxVertex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getMaxVertex" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the maximum vertex index number used by all the primitives in this
+object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getMaxs">
+<span class="sig-name descname"><span class="pre">getMaxs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#panda3d.core.GeomVertexArrayData" title="panda3d.core.GeomVertexArrayData"><span class="pre">GeomVertexArrayData</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getMaxs" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a const pointer to the primitive maxs array so application code can
+read it directly.  Do not attempt to modify the returned array; use
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.setMinmax" title="panda3d.core.GeomPrimitive.setMinmax"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setMinmax()</span></code></a>.</p>
+<p>Note that simple primitive types, like triangles, do not have a maxs array.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getMinNumVerticesPerPrimitive">
+<span class="sig-name descname"><span class="pre">getMinNumVerticesPerPrimitive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getMinNumVerticesPerPrimitive" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the minimum number of vertices that must be added before
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.closePrimitive" title="panda3d.core.GeomPrimitive.closePrimitive"><code class="xref py py-meth docutils literal notranslate"><span class="pre">closePrimitive()</span></code></a> may legally be called.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getMinVertex">
+<span class="sig-name descname"><span class="pre">getMinVertex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getMinVertex" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the minimum vertex index number used by all the primitives in this
+object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getMins">
+<span class="sig-name descname"><span class="pre">getMins</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#panda3d.core.GeomVertexArrayData" title="panda3d.core.GeomVertexArrayData"><span class="pre">GeomVertexArrayData</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getMins" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a const pointer to the primitive mins array so application code can
+read it directly.  Do not attempt to modify the returned array; use
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.setMinmax" title="panda3d.core.GeomPrimitive.setMinmax"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setMinmax()</span></code></a> for this.</p>
+<p>Note that simple primitive types, like triangles, do not have a mins array.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getModified">
+<span class="sig-name descname"><span class="pre">getModified</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.UpdateSeq.html#panda3d.core.UpdateSeq" title="panda3d.core.UpdateSeq"><span class="pre">UpdateSeq</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getModified" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a sequence number which is guaranteed to change at least every time
+the vertex index array is modified.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getNumBytes">
+<span class="sig-name descname"><span class="pre">getNumBytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getNumBytes" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of bytes consumed by the primitive and its index
+table(s).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getNumFaces">
+<span class="sig-name descname"><span class="pre">getNumFaces</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getNumFaces" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of triangles or other fundamental type (such as line
+segments) represented by all the primitives in this object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getNumPrimitives">
+<span class="sig-name descname"><span class="pre">getNumPrimitives</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getNumPrimitives" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of individual primitives stored within this object.  All
+primitives are the same type.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getNumUnusedVerticesPerPrimitive">
+<span class="sig-name descname"><span class="pre">getNumUnusedVerticesPerPrimitive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getNumUnusedVerticesPerPrimitive" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of vertices that are added between primitives that
+aren’t, strictly speaking, part of the primitives themselves.  This is
+used, for instance, to define degenerate triangles to connect otherwise
+disconnected triangle strips.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getNumUsedVertices">
+<span class="sig-name descname"><span class="pre">getNumUsedVertices</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getNumUsedVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of vertices used by all of the primitives.  This is the
+same as summing get_primitive_num_vertices(n) for n in
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.getNumPrimitives" title="panda3d.core.GeomPrimitive.getNumPrimitives"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumPrimitives()</span></code></a>.  It is like <a class="reference internal" href="#panda3d.core.GeomPrimitive.getNumVertices" title="panda3d.core.GeomPrimitive.getNumVertices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumVertices()</span></code></a> except that it excludes
+all of the degenerate vertices and strip-cut indices.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getNumVertices">
+<span class="sig-name descname"><span class="pre">getNumVertices</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getNumVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of indices used by all the primitives in this object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getNumVerticesPerPrimitive">
+<span class="sig-name descname"><span class="pre">getNumVerticesPerPrimitive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getNumVerticesPerPrimitive" title="Permalink to this definition"></a></dt>
+<dd><p>If the primitive type is a simple type in which all primitives have the
+same number of vertices, like triangles, returns the number of vertices per
+primitive.  If the primitive type is a more complex type in which different
+primitives might have different numbers of vertices, for instance a
+triangle strip, returns 0.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getPrimitiveEnd">
+<span class="sig-name descname"><span class="pre">getPrimitiveEnd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getPrimitiveEnd" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the element within the _vertices list at which the nth primitive
+ends.  This is one past the last valid element for the nth primitive.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getPrimitiveMaxVertex">
+<span class="sig-name descname"><span class="pre">getPrimitiveMaxVertex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getPrimitiveMaxVertex" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the maximum vertex index number used by the nth primitive in this
+object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getPrimitiveMinVertex">
+<span class="sig-name descname"><span class="pre">getPrimitiveMinVertex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getPrimitiveMinVertex" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the minimum vertex index number used by the nth primitive in this
+object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getPrimitiveNumFaces">
+<span class="sig-name descname"><span class="pre">getPrimitiveNumFaces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getPrimitiveNumFaces" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of triangles or other fundamental type (such as line
+segments) represented by the nth primitive in this object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getPrimitiveNumVertices">
+<span class="sig-name descname"><span class="pre">getPrimitiveNumVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getPrimitiveNumVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of vertices used by the nth primitive.  This is the same
+thing as get_primitive_end(n) - get_primitive_start(n).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getPrimitiveStart">
+<span class="sig-name descname"><span class="pre">getPrimitiveStart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getPrimitiveStart" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the element within the _vertices list at which the nth primitive
+starts.</p>
+<p>If i is one more than the highest valid primitive vertex, the return value
+will be one more than the last valid vertex.  Thus, it is generally true
+that the vertices used by a particular primitive i are the set
+get_primitive_start(n) &lt;= vi &lt; get_primitive_start(n + 1) (although this
+range also includes the unused vertices between primitives).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getPrimitiveType">
+<span class="sig-name descname"><span class="pre">getPrimitiveType</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">PrimitiveType</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getPrimitiveType" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getShadeModel">
+<span class="sig-name descname"><span class="pre">getShadeModel</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ShadeModel</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getShadeModel" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the ShadeModel hint for this primitive.  This is intended as a hint
+to the renderer to tell it how the per-vertex colors and normals are
+applied.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getStripCutIndex">
+<span class="sig-name descname"><span class="pre">getStripCutIndex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getStripCutIndex" title="Permalink to this definition"></a></dt>
+<dd><p>If relevant, returns the index value that may be used in some cases to
+signify the end of a primitive.  This is typically the highest value that
+the numeric type can store.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getUsageHint">
+<span class="sig-name descname"><span class="pre">getUsageHint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">UsageHint</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getUsageHint" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the usage hint for this primitive.  See geomEnums.h.  This has
+nothing to do with the usage hint associated with the primitive’s vertices;
+this only specifies how often the vertex indices that define the primitive
+will be modified.</p>
+<p>It is perfectly legal (and, in fact, common) for a <a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> to have
+UH_static on itself, while referencing vertex data with UH_dynamic.  This
+means that the vertices themselves will be animated, but the primitive will
+always reference the same set of vertices from the pool.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getVertex">
+<span class="sig-name descname"><span class="pre">getVertex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getVertex" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the ith vertex index in the table.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getVertexList">
+<span class="sig-name descname"><span class="pre">getVertexList</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getVertexList" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getVertices">
+<span class="sig-name descname"><span class="pre">getVertices</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#panda3d.core.GeomVertexArrayData" title="panda3d.core.GeomVertexArrayData"><span class="pre">GeomVertexArrayData</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a const pointer to the vertex index array so application code can
+read it directly.  This might return NULL if the primitive is nonindexed.
+Do not attempt to modify the returned array; use <a class="reference internal" href="#panda3d.core.GeomPrimitive.modifyVertices" title="panda3d.core.GeomPrimitive.modifyVertices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">modifyVertices()</span></code></a> or
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.setVertices" title="panda3d.core.GeomPrimitive.setVertices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setVertices()</span></code></a> for this.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.getVerticesHandle">
+<span class="sig-name descname"><span class="pre">getVerticesHandle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">current_thread</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Thread.html#panda3d.core.Thread" title="panda3d.core.Thread"><span class="pre">Thread</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GeomVertexArrayDataHandle.html#panda3d.core.GeomVertexArrayDataHandle" title="panda3d.core.GeomVertexArrayDataHandle"><span class="pre">GeomVertexArrayDataHandle</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.getVerticesHandle" title="Permalink to this definition"></a></dt>
+<dd><p>Equivalent to get_vertices().get_handle().</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.index_stride">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">index_stride</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.index_stride" title="Permalink to this definition"></a></dt>
+<dd><p>A convenience function to return the gap between successive index numbers,
+in bytes, of the index data.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.index_type">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">index_type</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NumericType</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.index_type" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the numeric type of the index column.  Normally, this will be
+either NT_uint16 or NT_uint32.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.isComposite">
+<span class="sig-name descname"><span class="pre">isComposite</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.isComposite" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the primitive is a composite primitive such as a tristrip
+or trifan, or false if it is a fundamental primitive such as a collection
+of triangles.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.isIndexed">
+<span class="sig-name descname"><span class="pre">isIndexed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.isIndexed" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the primitive is indexed, false otherwise.  An indexed
+primitive stores a table of index numbers into its <a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>, so that
+it can reference the vertices in any order.  A nonindexed primitive, on the
+other hand, stores only the first vertex number and number of vertices
+used, so that it can only reference the vertices consecutively.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.makeAdjacency">
+<span class="sig-name descname"><span class="pre">makeAdjacency</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.makeAdjacency" title="Permalink to this definition"></a></dt>
+<dd><p>Adds adjacency information to this primitive.  May return null if this type
+of geometry does not support adjacency information.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.10.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.makeCopy">
+<span class="sig-name descname"><span class="pre">makeCopy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.makeCopy" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.makeIndexed">
+<span class="sig-name descname"><span class="pre">makeIndexed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.makeIndexed" title="Permalink to this definition"></a></dt>
+<dd><p>Converts the primitive from nonindexed form to indexed form.  This will
+simply create an index table that is numbered consecutively from
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.getFirstVertex" title="panda3d.core.GeomPrimitive.getFirstVertex"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getFirstVertex()</span></code></a>; it does not automatically collapse together identical
+vertices that may have been split apart by a previous call to
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.makeNonindexed" title="panda3d.core.GeomPrimitive.makeNonindexed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">makeNonindexed()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.makeLines">
+<span class="sig-name descname"><span class="pre">makeLines</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.makeLines" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a new <a class="reference internal" href="panda3d.core.GeomLines.html#panda3d.core.GeomLines" title="panda3d.core.GeomLines"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomLines</span></code></a> primitive that represents each of the edges in the
+original primitive rendered as a line.  If the original primitive is
+already a <a class="reference internal" href="panda3d.core.GeomLines.html#panda3d.core.GeomLines" title="panda3d.core.GeomLines"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomLines</span></code></a> primitive, returns the original primitive unchanged.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.makeNonindexed">
+<span class="sig-name descname"><span class="pre">makeNonindexed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dest</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><span class="pre">GeomVertexData</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><span class="pre">GeomVertexData</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.makeNonindexed" title="Permalink to this definition"></a></dt>
+<dd><p>Converts the primitive from indexed to nonindexed by duplicating vertices
+as necessary into the indicated dest <a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>.  Note: does not
+support primitives with strip cut indices.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.makePatches">
+<span class="sig-name descname"><span class="pre">makePatches</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.makePatches" title="Permalink to this definition"></a></dt>
+<dd><p>Decomposes a complex primitive type into a simpler primitive type, for
+instance triangle strips to triangles, puts these in a new <a class="reference internal" href="panda3d.core.GeomPatches.html#panda3d.core.GeomPatches" title="panda3d.core.GeomPatches"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomPatches</span></code></a>
+object and returns a pointer to the new primitive definition.  If the
+decomposition cannot be performed, this might return the original object.</p>
+<p>This method is useful for application code that wants to use tesselation
+shaders on arbitrary geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.makePoints">
+<span class="sig-name descname"><span class="pre">makePoints</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.makePoints" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a new <a class="reference internal" href="panda3d.core.GeomPoints.html#panda3d.core.GeomPoints" title="panda3d.core.GeomPoints"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomPoints</span></code></a> primitive that represents each of the vertices in
+the original primitive, rendered exactly once.  If the original primitive
+is already a <a class="reference internal" href="panda3d.core.GeomPoints.html#panda3d.core.GeomPoints" title="panda3d.core.GeomPoints"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomPoints</span></code></a> primitive, returns the original primitive
+unchanged.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.matchShadeModel">
+<span class="sig-name descname"><span class="pre">matchShadeModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shade_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ShadeModel</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.matchShadeModel" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a new primitive that is compatible with the indicated shade model,
+if possible, or NULL if this is not possible.</p>
+<p>In most cases, this will return either NULL or the original primitive.  In
+the case of a SM_flat_first_vertex vs.  a SM_flat_last_vertex (or vice-
+versa), however, it will return a rotated primitive.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.maxs">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maxs</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ConstPointerTo_GeomVertexArrayData</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.maxs" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a const pointer to the primitive maxs array so application code can
+read it directly.  Do not attempt to modify the returned array; use
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.setMinmax" title="panda3d.core.GeomPrimitive.setMinmax"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setMinmax()</span></code></a>.</p>
+<p>Note that simple primitive types, like triangles, do not have a maxs array.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.min_num_vertices_per_primitive">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">min_num_vertices_per_primitive</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.min_num_vertices_per_primitive" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the minimum number of vertices that must be added before
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.closePrimitive" title="panda3d.core.GeomPrimitive.closePrimitive"><code class="xref py py-meth docutils literal notranslate"><span class="pre">closePrimitive()</span></code></a> may legally be called.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.mins">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mins</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ConstPointerTo_GeomVertexArrayData</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.mins" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a const pointer to the primitive mins array so application code can
+read it directly.  Do not attempt to modify the returned array; use
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.setMinmax" title="panda3d.core.GeomPrimitive.setMinmax"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setMinmax()</span></code></a> for this.</p>
+<p>Note that simple primitive types, like triangles, do not have a mins array.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.modified">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">modified</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.UpdateSeq.html#panda3d.core.UpdateSeq" title="panda3d.core.UpdateSeq"><span class="pre">UpdateSeq</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.modified" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a sequence number which is guaranteed to change at least every time
+the vertex index array is modified.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.modifyEnds">
+<span class="sig-name descname"><span class="pre">modifyEnds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.PTA_int.html#panda3d.core.PTA_int" title="panda3d.core.PTA_int"><span class="pre">PTA_int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.modifyEnds" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a modifiable pointer to the primitive ends array, so application
+code can directly fiddle with this data.  Use with caution, since there are
+no checks that the data will be left in a stable state.</p>
+<p>Note that simple primitive types, like triangles, do not have a ends array:
+since all the primitives have the same number of vertices, it is not
+needed.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.modifyVertices">
+<span class="sig-name descname"><span class="pre">modifyVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#panda3d.core.GeomVertexArrayData" title="panda3d.core.GeomVertexArrayData"><span class="pre">GeomVertexArrayData</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.modifyVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a modifiable pointer to the vertex index list, so application code
+can directly fiddle with this data.  Use with caution, since there are no
+checks that the data will be left in a stable state.</p>
+<p>If this is called on a nonindexed primitive, it will implicitly be
+converted to an indexed primitive.</p>
+<p>If num_vertices is not -1, it specifies an artificial limit to the number
+of vertices in the array.  Otherwise, all of the vertices in the array will
+be used.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.modifyVerticesHandle">
+<span class="sig-name descname"><span class="pre">modifyVerticesHandle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">current_thread</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Thread.html#panda3d.core.Thread" title="panda3d.core.Thread"><span class="pre">Thread</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GeomVertexArrayDataHandle.html#panda3d.core.GeomVertexArrayDataHandle" title="panda3d.core.GeomVertexArrayDataHandle"><span class="pre">GeomVertexArrayDataHandle</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.modifyVerticesHandle" title="Permalink to this definition"></a></dt>
+<dd><p>Equivalent to modify_vertices().get_handle().</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.num_bytes">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_bytes</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.num_bytes" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of bytes consumed by the primitive and its index
+table(s).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.num_unused_vertices_per_primitive">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_unused_vertices_per_primitive</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.num_unused_vertices_per_primitive" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of vertices that are added between primitives that
+aren’t, strictly speaking, part of the primitives themselves.  This is
+used, for instance, to define degenerate triangles to connect otherwise
+disconnected triangle strips.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.num_vertices_per_primitive">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_vertices_per_primitive</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.num_vertices_per_primitive" title="Permalink to this definition"></a></dt>
+<dd><p>If the primitive type is a simple type in which all primitives have the
+same number of vertices, like triangles, returns the number of vertices per
+primitive.  If the primitive type is a more complex type in which different
+primitives might have different numbers of vertices, for instance a
+triangle strip, returns 0.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.offsetVertices">
+<span class="sig-name descname"><span class="pre">offsetVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.offsetVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Adds the indicated offset to all vertices used by the primitive.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">offsetVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">begin_row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Adds the indicated offset to the indicated segment of vertices used by the
+primitive.  Unlike the other version of <a class="reference internal" href="#panda3d.core.GeomPrimitive.offsetVertices" title="panda3d.core.GeomPrimitive.offsetVertices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">offsetVertices()</span></code></a>, this makes the
+geometry indexed if it isn’t already.</p>
+<p>Note that end_row indicates one past the last row that should be offset.
+In other words, the number of vertices touched is (end_row - begin_row).</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.operatorNew">
+<span class="sig-name descname"><span class="pre">operatorNew</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.operatorNew" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.output">
+<span class="sig-name descname"><span class="pre">output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.output" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.packVertices">
+<span class="sig-name descname"><span class="pre">packVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dest</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><span class="pre">GeomVertexData</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GeomVertexData.html#panda3d.core.GeomVertexData" title="panda3d.core.GeomVertexData"><span class="pre">GeomVertexData</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.packVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Packs the vertices used by the primitive from the indicated source array
+onto the end of the indicated destination array.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.primitive_type">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">primitive_type</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">PrimitiveType</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.primitive_type" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.requestResident">
+<span class="sig-name descname"><span class="pre">requestResident</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">current_thread</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Thread.html#panda3d.core.Thread" title="panda3d.core.Thread"><span class="pre">Thread</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.requestResident" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if the primitive data is currently resident in memory.  If
+this returns false, the primitive data will be brought back into memory
+shortly; try again later.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.reserveNumVertices">
+<span class="sig-name descname"><span class="pre">reserveNumVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.reserveNumVertices" title="Permalink to this definition"></a></dt>
+<dd><p>This ensures that enough memory space for n vertices is allocated, so that
+you may increase the number of vertices to n without causing a new memory
+allocation.  This is a performance optimization only; it is especially
+useful when you know ahead of time that you will be adding n vertices to
+the primitive.</p>
+<p>Note that the total you specify here should also include implicit vertices
+which may be added at each <a class="reference internal" href="#panda3d.core.GeomPrimitive.closePrimitive" title="panda3d.core.GeomPrimitive.closePrimitive"><code class="xref py py-meth docutils literal notranslate"><span class="pre">closePrimitive()</span></code></a> call, according to
+<a class="reference internal" href="#panda3d.core.GeomPrimitive.getNumUnusedVerticesPerPrimitive" title="panda3d.core.GeomPrimitive.getNumUnusedVerticesPerPrimitive"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getNumUnusedVerticesPerPrimitive()</span></code></a>.</p>
+<p>Note also that making this call will implicitly make the primitive indexed
+if it is not already, which could result in a performance <em>penalty</em>.  If
+you would prefer not to lose the nonindexed nature of your existing
+<a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomPrimitives</span></code></a>, check <a class="reference internal" href="#panda3d.core.GeomPrimitive.isIndexed" title="panda3d.core.GeomPrimitive.isIndexed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">isIndexed()</span></code></a> before making this call.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.reverse">
+<span class="sig-name descname"><span class="pre">reverse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.reverse" title="Permalink to this definition"></a></dt>
+<dd><p>Reverses the winding order in the primitive so that each triangle is facing
+in the opposite direction it was originally.  Note that this doesn’t affect
+vertex normals, so this operation alone won’t work in the presence of
+lighting (but see SceneGraphReducer::reverse()).</p>
+<p>Also see <a class="reference internal" href="panda3d.core.CullFaceAttrib.html#panda3d.core.CullFaceAttrib" title="panda3d.core.CullFaceAttrib"><code class="xref py py-class docutils literal notranslate"><span class="pre">CullFaceAttrib</span></code></a>, which can change the visible direction of a
+triangle without having to duplicate it (but which doesn’t necessarily work
+in the presence of lighting).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.rotate">
+<span class="sig-name descname"><span class="pre">rotate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><span class="pre">GeomPrimitive</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.rotate" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a new primitive with the shade_model reversed (if it is flat
+shaded), if possible.  If the primitive type cannot be rotated, returns the
+original primitive, unrotated.</p>
+<p>If the current shade_model indicates flat_vertex_last, this should bring
+the last vertex to the first position; if it indicates flat_vertex_first,
+this should bring the first vertex to the last position.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.setEnds">
+<span class="sig-name descname"><span class="pre">setEnds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ends</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.PTA_int.html#panda3d.core.PTA_int" title="panda3d.core.PTA_int"><span class="pre">PTA_int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.setEnds" title="Permalink to this definition"></a></dt>
+<dd><p>Completely replaces the primitive ends array with a new table.  Chances are
+good that you should also replace the vertices list with <a class="reference internal" href="#panda3d.core.GeomPrimitive.setVertices" title="panda3d.core.GeomPrimitive.setVertices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setVertices()</span></code></a> at
+the same time.</p>
+<p>Note that simple primitive types, like triangles, do not have a ends array:
+since all the primitives have the same number of vertices, it is not
+needed.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.setIndexType">
+<span class="sig-name descname"><span class="pre">setIndexType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NumericType</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.setIndexType" title="Permalink to this definition"></a></dt>
+<dd><p>Changes the numeric type of the index column.  Normally, this should be
+either NT_uint16 or NT_uint32.</p>
+<p>The index type must be large enough to include all of the index values in
+the primitive.  It may be automatically elevated, if necessary, to a larger
+index type, by a subsequent call to add_index() that names an index value
+that does not fit in the index type you specify.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.setMinmax">
+<span class="sig-name descname"><span class="pre">setMinmax</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_vertex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_vertex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#panda3d.core.GeomVertexArrayData" title="panda3d.core.GeomVertexArrayData"><span class="pre">GeomVertexArrayData</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#panda3d.core.GeomVertexArrayData" title="panda3d.core.GeomVertexArrayData"><span class="pre">GeomVertexArrayData</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.setMinmax" title="Permalink to this definition"></a></dt>
+<dd><p>Explicitly specifies the minimum and maximum vertices, as well as the lists
+of per-component min and max.</p>
+<p>Use this method with extreme caution.  It’s generally better to let the
+<a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> compute these explicitly, unless for some reason you can do
+it faster and you absolutely need the speed improvement.</p>
+<p>Note that any modification to the vertex array will normally cause this to
+be recomputed, unless you set it immediately again.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.setNonindexedVertices">
+<span class="sig-name descname"><span class="pre">setNonindexedVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first_vertex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.setNonindexedVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the primitive up as a nonindexed primitive, using the indicated vertex
+range.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.setShadeModel">
+<span class="sig-name descname"><span class="pre">setShadeModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shade_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ShadeModel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.setShadeModel" title="Permalink to this definition"></a></dt>
+<dd><p>Changes the ShadeModel hint for this primitive.  This is different from the
+<a class="reference internal" href="panda3d.core.ShadeModelAttrib.html#panda3d.core.ShadeModelAttrib" title="panda3d.core.ShadeModelAttrib"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShadeModelAttrib</span></code></a> that might also be applied from the scene graph.  This
+does not affect the shade model that is in effect when rendering, but
+rather serves as a hint to the renderer to tell it how the per-vertex
+colors and normals on this primitive are applied.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.setUsageHint">
+<span class="sig-name descname"><span class="pre">setUsageHint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">usage_hint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UsageHint</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.setUsageHint" title="Permalink to this definition"></a></dt>
+<dd><p>Changes the UsageHint hint for this primitive.  See <a class="reference internal" href="#panda3d.core.GeomPrimitive.getUsageHint" title="panda3d.core.GeomPrimitive.getUsageHint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getUsageHint()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.setVertices">
+<span class="sig-name descname"><span class="pre">setVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GeomVertexArrayData.html#panda3d.core.GeomVertexArrayData" title="panda3d.core.GeomVertexArrayData"><span class="pre">GeomVertexArrayData</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.setVertices" title="Permalink to this definition"></a></dt>
+<dd><p>Completely replaces the vertex index list with a new table.  Chances are
+good that you should also replace the ends list with <a class="reference internal" href="#panda3d.core.GeomPrimitive.setEnds" title="panda3d.core.GeomPrimitive.setEnds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setEnds()</span></code></a> at the same
+time.</p>
+<p>If num_vertices is not -1, it specifies an artificial limit to the number
+of vertices in the array.  Otherwise, all of the vertices in the array will
+be used.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+<p>This method is intended for low-level usage only.  There are higher-level
+methods for more common usage.  We recommend you do not use this method
+directly.  If you do, be sure you know what you are doing!</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.shade_model">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">shade_model</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ShadeModel</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.shade_model" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the ShadeModel hint for this primitive.  This is intended as a hint
+to the renderer to tell it how the per-vertex colors and normals are
+applied.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.strip_cut_index">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">strip_cut_index</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.strip_cut_index" title="Permalink to this definition"></a></dt>
+<dd><p>If relevant, returns the index value that may be used in some cases to
+signify the end of a primitive.  This is typically the highest value that
+the numeric type can store.</p>
+<p>Returns the index of the indicated type that is reserved for use as a strip
+cut index, if enabled for the primitive.  When the renderer encounters this
+index, it will restart the primitive.  This is guaranteed not to point to
+an actual vertex.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.usage_hint">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">usage_hint</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">UsageHint</span></span></span><a class="headerlink" href="#panda3d.core.GeomPrimitive.usage_hint" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the usage hint for this primitive.  See geomEnums.h.  This has
+nothing to do with the usage hint associated with the primitive’s vertices;
+this only specifies how often the vertex indices that define the primitive
+will be modified.</p>
+<p>It is perfectly legal (and, in fact, common) for a <a class="reference internal" href="#panda3d.core.GeomPrimitive" title="panda3d.core.GeomPrimitive"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> to have
+UH_static on itself, while referencing vertex data with UH_dynamic.  This
+means that the vertices themselves will be animated, but the primitive will
+always reference the same set of vertices from the pool.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GeomPrimitive.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">indent_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GeomPrimitive.write" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.GeomPoints.html" class="btn btn-neutral float-left" title="GeomPoints" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GeomTextGlyph.html" class="btn btn-neutral float-right" title="GeomTextGlyph" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

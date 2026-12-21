@@ -1,0 +1,1435 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PfmFile &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/python/reference/panda3d.core.PfmFile.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PfmVizzer" href="panda3d.core.PfmVizzer.html" />
+    <link rel="prev" title="PerspectiveLens" href="panda3d.core.PerspectiveLens.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <span class="sidebar-curr-variation">Python</span>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <a class="sidebar-variation-link" href="../../cpp/reference/panda3d.core.PfmFile.html">C++</a>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.core.html">panda3d.core</a> &raquo;</li>
+      <li>PfmFile</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.core.PfmFile.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.PerspectiveLens.html" class="btn btn-neutral float-left" title="PerspectiveLens" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.PfmVizzer.html" class="btn btn-neutral float-right" title="PfmVizzer" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="pfmfile">
+<h1>PfmFile<a class="headerlink" href="#pfmfile" title="Permalink to this heading"></a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">PfmFile</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">PfmFile</span></span><a class="headerlink" href="#panda3d.core.PfmFile" title="Permalink to this definition"></a></dt>
+<dd><p>Bases:</p>
+<p>Bases: <a class="reference internal" href="panda3d.core.PNMImageHeader.html#panda3d.core.PNMImageHeader" title="panda3d.core.PNMImageHeader"><code class="xref py py-class docutils literal notranslate"><span class="pre">PNMImageHeader</span></code></a></p>
+<p>Defines a pfm file, a 2-d table of floating-point numbers, either
+3-component or 1-component, or with a special extension, 2- or 4-component.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-748df73882ed9ba55ac5a8088d13cf3c11cc5f90.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of PfmFile</p></object></div>
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.__getbuffer__">
+<span class="sig-name descname"><span class="pre">__getbuffer__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Py_buffer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.__getbuffer__" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.__imul__">
+<span class="sig-name descname"><span class="pre">__imul__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.__imul__" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.__init__" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.addSubImage">
+<span class="sig-name descname"><span class="pre">addSubImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xfrom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yfrom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixel_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.addSubImage" title="Permalink to this definition"></a></dt>
+<dd><p>Behaves like <a class="reference internal" href="#panda3d.core.PfmFile.copySubImage" title="panda3d.core.PfmFile.copySubImage"><code class="xref py py-meth docutils literal notranslate"><span class="pre">copySubImage()</span></code></a>, except the copy pixels are added to the
+pixels of the destination, after scaling by the specified pixel_scale.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.apply1dLut">
+<span class="sig-name descname"><span class="pre">apply1dLut</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">lut</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.apply1dLut" title="Permalink to this definition"></a></dt>
+<dd><p>Assumes that lut is an X by 1, 1-component <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> whose X axis maps points
+to target points.  For each point in this pfm file, computes: p(u,
+v)[channel] = lut(p(u, v)[channel] * x_scale, 0)[0]</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.applyCrop">
+<span class="sig-name descname"><span class="pre">applyCrop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_begin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_begin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.applyCrop" title="Permalink to this definition"></a></dt>
+<dd><p>Reduces the PFM file to the cells in the rectangle bounded by (x_begin,
+x_end, y_begin, y_end), where the _end cells are not included.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.applyExponent">
+<span class="sig-name descname"><span class="pre">applyExponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gray_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.applyExponent" title="Permalink to this definition"></a></dt>
+<dd><p>Adjusts each channel of the image by raising the corresponding component
+value to the indicated exponent, such that L’ = L ^ exponent.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">applyExponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gray_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Adjusts each channel of the image by raising the corresponding component
+value to the indicated exponent, such that L’ = L ^ exponent.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">applyExponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c0_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c1_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Adjusts each channel of the image by raising the corresponding component
+value to the indicated exponent, such that L’ = L ^ exponent.  For a
+grayscale image, the blue_exponent value is used for the grayscale value,
+and red_exponent and green_exponent are unused.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">applyExponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c0_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c1_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c3_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Adjusts each channel of the image by raising the corresponding component
+value to the indicated exponent, such that L’ = L ^ exponent.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.applyMask">
+<span class="sig-name descname"><span class="pre">applyMask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.applyMask" title="Permalink to this definition"></a></dt>
+<dd><p>Wherever there is missing data in the other <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a>, set this the
+corresponding point in this <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> to missing as well, so that this
+<a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> has only points where both files have points.</p>
+<p>The point is set to “missing” by setting it the no_data_value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.assign">
+<span class="sig-name descname"><span class="pre">assign</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.assign" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.boxFilterFrom">
+<span class="sig-name descname"><span class="pre">boxFilterFrom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.boxFilterFrom" title="Permalink to this definition"></a></dt>
+<dd><p>Makes a resized copy of the indicated image into this one using the
+indicated filter.  The image to be copied is squashed and stretched to
+match the dimensions of the current image, applying the appropriate filter
+to perform the stretching.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.calcAutocrop">
+<span class="sig-name descname"><span class="pre">calcAutocrop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase4d.html#panda3d.core.LVecBase4d" title="panda3d.core.LVecBase4d"><span class="pre">LVecBase4d</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.calcAutocrop" title="Permalink to this definition"></a></dt>
+<dd><p>Computes the minimum range of x and y across the PFM file that include all
+points.  If there are no points with no_data_value in the grid–that is,
+all points are included–then this will return (0, <a class="reference internal" href="panda3d.core.PNMImageHeader.html#panda3d.core.PNMImageHeader.getXSize" title="panda3d.core.PNMImageHeader.getXSize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getXSize()</span></code></a>, 0,
+<a class="reference internal" href="panda3d.core.PNMImageHeader.html#panda3d.core.PNMImageHeader.getYSize" title="panda3d.core.PNMImageHeader.getYSize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getYSize()</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">calcAutocrop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">range</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase4f.html#panda3d.core.LVecBase4f" title="panda3d.core.LVecBase4f"><span class="pre">LVecBase4f</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Computes the minimum range of x and y across the PFM file that include all
+points.  If there are no points with no_data_value in the grid–that is,
+all points are included–then this will return (0, <a class="reference internal" href="panda3d.core.PNMImageHeader.html#panda3d.core.PNMImageHeader.getXSize" title="panda3d.core.PNMImageHeader.getXSize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getXSize()</span></code></a>, 0,
+<a class="reference internal" href="panda3d.core.PNMImageHeader.html#panda3d.core.PNMImageHeader.getYSize" title="panda3d.core.PNMImageHeader.getYSize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getYSize()</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.calcAveragePoint">
+<span class="sig-name descname"><span class="pre">calcAveragePoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.calcAveragePoint" title="Permalink to this definition"></a></dt>
+<dd><p>Computes the unweighted average point of all points within the box centered
+at (x, y) with the indicated Manhattan-distance radius.  Missing points are
+assigned the value of their nearest neighbor.  Returns true if successful,
+or false if the point value cannot be determined.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.calcBilinearPoint">
+<span class="sig-name descname"><span class="pre">calcBilinearPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.calcBilinearPoint" title="Permalink to this definition"></a></dt>
+<dd><p>Computes the weighted average of the four nearest points to the floating-
+point index (x, y).  Returns true if the point has any contributors, false
+if the point is unknown.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.calcMinMax">
+<span class="sig-name descname"><span class="pre">calcMinMax</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3f.html#panda3d.core.LVecBase3f" title="panda3d.core.LVecBase3f"><span class="pre">LVecBase3f</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3f.html#panda3d.core.LVecBase3f" title="panda3d.core.LVecBase3f"><span class="pre">LVecBase3f</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.calcMinMax" title="Permalink to this definition"></a></dt>
+<dd><p>Calculates the minimum and maximum x, y, and z depth component values,
+representing the bounding box of depth values, and places them in the
+indicated vectors.  Returns true if successful, false if the mesh contains
+no points.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.calcTightBounds">
+<span class="sig-name descname"><span class="pre">calcTightBounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.calcTightBounds" title="Permalink to this definition"></a></dt>
+<dd><p>Calculates the minimum and maximum vertices of all points within the table.
+Assumes the table contains 3-D points.</p>
+<p>The return value is true if any points in the table, or false if none are.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.clear" title="Permalink to this definition"></a></dt>
+<dd><p>Eliminates all data in the file.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Resets to an empty table with a specific size.  The case of num_channels ==
+0 is allowed only in the case that x_size and y_size are also == 0; and
+this makes an empty (and invalid) <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.clearNoDataValue">
+<span class="sig-name descname"><span class="pre">clearNoDataValue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.clearNoDataValue" title="Permalink to this definition"></a></dt>
+<dd><p>Removes the special value that means “no data” when it appears in the pfm
+file.  All points will thus be considered valid.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.clearToTexcoords">
+<span class="sig-name descname"><span class="pre">clearToTexcoords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.clearToTexcoords" title="Permalink to this definition"></a></dt>
+<dd><p>Replaces this <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> with a new <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> of size x_size x y_size x 3,
+containing the x y 0 values in the range 0 .. 1 according to the x y index.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.computePlanarBounds">
+<span class="sig-name descname"><span class="pre">computePlanarBounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint2d.html#panda3d.core.LPoint2d" title="panda3d.core.LPoint2d"><span class="pre">LPoint2d</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_only</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.BoundingHexahedron.html#panda3d.core.BoundingHexahedron" title="panda3d.core.BoundingHexahedron"><span class="pre">BoundingHexahedron</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.computePlanarBounds" title="Permalink to this definition"></a></dt>
+<dd><p>Computes the minmax bounding volume of the points in 3-D space, assuming
+the points represent a mostly-planar surface.</p>
+<p>This algorithm works by sampling the (square) sample_radius pixels at the
+four point_dist corners around the center (cx - pd, cx + pd) and so on, to
+approximate the plane of the surface.  Then all of the points are projected
+into that plane and the bounding volume of the entire mesh within that
+plane is determined.  If points_only is true, the bounding volume of only
+those four points is determined.</p>
+<p>center, point_dist and sample_radius are in UV space, i.e.  in the range
+0..1.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">computePlanarBounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint2f.html#panda3d.core.LPoint2f" title="panda3d.core.LPoint2f"><span class="pre">LPoint2f</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_only</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.BoundingHexahedron.html#panda3d.core.BoundingHexahedron" title="panda3d.core.BoundingHexahedron"><span class="pre">BoundingHexahedron</span></a></span></span></dt>
+<dd><p>Computes the minmax bounding volume of the points in 3-D space, assuming
+the points represent a mostly-planar surface.</p>
+<p>This algorithm works by sampling the (square) sample_radius pixels at the
+four point_dist corners around the center (cx - pd, cx + pd) and so on, to
+approximate the plane of the surface.  Then all of the points are projected
+into that plane and the bounding volume of the entire mesh within that
+plane is determined.  If points_only is true, the bounding volume of only
+those four points is determined.</p>
+<p>center, point_dist and sample_radius are in UV space, i.e.  in the range
+0..1.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.computeSamplePoint">
+<span class="sig-name descname"><span class="pre">computeSamplePoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.computeSamplePoint" title="Permalink to this definition"></a></dt>
+<dd><p>Computes the average of all the point within sample_radius (manhattan
+distance) and the indicated point.</p>
+<p>The point coordinates are given in UV space, in the range 0..1.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.copyChannel">
+<span class="sig-name descname"><span class="pre">copyChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">to_channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.copyChannel" title="Permalink to this definition"></a></dt>
+<dd><p>Copies just the specified channel values from the indicated <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> (which
+could be same as this <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a>) into the specified channel of this one.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.copyChannelMasked">
+<span class="sig-name descname"><span class="pre">copyChannelMasked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">to_channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.copyChannelMasked" title="Permalink to this definition"></a></dt>
+<dd><p>Copies just the specified channel values from the indicated <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a>, but
+only where the other file has a data point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.copySubImage">
+<span class="sig-name descname"><span class="pre">copySubImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xfrom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yfrom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.copySubImage" title="Permalink to this definition"></a></dt>
+<dd><p>Copies a rectangular area of another image into a rectangular area of this
+image.  Both images must already have been initialized.  The upper-left
+corner of the region in both images is specified, and the size of the area;
+if the size is omitted, it defaults to the entire other image, or the
+largest piece that will fit.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.divideSubImage">
+<span class="sig-name descname"><span class="pre">divideSubImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xfrom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yfrom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixel_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.divideSubImage" title="Permalink to this definition"></a></dt>
+<dd><p>Behaves like <a class="reference internal" href="#panda3d.core.PfmFile.copySubImage" title="panda3d.core.PfmFile.copySubImage"><code class="xref py py-meth docutils literal notranslate"><span class="pre">copySubImage()</span></code></a>, except the copy pixels are divided into the
+pixels of the destination, after scaling by the specified pixel_scale.
+dest(x, y) = dest(x, y) / (copy(x, y) * pixel_scale).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.fill">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint2f.html#panda3d.core.LPoint2f" title="panda3d.core.LPoint2f"><span class="pre">LPoint2f</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.fill" title="Permalink to this definition"></a></dt>
+<dd><p>Fills the table with all of the same value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Fills the table with all of the same value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint4f.html#panda3d.core.LPoint4f" title="panda3d.core.LPoint4f"><span class="pre">LPoint4f</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Fills the table with all of the same value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Fills the table with all of the same value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.fillChannel">
+<span class="sig-name descname"><span class="pre">fillChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.fillChannel" title="Permalink to this definition"></a></dt>
+<dd><p>Fills the indicated channel with all of the same value, leaving the other
+channels unchanged.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.fillChannelMasked">
+<span class="sig-name descname"><span class="pre">fillChannelMasked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.fillChannelMasked" title="Permalink to this definition"></a></dt>
+<dd><p>Fills the indicated channel with all of the same value, but only where the
+table already has a data point.  Leaves empty points unchanged.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.fillChannelMaskedNan">
+<span class="sig-name descname"><span class="pre">fillChannelMaskedNan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.fillChannelMaskedNan" title="Permalink to this definition"></a></dt>
+<dd><p>Fills the indicated channel with NaN, but only where the table already has
+a data point.  Leaves empty points unchanged.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.fillChannelNan">
+<span class="sig-name descname"><span class="pre">fillChannelNan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.fillChannelNan" title="Permalink to this definition"></a></dt>
+<dd><p>Fills the indicated channel with NaN, leaving the other channels unchanged.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.fillNan">
+<span class="sig-name descname"><span class="pre">fillNan</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.fillNan" title="Permalink to this definition"></a></dt>
+<dd><p>Fills the table with all NaN.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.fillNoDataValue">
+<span class="sig-name descname"><span class="pre">fillNoDataValue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.fillNoDataValue" title="Permalink to this definition"></a></dt>
+<dd><p>Fills the table with the current no_data value, so that the table is empty.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.flip">
+<span class="sig-name descname"><span class="pre">flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flip_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">flip_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.flip" title="Permalink to this definition"></a></dt>
+<dd><p>Reverses, transposes, and/or rotates the table in-place according to the
+specified parameters.  If flip_x is true, the x axis is reversed; if flip_y
+is true, the y axis is reversed.  Then, if transpose is true, the x and y
+axes are exchanged.  These parameters can be used to select any combination
+of 90-degree or 180-degree rotations and flips.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.forwardDistort">
+<span class="sig-name descname"><span class="pre">forwardDistort</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.forwardDistort" title="Permalink to this definition"></a></dt>
+<dd><p>Applies the distortion indicated in the supplied dist map to the current
+map.  The dist map is understood to be a mapping of points in the range
+0..1 in the first two dimensions.</p>
+<p>The operation can be expressed symbolically as:</p>
+<p>this(u, v) = this(dist(u, v))</p>
+<p>If scale_factor is not 1, it should be a value &gt; 1, and it specifies the
+factor to upscale the working table while processing, to reduce artifacts
+from integer truncation.</p>
+<p>By convention, the y axis is inverted in the distortion map relative to the
+coordinates here.  A y value of 0 in the distortion map corresponds with a
+v value of 1 in this file.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.gammaCorrect">
+<span class="sig-name descname"><span class="pre">gammaCorrect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.gammaCorrect" title="Permalink to this definition"></a></dt>
+<dd><p>Assuming the image was constructed with a gamma curve of from_gamma in the
+RGB channels, converts it to an image with a gamma curve of to_gamma in the
+RGB channels.  Does not affect the alpha channel.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.gammaCorrectAlpha">
+<span class="sig-name descname"><span class="pre">gammaCorrectAlpha</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.gammaCorrectAlpha" title="Permalink to this definition"></a></dt>
+<dd><p>Assuming the image was constructed with a gamma curve of from_gamma in the
+alpha channel, converts it to an image with a gamma curve of to_gamma in
+the alpha channel.  Does not affect the RGB channels.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.gaussianFilterFrom">
+<span class="sig-name descname"><span class="pre">gaussianFilterFrom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.gaussianFilterFrom" title="Permalink to this definition"></a></dt>
+<dd><p>Makes a resized copy of the indicated image into this one using the
+indicated filter.  The image to be copied is squashed and stretched to
+match the dimensions of the current image, applying the appropriate filter
+to perform the stretching.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.getChannel">
+<span class="sig-name descname"><span class="pre">getChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.getChannel" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the cth channel of the point value at the indicated point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.getNoDataValue">
+<span class="sig-name descname"><span class="pre">getNoDataValue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LPoint4f.html#panda3d.core.LPoint4f" title="panda3d.core.LPoint4f"><span class="pre">LPoint4f</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.getNoDataValue" title="Permalink to this definition"></a></dt>
+<dd><p>If <a class="reference internal" href="#panda3d.core.PfmFile.hasNoDataValue" title="panda3d.core.PfmFile.hasNoDataValue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasNoDataValue()</span></code></a> returns true, this returns the particular “no data”
+value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.getPoint">
+<span class="sig-name descname"><span class="pre">getPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.getPoint" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the 3-component point value at the indicated point.  In a 1-channel
+image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.getPoint1">
+<span class="sig-name descname"><span class="pre">getPoint1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.getPoint1" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the 1-component point value at the indicated point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.getPoint2">
+<span class="sig-name descname"><span class="pre">getPoint2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LPoint2f.html#panda3d.core.LPoint2f" title="panda3d.core.LPoint2f"><span class="pre">LPoint2f</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.getPoint2" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the 2-component point value at the indicated point.  In a 1-channel
+image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.getPoint3">
+<span class="sig-name descname"><span class="pre">getPoint3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.getPoint3" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the 3-component point value at the indicated point.  In a 1-channel
+image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.getPoint4">
+<span class="sig-name descname"><span class="pre">getPoint4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LPoint4f.html#panda3d.core.LPoint4f" title="panda3d.core.LPoint4f"><span class="pre">LPoint4f</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.getPoint4" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the 4-component point value at the indicated point.  In a 1-channel
+image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.getPoints">
+<span class="sig-name descname"><span class="pre">getPoints</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.getPoints" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.getScale">
+<span class="sig-name descname"><span class="pre">getScale</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.getScale" title="Permalink to this definition"></a></dt>
+<dd><p>The “scale” is reported in the pfm header and is probably meaningless.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.hasNoDataThreshold">
+<span class="sig-name descname"><span class="pre">hasNoDataThreshold</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.hasNoDataThreshold" title="Permalink to this definition"></a></dt>
+<dd><p>Returns whether a “no data” threshold value has been established by
+<a class="reference internal" href="#panda3d.core.PfmFile.setNoDataThreshold" title="panda3d.core.PfmFile.setNoDataThreshold"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setNoDataThreshold()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.hasNoDataValue">
+<span class="sig-name descname"><span class="pre">hasNoDataValue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.hasNoDataValue" title="Permalink to this definition"></a></dt>
+<dd><p>Returns whether a “no data” value has been established by
+<a class="reference internal" href="#panda3d.core.PfmFile.setNoDataValue" title="panda3d.core.PfmFile.setNoDataValue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setNoDataValue()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.hasPoint">
+<span class="sig-name descname"><span class="pre">hasPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.hasPoint" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if there is a valid point at x, y.  This always returns true
+unless a “no data” value has been set, in which case it returns false if
+the point at x, y is the “no data” value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.indirect1dLookup">
+<span class="sig-name descname"><span class="pre">indirect1dLookup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index_image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixel_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.indirect1dLookup" title="Permalink to this definition"></a></dt>
+<dd><p>index_image is a WxH 1-channel image, while pixel_values is an Nx1
+image with any number of channels.  Typically pixel_values will be
+a 256x1 image.</p>
+<p>Fills the <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> with a new image the same width and height as
+index_image, with the same number of channels as pixel_values.</p>
+<p>Each pixel of the new image is computed with the formula:</p>
+<p>new_image(x, y) = pixel_values(index_image(x, y)[channel], 0)</p>
+<p>At present, no interpolation is performed; the nearest value in
+pixel_values is discovered.  This may change in the future.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.isColumnEmpty">
+<span class="sig-name descname"><span class="pre">isColumnEmpty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_begin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.isColumnEmpty" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if all of the points on column x, from [y_begin, y_end), are
+the no_data value, or false if any one of these points has a value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.isRowEmpty">
+<span class="sig-name descname"><span class="pre">isRowEmpty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_begin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.isRowEmpty" title="Permalink to this definition"></a></dt>
+<dd><p>Returns true if all of the points on row y, in the range [x_begin, x_end),
+are the no_data value, or false if any one of these points has a value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.isValid">
+<span class="sig-name descname"><span class="pre">isValid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.isValid" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pnmimage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><span class="pre">PNMImage</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.load" title="Permalink to this definition"></a></dt>
+<dd><p>Fills the <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> with the data from the indicated <a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><code class="xref py py-class docutils literal notranslate"><span class="pre">PNMImage</span></code></a>, converted to
+floating-point values.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.merge">
+<span class="sig-name descname"><span class="pre">merge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.merge" title="Permalink to this definition"></a></dt>
+<dd><p>Wherever there is missing data in this <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a> (that is, wherever
+<a class="reference internal" href="#panda3d.core.PfmFile.hasPoint" title="panda3d.core.PfmFile.hasPoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasPoint()</span></code></a> returns false), copy data from the other <a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">PfmFile</span></code></a>, which must be
+exactly the same dimensions as this one.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.modifyPoint">
+<span class="sig-name descname"><span class="pre">modifyPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.modifyPoint" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a modifiable 3-component point value at the indicated point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.modifyPoint2">
+<span class="sig-name descname"><span class="pre">modifyPoint2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LPoint2f.html#panda3d.core.LPoint2f" title="panda3d.core.LPoint2f"><span class="pre">LPoint2f</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.modifyPoint2" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a modifiable 2-component point value at the indicated point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.modifyPoint3">
+<span class="sig-name descname"><span class="pre">modifyPoint3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LPoint3f.html#panda3d.core.LPoint3f" title="panda3d.core.LPoint3f"><span class="pre">LPoint3f</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.modifyPoint3" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a modifiable 3-component point value at the indicated point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.modifyPoint4">
+<span class="sig-name descname"><span class="pre">modifyPoint4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LPoint4f.html#panda3d.core.LPoint4f" title="panda3d.core.LPoint4f"><span class="pre">LPoint4f</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.modifyPoint4" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a modifiable 4-component point value at the indicated point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.multSubImage">
+<span class="sig-name descname"><span class="pre">multSubImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xfrom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yfrom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixel_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.multSubImage" title="Permalink to this definition"></a></dt>
+<dd><p>Behaves like <a class="reference internal" href="#panda3d.core.PfmFile.copySubImage" title="panda3d.core.PfmFile.copySubImage"><code class="xref py py-meth docutils literal notranslate"><span class="pre">copySubImage()</span></code></a>, except the copy pixels are multiplied to the
+pixels of the destination, after scaling by the specified pixel_scale.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.output">
+<span class="sig-name descname"><span class="pre">output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.output" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.pullSpot">
+<span class="sig-name descname"><span class="pre">pullSpot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint4f.html#panda3d.core.LPoint4f" title="panda3d.core.LPoint4f"><span class="pre">LPoint4f</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">xr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">yr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.pullSpot" title="Permalink to this definition"></a></dt>
+<dd><p>Applies delta * t to the point values within radius (xr, yr) distance of
+(xc, yc).  The t value is scaled from 1.0 at the center to 0.0 at radius
+(xr, yr), and this scale follows the specified exponent.  Returns the
+number of points affected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.quickFilterFrom">
+<span class="sig-name descname"><span class="pre">quickFilterFrom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.quickFilterFrom" title="Permalink to this definition"></a></dt>
+<dd><p>Resizes from the given image, with a fixed radius of 0.5. This is a very
+specialized and simple algorithm that doesn’t handle dropping below the
+Nyquist rate very well, but is quite a bit faster than the more general
+box_filter(), above.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.read">
+<span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fullpath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.read" title="Permalink to this definition"></a></dt>
+<dd><p>Reads the PFM data from the indicated file, returning true on success,
+false on failure.</p>
+<p>This can also handle reading a standard image file supported by <a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><code class="xref py py-class docutils literal notranslate"><span class="pre">PNMImage</span></code></a>;
+it will be quietly converted to a floating-point type.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">PNMReader</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Reads the PFM data using the indicated PNMReader.</p>
+<p>The PNMReader is always deleted upon completion, whether successful or not.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in:</span> <span class="pre">istream</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fullpath:</span> <span class="pre">Filename</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Reads the PFM data from the indicated stream, returning true on success,
+false on failure.</p>
+<p>This can also handle reading a standard image file supported by <a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><code class="xref py py-class docutils literal notranslate"><span class="pre">PNMImage</span></code></a>;
+it will be quietly converted to a floating-point type.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.resize">
+<span class="sig-name descname"><span class="pre">resize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">new_x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.resize" title="Permalink to this definition"></a></dt>
+<dd><p>Applies a simple filter to resample the pfm file in-place to the indicated
+size.  Don’t confuse this with applying a scale to all of the points via
+<a class="reference internal" href="#panda3d.core.PfmFile.xform" title="panda3d.core.PfmFile.xform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">xform()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.reverseDistort">
+<span class="sig-name descname"><span class="pre">reverseDistort</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PfmFile" title="panda3d.core.PfmFile"><span class="pre">PfmFile</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.reverseDistort" title="Permalink to this definition"></a></dt>
+<dd><p>Applies the distortion indicated in the supplied dist map to the current
+map.  The dist map is understood to be a mapping of points in the range
+0..1 in the first two dimensions.</p>
+<p>The operation can be expressed symbolically as:</p>
+<p>this(u, v) = dist(this(u, v))</p>
+<p>If scale_factor is not 1, it should be a value &gt; 1, and it specifies the
+factor to upscale the working table while processing, to reduce artifacts
+from integer truncation.</p>
+<p>By convention, the y axis in inverted in the distortion map relative to the
+coordinates here.  A y value of 0 in the distortion map corresponds with a
+v value of 1 in this file.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.reverseRows">
+<span class="sig-name descname"><span class="pre">reverseRows</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.reverseRows" title="Permalink to this definition"></a></dt>
+<dd><p>Performs an in-place reversal of the row (y) data.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.scale">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">scale</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.scale" title="Permalink to this definition"></a></dt>
+<dd><p>The “scale” is reported in the pfm header and is probably meaningless.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setChannel">
+<span class="sig-name descname"><span class="pre">setChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setChannel" title="Permalink to this definition"></a></dt>
+<dd><p>Replaces the cth channel of the point value at the indicated point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setNoDataChan4">
+<span class="sig-name descname"><span class="pre">setNoDataChan4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chan4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setNoDataChan4" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the no_data_chan4 flag.  When this flag is true, and the pfm file has
+4 channels, then a negative value in the fourth channel indicates no data.
+When it is false, all points are valid.</p>
+<p>This is a special case of <a class="reference internal" href="#panda3d.core.PfmFile.setNoDataValue" title="panda3d.core.PfmFile.setNoDataValue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setNoDataValue()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setNoDataNan">
+<span class="sig-name descname"><span class="pre">setNoDataNan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setNoDataNan" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the no_data_nan flag.  When num_channels is nonzero, then a NaN value
+in any of the first num_channels channels indicates no data for that point.
+If num_channels is zero, then all points are valid.</p>
+<p>This is a special case of <a class="reference internal" href="#panda3d.core.PfmFile.setNoDataValue" title="panda3d.core.PfmFile.setNoDataValue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setNoDataValue()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setNoDataThreshold">
+<span class="sig-name descname"><span class="pre">setNoDataThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">no_data_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint4d.html#panda3d.core.LPoint4d" title="panda3d.core.LPoint4d"><span class="pre">LPoint4d</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setNoDataThreshold" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the special threshold value.  Points that are below this value in all
+components are considered “no value”.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">setNoDataThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">no_data_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint4f.html#panda3d.core.LPoint4f" title="panda3d.core.LPoint4f"><span class="pre">LPoint4f</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Sets the special threshold value.  Points that are below this value in all
+components are considered “no value”.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setNoDataValue">
+<span class="sig-name descname"><span class="pre">setNoDataValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">no_data_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint4d.html#panda3d.core.LPoint4d" title="panda3d.core.LPoint4d"><span class="pre">LPoint4d</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setNoDataValue" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the special value that means “no data” when it appears in the pfm
+file.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">setNoDataValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">no_data_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LPoint4f.html#panda3d.core.LPoint4f" title="panda3d.core.LPoint4f"><span class="pre">LPoint4f</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Sets the special value that means “no data” when it appears in the pfm
+file.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setPoint">
+<span class="sig-name descname"><span class="pre">setPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3d.html#panda3d.core.LVecBase3d" title="panda3d.core.LVecBase3d"><span class="pre">LVecBase3d</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setPoint" title="Permalink to this definition"></a></dt>
+<dd><p>Replaces the 3-component point value at the indicated point.  In a
+1-channel image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">setPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3f.html#panda3d.core.LVecBase3f" title="panda3d.core.LVecBase3f"><span class="pre">LVecBase3f</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Replaces the 3-component point value at the indicated point.  In a
+1-channel image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setPoint1">
+<span class="sig-name descname"><span class="pre">setPoint1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setPoint1" title="Permalink to this definition"></a></dt>
+<dd><p>Replaces the 1-component point value at the indicated point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setPoint2">
+<span class="sig-name descname"><span class="pre">setPoint2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase2d.html#panda3d.core.LVecBase2d" title="panda3d.core.LVecBase2d"><span class="pre">LVecBase2d</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setPoint2" title="Permalink to this definition"></a></dt>
+<dd><p>Replaces the 2-component point value at the indicated point.  In a
+1-channel image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">setPoint2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase2f.html#panda3d.core.LVecBase2f" title="panda3d.core.LVecBase2f"><span class="pre">LVecBase2f</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Replaces the 2-component point value at the indicated point.  In a
+1-channel image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setPoint3">
+<span class="sig-name descname"><span class="pre">setPoint3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3d.html#panda3d.core.LVecBase3d" title="panda3d.core.LVecBase3d"><span class="pre">LVecBase3d</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setPoint3" title="Permalink to this definition"></a></dt>
+<dd><p>Replaces the 3-component point value at the indicated point.  In a
+1-channel image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">setPoint3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3f.html#panda3d.core.LVecBase3f" title="panda3d.core.LVecBase3f"><span class="pre">LVecBase3f</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Replaces the 3-component point value at the indicated point.  In a
+1-channel image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setPoint4">
+<span class="sig-name descname"><span class="pre">setPoint4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase4d.html#panda3d.core.LVecBase4d" title="panda3d.core.LVecBase4d"><span class="pre">LVecBase4d</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setPoint4" title="Permalink to this definition"></a></dt>
+<dd><p>Replaces the 4-component point value at the indicated point.  In a
+1-channel image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">setPoint4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase4f.html#panda3d.core.LVecBase4f" title="panda3d.core.LVecBase4f"><span class="pre">LVecBase4f</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Replaces the 4-component point value at the indicated point.  In a
+1-channel image, the channel value is in the x component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setScale">
+<span class="sig-name descname"><span class="pre">setScale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setScale" title="Permalink to this definition"></a></dt>
+<dd><p>The “scale” is reported in the pfm header and is probably meaningless.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.setZeroSpecial">
+<span class="sig-name descname"><span class="pre">setZeroSpecial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">zero_special</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.setZeroSpecial" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the zero_special flag.  When this flag is true, values of (0, 0, 0) in
+the pfm file are treated as a special case, and are not processed.</p>
+<p>This is a special case of <a class="reference internal" href="#panda3d.core.PfmFile.setNoDataValue" title="panda3d.core.PfmFile.setNoDataValue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setNoDataValue()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.store">
+<span class="sig-name descname"><span class="pre">store</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pnmimage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><span class="pre">PNMImage</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.store" title="Permalink to this definition"></a></dt>
+<dd><p>Copies the data to the indicated <a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><code class="xref py py-class docutils literal notranslate"><span class="pre">PNMImage</span></code></a>, converting to RGB values.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.storeMask">
+<span class="sig-name descname"><span class="pre">storeMask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pnmimage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><span class="pre">PNMImage</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.storeMask" title="Permalink to this definition"></a></dt>
+<dd><p>Stores 1 or 0 values into the indicated <a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><code class="xref py py-class docutils literal notranslate"><span class="pre">PNMImage</span></code></a>, according to <a class="reference internal" href="#panda3d.core.PfmFile.hasPoint" title="panda3d.core.PfmFile.hasPoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasPoint()</span></code></a>
+for each pixel.  Each valid point gets a 1 value; each nonexistent point
+gets a 0 value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">storeMask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pnmimage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><span class="pre">PNMImage</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase4f.html#panda3d.core.LVecBase4f" title="panda3d.core.LVecBase4f"><span class="pre">LVecBase4f</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase4f.html#panda3d.core.LVecBase4f" title="panda3d.core.LVecBase4f"><span class="pre">LVecBase4f</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Stores 1 or 0 values into the indicated <a class="reference internal" href="panda3d.core.PNMImage.html#panda3d.core.PNMImage" title="panda3d.core.PNMImage"><code class="xref py py-class docutils literal notranslate"><span class="pre">PNMImage</span></code></a>, according to <a class="reference internal" href="#panda3d.core.PfmFile.hasPoint" title="panda3d.core.PfmFile.hasPoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hasPoint()</span></code></a>
+for each pixel.  Each valid point gets a 1 value; each nonexistent point
+gets a 0 value.</p>
+<p>This flavor of <a class="reference internal" href="#panda3d.core.PfmFile.storeMask" title="panda3d.core.PfmFile.storeMask"><code class="xref py py-meth docutils literal notranslate"><span class="pre">storeMask()</span></code></a> also checks whether the valid points are within
+the specified min/max range.  Any valid points without the condition
+min_point[c] &lt;= value[c] &lt;= max_point[c], for any c, are stored with a 0 in
+the mask.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.valid">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">valid</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.valid" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fullpath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PfmFile.write" title="Permalink to this definition"></a></dt>
+<dd><p>Writes the PFM data to the indicated file, returning true on success, false
+on failure.</p>
+<p>If the type implied by the filename extension supports floating-point, the
+data will be written directly; otherwise, the floating-point data will be
+quietly converted to the appropriate integer type.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">writer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">PNMWriter</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Writes the PFM data using the indicated PNMWriter.</p>
+<p>The PNMWriter is always deleted upon completion, whether successful or not.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fullpath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Writes the PFM data to the indicated stream, returning true on success,
+false on failure.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PfmFile.xform">
+<span class="sig-name descname"><span class="pre">xform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LMatrix4d.html#panda3d.core.LMatrix4d" title="panda3d.core.LMatrix4d"><span class="pre">LMatrix4d</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PfmFile.xform" title="Permalink to this definition"></a></dt>
+<dd><p>Applies the indicated transform matrix to all points in-place.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">xform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LMatrix4f.html#panda3d.core.LMatrix4f" title="panda3d.core.LMatrix4f"><span class="pre">LMatrix4f</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Applies the indicated transform matrix to all points in-place.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.PerspectiveLens.html" class="btn btn-neutral float-left" title="PerspectiveLens" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.PfmVizzer.html" class="btn btn-neutral float-right" title="PfmVizzer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

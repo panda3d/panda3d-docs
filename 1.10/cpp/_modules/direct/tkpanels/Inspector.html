@@ -1,0 +1,1058 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>direct.tkpanels.Inspector &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/cpp/_modules/direct/tkpanels/Inspector.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+      <script src="../../../../_static/jquery.js"></script>
+      <script src="../../../../_static/underscore.js"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../../../_static/doctools.js"></script>
+      <script src="../../../../_static/sphinx_highlight.js"></script>
+      <script src="../../../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../../index.html">
+          
+
+          
+            
+            <img src="../../../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../../../python/_modules/direct/tkpanels/Inspector.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../../index.html">Module code</a> &raquo;</li>
+      <li>direct.tkpanels.Inspector</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for direct.tkpanels.Inspector</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Inspectors allow you to visually browse through the members of</span>
+<span class="sd">various Python objects.  To open an inspector, import this module, and</span>
+<span class="sd">execute ``inspector.inspect(anObject)``.</span>
+
+<span class="sd">I start IDLE with this command line::</span>
+
+<span class="sd">   idle.py -c "from inspector import inspect"</span>
+
+<span class="sd">so that I can just type: ``inspect(anObject)`` any time.</span>
+
+<span class="sd">See :ref:`inspection-utilities` for more information.</span>
+<span class="sd">"""</span>
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'inspect'</span><span class="p">,</span> <span class="s1">'inspectorFor'</span><span class="p">,</span> <span class="s1">'Inspector'</span><span class="p">,</span> <span class="s1">'ModuleInspector'</span><span class="p">,</span> <span class="s1">'ClassInspector'</span><span class="p">,</span> <span class="s1">'InstanceInspector'</span><span class="p">,</span> <span class="s1">'FunctionInspector'</span><span class="p">,</span> <span class="s1">'InstanceMethodInspector'</span><span class="p">,</span> <span class="s1">'CodeInspector'</span><span class="p">,</span> <span class="s1">'ComplexInspector'</span><span class="p">,</span> <span class="s1">'DictionaryInspector'</span><span class="p">,</span> <span class="s1">'SequenceInspector'</span><span class="p">,</span> <span class="s1">'SliceInspector'</span><span class="p">,</span> <span class="s1">'InspectorWindow'</span><span class="p">]</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase.TkGlobal</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">Pmw</span>
+
+<span class="c1">### public API</span>
+
+<div class="viewcode-block" id="inspect"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.inspect">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">inspect</span><span class="p">(</span><span class="n">anObject</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Opens up a window for visually inspecting the details of a given Python</span>
+<span class="sd">    object.  See :ref:`inspection-utilities`.</span>
+<span class="sd">    """</span>
+    <span class="n">inspector</span> <span class="o">=</span> <span class="n">inspectorFor</span><span class="p">(</span><span class="n">anObject</span><span class="p">)</span>
+    <span class="n">inspectorWindow</span> <span class="o">=</span> <span class="n">InspectorWindow</span><span class="p">(</span><span class="n">inspector</span><span class="p">)</span>
+    <span class="n">inspectorWindow</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">inspectorWindow</span></div>
+
+<span class="c1">### private</span>
+
+<div class="viewcode-block" id="inspectorFor"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.inspectorFor">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">inspectorFor</span><span class="p">(</span><span class="n">anObject</span><span class="p">):</span>
+    <span class="n">typeName</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">anObject</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span> <span class="o">+</span> <span class="s1">'Type'</span>
+    <span class="k">if</span> <span class="n">typeName</span> <span class="ow">in</span> <span class="n">_InspectorMap</span><span class="p">:</span>
+        <span class="n">inspectorName</span> <span class="o">=</span> <span class="n">_InspectorMap</span><span class="p">[</span><span class="n">typeName</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">((</span><span class="s2">"Can't find an inspector for "</span> <span class="o">+</span> <span class="n">typeName</span><span class="p">))</span>
+        <span class="n">inspectorName</span> <span class="o">=</span> <span class="s1">'Inspector'</span>
+    <span class="n">inspector</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()[</span><span class="n">inspectorName</span><span class="p">](</span><span class="n">anObject</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">inspector</span></div>
+
+
+<span class="c1">### initializing</span>
+
+<div class="viewcode-block" id="initializeInspectorMap"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.initializeInspectorMap">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">initializeInspectorMap</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">_InspectorMap</span>
+    <span class="n">notFinishedTypes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'BufferType'</span><span class="p">,</span>  <span class="s1">'EllipsisType'</span><span class="p">,</span>  <span class="s1">'FrameType'</span><span class="p">,</span> <span class="s1">'TracebackType'</span><span class="p">,</span> <span class="s1">'XRangeType'</span><span class="p">]</span>
+
+    <span class="n">_InspectorMap</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'Builtin_function_or_methodType'</span><span class="p">:</span> <span class="s1">'FunctionInspector'</span><span class="p">,</span>
+        <span class="s1">'BuiltinFunctionType'</span><span class="p">:</span> <span class="s1">'FunctionInspector'</span><span class="p">,</span>
+        <span class="s1">'BuiltinMethodType'</span><span class="p">:</span> <span class="s1">'FunctionInspector'</span><span class="p">,</span>
+        <span class="s1">'ClassType'</span><span class="p">:</span> <span class="s1">'ClassInspector'</span><span class="p">,</span>
+        <span class="s1">'CodeType'</span><span class="p">:</span> <span class="s1">'CodeInspector'</span><span class="p">,</span>
+        <span class="s1">'ComplexType'</span><span class="p">:</span> <span class="s1">'Inspector'</span><span class="p">,</span>
+        <span class="s1">'DictionaryType'</span><span class="p">:</span> <span class="s1">'DictionaryInspector'</span><span class="p">,</span>
+        <span class="s1">'DictType'</span><span class="p">:</span> <span class="s1">'DictionaryInspector'</span><span class="p">,</span>
+        <span class="s1">'FileType'</span><span class="p">:</span> <span class="s1">'Inspector'</span><span class="p">,</span>
+        <span class="s1">'FloatType'</span><span class="p">:</span> <span class="s1">'Inspector'</span><span class="p">,</span>
+        <span class="s1">'FunctionType'</span><span class="p">:</span> <span class="s1">'FunctionInspector'</span><span class="p">,</span>
+        <span class="s1">'Instance methodType'</span><span class="p">:</span> <span class="s1">'InstanceMethodInspector'</span><span class="p">,</span>
+        <span class="s1">'InstanceType'</span><span class="p">:</span> <span class="s1">'InstanceInspector'</span><span class="p">,</span>
+        <span class="s1">'IntType'</span><span class="p">:</span> <span class="s1">'Inspector'</span><span class="p">,</span>
+        <span class="s1">'LambdaType'</span><span class="p">:</span> <span class="s1">'Inspector'</span><span class="p">,</span>
+        <span class="s1">'ListType'</span><span class="p">:</span> <span class="s1">'SequenceInspector'</span><span class="p">,</span>
+        <span class="s1">'LongType'</span><span class="p">:</span> <span class="s1">'Inspector'</span><span class="p">,</span>
+        <span class="s1">'MethodType'</span><span class="p">:</span> <span class="s1">'FunctionInspector'</span><span class="p">,</span>
+        <span class="s1">'ModuleType'</span><span class="p">:</span> <span class="s1">'ModuleInspector'</span><span class="p">,</span>
+        <span class="s1">'NoneType'</span><span class="p">:</span> <span class="s1">'Inspector'</span><span class="p">,</span>
+        <span class="s1">'SliceType'</span><span class="p">:</span> <span class="s1">'SliceInspector'</span><span class="p">,</span>
+        <span class="s1">'StringType'</span><span class="p">:</span> <span class="s1">'SequenceInspector'</span><span class="p">,</span>
+        <span class="s1">'TupleType'</span><span class="p">:</span> <span class="s1">'SequenceInspector'</span><span class="p">,</span>
+        <span class="s1">'TypeType'</span><span class="p">:</span> <span class="s1">'Inspector'</span><span class="p">,</span>
+         <span class="s1">'UnboundMethodType'</span><span class="p">:</span> <span class="s1">'FunctionInspector'</span><span class="p">}</span>
+
+    <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="n">notFinishedTypes</span><span class="p">:</span>
+        <span class="n">_InspectorMap</span><span class="p">[</span><span class="n">each</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Inspector'</span></div>
+
+
+<span class="c1">### Classes</span>
+
+<div class="viewcode-block" id="Inspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Inspector</span><span class="p">:</span>
+<div class="viewcode-block" id="Inspector.__init__"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">anObject</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">object</span> <span class="o">=</span> <span class="n">anObject</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lastPartNumber</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initializePartsList</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initializePartNames</span><span class="p">()</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="vm">__name__</span> <span class="o">+</span> <span class="s1">'('</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">)</span> <span class="o">+</span> <span class="s1">')'</span>
+
+<div class="viewcode-block" id="Inspector.initializePartsList"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.initializePartsList">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">initializePartsList</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_partsList</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">namedParts</span><span class="p">()</span>
+        <span class="n">keys</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_partsList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">each</span><span class="p">)</span></div>
+            <span class="c1">#if not callable(getattr(self.object, each)):</span>
+            <span class="c1">#    self._partsList.append(each)</span>
+
+<div class="viewcode-block" id="Inspector.initializePartNames"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.initializePartNames">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">initializePartNames</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_partNames</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'up'</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">each</span><span class="p">)</span> <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_partsList</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="Inspector.title"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.title">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">"Subclasses may override."</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectType</span><span class="p">()</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="Inspector.getLastPartNumber"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.getLastPartNumber">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">getLastPartNumber</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lastPartNumber</span></div>
+
+<div class="viewcode-block" id="Inspector.selectedPart"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.selectedPart">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">selectedPart</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">partNumber</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getLastPartNumber</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="Inspector.namedParts"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.namedParts">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">namedParts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">dir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="Inspector.stringForPartNumber"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.stringForPartNumber">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">stringForPartNumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">partNumber</span><span class="p">):</span>
+        <span class="nb">object</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">partNumber</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">doc</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="vm">__doc__</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">doc</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">doc</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="Inspector.partNumber"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.partNumber">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">partNumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">partNumber</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lastPartNumber</span> <span class="o">=</span> <span class="n">partNumber</span>
+        <span class="k">if</span> <span class="n">partNumber</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">part</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">privatePartNumber</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">,</span> <span class="n">part</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="Inspector.inspectorFor"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.inspectorFor">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">inspectorFor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">part</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">inspectorFor</span><span class="p">(</span><span class="n">part</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="Inspector.privatePartNumber"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.privatePartNumber">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">privatePartNumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">partNumber</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_partsList</span><span class="p">[</span><span class="n">partNumber</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="Inspector.partNames"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.partNames">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">partNames</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_partNames</span></div>
+
+<div class="viewcode-block" id="Inspector.objectType"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.Inspector.objectType">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">objectType</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">)</span></div></div>
+
+<span class="c1">###</span>
+
+<div class="viewcode-block" id="ModuleInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.ModuleInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ModuleInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+<div class="viewcode-block" id="ModuleInspector.namedParts"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.ModuleInspector.namedParts">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">namedParts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s1">'__dict__'</span><span class="p">]</span></div></div>
+
+<div class="viewcode-block" id="ClassInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.ClassInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ClassInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+<div class="viewcode-block" id="ClassInspector.namedParts"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.ClassInspector.namedParts">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">namedParts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s1">'__bases__'</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="ClassInspector.title"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.ClassInspector.title">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">+</span> <span class="s1">' Class'</span></div></div>
+
+<div class="viewcode-block" id="InstanceInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InstanceInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">InstanceInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+<div class="viewcode-block" id="InstanceInspector.title"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InstanceInspector.title">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span></div>
+<div class="viewcode-block" id="InstanceInspector.namedParts"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InstanceInspector.namedParts">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">namedParts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s1">'__class__'</span><span class="p">]</span> <span class="o">+</span> <span class="nb">dir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">)</span></div></div>
+
+<span class="c1">###</span>
+
+<div class="viewcode-block" id="FunctionInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.FunctionInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">FunctionInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+<div class="viewcode-block" id="FunctionInspector.title"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.FunctionInspector.title">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">+</span> <span class="s2">"()"</span></div></div>
+
+<div class="viewcode-block" id="InstanceMethodInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InstanceMethodInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">InstanceMethodInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+<div class="viewcode-block" id="InstanceMethodInspector.title"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InstanceMethodInspector.title">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="vm">__self__</span><span class="o">.</span><span class="vm">__class__</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"."</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">+</span> <span class="s2">"()"</span></div></div>
+
+<div class="viewcode-block" id="CodeInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.CodeInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">CodeInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+<div class="viewcode-block" id="CodeInspector.title"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.CodeInspector.title">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">)</span></div></div>
+
+<span class="c1">###</span>
+
+<div class="viewcode-block" id="ComplexInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.ComplexInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ComplexInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+<div class="viewcode-block" id="ComplexInspector.namedParts"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.ComplexInspector.namedParts">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">namedParts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s1">'real'</span><span class="p">,</span> <span class="s1">'imag'</span><span class="p">]</span></div></div>
+
+<span class="c1">###</span>
+
+<div class="viewcode-block" id="DictionaryInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.DictionaryInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">DictionaryInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+
+<div class="viewcode-block" id="DictionaryInspector.initializePartsList"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.DictionaryInspector.initializePartsList">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">initializePartsList</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">Inspector</span><span class="o">.</span><span class="n">initializePartsList</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="n">keys</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_partsList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">each</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DictionaryInspector.partNumber"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.DictionaryInspector.partNumber">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">partNumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">partNumber</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lastPartNumber</span> <span class="o">=</span> <span class="n">partNumber</span>
+        <span class="k">if</span> <span class="n">partNumber</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">privatePartNumber</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span></div></div>
+
+<div class="viewcode-block" id="SequenceInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.SequenceInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">SequenceInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+<div class="viewcode-block" id="SequenceInspector.initializePartsList"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.SequenceInspector.initializePartsList">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">initializePartsList</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">Inspector</span><span class="o">.</span><span class="n">initializePartsList</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">)):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_partsList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">each</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="SequenceInspector.partNumber"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.SequenceInspector.partNumber">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">partNumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">partNumber</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lastPartNumber</span> <span class="o">=</span> <span class="n">partNumber</span>
+        <span class="k">if</span> <span class="n">partNumber</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">privatePartNumber</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span></div></div>
+
+<div class="viewcode-block" id="SliceInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.SliceInspector">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">SliceInspector</span><span class="p">(</span><span class="n">Inspector</span><span class="p">):</span>
+<div class="viewcode-block" id="SliceInspector.namedParts"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.SliceInspector.namedParts">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">namedParts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s1">'start'</span><span class="p">,</span> <span class="s1">'stop'</span><span class="p">,</span> <span class="s1">'step'</span><span class="p">]</span></div></div>
+
+
+<span class="c1">### Initialization</span>
+<span class="n">initializeInspectorMap</span><span class="p">()</span>
+
+<div class="viewcode-block" id="InspectorWindow"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">InspectorWindow</span><span class="p">:</span>
+<div class="viewcode-block" id="InspectorWindow.__init__"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inspector</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inspectors</span> <span class="o">=</span> <span class="p">[</span><span class="n">inspector</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.topInspector"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.topInspector">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">topInspector</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inspectors</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inspectors</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.selectedPart"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.selectedPart">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">selectedPart</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">selectedPart</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.inspectedObject"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.inspectedObject">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">inspectedObject</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">object</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.open"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.open">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">=</span> <span class="n">Toplevel</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">geometry</span><span class="p">(</span><span class="s1">'650x315'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">createViews</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
+
+    <span class="c1">#Private - view construction</span>
+<div class="viewcode-block" id="InspectorWindow.createViews"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.createViews">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">createViews</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">createMenus</span><span class="p">()</span>
+        <span class="c1"># Paned widget for dividing two halves</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">framePane</span> <span class="o">=</span> <span class="n">Pmw</span><span class="o">.</span><span class="n">PanedWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">orient</span> <span class="o">=</span> <span class="n">HORIZONTAL</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">createListWidget</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">createTextWidgets</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">framePane</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">expand</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fill</span> <span class="o">=</span> <span class="n">BOTH</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.setTitle"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.setTitle">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">setTitle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Inspecting: '</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">title</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.createListWidget"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.createListWidget">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">createListWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">listFrame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">framePane</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'list'</span><span class="p">)</span>
+        <span class="n">listWidget</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span> <span class="o">=</span> <span class="n">Pmw</span><span class="o">.</span><span class="n">ScrolledListBox</span><span class="p">(</span>
+            <span class="n">listFrame</span><span class="p">,</span> <span class="n">vscrollmode</span> <span class="o">=</span> <span class="s1">'static'</span><span class="p">)</span>
+        <span class="n">listWidget</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="n">LEFT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">BOTH</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="c1"># If you click in the list box, take focus so you can navigate</span>
+        <span class="c1"># with the cursor keys</span>
+        <span class="n">listbox</span> <span class="o">=</span> <span class="n">listWidget</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s1">'listbox'</span><span class="p">)</span>
+        <span class="n">listbox</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s1">'&lt;ButtonPress-1&gt;'</span><span class="p">,</span>
+                        <span class="k">lambda</span> <span class="n">e</span><span class="p">,</span> <span class="n">l</span> <span class="o">=</span> <span class="n">listbox</span><span class="p">:</span> <span class="n">l</span><span class="o">.</span><span class="n">focus_set</span><span class="p">())</span>
+        <span class="n">listbox</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s1">'&lt;ButtonRelease-1&gt;'</span><span class="p">,</span>  <span class="bp">self</span><span class="o">.</span><span class="n">listSelectionChanged</span><span class="p">)</span>
+        <span class="n">listbox</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s1">'&lt;Double-Button-1&gt;'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">popOrDive</span><span class="p">)</span>
+        <span class="n">listbox</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s1">'&lt;ButtonPress-3&gt;'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">popupMenu</span><span class="p">)</span>
+        <span class="n">listbox</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s1">'&lt;KeyRelease-Up&gt;'</span><span class="p">,</span>  <span class="bp">self</span><span class="o">.</span><span class="n">listSelectionChanged</span><span class="p">)</span>
+        <span class="n">listbox</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s1">'&lt;KeyRelease-Down&gt;'</span><span class="p">,</span>  <span class="bp">self</span><span class="o">.</span><span class="n">listSelectionChanged</span><span class="p">)</span>
+        <span class="n">listbox</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s1">'&lt;KeyRelease-Left&gt;'</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">e</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+        <span class="n">listbox</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s1">'&lt;KeyRelease-Right&gt;'</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">e</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">dive</span><span class="p">())</span>
+        <span class="n">listbox</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s1">'&lt;Return&gt;'</span><span class="p">,</span>  <span class="bp">self</span><span class="o">.</span><span class="n">popOrDive</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.createTextWidgets"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.createTextWidgets">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">createTextWidgets</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">textWidgetsFrame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">framePane</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'textWidgets'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">textPane</span> <span class="o">=</span> <span class="n">Pmw</span><span class="o">.</span><span class="n">PanedWidget</span><span class="p">(</span><span class="n">textWidgetsFrame</span><span class="p">,</span> <span class="n">orient</span> <span class="o">=</span> <span class="n">VERTICAL</span><span class="p">)</span>
+        <span class="n">textFrame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">textPane</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'text'</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="mi">200</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">textWidget</span> <span class="o">=</span> <span class="n">Pmw</span><span class="o">.</span><span class="n">ScrolledText</span><span class="p">(</span>
+            <span class="n">textFrame</span><span class="p">,</span> <span class="n">vscrollmode</span> <span class="o">=</span> <span class="s1">'static'</span><span class="p">,</span> <span class="n">text_state</span> <span class="o">=</span> <span class="s1">'disabled'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">textWidget</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">BOTH</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">commandFrame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">textPane</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'command'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span> <span class="o">=</span> <span class="n">Pmw</span><span class="o">.</span><span class="n">ScrolledText</span><span class="p">(</span>
+            <span class="n">commandFrame</span><span class="p">,</span> <span class="n">vscrollmode</span> <span class="o">=</span> <span class="s1">'static'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s1">'&gt;&gt;&gt; '</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">fill</span> <span class="o">=</span> <span class="n">BOTH</span><span class="p">,</span> <span class="n">expand</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s1">'text'</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span>
+            <span class="s1">'&lt;KeyRelease-Return&gt;'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">evalCommand</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">textPane</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">expand</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fill</span> <span class="o">=</span> <span class="n">BOTH</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.createMenus"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.createMenus">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">createMenus</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">menuBar</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="n">menu</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">menuBar</span><span class="p">)</span>
+        <span class="n">inspectMenu</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">menuBar</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">menuBar</span><span class="o">.</span><span class="n">add_cascade</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'Inspect'</span><span class="p">,</span> <span class="n">menu</span><span class="o">=</span><span class="n">inspectMenu</span><span class="p">)</span>
+        <span class="n">inspectMenu</span><span class="o">.</span><span class="n">add_command</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'Pop'</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pop</span><span class="p">)</span>
+        <span class="n">inspectMenu</span><span class="o">.</span><span class="n">add_command</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'Dive'</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dive</span><span class="p">)</span>
+        <span class="n">inspectMenu</span><span class="o">.</span><span class="n">add_command</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'Inspect'</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">inspect</span><span class="p">)</span>
+        <span class="n">helpMenu</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">menuBar</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">menuBar</span><span class="o">.</span><span class="n">add_cascade</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'Help'</span><span class="p">,</span> <span class="n">menu</span><span class="o">=</span><span class="n">helpMenu</span><span class="p">)</span>
+        <span class="n">helpMenu</span><span class="o">.</span><span class="n">add_command</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'Instructions'</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">showHelp</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.fillList"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.fillList">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">fillList</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">partNames</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">END</span><span class="p">,</span> <span class="n">each</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">select_clear</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span></div>
+
+    <span class="c1"># Event Handling</span>
+<div class="viewcode-block" id="InspectorWindow.listSelectionChanged"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.listSelectionChanged">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">listSelectionChanged</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+        <span class="n">partNumber</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectedIndex</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">partNumber</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">partNumber</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">string</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">stringForPartNumber</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">textWidget</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s1">'text'</span><span class="p">)</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">state</span> <span class="o">=</span> <span class="s1">'normal'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">textWidget</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s1">'1.0'</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">textWidget</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">END</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">textWidget</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s1">'text'</span><span class="p">)</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">state</span> <span class="o">=</span> <span class="s1">'disabled'</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.popOrDive"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.popOrDive">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">popOrDive</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The list has been double-clicked. If the selection is 'self' then pop,</span>
+<span class="sd">        otherwise dive into the selected part"""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectedIndex</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dive</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.evalCommand"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.evalCommand">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">evalCommand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Eval text in commandWidget"""</span>
+        <span class="n">insertPt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">INSERT</span><span class="p">)</span>
+        <span class="n">commandLineStart</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+            <span class="s1">'&gt;&gt;&gt; '</span><span class="p">,</span> <span class="n">INSERT</span><span class="p">,</span> <span class="n">backwards</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">commandLineStart</span><span class="p">:</span>
+            <span class="n">commandStart</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span><span class="o">.</span><span class="n">index</span><span class="p">(</span>
+                <span class="n">commandLineStart</span> <span class="o">+</span> <span class="s1">' + 4 chars'</span><span class="p">)</span>
+            <span class="n">command</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">commandStart</span><span class="p">,</span>
+                                             <span class="n">commandStart</span> <span class="o">+</span> <span class="s1">' lineend'</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">command</span><span class="p">:</span>
+                <span class="n">partDict</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">'this'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectedPart</span><span class="p">(),</span>
+                             <span class="s1">'object'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">object</span> <span class="p">}</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">partDict</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">INSERT</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">&gt;&gt;&gt; '</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">commandWidget</span><span class="o">.</span><span class="n">see</span><span class="p">(</span><span class="n">INSERT</span><span class="p">)</span></div>
+
+    <span class="c1"># Menu Events</span>
+<div class="viewcode-block" id="InspectorWindow.inspect"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.inspect">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">inspect</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">inspector</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inspectorForSelectedPart</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">inspector</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">InspectorWindow</span><span class="p">(</span><span class="n">inspector</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.pop"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.pop">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">pop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inspectors</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">inspectors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inspectors</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.dive"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.dive">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">dive</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">inspector</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inspectorForSelectedPart</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">inspector</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inspectors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inspector</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.update"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.update">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setTitle</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fillList</span><span class="p">()</span>
+        <span class="c1"># What is active part in this inspector</span>
+        <span class="n">partNumber</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">getLastPartNumber</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">select_clear</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">activate</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">select_set</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">listSelectionChanged</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        <span class="c1"># Make sure selected item is visible</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">see</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="c1"># Make sure left side of listbox visible</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">xview_moveto</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="c1"># Grab focus in listbox</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s1">'listbox'</span><span class="p">)</span><span class="o">.</span><span class="n">focus_set</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.showHelp"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.showHelp">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">showHelp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">help</span> <span class="o">=</span> <span class="n">Toplevel</span><span class="p">(</span><span class="n">tkroot</span><span class="p">)</span>
+        <span class="n">help</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Inspector Help"</span><span class="p">)</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="n">help</span><span class="p">)</span>
+        <span class="n">frame</span><span class="o">.</span><span class="n">pack</span><span class="p">()</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">Label</span><span class="p">(</span>
+            <span class="n">frame</span><span class="p">,</span> <span class="n">justify</span> <span class="o">=</span> <span class="n">LEFT</span><span class="p">,</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="s2">"ListBox shows selected object's attributes</span><span class="se">\n</span><span class="s2">Double click or use right arrow on an instance variable to dive down.</span><span class="se">\n</span><span class="s2">Double click self or use left arrow to pop back up.</span><span class="se">\n</span><span class="s2">Use up and down arrow keys to move from item to item in the current level.</span><span class="se">\n\n</span><span class="s2">Value box (upper right) shows current value of selected item</span><span class="se">\n\n</span><span class="s2">Command box (lower right) is used to evaluate python commands</span><span class="se">\n</span><span class="s2">Local variables 'object' and 'this' are defined as the current object being inspected</span><span class="se">\n</span><span class="s2">and the current attribute selected."</span>
+            <span class="p">)</span>
+        <span class="n">text</span><span class="o">.</span><span class="n">pack</span><span class="p">()</span></div>
+
+    <span class="c1">#Private</span>
+<div class="viewcode-block" id="InspectorWindow.selectedIndex"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.selectedIndex">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">selectedIndex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">listWidget</span><span class="o">.</span><span class="n">curselection</span><span class="p">()))</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">partNumber</span> <span class="o">=</span> <span class="n">indices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">partNumber</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.inspectorForSelectedPart"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.inspectorForSelectedPart">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">inspectorForSelectedPart</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">partNumber</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectedIndex</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">partNumber</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">part</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">partNumber</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">inspectorFor</span><span class="p">(</span><span class="n">part</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.popupMenu"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.popupMenu">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">popupMenu</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+        <span class="n">partNumber</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectedIndex</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">partNumber</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">part</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">topInspector</span><span class="p">()</span><span class="o">.</span><span class="n">partNumber</span><span class="p">(</span><span class="n">partNumber</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">NodePath</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">direct.fsm</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassicFSM</span>
+        <span class="n">popupMenu</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">NodePath</span><span class="p">):</span>
+            <span class="n">popupMenu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">createPopupMenu</span><span class="p">(</span>
+                <span class="n">part</span><span class="p">,</span>
+                <span class="p">[(</span><span class="s1">'Explore'</span><span class="p">,</span> <span class="n">NodePath</span><span class="o">.</span><span class="n">explore</span><span class="p">),</span>
+                 <span class="p">(</span><span class="s1">'Place'</span><span class="p">,</span> <span class="n">NodePath</span><span class="o">.</span><span class="n">place</span><span class="p">),</span>
+                 <span class="p">(</span><span class="s1">'Set Color'</span><span class="p">,</span> <span class="n">NodePath</span><span class="o">.</span><span class="n">rgbPanel</span><span class="p">)])</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">ClassicFSM</span><span class="o">.</span><span class="n">ClassicFSM</span><span class="p">):</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">FSMInspector</span>
+            <span class="n">popupMenu</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">createPopupMenu</span><span class="p">(</span>
+                <span class="n">part</span><span class="p">,</span>
+                <span class="p">[(</span><span class="s1">'Inspect ClassicFSM'</span><span class="p">,</span> <span class="n">FSMInspector</span><span class="o">.</span><span class="n">FSMInspector</span><span class="p">)])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">popupMenu</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">popupMenu</span><span class="p">:</span>
+            <span class="n">popupMenu</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">widget</span><span class="o">.</span><span class="n">winfo_pointerx</span><span class="p">(),</span>
+                           <span class="n">event</span><span class="o">.</span><span class="n">widget</span><span class="o">.</span><span class="n">winfo_pointery</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="InspectorWindow.createPopupMenu"><a class="viewcode-back" href="../../../reference/direct.tkpanels.Inspector.html#direct.tkpanels.Inspector.InspectorWindow.createPopupMenu">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">createPopupMenu</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">part</span><span class="p">,</span> <span class="n">menuList</span><span class="p">):</span>
+        <span class="n">popupMenu</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">tearoff</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">item</span><span class="p">,</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">menuList</span><span class="p">:</span>
+            <span class="n">popupMenu</span><span class="o">.</span><span class="n">add_command</span><span class="p">(</span>
+                <span class="n">label</span> <span class="o">=</span> <span class="n">item</span><span class="p">,</span>
+                <span class="n">command</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">p</span> <span class="o">=</span> <span class="n">part</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="n">func</span><span class="p">:</span> <span class="n">f</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">popupMenu</span></div></div>
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

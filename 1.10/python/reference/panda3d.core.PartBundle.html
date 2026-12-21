@@ -1,0 +1,1065 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PartBundle &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/panda.css" type="text/css" />
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.10/python/reference/panda3d.core.PartBundle.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    var DOCUMENTATION_OPTIONS = {
+        URL_ROOT: "../../",
+        VERSION: '1.10',
+        LANGUAGE: 'en',
+        COLLAPSE_INDEX: false,
+        BUILDER: 'html',
+        FILE_SUFFIX: '.html',
+        LINK_SUFFIX: '.html',
+        HAS_SOURCE: false,
+        SOURCELINK_SUFFIX: '.txt',
+        NAVIGATION_WITH_KEYS: false
+    };
+    </script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+      <script src="../../_static/jquery.js"></script>
+      <script src="../../_static/underscore.js"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/versions.js"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PartBundleHandle" href="panda3d.core.PartBundleHandle.html" />
+    <link rel="prev" title="ParasiteBuffer" href="panda3d.core.ParasiteBuffer.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.10
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+  
+    <span class="sidebar-curr-variation">Python</span>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <a class="sidebar-variation-link" href="../../cpp/reference/panda3d.core.PartBundle.html">C++</a>
+  
+
+  
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/cg-shader-tutorial/index.html">Cg Shader Tutorial</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/using-pstats.html">Measuring Performance with PStats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.dtoolconfig.html">panda3d.dtoolconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.interrogatedb.html">panda3d.interrogatedb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.p3d.html">direct.p3d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.physics.html">direct.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="index.html">API Reference</a> &raquo;</li>
+          <li><a href="panda3d.html">panda3d</a> &raquo;</li>
+          <li><a href="panda3d.core.html">panda3d.core</a> &raquo;</li>
+      <li>PartBundle</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.10/reference/panda3d.core.PartBundle.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.ParasiteBuffer.html" class="btn btn-neutral float-left" title="ParasiteBuffer" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.PartBundleHandle.html" class="btn btn-neutral float-right" title="PartBundleHandle" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="partbundle">
+<h1>PartBundle<a class="headerlink" href="#partbundle" title="Permalink to this heading"></a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">PartBundle</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">PartBundle</span></span><a class="headerlink" href="#panda3d.core.PartBundle" title="Permalink to this definition"></a></dt>
+<dd><p>Bases:</p>
+<p>Bases: <a class="reference internal" href="panda3d.core.PartGroup.html#panda3d.core.PartGroup" title="panda3d.core.PartGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartGroup</span></code></a></p>
+<p>This is the root of a MovingPart hierarchy.  It defines the hierarchy of
+moving parts that make up an animatable object.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-803ceab15f18a6878cfe695ca1f8a991159e2351.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of PartBundle</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv49BlendType">
+<span id="_CPPv39BlendType"></span><span id="_CPPv29BlendType"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BlendType</span></span></span><a class="headerlink" href="#_CPPv49BlendType" title="Permalink to this definition"></a><br /></dt>
+<dd><p>This is the parameter to <a class="reference internal" href="#panda3d.core.PartBundle.setBlendType" title="panda3d.core.PartBundle.setBlendType"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setBlendType()</span></code></a> and specifies the kind of
+blending operation to be performed when multiple controls are in effect
+simultaneously (see <a class="reference internal" href="#panda3d.core.PartBundle.setControlEffect" title="panda3d.core.PartBundle.setControlEffect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setControlEffect()</span></code></a>) or between sequential frames of
+the animation.</p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9BlendType9BT_linearE">
+<span id="_CPPv3N9BlendType9BT_linearE"></span><span id="_CPPv2N9BlendType9BT_linearE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BT_linear</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N9BlendType9BT_linearE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>BT_linear does a componentwise average of all blended matrices, which
+ is a linear blend.  The result of this is that if a particular vertex
+ would have been at point P in one animation and point Q in another one,
+ it will end up on the line in between them in the resulting blend
+ animation.  However, this tends to stretch and squash limbs in strange
+ and disturbing ways.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9BlendType20BT_normalized_linearE">
+<span id="_CPPv3N9BlendType20BT_normalized_linearE"></span><span id="_CPPv2N9BlendType20BT_normalized_linearE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BT_normalized_linear</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N9BlendType20BT_normalized_linearE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>BT_normalized_linear is a compromise on BT_linear.  The matrix is
+ blended linearly without the scale and shear components, and the
+ blended scale and shear components are applied separately.  This keeps
+ all of the character’s body parts in the correct size and shape.
+ However, if the hierarchy is disconnected, body parts can fly off.
+ It’s essential the skeleton hierarchy be completely connected to use
+ this blend mode successully.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9BlendType16BT_componentwiseE">
+<span id="_CPPv3N9BlendType16BT_componentwiseE"></span><span id="_CPPv2N9BlendType16BT_componentwiseE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BT_componentwise</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N9BlendType16BT_componentwiseE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>BT_componentwise linearly blends all components separately, including
+ H, P, and R, and recomposes the matrix.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N9BlendType21BT_componentwise_quatE">
+<span id="_CPPv3N9BlendType21BT_componentwise_quatE"></span><span id="_CPPv2N9BlendType21BT_componentwise_quatE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BT_componentwise_quat</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N9BlendType21BT_componentwise_quatE" title="Permalink to this definition"></a><br /></dt>
+<dd><p>BT_componentwise_quat linearly blends all components separately, except
+ for rotation which is blended as a quaternion.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.__init__" title="Permalink to this definition"></a></dt>
+<dd><p>Normally, a <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a> constructor should not be called directly–it will
+get created when a <a class="reference internal" href="panda3d.core.PartBundleNode.html#panda3d.core.PartBundleNode" title="panda3d.core.PartBundleNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundleNode</span></code></a> is created.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.anim_blend_flag">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">anim_blend_flag</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.anim_blend_flag" title="Permalink to this definition"></a></dt>
+<dd><dl>
+<dt>Getter</dt><dd><p>Returns whether the character allows multiple different animations to be
+bound simultaneously.  See <a class="reference internal" href="#panda3d.core.PartBundle.setAnimBlendFlag" title="panda3d.core.PartBundle.setAnimBlendFlag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setAnimBlendFlag()</span></code></a>.</p>
+</dd>
+<dt>Setter</dt><dd><p>Defines the way the character responds to multiple calls to
+<a class="reference internal" href="#panda3d.core.PartBundle.setControlEffect" title="panda3d.core.PartBundle.setControlEffect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setControlEffect()</span></code></a>).  By default, this flag is set false, which disallows
+multiple animations.  When this flag is false, it is not necessary to
+explicitly set the control_effect when starting an animation; starting the
+animation will implicitly remove the control_effect from the previous
+animation and set it on the current one.</p>
+<p>However, if this flag is set true, the control_effect must be explicitly
+set via <a class="reference internal" href="#panda3d.core.PartBundle.setControlEffect" title="panda3d.core.PartBundle.setControlEffect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setControlEffect()</span></code></a> whenever an animation is to affect the
+character.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.applyTransform">
+<span class="sig-name descname"><span class="pre">applyTransform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.TransformState.html#panda3d.core.TransformState" title="panda3d.core.TransformState"><span class="pre">TransformState</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><span class="pre">PartBundle</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.applyTransform" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a> that is a duplicate of this one, but with the
+indicated transform applied.  If this is called multiple times with the
+same <a class="reference internal" href="panda3d.core.TransformState.html#panda3d.core.TransformState" title="panda3d.core.TransformState"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformState</span></code></a> pointer, it returns the same <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a> each time.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.bindAnim">
+<span class="sig-name descname"><span class="pre">bindAnim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">anim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.AnimBundle.html#panda3d.core.AnimBundle" title="panda3d.core.AnimBundle"><span class="pre">AnimBundle</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hierarchy_match_flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">subset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.PartSubset.html#panda3d.core.PartSubset" title="panda3d.core.PartSubset"><span class="pre">PartSubset</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><span class="pre">AnimControl</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.bindAnim" title="Permalink to this definition"></a></dt>
+<dd><p>Binds the animation to the bundle, if possible, and returns a new
+<a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControl</span></code></a> that can be used to start and stop the animation.  If the anim
+hierarchy does not match the part hierarchy, returns NULL.</p>
+<p>If hierarchy_match_flags is 0, only an exact match is accepted; otherwise,
+it may contain a union of <code class="xref py py-class docutils literal notranslate"><span class="pre">PartGroup::HierarchyMatchFlags</span></code> values indicating
+conditions that will be tolerated (but warnings will still be issued).</p>
+<p>If subset is specified, it restricts the binding only to the named subtree
+of joints.</p>
+<p>The <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControl</span></code></a> is not stored within the <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a>; it is the user’s
+responsibility to maintain the pointer.  The animation will automatically
+unbind itself when the <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControl</span></code></a> destructs (i.e.  its reference count
+goes to zero).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.blend_type">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">blend_type</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">BlendType</span></span></span><a class="headerlink" href="#panda3d.core.PartBundle.blend_type" title="Permalink to this definition"></a></dt>
+<dd><dl>
+<dt>Getter</dt><dd><p>Returns the algorithm that is used when blending multiple frames or
+multiple animations together, when either anim_blend_flag or
+frame_blend_flag is set to true.</p>
+</dd>
+<dt>Setter</dt><dd><p>Defines the algorithm that is used when blending multiple frames or
+multiple animations together, when either anim_blend_flag or
+frame_blend_flag is set to true.</p>
+<p>See partBundle.h for a description of the meaning of each of the <code class="xref py py-class docutils literal notranslate"><span class="pre">BlendType</span></code>
+values.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.clearAnimPreload">
+<span class="sig-name descname"><span class="pre">clearAnimPreload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.clearAnimPreload" title="Permalink to this definition"></a></dt>
+<dd><p>Removes any <a class="reference internal" href="panda3d.core.AnimPreloadTable.html#panda3d.core.AnimPreloadTable" title="panda3d.core.AnimPreloadTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimPreloadTable</span></code></a> associated with the <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.clearControlEffects">
+<span class="sig-name descname"><span class="pre">clearControlEffects</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.clearControlEffects" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the control effect of all <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControls</span></code></a> to zero (but does not “stop”
+the <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControls</span></code></a>).  The character will no longer be affected by any
+animation, and will return to its default pose (unless restore-initial-pose
+is false).</p>
+<p>The <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControls</span></code></a> which are no longer associated will not be using any CPU
+cycles, but they may still be in the “playing” state; if they are later
+reassociated with the <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a> they will resume at their current frame as
+if they’d been running all along.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.controlJoint">
+<span class="sig-name descname"><span class="pre">controlJoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">joint_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.PandaNode.html#panda3d.core.PandaNode" title="panda3d.core.PandaNode"><span class="pre">PandaNode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.controlJoint" title="Permalink to this definition"></a></dt>
+<dd><p>Specifies that the joint with the indicated name should be animated with
+the transform on the indicated node.  It will henceforth always follow the
+node’s transform, regardless of any animations that may subsequently be
+bound to the joint.</p>
+<p>Returns true if the joint is successfully controlled, or false if the named
+child is not a joint (or slider) or does not exist.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.forceUpdate">
+<span class="sig-name descname"><span class="pre">forceUpdate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.forceUpdate" title="Permalink to this definition"></a></dt>
+<dd><p>Updates all the parts in the bundle to reflect the data for the current
+frame, whether we believe it needs it or not.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.frame_blend_flag">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">frame_blend_flag</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.frame_blend_flag" title="Permalink to this definition"></a></dt>
+<dd><dl>
+<dt>Getter</dt><dd><p>Returns whether the character interpolates (blends) between two sequential
+animation frames, or whether it holds the current frame until the next one
+is ready.  See <a class="reference internal" href="#panda3d.core.PartBundle.setFrameBlendFlag" title="panda3d.core.PartBundle.setFrameBlendFlag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setFrameBlendFlag()</span></code></a>.</p>
+</dd>
+<dt>Setter</dt><dd><p>Specifies whether the character interpolates (blends) between two
+sequential frames of an active animation, showing a smooth intra-frame
+motion, or whether it holds each frame until the next frame is ready,
+showing precisely the specified animation.</p>
+<p>When this value is false, the character holds each frame until the next is
+ready.  When this is true, the character will interpolate between two
+consecutive frames of animation for each frame the animation is onscreen,
+according to the amount of time elapsed between the frames.</p>
+<p>The default value of this flag is determined by the interpolate-frames
+Config.prc variable.</p>
+<p>Use <a class="reference internal" href="#panda3d.core.PartBundle.setBlendType" title="panda3d.core.PartBundle.setBlendType"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setBlendType()</span></code></a> to change the algorithm that the character uses to
+interpolate matrix positions.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.freezeJoint">
+<span class="sig-name descname"><span class="pre">freezeJoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">joint_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3.html#panda3d.core.LVecBase3" title="panda3d.core.LVecBase3"><span class="pre">LVecBase3</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hpr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3.html#panda3d.core.LVecBase3" title="panda3d.core.LVecBase3"><span class="pre">LVecBase3</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3.html#panda3d.core.LVecBase3" title="panda3d.core.LVecBase3"><span class="pre">LVecBase3</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.freezeJoint" title="Permalink to this definition"></a></dt>
+<dd><p>Specifies that the joint with the indicated name should be frozen with the
+specified transform.  It will henceforth always hold this fixed transform,
+regardless of any animations that may subsequently be bound to the joint.</p>
+<p>Returns true if the joint is successfully frozen, or false if the named
+child is not a joint (or slider) or does not exist.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">freezeJoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">joint_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Specifies that the joint with the indicated name should be frozen with the
+specified transform.  It will henceforth always hold this fixed transform,
+regardless of any animations that may subsequently be bound to the joint.</p>
+<p>Returns true if the joint is successfully frozen, or false if the named
+child is not a joint (or slider) or does not exist.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">freezeJoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">joint_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.TransformState.html#panda3d.core.TransformState" title="panda3d.core.TransformState"><span class="pre">TransformState</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Specifies that the joint with the indicated name should be frozen with the
+specified transform.  It will henceforth always hold this fixed transform,
+regardless of any animations that may subsequently be bound to the joint.</p>
+<p>Returns true if the joint is successfully frozen, or false if the named
+child is not a joint (or slider) or does not exist.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getAnimBlendFlag">
+<span class="sig-name descname"><span class="pre">getAnimBlendFlag</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getAnimBlendFlag" title="Permalink to this definition"></a></dt>
+<dd><p>Returns whether the character allows multiple different animations to be
+bound simultaneously.  See <a class="reference internal" href="#panda3d.core.PartBundle.setAnimBlendFlag" title="panda3d.core.PartBundle.setAnimBlendFlag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setAnimBlendFlag()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getAnimPreload">
+<span class="sig-name descname"><span class="pre">getAnimPreload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.AnimPreloadTable.html#panda3d.core.AnimPreloadTable" title="panda3d.core.AnimPreloadTable"><span class="pre">AnimPreloadTable</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getAnimPreload" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the <a class="reference internal" href="panda3d.core.AnimPreloadTable.html#panda3d.core.AnimPreloadTable" title="panda3d.core.AnimPreloadTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimPreloadTable</span></code></a> associated with the <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a>.  This table,
+if present, can be used for the benefit of <a class="reference internal" href="#panda3d.core.PartBundle.loadBindAnim" title="panda3d.core.PartBundle.loadBindAnim"><code class="xref py py-meth docutils literal notranslate"><span class="pre">loadBindAnim()</span></code></a> to allow
+asynchronous binding.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getBlendType">
+<span class="sig-name descname"><span class="pre">getBlendType</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">BlendType</span></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getBlendType" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the algorithm that is used when blending multiple frames or
+multiple animations together, when either anim_blend_flag or
+frame_blend_flag is set to true.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getClassType">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">getClassType</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.TypeHandle.html#panda3d.core.TypeHandle" title="panda3d.core.TypeHandle"><span class="pre">TypeHandle</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getClassType" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getControlEffect">
+<span class="sig-name descname"><span class="pre">getControlEffect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><span class="pre">AnimControl</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getControlEffect" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the amount by which the character is affected by the indicated
+<a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControl</span></code></a> and its associated animation.  See <a class="reference internal" href="#panda3d.core.PartBundle.setControlEffect" title="panda3d.core.PartBundle.setControlEffect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setControlEffect()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getFrameBlendFlag">
+<span class="sig-name descname"><span class="pre">getFrameBlendFlag</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getFrameBlendFlag" title="Permalink to this definition"></a></dt>
+<dd><p>Returns whether the character interpolates (blends) between two sequential
+animation frames, or whether it holds the current frame until the next one
+is ready.  See <a class="reference internal" href="#panda3d.core.PartBundle.setFrameBlendFlag" title="panda3d.core.PartBundle.setFrameBlendFlag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setFrameBlendFlag()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getNode">
+<span class="sig-name descname"><span class="pre">getNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.PartBundleNode.html#panda3d.core.PartBundleNode" title="panda3d.core.PartBundleNode"><span class="pre">PartBundleNode</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getNode" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the nth <a class="reference internal" href="panda3d.core.PartBundleNode.html#panda3d.core.PartBundleNode" title="panda3d.core.PartBundleNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundleNode</span></code></a> associated with this <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getNodes">
+<span class="sig-name descname"><span class="pre">getNodes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getNodes" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getNumNodes">
+<span class="sig-name descname"><span class="pre">getNumNodes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getNumNodes" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the number of <a class="reference internal" href="panda3d.core.PartBundleNode.html#panda3d.core.PartBundleNode" title="panda3d.core.PartBundleNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundleNodes</span></code></a> that contain a pointer to this
+<a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.getRootXform">
+<span class="sig-name descname"><span class="pre">getRootXform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LMatrix4.html#panda3d.core.LMatrix4" title="panda3d.core.LMatrix4"><span class="pre">LMatrix4</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.getRootXform" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the transform matrix which is implicitly applied at the root of the
+animated hierarchy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.loadBindAnim">
+<span class="sig-name descname"><span class="pre">loadBindAnim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">loader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Loader.html#panda3d.core.Loader" title="panda3d.core.Loader"><span class="pre">Loader</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Filename.html#panda3d.core.Filename" title="panda3d.core.Filename"><span class="pre">Filename</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hierarchy_match_flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">subset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.PartSubset.html#panda3d.core.PartSubset" title="panda3d.core.PartSubset"><span class="pre">PartSubset</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_async</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><span class="pre">AnimControl</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.loadBindAnim" title="Permalink to this definition"></a></dt>
+<dd><p>Binds an animation to the bundle.  The animation is loaded from the disk
+via the indicated Loader object.  In other respects, this behaves similarly
+to <a class="reference internal" href="#panda3d.core.PartBundle.bindAnim" title="panda3d.core.PartBundle.bindAnim"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bindAnim()</span></code></a>, with the addition of asynchronous support.</p>
+<p>If allow_aysnc is true, the load will be asynchronous if possible.  This
+requires that the animation basename can be found in the PartBundle’s
+preload table (see <a class="reference internal" href="#panda3d.core.PartBundle.getAnimPreload" title="panda3d.core.PartBundle.getAnimPreload"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getAnimPreload()</span></code></a>).</p>
+<p>In an asynchronous load, the animation file will be loaded and bound in a
+sub-thread.  This means that the animation will not necessarily be
+available at the time this method returns.  You may still use the returned
+<a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControl</span></code></a> immediately, though, but no visible effect will occur until the
+animation eventually becomes available.</p>
+<p>You can test <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl.isPending" title="panda3d.core.AnimControl.isPending"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AnimControl.isPending()</span></code></a> to see if the animation has been
+loaded yet, or wait for it to finish with <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl.waitPending" title="panda3d.core.AnimControl.waitPending"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AnimControl.waitPending()</span></code></a> or
+even <a class="reference internal" href="#panda3d.core.PartBundle.waitPending" title="panda3d.core.PartBundle.waitPending"><code class="xref py py-meth docutils literal notranslate"><span class="pre">PartBundle.waitPending()</span></code></a>.  You can also set an event to be triggered
+when the animation finishes loading with
+<a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl.setPendingDoneEvent" title="panda3d.core.AnimControl.setPendingDoneEvent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AnimControl.setPendingDoneEvent()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.mergeAnimPreloads">
+<span class="sig-name descname"><span class="pre">mergeAnimPreloads</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><span class="pre">PartBundle</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.mergeAnimPreloads" title="Permalink to this definition"></a></dt>
+<dd><p>Copies the contents of the other PartBundle’s preload table into this one.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.modifyAnimPreload">
+<span class="sig-name descname"><span class="pre">modifyAnimPreload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.AnimPreloadTable.html#panda3d.core.AnimPreloadTable" title="panda3d.core.AnimPreloadTable"><span class="pre">AnimPreloadTable</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.modifyAnimPreload" title="Permalink to this definition"></a></dt>
+<dd><p>Returns a modifiable pointer to the <a class="reference internal" href="panda3d.core.AnimPreloadTable.html#panda3d.core.AnimPreloadTable" title="panda3d.core.AnimPreloadTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimPreloadTable</span></code></a> associated with the
+<a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a>, if any.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.nodes">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nodes</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="direct.interval.MetaInterval.html#direct.interval.MetaInterval.Sequence" title="direct.interval.MetaInterval.Sequence"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="panda3d.core.PartBundleNode.html#panda3d.core.PartBundleNode" title="panda3d.core.PartBundleNode"><span class="pre">PartBundleNode</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#panda3d.core.PartBundle.nodes" title="Permalink to this definition"></a></dt>
+<dd><p>Returns the nth <a class="reference internal" href="panda3d.core.PartBundleNode.html#panda3d.core.PartBundleNode" title="panda3d.core.PartBundleNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundleNode</span></code></a> associated with this <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.output">
+<span class="sig-name descname"><span class="pre">output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ostream.html#panda3d.core.ostream" title="panda3d.core.ostream"><span class="pre">ostream</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.output" title="Permalink to this definition"></a></dt>
+<dd><p>Writes a one-line description of the bundle.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.releaseJoint">
+<span class="sig-name descname"><span class="pre">releaseJoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">joint_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.releaseJoint" title="Permalink to this definition"></a></dt>
+<dd><p>Releases the named joint from the effects of a previous call to
+<a class="reference internal" href="#panda3d.core.PartBundle.freezeJoint" title="panda3d.core.PartBundle.freezeJoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">freezeJoint()</span></code></a> or <a class="reference internal" href="#panda3d.core.PartBundle.controlJoint" title="panda3d.core.PartBundle.controlJoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">controlJoint()</span></code></a>. It will henceforth once again follow
+whatever transforms are dictated by the animation.</p>
+<p>Returns true if the joint is released, or false if the named child was not
+previously controlled or frozen, or it does not exist.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.root_xform">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">root_xform</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.LMatrix4.html#panda3d.core.LMatrix4" title="panda3d.core.LMatrix4"><span class="pre">LMatrix4</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.root_xform" title="Permalink to this definition"></a></dt>
+<dd><p>Returns/Specifies the transform matrix which is implicitly applied at the root of/of
+the
+<a href="#id1"><span class="problematic" id="id2">*</span></a>/the animated hierarchy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.setAnimBlendFlag">
+<span class="sig-name descname"><span class="pre">setAnimBlendFlag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">anim_blend_flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.setAnimBlendFlag" title="Permalink to this definition"></a></dt>
+<dd><p>Defines the way the character responds to multiple calls to
+<a class="reference internal" href="#panda3d.core.PartBundle.setControlEffect" title="panda3d.core.PartBundle.setControlEffect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setControlEffect()</span></code></a>).  By default, this flag is set false, which disallows
+multiple animations.  When this flag is false, it is not necessary to
+explicitly set the control_effect when starting an animation; starting the
+animation will implicitly remove the control_effect from the previous
+animation and set it on the current one.</p>
+<p>However, if this flag is set true, the control_effect must be explicitly
+set via <a class="reference internal" href="#panda3d.core.PartBundle.setControlEffect" title="panda3d.core.PartBundle.setControlEffect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setControlEffect()</span></code></a> whenever an animation is to affect the
+character.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.setAnimPreload">
+<span class="sig-name descname"><span class="pre">setAnimPreload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.AnimPreloadTable.html#panda3d.core.AnimPreloadTable" title="panda3d.core.AnimPreloadTable"><span class="pre">AnimPreloadTable</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.setAnimPreload" title="Permalink to this definition"></a></dt>
+<dd><p>Replaces the <a class="reference internal" href="panda3d.core.AnimPreloadTable.html#panda3d.core.AnimPreloadTable" title="panda3d.core.AnimPreloadTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimPreloadTable</span></code></a> associated with the <a class="reference internal" href="#panda3d.core.PartBundle" title="panda3d.core.PartBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartBundle</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.setBlendType">
+<span class="sig-name descname"><span class="pre">setBlendType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">BlendType</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.setBlendType" title="Permalink to this definition"></a></dt>
+<dd><p>Defines the algorithm that is used when blending multiple frames or
+multiple animations together, when either anim_blend_flag or
+frame_blend_flag is set to true.</p>
+<p>See partBundle.h for a description of the meaning of each of the <code class="xref py py-class docutils literal notranslate"><span class="pre">BlendType</span></code>
+values.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.setControlEffect">
+<span class="sig-name descname"><span class="pre">setControlEffect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><span class="pre">AnimControl</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">effect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.setControlEffect" title="Permalink to this definition"></a></dt>
+<dd><p>Sets the amount by which the character is affected by the indicated
+<a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControl</span></code></a> (and its associated animation).  Normally, this will only be
+zero or one.  Zero indicates the animation does not affect the character,
+and one means it does.</p>
+<p>If the _anim_blend_flag is not false (see <a class="reference internal" href="#panda3d.core.PartBundle.setAnimBlendFlag" title="panda3d.core.PartBundle.setAnimBlendFlag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setAnimBlendFlag()</span></code></a>), it is
+possible to have multiple <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControls</span></code></a> in effect simultaneously.  In this
+case, the effect is a weight that indicates the relative importance of each
+<a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControl</span></code></a> to the final animation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.setFrameBlendFlag">
+<span class="sig-name descname"><span class="pre">setFrameBlendFlag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame_blend_flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.setFrameBlendFlag" title="Permalink to this definition"></a></dt>
+<dd><p>Specifies whether the character interpolates (blends) between two
+sequential frames of an active animation, showing a smooth intra-frame
+motion, or whether it holds each frame until the next frame is ready,
+showing precisely the specified animation.</p>
+<p>When this value is false, the character holds each frame until the next is
+ready.  When this is true, the character will interpolate between two
+consecutive frames of animation for each frame the animation is onscreen,
+according to the amount of time elapsed between the frames.</p>
+<p>The default value of this flag is determined by the interpolate-frames
+Config.prc variable.</p>
+<p>Use <a class="reference internal" href="#panda3d.core.PartBundle.setBlendType" title="panda3d.core.PartBundle.setBlendType"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setBlendType()</span></code></a> to change the algorithm that the character uses to
+interpolate matrix positions.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.setRootXform">
+<span class="sig-name descname"><span class="pre">setRootXform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_xform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LMatrix4.html#panda3d.core.LMatrix4" title="panda3d.core.LMatrix4"><span class="pre">LMatrix4</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.setRootXform" title="Permalink to this definition"></a></dt>
+<dd><p>Specifies the transform matrix which is implicitly applied at the root of
+the animated hierarchy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.PartBundle.update" title="Permalink to this definition"></a></dt>
+<dd><p>Updates all the parts in the bundle to reflect the data for the current
+frame (as set in each of the <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControls</span></code></a>).</p>
+<p>Returns true if any part has changed as a result of this, or false
+otherwise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.waitPending">
+<span class="sig-name descname"><span class="pre">waitPending</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.waitPending" title="Permalink to this definition"></a></dt>
+<dd><p>Blocks the current thread until all currently-pending <a class="reference internal" href="panda3d.core.AnimControl.html#panda3d.core.AnimControl" title="panda3d.core.AnimControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnimControls</span></code></a>, with a
+nonzero control effect, have been loaded and are properly bound.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.PartBundle.xform">
+<span class="sig-name descname"><span class="pre">xform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LMatrix4.html#panda3d.core.LMatrix4" title="panda3d.core.LMatrix4"><span class="pre">LMatrix4</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.PartBundle.xform" title="Permalink to this definition"></a></dt>
+<dd><p>Applies the indicated transform to the root of the animated hierarchy.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.ParasiteBuffer.html" class="btn btn-neutral float-left" title="ParasiteBuffer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.PartBundleHandle.html" class="btn btn-neutral float-right" title="PartBundleHandle" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>
