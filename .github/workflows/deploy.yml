@@ -28,3 +28,44 @@ jobs:
         chmod 600 id_rsa
         rsync -vzr --delete-after -e 'ssh -l ${{ secrets.SSH_USER }} -p ${{ secrets.SSH_PORT }} -i id_rsa -o StrictHostKeyChecking=no' _html/ "panda3d.org:$(basename ${{ github.ref }})/"
         rm -f id_rsa
+
+  pages:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/1.11'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages-${{ github.ref_name }}
+      cancel-in-progress: true
+    env:
+      # Don't stall on archive.panda3d.org if it is down
+      PIP_TIMEOUT: 10
+      PIP_RETRIES: 1
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Install requirements
+      run: |
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends graphviz
+        pip install -r requirements.txt
+    # navigation_depth=3 to leave API classes out of sidebar, to reduce size
+    - name: Build HTML manual
+      run: |
+        sphinx-build -a -j auto -t api_reference -d _doctrees -D html_theme_options.navigation_depth=3 -D version=${{ github.ref_name }} -A version=${{ github.ref_name }} -A github_version=${{ github.ref_name }} -A theme_canonical_url=https://docs.panda3d.org/${{ github.ref_name }}/ . _site/${{ github.ref_name }}
+    - name: Check API reference was built
+      run: |
+        test -f _site/${{ github.ref_name }}/python/reference/panda3d.core.NodePath.html
+    - name: Add redirect page
+      run: |
+        printf '<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>Panda3D Manual</title><meta http-equiv="refresh" content="0; url=python/index.html"><link rel="canonical" href="https://docs.panda3d.org/%s/"></head><body><a href="python/index.html">Panda3D Manual</a></body></html>\n' ${{ github.ref_name }} > _site/${{ github.ref_name }}/index.html
+    - name: Publish
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: _site/${{ github.ref_name }}
+        destination_dir: ${{ github.ref_name }}
+        publish_branch: gh-pages
