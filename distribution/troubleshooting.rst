@@ -66,3 +66,24 @@ No wheels available for dependency package
       then this becomes more difficult. The easiest option at this point is to
       choose a different package that does publish wheel files, but otherwise,
       you must build the package manually for each individual platform.
+
+Package cannot find its own files or libraries in compiled application
+   Some packages use the ``__file__`` attribute to locate files that are
+   installed alongside them. When using Python 3.11 or higher with a version of
+   Panda3D older than 1.10.17, this attribute contained a path on the machine
+   that the application was built on, instead of the path to the compiled
+   executable. If you see an error message referring to a non-existent path in a
+   Python installation, please upgrade to Panda3D 1.10.17 or higher, or switch
+   back to an older version of Python.
+
+Cryptic FileNotFoundError when using virtualenv
+   The build process is tested and known to work with the built-in :mod:`venv`
+   module that has been part of Python since version 3.3 as well as with
+   the ``pipenv`` tool.
+
+   There has been an `issue <https://github.com/panda3d/panda3d/issues/747>`__
+   reported that an error was encountered when using the
+   `virtualenv <https://pypi.org/project/virtualenv/>`__ package from PyPI
+   instead of the :mod:`venv` module included with Python. This issue has been
+   addressed as of Panda3D version **1.10.5**, but we recommend using the
+   built-in :mod:`venv` module instead.
