@@ -63,10 +63,9 @@ jobs:
         sudo apt-get update
         sudo apt-get install --no-install-recommends graphviz
         pip install -r requirements.txt
-    # navigation_depth=3 to leave API classes out of sidebar, to reduce size
     - name: Build HTML manual
       run: |
-        sphinx-build -a -j auto -t api_reference -d _doctrees -D html_theme_options.navigation_depth=3 -D version=${{ github.ref_name }} -A version=${{ github.ref_name }} -A github_version=${{ github.ref_name }} -A theme_canonical_url=https://docs.panda3d.org/${{ github.ref_name }}/ . _site/${{ github.ref_name }}
+        sphinx-build -a -j auto -t api_reference -d _doctrees -D version=${{ github.ref_name }} -A version=${{ github.ref_name }} -A github_version=${{ github.ref_name }} -A theme_canonical_url=https://docs.panda3d.org/${{ github.ref_name }}/ . _site/${{ github.ref_name }}
     - name: Check API reference was built
       run: |
         test -f _site/${{ github.ref_name }}/python/reference/panda3d.core.NodePath.html

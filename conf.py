@@ -16,8 +16,12 @@ import sys
 import os
 import types
 import re
+from sphinx import addnodes
 from sphinx.ext import autodoc
+from sphinx.util import logging
 from docutils import nodes
+
+logger = logging.getLogger(__name__)
 
 # By default, we don't build the API reference, which takes too long.
 build_api_reference = 'api_reference' in tags
@@ -1105,6 +1109,65 @@ def on_html_page_context(app, pagename, templatename, context, doctree):
     context['js_tag'] = js_tag
 
 
+# The API reference gets one sidebar level less than the manual, to keep
+# the individual class names out (which was most of the size of the html)
+REFERENCE_SIDEBAR_DEPTH = 3
+
+_sidebar_failed = False
+
+
+def on_html_page_context_sidebar(app, pagename, templatename, context, doctree):
+    """Replaces the template's toctree() with one that resolves each
+    top-level toctree of index.rst separately, so that the reference can
+    have its own depth.  Otherwise does the same as Sphinx's own
+    _get_local_toctree(), and falls back to it on any error."""
+
+    stock_toctree = context.get('toctree')
+    if stock_toctree is None:
+        return
+
+    def is_reference(node):
+        return any(ref and ref.startswith('reference/')
+                   for title, ref in node['entries'])
+
+    def toctree(collapse=True, **kwargs):
+        global _sidebar_failed
+        if _sidebar_failed:
+            return stock_toctree(collapse=collapse, **kwargs)
+
+        try:
+            from sphinx.environment.adapters.toctree import TocTree
+
+            options = dict(kwargs)
+            options.setdefault('includehidden', False)
+            depth = options.pop('maxdepth', 0)
+            depth = int(depth) if depth != '' else 0
+
+            root = app.env.get_doctree(app.config.root_doc)
+            sections = root.findall if hasattr(root, 'findall') else root.traverse
+            sidebar = None
+            for section in sections(addnodes.toctree):
+                resolved = TocTree(app.env).resolve(
+                    pagename, app.builder, section, prune=True,
+                    maxdepth=REFERENCE_SIDEBAR_DEPTH if is_reference(section) else depth,
+                    collapse=collapse, **options)
+                if resolved is None:
+                    continue
+                if sidebar is None:
+                    sidebar = resolved
+                else:
+                    sidebar.extend(resolved.children)
+
+            return app.builder.render_partial(sidebar)['fragment']
+
+        except Exception as exc:
+            _sidebar_failed = True
+            logger.warning('custom sidebar failed (%s), using the stock one', exc)
+            return stock_toctree(collapse=collapse, **kwargs)
+
+    context['toctree'] = toctree
+
+
 def on_config_inited(app, config):
     if config.html_absolute_url_root:
         app.connect('builder-inited', on_builder_inited)
@@ -1217,5 +1280,7 @@ def setup(app):
     app.connect('missing-reference', on_missing_reference, priority=901)
 
     app.connect('viewcode-find-source', on_viewcode_find_source)
+
+    app.connect('html-page-context', on_html_page_context_sidebar)
 
     app.add_autodocumenter(ExcludeDocumenter)
