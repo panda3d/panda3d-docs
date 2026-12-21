@@ -17,7 +17,7 @@ import os
 import types
 import re
 from sphinx import addnodes
-from sphinx.ext import autodoc
+from sphinx.ext import autodoc, viewcode
 from sphinx.util import logging
 from docutils import nodes
 
@@ -1264,6 +1264,22 @@ def on_viewcode_find_source(app, modname):
     # Prevent viewcode importing panda3d.* modules.
     if modname == 'panda3d' or modname.startswith('panda3d.'):
         return '', {}
+
+
+viewcode_collect_pages = viewcode.collect_pages
+
+
+def on_viewcode_collect_pages(app):
+    # Only the Python variation links to the module source pages.  Generating
+    # them is slow, so don't do it for the C++ variation as well.
+    variation = getattr(app.builder, 'current_variation', None)
+    if variation and variation[0] == 'cpp':
+        return iter(())
+    return viewcode_collect_pages(app)
+
+
+# This needs to happen before viewcode's setup() connects the original.
+viewcode.collect_pages = on_viewcode_collect_pages
 
 
 def setup(app):
