@@ -14,8 +14,8 @@ Just Works, Right out of the Box
 No-hassle install:
 
 -  Convenient installer packages for Windows, macOS and Linux
--  Supports Windows versions all the way from Windows Vista to Windows 10
--  Supports OS X 10.9 "Mavericks" through macOS 11 "Big Sur"
+-  Supports Windows versions all the way from Windows 7 to Windows 11
+-  Supports macOS 10.13 "High Sierra" through macOS 27 "Golden Gate"
 -  Only one external dependency: working graphics driver
 -  Sample programs run right out of Start Menu
 -  No compilation step needed
