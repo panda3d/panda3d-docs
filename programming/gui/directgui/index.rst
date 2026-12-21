@@ -271,6 +271,9 @@ DirectGUI
 
    (work in progress, more to come soon.)
 
+Table of Contents
+-----------------
+
 .. toctree::
    :maxdepth: 1
 
