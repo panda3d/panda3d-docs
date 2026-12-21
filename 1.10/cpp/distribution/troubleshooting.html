@@ -90,6 +90,8 @@
 
 
 
+
+
   
     <a class="sidebar-variation-link" href="../../python/distribution/troubleshooting.html">Python</a>
   
@@ -103,6 +105,7 @@
   
 
   
+
 
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -751,6 +754,14 @@ you must build the package manually for each individual platform.</p>
 <dt>AttributeError: module ‘nt’ has no attribute ‘_path_splitroot’</dt><dd><p>This was a compatibility issue with Python 3.8.10, which is fixed as of
 Panda3D 1.10.10. If you cannot upgrade to Panda3D 1.10.10 (or higher), you
 need to downgrade to an older version of Python.</p>
+</dd>
+<dt>Package cannot find its own files or libraries in compiled application</dt><dd><p>Some packages use the <code class="docutils literal notranslate"><span class="pre">__file__</span></code> attribute to locate files that are
+installed alongside them. When using Python 3.11 or higher with a version of
+Panda3D older than 1.10.17, this attribute contained a path on the machine
+that the application was built on, instead of the path to the compiled
+executable. If you see an error message referring to a non-existent path in a
+Python installation, please upgrade to Panda3D 1.10.17 or higher, or switch
+back to an older version of Python.</p>
 </dd>
 <dt>Cryptic FileNotFoundError when using virtualenv</dt><dd><p>The build process is tested and known to work with the built-in <a class="reference external" href="https://docs.python.org/3/library/venv.html#module-venv" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">venv</span></code></a>
 module that has been part of Python since version 3.3 as well as with

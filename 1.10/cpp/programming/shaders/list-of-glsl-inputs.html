@@ -90,6 +90,8 @@
 
 
 
+
+
   
     <a class="sidebar-variation-link" href="../../../python/programming/shaders/list-of-glsl-inputs.html">Python</a>
   
@@ -103,6 +105,7 @@
   
 
   
+
 
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -903,6 +906,53 @@ any shader stage.</p>
 <span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">end</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">scale</span><span class="p">;</span><span class="w"> </span><span class="c1">// 1.0 / (end - start)</span>
 <span class="p">}</span><span class="w"> </span><span class="n">p3d_Fog</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>In addition to the above matrices, it is possible to request arbitrary matrices
+(or parts of matrices), either of the current model, or of an arbitrary node.
+In the latter case, the node should be supplied to the shader via a call to
+<a class="reference internal" href="../../reference/panda3d.core.NodePath.html#_CPPv4N8NodePath16set_shader_inputERK11ShaderInput" title="NodePath::set_shader_input"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_shader_input()</span></code></a>. See the section on
+<a class="reference internal" href="coordinate-spaces.html#shaders-and-coordinate-spaces"><span class="std std-ref">Shaders and Coordinate Spaces</span></a> for more information.</p>
+<div class="highlight-glsl notranslate"><div class="highlight"><pre><span></span><span class="c1">// A matrix that transforms from coordinate system X to coordinate system Y.</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">mat4</span><span class="w"> </span><span class="n">trans_x_to_y</span><span class="p">;</span>
+<span class="c1">// Transpose of trans_x_to_y</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">mat4</span><span class="w"> </span><span class="n">tpose_x_to_y</span><span class="p">;</span>
+
+<span class="c1">// Row 0 of trans_x_to_y.</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">row0_x_to_y</span><span class="p">;</span>
+<span class="c1">// Row 1 of trans_x_to_y.</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">row1_x_to_y</span><span class="p">;</span>
+<span class="c1">// Row 2 of trans_x_to_y.</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">row2_x_to_y</span><span class="p">;</span>
+<span class="c1">// Row 3 of trans_x_to_y.</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">row3_x_to_y</span><span class="p">;</span>
+
+<span class="c1">// Col 0 of trans_x_to_y.</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">col0_x_to_y</span><span class="p">;</span>
+<span class="c1">// Col 1 of trans_x_to_y.</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">col1_x_to_y</span><span class="p">;</span>
+<span class="c1">// Col 2 of trans_x_to_y.</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">col2_x_to_y</span><span class="p">;</span>
+<span class="c1">// Col 3 of trans_x_to_y.</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">col3_x_to_y</span><span class="p">;</span>
+
+<span class="c1">// Model-Space Transform of X, aka trans_x_to_model</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">mat4</span><span class="w"> </span><span class="n">mstrans_x</span><span class="p">;</span>
+<span class="c1">// Clip-Space Transform of X, aka trans_x_to_clip</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">mat4</span><span class="w"> </span><span class="n">cstrans_x</span><span class="p">;</span>
+<span class="c1">// World-Space Transform of X, aka trans_x_to_world</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">mat4</span><span class="w"> </span><span class="n">wstrans_x</span><span class="p">;</span>
+<span class="c1">// View-Space Transform of X, aka trans_x_to_view</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">mat4</span><span class="w"> </span><span class="n">vstrans_x</span><span class="p">;</span>
+
+<span class="c1">// Model-Space Position of X, aka row3_x_to_model</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">mspos_x</span><span class="p">;</span>
+<span class="c1">// Clip-Space Position of X, aka row3_x_to_clip</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">cspos_x</span><span class="p">;</span>
+<span class="c1">// World-Space Position of X, aka row3_x_to_world</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">wspos_x</span><span class="p">;</span>
+<span class="c1">// View-Space Position of X, aka row3_x_to_view</span>
+<span class="k">uniform</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">vspos_x</span><span class="p">;</span>
 </pre></div>
 </div>
 <p>Besides these predefined uniform inputs, it is possible to use most of the types

@@ -90,6 +90,8 @@
 
 
 
+
+
   
     <a class="sidebar-variation-link" href="../../../python/programming/shaders/known-shader-issues.html">Python</a>
   
@@ -103,6 +105,7 @@
   
 
   
+
 
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -702,6 +705,16 @@ work on ARM-based machines, such as Apple Silicon computers.</p>
 If you need to target Apple Silicon computers or other ARM-based machines, use
 GLSL shaders. This will be remedied in Panda3D 1.11, but it is nonetheless
 recommended to migrate to GLSL as Cg will be deprecated in a future version.</p>
+</section>
+<section id="problem-no-cg-shaders-with-headless-rendering">
+<h2>Problem: No Cg Shaders with Headless Rendering<a class="headerlink" href="#problem-no-cg-shaders-with-headless-rendering" title="Permalink to this heading"></a></h2>
+<p><em>Problem:</em> Cg shaders, including the shader generator and CommonFilters, don’t
+work when using the <code class="docutils literal notranslate"><span class="pre">p3headlessgl</span></code> display module, which Panda3D can use to
+render on Linux systems without an X server.</p>
+<p><em>Workaround:</em> The NVIDIA Cg Toolkit only works with GLX, whereas
+<code class="docutils literal notranslate"><span class="pre">p3headlessgl</span></code> uses EGL. As of Panda3D 1.10.17, Cg support is always disabled
+when using EGL. Use GLSL shaders instead, or use the regular <code class="docutils literal notranslate"><span class="pre">pandagl</span></code> display
+module with a virtual X server, such as Xvfb.</p>
 </section>
 <section id="problem-glsl-versions-on-macos">
 <h2>Problem: GLSL Versions on macOS<a class="headerlink" href="#problem-glsl-versions-on-macos" title="Permalink to this heading"></a></h2>
