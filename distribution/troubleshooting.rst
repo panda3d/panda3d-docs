@@ -72,6 +72,15 @@ AttributeError: module 'nt' has no attribute '_path_splitroot'
    Panda3D 1.10.10. If you cannot upgrade to Panda3D 1.10.10 (or higher), you
    need to downgrade to an older version of Python.
 
+Package cannot find its own files or libraries in compiled application
+   Some packages use the ``__file__`` attribute to locate files that are
+   installed alongside them. When using Python 3.11 or higher with a version of
+   Panda3D older than 1.10.17, this attribute contained a path on the machine
+   that the application was built on, instead of the path to the compiled
+   executable. If you see an error message referring to a non-existent path in a
+   Python installation, please upgrade to Panda3D 1.10.17 or higher, or switch
+   back to an older version of Python.
+
 Cryptic FileNotFoundError when using virtualenv
    The build process is tested and known to work with the built-in :mod:`venv`
    module that has been part of Python since version 3.3 as well as with
