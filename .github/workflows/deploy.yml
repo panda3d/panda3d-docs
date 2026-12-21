@@ -51,7 +51,15 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install --no-install-recommends graphviz
-        pip install -r requirements.txt
+        # pip tries the extra index for every single package, so if
+        # archive.panda3d.org is down, leave it out and use PyPI only
+        if curl -sfI -m 10 -o /dev/null https://archive.panda3d.org/; then
+          pip install -r requirements.txt
+        else
+          echo "::warning::archive.panda3d.org unreachable, installing from PyPI only"
+          grep -v '^--extra-index-url' requirements.txt > requirements-pypi.txt
+          pip install -r requirements-pypi.txt
+        fi
     # navigation_depth=3 to leave API classes out of sidebar, to reduce size
     - name: Build HTML manual
       run: |
