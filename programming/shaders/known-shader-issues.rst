@@ -16,6 +16,18 @@ If you need to target Apple Silicon computers or other ARM-based machines, use
 GLSL shaders. This will be remedied in Panda3D 1.11, but it is nonetheless
 recommended to migrate to GLSL as Cg will be deprecated in a future version.
 
+Problem: No Cg Shaders with Headless Rendering
+----------------------------------------------
+
+*Problem:* Cg shaders, including the shader generator and CommonFilters, don't
+work when using the ``p3headlessgl`` display module, which Panda3D can use to
+render on Linux systems without an X server.
+
+*Workaround:* The NVIDIA Cg Toolkit only works with GLX, whereas
+``p3headlessgl`` uses EGL. As of Panda3D 1.10.17, Cg support is always disabled
+when using EGL. Use GLSL shaders instead, or use the regular ``pandagl`` display
+module with a virtual X server, such as Xvfb.
+
 Problem: GLSL Versions on macOS
 -------------------------------
 
