@@ -5,12 +5,23 @@ on:
       - "[0-9]+.[0-9]+"
 jobs:
   build:
-    name: Build
+    name: Deploy to docs.panda3d.org
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: true
     steps:
+    # Bail out early if the server can't be reached
+    - name: Check server is reachable
+      run: |
+        trap 'rm -rf id_rsa empty' EXIT
+        echo "${{ secrets.SSH_IDENTITY }}" > id_rsa
+        chmod 600 id_rsa
+        mkdir empty
+        rsync --dry-run -r -e 'ssh -l ${{ secrets.SSH_USER }} -p ${{ secrets.SSH_PORT }} -i id_rsa -o StrictHostKeyChecking=no -o ConnectTimeout=30' empty/ "panda3d.org:$(basename ${{ github.ref }})/" || {
+          echo "::error::Cannot reach panda3d.org, not building"
+          exit 1
+        }
     - uses: actions/checkout@v1
     - uses: actions/setup-python@v1
       with:
