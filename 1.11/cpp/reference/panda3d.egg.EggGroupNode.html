@@ -1,0 +1,1116 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EggGroupNode &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/cpp/reference/panda3d.egg.EggGroupNode.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    
+    var URL_ROOT = "../../";
+    </script>
+    
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="EggGroupUniquifier" href="panda3d.egg.EggGroupUniquifier.html" />
+    <link rel="prev" title="EggGroup" href="panda3d.egg.EggGroup.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.egg.EggGroupNode.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.html">panda3d</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.egg.html">panda3d.egg</a></li>
+      <li class="breadcrumb-item active">EggGroupNode</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/reference/panda3d.egg.EggGroupNode.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.egg.EggGroup.html" class="btn btn-neutral float-left" title="EggGroup" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.egg.EggGroupUniquifier.html" class="btn btn-neutral float-right" title="EggGroupUniquifier" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="egggroupnode">
+<h1>EggGroupNode<a class="headerlink" href="#egggroupnode" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv412EggGroupNode">
+<span id="_CPPv312EggGroupNode"></span><span id="_CPPv212EggGroupNode"></span><span id="EggGroupNode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EggGroupNode</span></span></span><a class="headerlink" href="#_CPPv412EggGroupNode" title="Link to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.egg.EggNode.html#_CPPv47EggNode" title="EggNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">EggNode</span></code></a></p>
+<p>A base class for nodes in the hierarchy that are not leaf nodes.  (See also
+<a class="reference internal" href="panda3d.egg.EggGroup.html#_CPPv48EggGroup" title="EggGroup"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">EggGroup</span></code></a>, which is specifically the “&lt;Group&gt;” node in egg.)</p>
+<p>An EggGroupNode is an STL-style container of pointers to <a class="reference internal" href="panda3d.egg.EggNode.html#_CPPv47EggNode" title="EggNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">EggNodes</span></code></a>, like a
+vector.  Functions push_back()/pop_back() and insert()/erase() are provided
+to manipulate the list.  The list may also be operated on (read-only) via
+iterators and begin()/end().</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-88136925bc7bb2152145804d9553b1a042a04013.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of EggGroupNode</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode16TriangulateFlagsE">
+<span id="_CPPv3N12EggGroupNode16TriangulateFlagsE"></span><span id="_CPPv2N12EggGroupNode16TriangulateFlagsE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TriangulateFlags</span></span></span><a class="headerlink" href="#_CPPv4N12EggGroupNode16TriangulateFlagsE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode16TriangulateFlags9T_polygonE">
+<span id="_CPPv3N12EggGroupNode16TriangulateFlags9T_polygonE"></span><span id="_CPPv2N12EggGroupNode16TriangulateFlags9T_polygonE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T_polygon</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N12EggGroupNode16TriangulateFlags9T_polygonE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode16TriangulateFlags8T_convexE">
+<span id="_CPPv3N12EggGroupNode16TriangulateFlags8T_convexE"></span><span id="_CPPv2N12EggGroupNode16TriangulateFlags8T_convexE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T_convex</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N12EggGroupNode16TriangulateFlags8T_convexE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode16TriangulateFlags11T_compositeE">
+<span id="_CPPv3N12EggGroupNode16TriangulateFlags11T_compositeE"></span><span id="_CPPv2N12EggGroupNode16TriangulateFlags11T_compositeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T_composite</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N12EggGroupNode16TriangulateFlags11T_compositeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode16TriangulateFlags9T_recurseE">
+<span id="_CPPv3N12EggGroupNode16TriangulateFlags9T_recurseE"></span><span id="_CPPv2N12EggGroupNode16TriangulateFlags9T_recurseE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T_recurse</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><a class="headerlink" href="#_CPPv4N12EggGroupNode16TriangulateFlags9T_recurseE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode16TriangulateFlags13T_flat_shadedE">
+<span id="_CPPv3N12EggGroupNode16TriangulateFlags13T_flat_shadedE"></span><span id="_CPPv2N12EggGroupNode16TriangulateFlags13T_flat_shadedE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T_flat_shaded</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">16</span></span><a class="headerlink" href="#_CPPv4N12EggGroupNode16TriangulateFlags13T_flat_shadedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode12EggGroupNodeENSt6stringE">
+<span id="_CPPv3N12EggGroupNode12EggGroupNodeENSt6stringE"></span><span id="_CPPv2N12EggGroupNode12EggGroupNodeENSt6stringE"></span><span id="EggGroupNode::EggGroupNode__ss"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EggGroupNode</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;&quot;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode12EggGroupNodeENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode12EggGroupNodeERK12EggGroupNode">
+<span id="_CPPv3N12EggGroupNode12EggGroupNodeERK12EggGroupNode"></span><span id="_CPPv2N12EggGroupNode12EggGroupNodeERK12EggGroupNode"></span><span id="EggGroupNode::EggGroupNode__EggGroupNodeCR"></span><span class="sig-name descname"><span class="n"><span class="pre">EggGroupNode</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N12EggGroupNode12EggGroupNodeERK12EggGroupNode" title="EggGroupNode::EggGroupNode"><span class="n"><span class="pre">EggGroupNode</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">copy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode12EggGroupNodeERK12EggGroupNode" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode9add_childEP7EggNode">
+<span id="_CPPv3N12EggGroupNode9add_childEP7EggNode"></span><span id="_CPPv2N12EggGroupNode9add_childEP7EggNode"></span><span id="EggGroupNode::add_child__EggNodeP"></span><a class="reference internal" href="panda3d.egg.EggNode.html#_CPPv47EggNode" title="EggNode"><span class="n"><span class="pre">EggNode</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">add_child</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.egg.EggNode.html#_CPPv47EggNode" title="EggNode"><span class="n"><span class="pre">EggNode</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">node</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode9add_childEP7EggNode" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the indicated child to the group and returns it.  If the child node is
+already a child of some other node, removes it first.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode21apply_first_attributeEb">
+<span id="_CPPv3N12EggGroupNode21apply_first_attributeEb"></span><span id="_CPPv2N12EggGroupNode21apply_first_attributeEb"></span><span id="EggGroupNode::apply_first_attribute__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply_first_attribute</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">recurse</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode21apply_first_attributeEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the first vertex of the triangle (or each component) to the primitive
+normal and/or color, if the primitive is flat-shaded.  This reflects the
+DirectX convention of storing flat-shaded properties on the first vertex,
+although it is not usually a convention in Egg.</p>
+<p>This may create redundant vertices in the vertex pool, so it may be a good
+idea to follow this up with <a class="reference internal" href="#_CPPv4N12EggGroupNode22remove_unused_verticesEb" title="EggGroupNode::remove_unused_vertices"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">remove_unused_vertices()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode20apply_last_attributeEb">
+<span id="_CPPv3N12EggGroupNode20apply_last_attributeEb"></span><span id="_CPPv2N12EggGroupNode20apply_last_attributeEb"></span><span id="EggGroupNode::apply_last_attribute__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">apply_last_attribute</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">recurse</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode20apply_last_attributeEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the last vertex of the triangle (or each component) to the primitive
+normal and/or color, if the primitive is flat-shaded.  This reflects the
+OpenGL convention of storing flat-shaded properties on the last vertex,
+although it is not usually a convention in Egg.</p>
+<p>This may create redundant vertices in the vertex pool, so it may be a good
+idea to follow this up with <a class="reference internal" href="#_CPPv4N12EggGroupNode22remove_unused_verticesEb" title="EggGroupNode::remove_unused_vertices"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">remove_unused_vertices()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode5clearEv">
+<span id="_CPPv3N12EggGroupNode5clearEv"></span><span id="_CPPv2N12EggGroupNode5clearEv"></span><span id="EggGroupNode::clear__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode5clearEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode23clear_connected_shadingEv">
+<span id="_CPPv3N12EggGroupNode23clear_connected_shadingEv"></span><span id="_CPPv2N12EggGroupNode23clear_connected_shadingEv"></span><span id="EggGroupNode::clear_connected_shading__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_connected_shading</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode23clear_connected_shadingEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Resets the connected_shading information on all primitives at this node and
+below, so that it may be accurately rederived by the next call to
+<a class="reference internal" href="#_CPPv4N12EggGroupNode21get_connected_shadingEv" title="EggGroupNode::get_connected_shading"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_connected_shading()</span></code></a>.</p>
+<p>It may be a good idea to call <a class="reference internal" href="#_CPPv4N12EggGroupNode22remove_unused_verticesEb" title="EggGroupNode::remove_unused_vertices"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">remove_unused_vertices()</span></code></a> as well, to
+establish the correct connectivity between common vertices.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK12EggGroupNode5emptyEv">
+<span id="_CPPv3NK12EggGroupNode5emptyEv"></span><span id="_CPPv2NK12EggGroupNode5emptyEv"></span><span id="EggGroupNode::empty__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">empty</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK12EggGroupNode5emptyEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK12EggGroupNode10find_childENSt11string_viewE">
+<span id="_CPPv3NK12EggGroupNode10find_childENSt11string_viewE"></span><span id="_CPPv2NK12EggGroupNode10find_childENSt11string_viewE"></span><span id="EggGroupNode::find_child__std::string_viewC"></span><a class="reference internal" href="panda3d.egg.EggNode.html#_CPPv47EggNode" title="EggNode"><span class="n"><span class="pre">EggNode</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">find_child</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK12EggGroupNode10find_childENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the child of this node whose name is the indicated string, or NULL
+if there is no child of this node by that name.  Does not search
+recursively.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode15force_filenamesERK8Filename">
+<span id="_CPPv3N12EggGroupNode15force_filenamesERK8Filename"></span><span id="_CPPv2N12EggGroupNode15force_filenamesERK8Filename"></span><span id="EggGroupNode::force_filenames__FilenameCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">force_filenames</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">directory</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode15force_filenamesERK8Filename" title="Link to this definition"></a><br /></dt>
+<dd><p>Similar to <a class="reference internal" href="#_CPPv4N12EggGroupNode17resolve_filenamesERK11DSearchPath" title="EggGroupNode::resolve_filenames"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">resolve_filenames</span></code></a>, but each non-absolute filename encountered is
+arbitrarily taken to be in the indicated directory, whether or not the so-
+named filename exists.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK12EggGroupNode12get_childrenEv">
+<span id="_CPPv3NK12EggGroupNode12get_childrenEv"></span><span id="_CPPv2NK12EggGroupNode12get_childrenEv"></span><span id="EggGroupNode::get_children__voidC"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_children</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK12EggGroupNode12get_childrenEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode14get_class_typeEv">
+<span id="_CPPv3N12EggGroupNode14get_class_typeEv"></span><span id="_CPPv2N12EggGroupNode14get_class_typeEv"></span><span id="EggGroupNode::get_class_type__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.TypeHandle.html#_CPPv410TypeHandle" title="TypeHandle"><span class="n"><span class="pre">TypeHandle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_class_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode14get_class_typeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode21get_connected_shadingEv">
+<span id="_CPPv3N12EggGroupNode21get_connected_shadingEv"></span><span id="_CPPv2N12EggGroupNode21get_connected_shadingEv"></span><span id="EggGroupNode::get_connected_shading__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_connected_shading</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode21get_connected_shadingEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Queries the connected_shading information on all primitives at this node
+and below, to ensure that it has been completely filled in before we start
+mucking around with vertices.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode15get_first_childEv">
+<span id="_CPPv3N12EggGroupNode15get_first_childEv"></span><span id="_CPPv2N12EggGroupNode15get_first_childEv"></span><span id="EggGroupNode::get_first_child__void"></span><a class="reference internal" href="panda3d.egg.EggNode.html#_CPPv47EggNode" title="EggNode"><span class="n"><span class="pre">EggNode</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_first_child</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode15get_first_childEv" title="Link to this definition"></a><br /></dt>
+<dd><p>This is an alternate way to traverse the list of children.  It is mainly
+provided for scripting code, which can’t use the iterators defined above
+(they don’t export through interrogate very well). These are, of course,
+non-thread-safe.</p>
+<p>Returns the first child in the group’s list of children, or NULL if the
+list of children is empty.  Can be used with <a class="reference internal" href="#_CPPv4N12EggGroupNode14get_next_childEv" title="EggGroupNode::get_next_child"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_next_child()</span></code></a> to return the
+complete list of children without using the iterator class; however, this
+is non-thread-safe, and so is not recommended except for languages other
+than C++ which cannot use the iterators.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode14get_next_childEv">
+<span id="_CPPv3N12EggGroupNode14get_next_childEv"></span><span id="_CPPv2N12EggGroupNode14get_next_childEv"></span><span id="EggGroupNode::get_next_child__void"></span><a class="reference internal" href="panda3d.egg.EggNode.html#_CPPv47EggNode" title="EggNode"><span class="n"><span class="pre">EggNode</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_next_child</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode14get_next_childEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the next child in the group’s list of children since the last call
+to <a class="reference internal" href="#_CPPv4N12EggGroupNode15get_first_childEv" title="EggGroupNode::get_first_child"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_first_child()</span></code></a> or get_next_child(), or NULL if the last child has
+been returned.  Can be used with <a class="reference internal" href="#_CPPv4N12EggGroupNode15get_first_childEv" title="EggGroupNode::get_first_child"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_first_child()</span></code></a> to return the complete
+list of children without using the iterator class; however, this is non-
+thread-safe, and so is not recommended except for languages other than C++
+which cannot use the iterators.</p>
+<p>It is an error to call this without previously calling <a class="reference internal" href="#_CPPv4N12EggGroupNode15get_first_childEv" title="EggGroupNode::get_first_child"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_first_child()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK12EggGroupNode22has_absolute_pathnamesEv">
+<span id="_CPPv3NK12EggGroupNode22has_absolute_pathnamesEv"></span><span id="_CPPv2NK12EggGroupNode22has_absolute_pathnamesEv"></span><span id="EggGroupNode::has_absolute_pathnames__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_absolute_pathnames</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK12EggGroupNode22has_absolute_pathnamesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if any nodes at this level and below include a reference to a
+file via an absolute pathname, or false if all references are relative.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK12EggGroupNode11has_normalsEv">
+<span id="_CPPv3NK12EggGroupNode11has_normalsEv"></span><span id="_CPPv2NK12EggGroupNode11has_normalsEv"></span><span id="EggGroupNode::has_normals__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_normals</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK12EggGroupNode11has_normalsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if any of the primitives (e.g.  polygons) defined within this
+group or below have either face or vertex normals defined, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK12EggGroupNode14has_primitivesEv">
+<span id="_CPPv3NK12EggGroupNode14has_primitivesEv"></span><span id="_CPPv2NK12EggGroupNode14has_primitivesEv"></span><span id="EggGroupNode::has_primitives__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_primitives</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK12EggGroupNode14has_primitivesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if there are any primitives (e.g.  polygons) defined within
+this group or below, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode8is_rightERK9LVector2dRK9LVector2d">
+<span id="_CPPv3N12EggGroupNode8is_rightERK9LVector2dRK9LVector2d"></span><span id="_CPPv2N12EggGroupNode8is_rightERK9LVector2dRK9LVector2d"></span><span id="EggGroupNode::is_right__LVector2dCR.LVector2dCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_right</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVector2d.html#_CPPv49LVector2d" title="LVector2d"><span class="n"><span class="pre">LVector2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span>, <a class="reference internal" href="panda3d.core.LVector2d.html#_CPPv49LVector2d" title="LVector2d"><span class="n"><span class="pre">LVector2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v2</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode8is_rightERK9LVector2dRK9LVector2d" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the 2-d v1 is to the right of v2.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK12EggGroupNode20joint_has_primitivesEv">
+<span id="_CPPv3NK12EggGroupNode20joint_has_primitivesEv"></span><span id="_CPPv2NK12EggGroupNode20joint_has_primitivesEv"></span><span id="EggGroupNode::joint_has_primitives__voidC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">joint_has_primitives</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK12EggGroupNode20joint_has_primitivesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if there are any primitives (e.g.  polygons) defined within
+this group or below, but the search does not include nested joints.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode21make_point_primitivesEv">
+<span id="_CPPv3N12EggGroupNode21make_point_primitivesEv"></span><span id="_CPPv2N12EggGroupNode21make_point_primitivesEv"></span><span id="EggGroupNode::make_point_primitives__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_point_primitives</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode21make_point_primitivesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Creates <a class="reference internal" href="panda3d.core.PointLight.html#_CPPv410PointLight" title="PointLight"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PointLight</span></code></a> primitives to reference any otherwise unreferences
+vertices discovered in this group or below.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode14mesh_trianglesEi">
+<span id="_CPPv3N12EggGroupNode14mesh_trianglesEi"></span><span id="_CPPv2N12EggGroupNode14mesh_trianglesEi"></span><span id="EggGroupNode::mesh_triangles__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mesh_triangles</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flags</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode14mesh_trianglesEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Combine triangles together into triangle strips, at this group and below.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode25post_apply_flat_attributeEb">
+<span id="_CPPv3N12EggGroupNode25post_apply_flat_attributeEb"></span><span id="_CPPv2N12EggGroupNode25post_apply_flat_attributeEb"></span><span id="EggGroupNode::post_apply_flat_attribute__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">post_apply_flat_attribute</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">recurse</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode25post_apply_flat_attributeEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Intended as a followup to <a class="reference internal" href="#_CPPv4N12EggGroupNode20apply_last_attributeEb" title="EggGroupNode::apply_last_attribute"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">apply_last_attribute()</span></code></a>, this also sets an
+attribute on the first vertices of the primitive, if they don’t already
+have an attribute set, just so they end up with <em>something</em>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode25recompute_polygon_normalsE16CoordinateSystem">
+<span id="_CPPv3N12EggGroupNode25recompute_polygon_normalsE16CoordinateSystem"></span><span id="_CPPv2N12EggGroupNode25recompute_polygon_normalsE16CoordinateSystem"></span><span id="EggGroupNode::recompute_polygon_normals__CoordinateSystem"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">recompute_polygon_normals</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode25recompute_polygon_normalsE16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Recomputes all the polygon normals for polygon geometry at this group node
+and below so that they accurately reflect the vertex positions.  Normals
+are removed from the vertices and defined only on polygons, giving the
+geometry a faceted appearance.</p>
+<p>This function also removes degenerate polygons that do not have enough
+vertices to define a normal.  It does not affect normals for other kinds of
+primitives like Nurbs or Points.</p>
+<p>This function does not remove or adjust vertices in the vertex pool; it
+only adds new vertices with the normals removed.  Thus, it is a good idea
+to call <a class="reference internal" href="#_CPPv4N12EggGroupNode22remove_unused_verticesEb" title="EggGroupNode::remove_unused_vertices"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">remove_unused_vertices()</span></code></a> after calling this.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode26recompute_tangent_binormalERK11GlobPattern">
+<span id="_CPPv3N12EggGroupNode26recompute_tangent_binormalERK11GlobPattern"></span><span id="_CPPv2N12EggGroupNode26recompute_tangent_binormalERK11GlobPattern"></span><span id="EggGroupNode::recompute_tangent_binormal__GlobPatternCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">recompute_tangent_binormal</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GlobPattern.html#_CPPv411GlobPattern" title="GlobPattern"><span class="n"><span class="pre">GlobPattern</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">uv_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode26recompute_tangent_binormalERK11GlobPattern" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode26recompute_tangent_binormalERK13vector_string">
+<span id="_CPPv3N12EggGroupNode26recompute_tangent_binormalERK13vector_string"></span><span id="_CPPv2N12EggGroupNode26recompute_tangent_binormalERK13vector_string"></span><span id="EggGroupNode::recompute_tangent_binormal__vector_stringCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">recompute_tangent_binormal</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">vector_string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">names</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode26recompute_tangent_binormalERK13vector_string" title="Link to this definition"></a><br /></dt>
+<dd><p>This function recomputes the tangent and binormal for the named texture
+coordinate set for all vertices at this level and below.  Use the empty
+string for the default texture coordinate set.</p>
+<p>It is necessary for each vertex to already have a normal (or at least a
+polygon normal), as well as a texture coordinate in the named texture
+coordinate set, before calling this function.  You might precede this with
+<a class="reference internal" href="#_CPPv4N12EggGroupNode24recompute_vertex_normalsEd16CoordinateSystem" title="EggGroupNode::recompute_vertex_normals"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">recompute_vertex_normals()</span></code></a> to ensure that the normals exist.</p>
+<p>Like <a class="reference internal" href="#_CPPv4N12EggGroupNode24recompute_vertex_normalsEd16CoordinateSystem" title="EggGroupNode::recompute_vertex_normals"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">recompute_vertex_normals()</span></code></a>, this function does not remove or adjust
+vertices in the vertex pool; it only adds new vertices with the new
+tangents and binormals computed.  Thus, it is a good idea to call
+<a class="reference internal" href="#_CPPv4N12EggGroupNode22remove_unused_verticesEb" title="EggGroupNode::remove_unused_vertices"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">remove_unused_vertices()</span></code></a> after calling this.</p>
+<p>This function recomputes the tangent and binormal for the named texture
+coordinate sets.  Returns true if anything was done.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode31recompute_tangent_binormal_autoEv">
+<span id="_CPPv3N12EggGroupNode31recompute_tangent_binormal_autoEv"></span><span id="_CPPv2N12EggGroupNode31recompute_tangent_binormal_autoEv"></span><span id="EggGroupNode::recompute_tangent_binormal_auto__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">recompute_tangent_binormal_auto</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode31recompute_tangent_binormal_autoEv" title="Link to this definition"></a><br /></dt>
+<dd><p>This function recomputes the tangent and binormal for any texture
+coordinate set that affects a normal map.  Returns true if anything was
+done.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode24recompute_vertex_normalsEd16CoordinateSystem">
+<span id="_CPPv3N12EggGroupNode24recompute_vertex_normalsEd16CoordinateSystem"></span><span id="_CPPv2N12EggGroupNode24recompute_vertex_normalsEd16CoordinateSystem"></span><span id="EggGroupNode::recompute_vertex_normals__double.CoordinateSystem"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">recompute_vertex_normals</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">threshold</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode24recompute_vertex_normalsEd16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Recomputes all the vertex normals for polygon geometry at this group node
+and below so that they accurately reflect the vertex positions.  A shared
+edge between two polygons (even in different groups) is considered smooth
+if the angle between the two edges is less than threshold degrees.</p>
+<p>This function also removes degenerate polygons that do not have enough
+vertices to define a normal.  It does not affect normals for other kinds of
+primitives like Nurbs or Points.</p>
+<p>This function does not remove or adjust vertices in the vertex pool; it
+only adds new vertices with the correct normals.  Thus, it is a good idea
+to call <a class="reference internal" href="#_CPPv4N12EggGroupNode22remove_unused_verticesEb" title="EggGroupNode::remove_unused_vertices"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">remove_unused_vertices()</span></code></a> after calling this.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode12remove_childEP7EggNode">
+<span id="_CPPv3N12EggGroupNode12remove_childEP7EggNode"></span><span id="_CPPv2N12EggGroupNode12remove_childEP7EggNode"></span><span id="EggGroupNode::remove_child__EggNodeP"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.egg.EggNode.html#_CPPv47EggNode" title="EggNode"><span class="n"><span class="pre">EggNode</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remove_child</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.egg.EggNode.html#_CPPv47EggNode" title="EggNode"><span class="n"><span class="pre">EggNode</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">node</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode12remove_childEP7EggNode" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes the indicated child node from the group and returns it.  If the
+child was not already in the group, does nothing and returns NULL.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode25remove_invalid_primitivesEb">
+<span id="_CPPv3N12EggGroupNode25remove_invalid_primitivesEb"></span><span id="_CPPv2N12EggGroupNode25remove_invalid_primitivesEb"></span><span id="EggGroupNode::remove_invalid_primitives__b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remove_invalid_primitives</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">recurse</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode25remove_invalid_primitivesEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes primitives at this level and below which appear to be degenerate;
+e.g.  polygons with fewer than 3 vertices, etc.  Returns the number of
+primitives removed.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode22remove_unused_verticesEb">
+<span id="_CPPv3N12EggGroupNode22remove_unused_verticesEb"></span><span id="_CPPv2N12EggGroupNode22remove_unused_verticesEb"></span><span id="EggGroupNode::remove_unused_vertices__b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remove_unused_vertices</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">recurse</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode22remove_unused_verticesEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes all vertices from VertexPools within this group or below that are
+not referenced by at least one primitive.  Also collapses together
+equivalent vertices, and renumbers all vertices after the operation so
+their indices are consecutive, beginning at zero.  Returns the total number
+of vertices removed.</p>
+<p>Note that this operates on the VertexPools within this group level, without
+respect to primitives that reference these vertices (unlike other functions
+like <a class="reference internal" href="#_CPPv4N12EggGroupNode13strip_normalsEv" title="EggGroupNode::strip_normals"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">strip_normals()</span></code></a>).  It is therefore most useful to call this on the
+<a class="reference internal" href="panda3d.egg.EggData.html#_CPPv47EggData" title="EggData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">EggData</span></code></a> root, rather than on a subgroup within the hierarchy, since a
+VertexPool may appear anywhere in the hierarchy.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode12rename_nodesE13vector_stringb">
+<span id="_CPPv3N12EggGroupNode12rename_nodesE13vector_stringb"></span><span id="_CPPv2N12EggGroupNode12rename_nodesE13vector_stringb"></span><span id="EggGroupNode::rename_nodes__vector_string.b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rename_nodes</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">vector_string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">strip_prefix</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">recurse</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode12rename_nodesE13vector_stringb" title="Link to this definition"></a><br /></dt>
+<dd><p>Rename by stripping out the prefix</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode17resolve_filenamesERK11DSearchPath">
+<span id="_CPPv3N12EggGroupNode17resolve_filenamesERK11DSearchPath"></span><span id="_CPPv2N12EggGroupNode17resolve_filenamesERK11DSearchPath"></span><span id="EggGroupNode::resolve_filenames__DSearchPathCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resolve_filenames</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.DSearchPath.html#_CPPv411DSearchPath" title="DSearchPath"><span class="n"><span class="pre">DSearchPath</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">searchpath</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode17resolve_filenamesERK11DSearchPath" title="Link to this definition"></a><br /></dt>
+<dd><p>Walks the tree and attempts to resolve any filenames encountered.  This
+looks up filenames along the specified search path; it does not
+automatically search the model_path for missing files.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode23reverse_vertex_orderingEv">
+<span id="_CPPv3N12EggGroupNode23reverse_vertex_orderingEv"></span><span id="_CPPv2N12EggGroupNode23reverse_vertex_orderingEv"></span><span id="EggGroupNode::reverse_vertex_ordering__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reverse_vertex_ordering</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode23reverse_vertex_orderingEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Reverses the vertex ordering of all polygons defined at this node and
+below.  Does not change the surface normals, if any.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK12EggGroupNode4sizeEv">
+<span id="_CPPv3NK12EggGroupNode4sizeEv"></span><span id="_CPPv2NK12EggGroupNode4sizeEv"></span><span id="EggGroupNode::size__voidC"></span><span class="n"><span class="pre">size_type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK12EggGroupNode4sizeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode14steal_childrenER12EggGroupNode">
+<span id="_CPPv3N12EggGroupNode14steal_childrenER12EggGroupNode"></span><span id="_CPPv2N12EggGroupNode14steal_childrenER12EggGroupNode"></span><span id="EggGroupNode::steal_children__EggGroupNodeR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">steal_children</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412EggGroupNode" title="EggGroupNode"><span class="n"><span class="pre">EggGroupNode</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode14steal_childrenER12EggGroupNode" title="Link to this definition"></a><br /></dt>
+<dd><p>Moves all the children from the other node to this one.  This is especially
+useful because the group node copy assignment operator does not copy
+children.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode13strip_normalsEv">
+<span id="_CPPv3N12EggGroupNode13strip_normalsEv"></span><span id="_CPPv2N12EggGroupNode13strip_normalsEv"></span><span id="EggGroupNode::strip_normals__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">strip_normals</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode13strip_normalsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes all normals from primitives, and the vertices they reference, at
+this node and below.</p>
+<p>This function does not remove or adjust vertices in the vertex pool; it
+only adds new vertices with the normal removed.  Thus, it is a good idea to
+call <a class="reference internal" href="#_CPPv4N12EggGroupNode22remove_unused_verticesEb" title="EggGroupNode::remove_unused_vertices"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">remove_unused_vertices()</span></code></a> after calling this.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode20triangulate_polygonsEi">
+<span id="_CPPv3N12EggGroupNode20triangulate_polygonsEi"></span><span id="_CPPv2N12EggGroupNode20triangulate_polygonsEi"></span><span id="EggGroupNode::triangulate_polygons__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">triangulate_polygons</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flags</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode20triangulate_polygonsEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Replace all higher-order polygons at this point in the scene graph and
+below with triangles.  Returns the total number of new triangles produced,
+less degenerate polygons removed.</p>
+<p>If flags contains T_polygon and T_convex, both concave and convex polygons
+will be subdivided into triangles; with only T_polygon, only concave
+polygons will be subdivided, and convex polygons will be largely unchanged.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N12EggGroupNode16unify_attributesEbbb">
+<span id="_CPPv3N12EggGroupNode16unify_attributesEbbb"></span><span id="_CPPv2N12EggGroupNode16unify_attributesEbbb"></span><span id="EggGroupNode::unify_attributes__b.b.b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unify_attributes</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">use_connected_shading</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">allow_per_primitive</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">recurse</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N12EggGroupNode16unify_attributesEbbb" title="Link to this definition"></a><br /></dt>
+<dd><p>Applies per-vertex normal and color to all vertices, if they are in fact
+per-vertex (and different for each vertex), or moves them to the primitive
+if they are all the same.</p>
+<p>After this call, either the primitive will have normals or its vertices
+will, but not both.  Ditto for colors.</p>
+<p>If use_connected_shading is true, each polygon is considered in conjunction
+with all connected polygons; otherwise, each polygon is considered
+individually.</p>
+<p>If allow_per_primitive is false, S_per_face or S_overall will treated like
+S_per_vertex: normals and colors will always be assigned to the vertices.
+In this case, there will never be per-primitive colors or normals after
+this call returns.  On the other hand, if allow_per_primitive is true, then
+S_per_face means that normals and colors should be assigned to the
+primitives, and removed from the vertices, as described above.</p>
+<p>This may create redundant vertices in the vertex pool, so it may be a good
+idea to follow this up with <a class="reference internal" href="#_CPPv4N12EggGroupNode22remove_unused_verticesEb" title="EggGroupNode::remove_unused_vertices"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">remove_unused_vertices()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.egg.EggGroup.html" class="btn btn-neutral float-left" title="EggGroup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.egg.EggGroupUniquifier.html" class="btn btn-neutral float-right" title="EggGroupUniquifier" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

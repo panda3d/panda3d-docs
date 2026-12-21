@@ -1,0 +1,1391 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InputDevice &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/cpp/reference/panda3d.core.InputDevice.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    
+    var URL_ROOT = "../../";
+    </script>
+    
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="InputDeviceManager" href="panda3d.core.InputDeviceManager.html" />
+    <link rel="prev" title="InkblotVideoCursor" href="panda3d.core.InkblotVideoCursor.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.InputDevice.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.html">panda3d</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.core.html">panda3d.core</a></li>
+      <li class="breadcrumb-item active">InputDevice</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/reference/panda3d.core.InputDevice.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.InkblotVideoCursor.html" class="btn btn-neutral float-left" title="InkblotVideoCursor" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.InputDeviceManager.html" class="btn btn-neutral float-right" title="InputDeviceManager" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="inputdevice">
+<h1>InputDevice<a class="headerlink" href="#inputdevice" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv411InputDevice">
+<span id="_CPPv311InputDevice"></span><span id="_CPPv211InputDevice"></span><span id="InputDevice"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">InputDevice</span></span></span><a class="headerlink" href="#_CPPv411InputDevice" title="Link to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.core.TypedReferenceCount.html#_CPPv419TypedReferenceCount" title="TypedReferenceCount"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TypedReferenceCount</span></code></a></p>
+<p>This is a structure representing a single input device.  Input devices may
+have zero or more buttons, pointers, or axes associated with them, and
+optionally a motion tracker.</p>
+<p>These devices are brought under a common interface because there is such a
+large range of devices out there that may support any number of these types
+of axes, we couldn’t even begin to cover them with type-specific
+subclasses.</p>
+<p>Use the various has_() and get_num_() methods to determine information about
+the device capabilities. For instance, has_keyboard() will give an
+indication that you can receive keystroke events from this device, and
+<code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_num_buttons()</span></code> will tell you that the device may send button events.</p>
+<p>There is the DeviceType enumeration, however, which will (if known) contain
+identification of the general category of devices this fits in, such as
+keyboard, mouse, gamepad, or flight stick.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 1.10.0.</span></p>
+</div>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-64bc66998c1e6e6c46d1472fb5b8858ebba81f36.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of InputDevice</p></object></div>
+<dl class="py class">
+<dt class="sig sig-object py" id="id0">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">InputDevice.</span></span><span class="sig-name descname"><span class="pre">Axes</span></span><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd><p>Bases:</p>
+<p>alias of <code class="xref py py-class docutils literal notranslate"><span class="pre">pvector_AxisState</span></code></p>
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4AxisE">
+<span id="_CPPv3N11InputDevice4AxisE"></span><span id="_CPPv2N11InputDevice4AxisE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Axis</span></span></span><a class="headerlink" href="#_CPPv4N11InputDevice4AxisE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis4NONEE">
+<span id="_CPPv3N11InputDevice4Axis4NONEE"></span><span id="_CPPv2N11InputDevice4Axis4NONEE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NONE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis4NONEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis1XE">
+<span id="_CPPv3N11InputDevice4Axis1XE"></span><span id="_CPPv2N11InputDevice4Axis1XE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">X</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis1XE" title="Link to this definition"></a><br /></dt>
+<dd><p>Generic translational axes</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis1YE">
+<span id="_CPPv3N11InputDevice4Axis1YE"></span><span id="_CPPv2N11InputDevice4Axis1YE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Y</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis1YE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis1ZE">
+<span id="_CPPv3N11InputDevice4Axis1ZE"></span><span id="_CPPv2N11InputDevice4Axis1ZE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Z</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis1ZE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis3YAWE">
+<span id="_CPPv3N11InputDevice4Axis3YAWE"></span><span id="_CPPv2N11InputDevice4Axis3YAWE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">YAW</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis3YAWE" title="Link to this definition"></a><br /></dt>
+<dd><p>Generic rotational axes, used by joysticks and 3D mice</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis5PITCHE">
+<span id="_CPPv3N11InputDevice4Axis5PITCHE"></span><span id="_CPPv2N11InputDevice4Axis5PITCHE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PITCH</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis5PITCHE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis4ROLLE">
+<span id="_CPPv3N11InputDevice4Axis4ROLLE"></span><span id="_CPPv2N11InputDevice4Axis4ROLLE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ROLL</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis4ROLLE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis6LEFT_XE">
+<span id="_CPPv3N11InputDevice4Axis6LEFT_XE"></span><span id="_CPPv2N11InputDevice4Axis6LEFT_XE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LEFT_X</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">7</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis6LEFT_XE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gamepad</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis6LEFT_YE">
+<span id="_CPPv3N11InputDevice4Axis6LEFT_YE"></span><span id="_CPPv2N11InputDevice4Axis6LEFT_YE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LEFT_Y</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis6LEFT_YE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis12LEFT_TRIGGERE">
+<span id="_CPPv3N11InputDevice4Axis12LEFT_TRIGGERE"></span><span id="_CPPv2N11InputDevice4Axis12LEFT_TRIGGERE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LEFT_TRIGGER</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">9</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis12LEFT_TRIGGERE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis7RIGHT_XE">
+<span id="_CPPv3N11InputDevice4Axis7RIGHT_XE"></span><span id="_CPPv2N11InputDevice4Axis7RIGHT_XE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RIGHT_X</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">10</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis7RIGHT_XE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis7RIGHT_YE">
+<span id="_CPPv3N11InputDevice4Axis7RIGHT_YE"></span><span id="_CPPv2N11InputDevice4Axis7RIGHT_YE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RIGHT_Y</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">11</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis7RIGHT_YE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis13RIGHT_TRIGGERE">
+<span id="_CPPv3N11InputDevice4Axis13RIGHT_TRIGGERE"></span><span id="_CPPv2N11InputDevice4Axis13RIGHT_TRIGGERE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RIGHT_TRIGGER</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">12</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis13RIGHT_TRIGGERE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis8THROTTLEE">
+<span id="_CPPv3N11InputDevice4Axis8THROTTLEE"></span><span id="_CPPv2N11InputDevice4Axis8THROTTLEE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">THROTTLE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">13</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis8THROTTLEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Flight stick specific</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis6RUDDERE">
+<span id="_CPPv3N11InputDevice4Axis6RUDDERE"></span><span id="_CPPv2N11InputDevice4Axis6RUDDERE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RUDDER</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">14</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis6RUDDERE" title="Link to this definition"></a><br /></dt>
+<dd><p>When available separately from yaw</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis5WHEELE">
+<span id="_CPPv3N11InputDevice4Axis5WHEELE"></span><span id="_CPPv2N11InputDevice4Axis5WHEELE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">WHEEL</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">15</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis5WHEELE" title="Link to this definition"></a><br /></dt>
+<dd><p>Steering wheel / pedals</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis11ACCELERATORE">
+<span id="_CPPv3N11InputDevice4Axis11ACCELERATORE"></span><span id="_CPPv2N11InputDevice4Axis11ACCELERATORE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ACCELERATOR</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">16</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis11ACCELERATORE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis5BRAKEE">
+<span id="_CPPv3N11InputDevice4Axis5BRAKEE"></span><span id="_CPPv2N11InputDevice4Axis5BRAKEE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BRAKE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">17</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis5BRAKEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis8PRESSUREE">
+<span id="_CPPv3N11InputDevice4Axis8PRESSUREE"></span><span id="_CPPv2N11InputDevice4Axis8PRESSUREE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PRESSURE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">18</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis8PRESSUREE" title="Link to this definition"></a><br /></dt>
+<dd><p>Pen pressure</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis4noneE">
+<span id="_CPPv3N11InputDevice4Axis4noneE"></span><span id="_CPPv2N11InputDevice4Axis4noneE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">none</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis4noneE" title="Link to this definition"></a><br /></dt>
+<dd><p>Deprecated aliases</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis1xE">
+<span id="_CPPv3N11InputDevice4Axis1xE"></span><span id="_CPPv2N11InputDevice4Axis1xE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis1xE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis1yE">
+<span id="_CPPv3N11InputDevice4Axis1yE"></span><span id="_CPPv2N11InputDevice4Axis1yE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis1yE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis1zE">
+<span id="_CPPv3N11InputDevice4Axis1zE"></span><span id="_CPPv2N11InputDevice4Axis1zE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis1zE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis3yawE">
+<span id="_CPPv3N11InputDevice4Axis3yawE"></span><span id="_CPPv2N11InputDevice4Axis3yawE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">yaw</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis3yawE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis5pitchE">
+<span id="_CPPv3N11InputDevice4Axis5pitchE"></span><span id="_CPPv2N11InputDevice4Axis5pitchE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pitch</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis5pitchE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis4rollE">
+<span id="_CPPv3N11InputDevice4Axis4rollE"></span><span id="_CPPv2N11InputDevice4Axis4rollE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">roll</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis4rollE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis6left_xE">
+<span id="_CPPv3N11InputDevice4Axis6left_xE"></span><span id="_CPPv2N11InputDevice4Axis6left_xE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">left_x</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">7</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis6left_xE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis6left_yE">
+<span id="_CPPv3N11InputDevice4Axis6left_yE"></span><span id="_CPPv2N11InputDevice4Axis6left_yE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">left_y</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis6left_yE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis12left_triggerE">
+<span id="_CPPv3N11InputDevice4Axis12left_triggerE"></span><span id="_CPPv2N11InputDevice4Axis12left_triggerE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">left_trigger</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">9</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis12left_triggerE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis7right_xE">
+<span id="_CPPv3N11InputDevice4Axis7right_xE"></span><span id="_CPPv2N11InputDevice4Axis7right_xE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">right_x</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">10</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis7right_xE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis7right_yE">
+<span id="_CPPv3N11InputDevice4Axis7right_yE"></span><span id="_CPPv2N11InputDevice4Axis7right_yE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">right_y</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">11</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis7right_yE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis13right_triggerE">
+<span id="_CPPv3N11InputDevice4Axis13right_triggerE"></span><span id="_CPPv2N11InputDevice4Axis13right_triggerE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">right_trigger</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">12</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis13right_triggerE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis8throttleE">
+<span id="_CPPv3N11InputDevice4Axis8throttleE"></span><span id="_CPPv2N11InputDevice4Axis8throttleE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">throttle</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">13</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis8throttleE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis6rudderE">
+<span id="_CPPv3N11InputDevice4Axis6rudderE"></span><span id="_CPPv2N11InputDevice4Axis6rudderE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rudder</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">14</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis6rudderE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis5wheelE">
+<span id="_CPPv3N11InputDevice4Axis5wheelE"></span><span id="_CPPv2N11InputDevice4Axis5wheelE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wheel</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">15</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis5wheelE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis11acceleratorE">
+<span id="_CPPv3N11InputDevice4Axis11acceleratorE"></span><span id="_CPPv2N11InputDevice4Axis11acceleratorE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">accelerator</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">16</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis11acceleratorE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis5brakeE">
+<span id="_CPPv3N11InputDevice4Axis5brakeE"></span><span id="_CPPv2N11InputDevice4Axis5brakeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">brake</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">17</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis5brakeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4Axis8pressureE">
+<span id="_CPPv3N11InputDevice4Axis8pressureE"></span><span id="_CPPv2N11InputDevice4Axis8pressureE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pressure</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">18</span></span><a class="headerlink" href="#_CPPv4N11InputDevice4Axis8pressureE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="id1">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">InputDevice.</span></span><span class="sig-name descname"><span class="pre">AxisState</span></span><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd><p>Bases:</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice9AxisStateERKN11InputDevice9AxisStateE">
+<span id="_CPPv3N11InputDevice9AxisStateERKN11InputDevice9AxisStateE"></span><span id="_CPPv2N11InputDevice9AxisStateERKN11InputDevice9AxisStateE"></span><span id="InputDevice::AxisState__InputDevice::AxisStateCR"></span><span class="sig-name descname"><span class="n"><span class="pre">AxisState</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv411InputDevice" title="InputDevice"><span class="n"><span class="pre">InputDevice</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N11InputDevice9AxisStateERKN11InputDevice9AxisStateE" title="InputDevice::AxisState"><span class="n"><span class="pre">AxisState</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N11InputDevice9AxisStateERKN11InputDevice9AxisStateE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id2">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">axis</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Axis</span></span></span><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd><p>getter/setter for InputDevice::Axis InputDevice::AxisState::axis;</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id3">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">known</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd><p>getter/setter for bool InputDevice::AxisState::known;</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id4">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">value</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd><p>getter/setter for double InputDevice::AxisState::value;</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="id5">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">InputDevice.</span></span><span class="sig-name descname"><span class="pre">BatteryData</span></span><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd><p>Bases:</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11BatteryDataEv">
+<span id="_CPPv3N11InputDevice11BatteryDataEv"></span><span id="_CPPv2N11InputDevice11BatteryDataEv"></span><span id="InputDevice::BatteryData__void"></span><span class="sig-name descname"><span class="n"><span class="pre">BatteryData</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11BatteryDataEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11BatteryDataERKN11InputDevice11BatteryDataE">
+<span id="_CPPv3N11InputDevice11BatteryDataERKN11InputDevice11BatteryDataE"></span><span id="_CPPv2N11InputDevice11BatteryDataERKN11InputDevice11BatteryDataE"></span><span id="InputDevice::BatteryData__InputDevice::BatteryDataCR"></span><span class="sig-name descname"><span class="n"><span class="pre">BatteryData</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv411InputDevice" title="InputDevice"><span class="n"><span class="pre">InputDevice</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N11InputDevice11BatteryDataEv" title="InputDevice::BatteryData"><span class="n"><span class="pre">BatteryData</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11BatteryDataERKN11InputDevice11BatteryDataE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id6">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">level</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd><p>Ranges from 0 through max_level.</p>
+<p>getter/setter for short int InputDevice::BatteryData::level;</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id7">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max_level</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd><p>Maximum value of ‘level’ field.</p>
+<p>getter/setter for short int InputDevice::BatteryData::max_level;</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="id8">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">InputDevice.</span></span><span class="sig-name descname"><span class="pre">ButtonState</span></span><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd><p>Bases:</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11ButtonStateERKN11InputDevice11ButtonStateE">
+<span id="_CPPv3N11InputDevice11ButtonStateERKN11InputDevice11ButtonStateE"></span><span id="_CPPv2N11InputDevice11ButtonStateERKN11InputDevice11ButtonStateE"></span><span id="InputDevice::ButtonState__InputDevice::ButtonStateCR"></span><span class="sig-name descname"><span class="n"><span class="pre">ButtonState</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv411InputDevice" title="InputDevice"><span class="n"><span class="pre">InputDevice</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N11InputDevice11ButtonStateERKN11InputDevice11ButtonStateE" title="InputDevice::ButtonState"><span class="n"><span class="pre">ButtonState</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11ButtonStateERKN11InputDevice11ButtonStateE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id9">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handle</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.ButtonHandle.html#panda3d.core.ButtonHandle" title="panda3d.core.ButtonHandle"><span class="pre">ButtonHandle</span></a></span></span><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd><p>getter for ButtonHandle InputDevice::ButtonState::handle;</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id10">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">known</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd><p>True if the button state is currently known.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id11">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pressed</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd><p>True if the button is currently known to be pressed.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="id12">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">InputDevice.</span></span><span class="sig-name descname"><span class="pre">Buttons</span></span><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd><p>Bases:</p>
+<p>alias of <code class="xref py py-class docutils literal notranslate"><span class="pre">pvector_ButtonState</span></code></p>
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClassE">
+<span id="_CPPv3N11InputDevice11DeviceClassE"></span><span id="_CPPv2N11InputDevice11DeviceClassE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DeviceClass</span></span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClassE" title="Link to this definition"></a><br /></dt>
+<dd><p>This enum contains information that can be used to identify the
+type of input device.</p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass7UNKNOWNE">
+<span id="_CPPv3N11InputDevice11DeviceClass7UNKNOWNE"></span><span id="_CPPv2N11InputDevice11DeviceClass7UNKNOWNE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">UNKNOWN</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass7UNKNOWNE" title="Link to this definition"></a><br /></dt>
+<dd><p>It is not known what type of device this is.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass7VIRTUALE">
+<span id="_CPPv3N11InputDevice11DeviceClass7VIRTUALE"></span><span id="_CPPv2N11InputDevice11DeviceClass7VIRTUALE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VIRTUAL</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass7VIRTUALE" title="Link to this definition"></a><br /></dt>
+<dd><p>This means that the device doesn’t correspond to a physical
+ device, but rather to a dynamic source of input events.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass8KEYBOARDE">
+<span id="_CPPv3N11InputDevice11DeviceClass8KEYBOARDE"></span><span id="_CPPv2N11InputDevice11DeviceClass8KEYBOARDE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KEYBOARD</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass8KEYBOARDE" title="Link to this definition"></a><br /></dt>
+<dd><p>A physical, alphabetical keyboard.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass5MOUSEE">
+<span id="_CPPv3N11InputDevice11DeviceClass5MOUSEE"></span><span id="_CPPv2N11InputDevice11DeviceClass5MOUSEE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MOUSE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass5MOUSEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass5TOUCHE">
+<span id="_CPPv3N11InputDevice11DeviceClass5TOUCHE"></span><span id="_CPPv2N11InputDevice11DeviceClass5TOUCHE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TOUCH</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass5TOUCHE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass7GAMEPADE">
+<span id="_CPPv3N11InputDevice11DeviceClass7GAMEPADE"></span><span id="_CPPv2N11InputDevice11DeviceClass7GAMEPADE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GAMEPAD</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass7GAMEPADE" title="Link to this definition"></a><br /></dt>
+<dd><p>A gamepad with action buttons, a D-pad, and thumbsticks.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass12FLIGHT_STICKE">
+<span id="_CPPv3N11InputDevice11DeviceClass12FLIGHT_STICKE"></span><span id="_CPPv2N11InputDevice11DeviceClass12FLIGHT_STICKE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FLIGHT_STICK</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass12FLIGHT_STICKE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass14STEERING_WHEELE">
+<span id="_CPPv3N11InputDevice11DeviceClass14STEERING_WHEELE"></span><span id="_CPPv2N11InputDevice11DeviceClass14STEERING_WHEELE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">STEERING_WHEEL</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">7</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass14STEERING_WHEELE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass9DANCE_PADE">
+<span id="_CPPv3N11InputDevice11DeviceClass9DANCE_PADE"></span><span id="_CPPv2N11InputDevice11DeviceClass9DANCE_PADE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DANCE_PAD</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass9DANCE_PADE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass3HMDE">
+<span id="_CPPv3N11InputDevice11DeviceClass3HMDE"></span><span id="_CPPv2N11InputDevice11DeviceClass3HMDE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HMD</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">9</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass3HMDE" title="Link to this definition"></a><br /></dt>
+<dd><p>Head-mounted display.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass13SPATIAL_MOUSEE">
+<span id="_CPPv3N11InputDevice11DeviceClass13SPATIAL_MOUSEE"></span><span id="_CPPv2N11InputDevice11DeviceClass13SPATIAL_MOUSEE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SPATIAL_MOUSE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">10</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass13SPATIAL_MOUSEE" title="Link to this definition"></a><br /></dt>
+<dd><p>3D mouse, such as produced by 3Dconnexion.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass9DIGITIZERE">
+<span id="_CPPv3N11InputDevice11DeviceClass9DIGITIZERE"></span><span id="_CPPv2N11InputDevice11DeviceClass9DIGITIZERE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DIGITIZER</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">11</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass9DIGITIZERE" title="Link to this definition"></a><br /></dt>
+<dd><p>A graphics tablet with stylus/pen.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass7unknownE">
+<span id="_CPPv3N11InputDevice11DeviceClass7unknownE"></span><span id="_CPPv2N11InputDevice11DeviceClass7unknownE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unknown</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass7unknownE" title="Link to this definition"></a><br /></dt>
+<dd><p>Deprecated aliases.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass14virtual_deviceE">
+<span id="_CPPv3N11InputDevice11DeviceClass14virtual_deviceE"></span><span id="_CPPv2N11InputDevice11DeviceClass14virtual_deviceE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">virtual_device</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass14virtual_deviceE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass8keyboardE">
+<span id="_CPPv3N11InputDevice11DeviceClass8keyboardE"></span><span id="_CPPv2N11InputDevice11DeviceClass8keyboardE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">keyboard</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass8keyboardE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass5mouseE">
+<span id="_CPPv3N11InputDevice11DeviceClass5mouseE"></span><span id="_CPPv2N11InputDevice11DeviceClass5mouseE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mouse</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass5mouseE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass5touchE">
+<span id="_CPPv3N11InputDevice11DeviceClass5touchE"></span><span id="_CPPv2N11InputDevice11DeviceClass5touchE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">touch</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass5touchE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass7gamepadE">
+<span id="_CPPv3N11InputDevice11DeviceClass7gamepadE"></span><span id="_CPPv2N11InputDevice11DeviceClass7gamepadE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gamepad</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass7gamepadE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass12flight_stickE">
+<span id="_CPPv3N11InputDevice11DeviceClass12flight_stickE"></span><span id="_CPPv2N11InputDevice11DeviceClass12flight_stickE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flight_stick</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass12flight_stickE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass14steering_wheelE">
+<span id="_CPPv3N11InputDevice11DeviceClass14steering_wheelE"></span><span id="_CPPv2N11InputDevice11DeviceClass14steering_wheelE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">steering_wheel</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">7</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass14steering_wheelE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass9dance_padE">
+<span id="_CPPv3N11InputDevice11DeviceClass9dance_padE"></span><span id="_CPPv2N11InputDevice11DeviceClass9dance_padE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dance_pad</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass9dance_padE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass3hmdE">
+<span id="_CPPv3N11InputDevice11DeviceClass3hmdE"></span><span id="_CPPv2N11InputDevice11DeviceClass3hmdE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hmd</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">9</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass3hmdE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass13spatial_mouseE">
+<span id="_CPPv3N11InputDevice11DeviceClass13spatial_mouseE"></span><span id="_CPPv2N11InputDevice11DeviceClass13spatial_mouseE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spatial_mouse</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">10</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass13spatial_mouseE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice11DeviceClass9digitizerE">
+<span id="_CPPv3N11InputDevice11DeviceClass9digitizerE"></span><span id="_CPPv2N11InputDevice11DeviceClass9digitizerE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">digitizer</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">11</span></span><a class="headerlink" href="#_CPPv4N11InputDevice11DeviceClass9digitizerE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7FeatureE">
+<span id="_CPPv3N11InputDevice7FeatureE"></span><span id="_CPPv2N11InputDevice7FeatureE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Feature</span></span></span><a class="headerlink" href="#_CPPv4N11InputDevice7FeatureE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature7POINTERE">
+<span id="_CPPv3N11InputDevice7Feature7POINTERE"></span><span id="_CPPv2N11InputDevice7Feature7POINTERE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">POINTER</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature7POINTERE" title="Link to this definition"></a><br /></dt>
+<dd><p>The device provides absolute screen coordinates.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature8KEYBOARDE">
+<span id="_CPPv3N11InputDevice7Feature8KEYBOARDE"></span><span id="_CPPv2N11InputDevice7Feature8KEYBOARDE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KEYBOARD</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature8KEYBOARDE" title="Link to this definition"></a><br /></dt>
+<dd><p>The device has an interface for providing text input.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature7TRACKERE">
+<span id="_CPPv3N11InputDevice7Feature7TRACKERE"></span><span id="_CPPv2N11InputDevice7Feature7TRACKERE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TRACKER</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature7TRACKERE" title="Link to this definition"></a><br /></dt>
+<dd><p>The device has a motion tracker, such as an HMD.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature9VIBRATIONE">
+<span id="_CPPv3N11InputDevice7Feature9VIBRATIONE"></span><span id="_CPPv2N11InputDevice7Feature9VIBRATIONE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VIBRATION</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature9VIBRATIONE" title="Link to this definition"></a><br /></dt>
+<dd><p>The device can produce force feedback.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature7BATTERYE">
+<span id="_CPPv3N11InputDevice7Feature7BATTERYE"></span><span id="_CPPv2N11InputDevice7Feature7BATTERYE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BATTERY</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature7BATTERYE" title="Link to this definition"></a><br /></dt>
+<dd><p>The device provides information about battery life.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature7pointerE">
+<span id="_CPPv3N11InputDevice7Feature7pointerE"></span><span id="_CPPv2N11InputDevice7Feature7pointerE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pointer</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature7pointerE" title="Link to this definition"></a><br /></dt>
+<dd><p>Deprecated aliases.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature8keyboardE">
+<span id="_CPPv3N11InputDevice7Feature8keyboardE"></span><span id="_CPPv2N11InputDevice7Feature8keyboardE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">keyboard</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature8keyboardE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature7trackerE">
+<span id="_CPPv3N11InputDevice7Feature7trackerE"></span><span id="_CPPv2N11InputDevice7Feature7trackerE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tracker</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature7trackerE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature9vibrationE">
+<span id="_CPPv3N11InputDevice7Feature9vibrationE"></span><span id="_CPPv2N11InputDevice7Feature9vibrationE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vibration</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature9vibrationE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice7Feature7batteryE">
+<span id="_CPPv3N11InputDevice7Feature7batteryE"></span><span id="_CPPv2N11InputDevice7Feature7batteryE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">battery</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N11InputDevice7Feature7batteryE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice5StateE">
+<span id="_CPPv3N11InputDevice5StateE"></span><span id="_CPPv2N11InputDevice5StateE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">State</span></span></span><a class="headerlink" href="#_CPPv4N11InputDevice5StateE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice5State9S_unknownE">
+<span id="_CPPv3N11InputDevice5State9S_unknownE"></span><span id="_CPPv2N11InputDevice5State9S_unknownE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S_unknown</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N11InputDevice5State9S_unknownE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice5State4S_upE">
+<span id="_CPPv3N11InputDevice5State4S_upE"></span><span id="_CPPv2N11InputDevice5State4S_upE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S_up</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N11InputDevice5State4S_upE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice5State6S_downE">
+<span id="_CPPv3N11InputDevice5State6S_downE"></span><span id="_CPPv2N11InputDevice5State6S_downE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S_down</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N11InputDevice5State6S_downE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice22disable_pointer_eventsEv">
+<span id="_CPPv3N11InputDevice22disable_pointer_eventsEv"></span><span id="_CPPv2N11InputDevice22disable_pointer_eventsEv"></span><span id="InputDevice::disable_pointer_events__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">disable_pointer_events</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11InputDevice22disable_pointer_eventsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Disables the generation of mouse-movement events.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice21enable_pointer_eventsEv">
+<span id="_CPPv3N11InputDevice21enable_pointer_eventsEv"></span><span id="_CPPv2N11InputDevice21enable_pointer_eventsEv"></span><span id="InputDevice::enable_pointer_events__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enable_pointer_events</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11InputDevice21enable_pointer_eventsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Enables the generation of mouse-movement events.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11InputDevice9find_axisEN11InputDevice4AxisE">
+<span id="_CPPv3NK11InputDevice9find_axisEN11InputDevice4AxisE"></span><span id="_CPPv2NK11InputDevice9find_axisEN11InputDevice4AxisE"></span><span id="InputDevice::find_axis__InputDevice::AxisC"></span><a class="reference internal" href="#_CPPv4N11InputDevice9AxisStateERKN11InputDevice9AxisStateE" title="InputDevice::AxisState"><span class="n"><span class="pre">AxisState</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">find_axis</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv411InputDevice" title="InputDevice"><span class="n"><span class="pre">InputDevice</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N11InputDevice4AxisE" title="InputDevice::Axis"><span class="n"><span class="pre">Axis</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">axis</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11InputDevice9find_axisEN11InputDevice4AxisE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the first AnalogAxis found with the given axis, or throw an assert
+if the axis was not found in the list.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11InputDevice11find_buttonE12ButtonHandle">
+<span id="_CPPv3NK11InputDevice11find_buttonE12ButtonHandle"></span><span id="_CPPv2NK11InputDevice11find_buttonE12ButtonHandle"></span><span id="InputDevice::find_button__ButtonHandleC"></span><a class="reference internal" href="#_CPPv4N11InputDevice11ButtonStateERKN11InputDevice11ButtonStateE" title="InputDevice::ButtonState"><span class="n"><span class="pre">ButtonState</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">find_button</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.ButtonHandle.html#_CPPv412ButtonHandle" title="ButtonHandle"><span class="n"><span class="pre">ButtonHandle</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">handle</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11InputDevice11find_buttonE12ButtonHandle" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the first <a class="reference internal" href="#_CPPv4N11InputDevice11ButtonStateERKN11InputDevice11ButtonStateE" title="InputDevice::ButtonState"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ButtonState</span></code></a> found with the given axis, or throw an assert
+if the button handle was not found in the list.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice17get_button_eventsEv">
+<span id="_CPPv3N11InputDevice17get_button_eventsEv"></span><span id="_CPPv2N11InputDevice17get_button_eventsEv"></span><span id="InputDevice::get_button_events__void"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.ButtonEventList.html#_CPPv415ButtonEventList" title="ButtonEventList"><span class="n"><span class="pre">ButtonEventList</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_button_events</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11InputDevice17get_button_eventsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the list of recently-generated <a class="reference internal" href="panda3d.core.ButtonEvent.html#_CPPv411ButtonEvent" title="ButtonEvent"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ButtonEvents</span></code></a>.
+The list is also cleared.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice14get_class_typeEv">
+<span id="_CPPv3N11InputDevice14get_class_typeEv"></span><span id="_CPPv2N11InputDevice14get_class_typeEv"></span><span id="InputDevice::get_class_type__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.TypeHandle.html#_CPPv410TypeHandle" title="TypeHandle"><span class="n"><span class="pre">TypeHandle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_class_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11InputDevice14get_class_typeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice18get_pointer_eventsEv">
+<span id="_CPPv3N11InputDevice18get_pointer_eventsEv"></span><span id="_CPPv2N11InputDevice18get_pointer_eventsEv"></span><span id="InputDevice::get_pointer_events__void"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.PointerEventList.html#_CPPv416PointerEventList" title="PointerEventList"><span class="n"><span class="pre">PointerEventList</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_pointer_events</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11InputDevice18get_pointer_eventsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a <a class="reference internal" href="panda3d.core.PointerEventList.html#_CPPv416PointerEventList" title="PointerEventList"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PointerEventList</span></code></a> containing all the recent pointer events.
+Clears the list.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11InputDevice16has_button_eventEv">
+<span id="_CPPv3NK11InputDevice16has_button_eventEv"></span><span id="_CPPv2NK11InputDevice16has_button_eventEv"></span><span id="InputDevice::has_button_event__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_button_event</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11InputDevice16has_button_eventEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if this device has a pending button event (a mouse button or
+keyboard button down/up), false otherwise.  If this returns true, the
+particular event may be extracted via get_button_event().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11InputDevice11has_featureEN11InputDevice7FeatureE">
+<span id="_CPPv3NK11InputDevice11has_featureEN11InputDevice7FeatureE"></span><span id="_CPPv2NK11InputDevice11has_featureEN11InputDevice7FeatureE"></span><span id="InputDevice::has_feature__InputDevice::FeatureC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_feature</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv411InputDevice" title="InputDevice"><span class="n"><span class="pre">InputDevice</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N11InputDevice7FeatureE" title="InputDevice::Feature"><span class="n"><span class="pre">Feature</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">feature</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11InputDevice11has_featureEN11InputDevice7FeatureE" title="Link to this definition"></a><br /></dt>
+<dd><p>Determine supported features</p>
+<p>Returns true if the device supports the indicated feature.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11InputDevice17has_pointer_eventEv">
+<span id="_CPPv3NK11InputDevice17has_pointer_eventEv"></span><span id="_CPPv2NK11InputDevice17has_pointer_eventEv"></span><span id="InputDevice::has_pointer_event__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_pointer_event</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11InputDevice17has_pointer_eventEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if this device has a pending pointer event (a mouse movement),
+or false otherwise.  If this returns true, the particular event may be
+extracted via get_pointer_event().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice8map_axisENSt6size_tE4Axis">
+<span id="_CPPv3N11InputDevice8map_axisENSt6size_tE4Axis"></span><span id="_CPPv2N11InputDevice8map_axisENSt6size_tE4Axis"></span><span id="InputDevice::map_axis__std::s.Axis"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">map_axis</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span>, <a class="reference internal" href="#_CPPv4N11InputDevice4AxisE" title="InputDevice::Axis"><span class="n"><span class="pre">Axis</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">axis</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11InputDevice8map_axisENSt6size_tE4Axis" title="Link to this definition"></a><br /></dt>
+<dd><p>Associates the indicated Axis with the axis of the indicated index
+number.  Pass Axis::NONE to turn off any association.</p>
+<p>It is not necessary to call this if you simply want to query the state of
+the various axes by index number.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice10map_buttonENSt6size_tE12ButtonHandle">
+<span id="_CPPv3N11InputDevice10map_buttonENSt6size_tE12ButtonHandle"></span><span id="_CPPv2N11InputDevice10map_buttonENSt6size_tE12ButtonHandle"></span><span id="InputDevice::map_button__std::s.ButtonHandle"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">map_button</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span>, <a class="reference internal" href="panda3d.core.ButtonHandle.html#_CPPv412ButtonHandle" title="ButtonHandle"><span class="n"><span class="pre">ButtonHandle</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">handle</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11InputDevice10map_buttonENSt6size_tE12ButtonHandle" title="Link to this definition"></a><br /></dt>
+<dd><p>Associate buttons/axes with symbolic handles.</p>
+<p>Associates the indicated <a class="reference internal" href="panda3d.core.ButtonHandle.html#_CPPv412ButtonHandle" title="ButtonHandle"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ButtonHandle</span></code></a> with the button of the indicated index
+number.  When the given button index changes state, a corresponding
+<a class="reference internal" href="panda3d.core.ButtonEvent.html#_CPPv411ButtonEvent" title="ButtonEvent"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ButtonEvent</span></code></a> will be generated with the given <a class="reference internal" href="panda3d.core.ButtonHandle.html#_CPPv412ButtonHandle" title="ButtonHandle"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ButtonHandle</span></code></a>.  Pass
+<a class="reference internal" href="panda3d.core.ButtonHandle.html#_CPPv4N12ButtonHandle4noneEv" title="ButtonHandle::none"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">ButtonHandle::none()</span></code></a> to turn off any association.</p>
+<p>It is not necessary to call this if you simply want to query the state of
+the various buttons by index number; this is only necessary in order to
+generate <a class="reference internal" href="panda3d.core.ButtonEvent.html#_CPPv411ButtonEvent" title="ButtonEvent"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ButtonEvents</span></code></a> when the buttons change state.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK11InputDevice6outputERNSt7ostreamE">
+<span id="_CPPv3NK11InputDevice6outputERNSt7ostreamE"></span><span id="_CPPv2NK11InputDevice6outputERNSt7ostreamE"></span><span id="InputDevice::output__osRC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK11InputDevice6outputERNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd><p>Writes a one-line string describing the device.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice4pollEv">
+<span id="_CPPv3N11InputDevice4pollEv"></span><span id="_CPPv2N11InputDevice4pollEv"></span><span id="InputDevice::poll__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">poll</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11InputDevice4pollEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Polls the input device for new activity, to ensure it contains the latest
+events.  This will only have any effect for some types of input devices;
+others may be updated automatically, and this method will be a no-op.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N11InputDevice13set_vibrationEdd">
+<span id="_CPPv3N11InputDevice13set_vibrationEdd"></span><span id="_CPPv2N11InputDevice13set_vibrationEdd"></span><span id="InputDevice::set_vibration__double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_vibration</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">strong</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">weak</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11InputDevice13set_vibrationEdd" title="Link to this definition"></a><br /></dt>
+<dd><p>Enable rumble force-feedback effects</p>
+<p>Sets the strength of the vibration effect, if supported.  The values are
+clamped to 0-1 range. The first value axes the low-frequency rumble
+motor, whereas the second axes the high-frequency motor, if present.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.InkblotVideoCursor.html" class="btn btn-neutral float-left" title="InkblotVideoCursor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.InputDeviceManager.html" class="btn btn-neutral float-right" title="InputDeviceManager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

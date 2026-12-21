@@ -1,0 +1,1441 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multifile &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/cpp/reference/panda3d.core.Multifile.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    
+    var URL_ROOT = "../../";
+    </script>
+    
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MultiplexStream" href="panda3d.core.MultiplexStream.html" />
+    <link rel="prev" title="MovingPart_ACScalarSwitchType" href="panda3d.core.MovingPart_ACScalarSwitchType.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.Multifile.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.html">panda3d</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.core.html">panda3d.core</a></li>
+      <li class="breadcrumb-item active">Multifile</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/reference/panda3d.core.Multifile.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.MovingPart_ACScalarSwitchType.html" class="btn btn-neutral float-left" title="MovingPart_ACScalarSwitchType" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.MultiplexStream.html" class="btn btn-neutral float-right" title="MultiplexStream" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="multifile">
+<h1>Multifile<a class="headerlink" href="#multifile" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv49Multifile">
+<span id="_CPPv39Multifile"></span><span id="_CPPv29Multifile"></span><span id="Multifile"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Multifile</span></span></span><a class="headerlink" href="#_CPPv49Multifile" title="Link to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.core.ReferenceCount.html#_CPPv414ReferenceCount" title="ReferenceCount"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ReferenceCount</span></code></a></p>
+<p>A file that contains a set of files.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-efbc96c240591f058a2fa9d97e56f69a57c0be38.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of Multifile</p></object></div>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile9MultifileEv">
+<span id="_CPPv3N9Multifile9MultifileEv"></span><span id="_CPPv2N9Multifile9MultifileEv"></span><span id="Multifile::Multifile__void"></span><span class="sig-name descname"><span class="n"><span class="pre">Multifile</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile9MultifileEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile13add_signatureERK8FilenameRK8FilenameRK8FilenameRKNSt6stringE">
+<span id="_CPPv3N9Multifile13add_signatureERK8FilenameRK8FilenameRK8FilenameRKNSt6stringE"></span><span id="_CPPv2N9Multifile13add_signatureERK8FilenameRK8FilenameRK8FilenameRKNSt6stringE"></span><span id="Multifile::add_signature__FilenameCR.FilenameCR.FilenameCR.ssCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_signature</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">certificate</span></span>, <a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">chain</span></span>, <a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pkey</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">password</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;&quot;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile13add_signatureERK8FilenameRK8FilenameRK8FilenameRKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile13add_signatureERK8FilenameRKNSt6stringE">
+<span id="_CPPv3N9Multifile13add_signatureERK8FilenameRKNSt6stringE"></span><span id="_CPPv2N9Multifile13add_signatureERK8FilenameRKNSt6stringE"></span><span id="Multifile::add_signature__FilenameCR.ssCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_signature</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">composite</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">password</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;&quot;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile13add_signatureERK8FilenameRKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds a new signature to the Multifile.  This signature associates the
+indicated certificate with the current contents of the Multifile.  When the
+Multifile is read later, the signature will still be present only if the
+Multifile is unchanged; any subsequent changes to the Multifile will
+automatically invalidate and remove the signature.</p>
+<p>The chain filename may be empty if the certificate does not require an
+authenticating certificate chain (e.g.  because it is self-signed).</p>
+<p>The specified private key must match the certificate, and the Multifile
+must be open in read-write mode.  The private key is only used for
+generating the signature; it is not written to the Multifile and cannot be
+retrieved from the Multifile later.  (However, the certificate <em>can</em> be
+retrieved from the Multifile later, to identify the entity that created the
+signature.)</p>
+<p>This implicitly causes a <a class="reference internal" href="#_CPPv4N9Multifile6repackEv" title="Multifile::repack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">repack()</span></code></a> operation if one is needed.  Returns true
+on success, false on failure.</p>
+<p>This flavor of add_signature() reads the certificate and private key from a
+PEM-formatted file, for instance as generated by the openssl command.  If
+the private key file is password-encrypted, the third parameter will be
+used as the password to decrypt it.</p>
+<p>Adds a new signature to the Multifile.  This signature associates the
+indicated certificate with the current contents of the Multifile.  When the
+Multifile is read later, the signature will still be present only if the
+Multifile is unchanged; any subsequent changes to the Multifile will
+automatically invalidate and remove the signature.</p>
+<p>This flavor of add_signature() reads the certificate, private key, and
+certificate chain from the same PEM-formatted file.  It takes the first
+private key found as the intended key, and then uses the first certificate
+found that matches that key as the signing certificate.  Any other
+certificates in the file are taken to be part of the chain.</p>
+<p>Adds a new signature to the Multifile.  This signature associates the
+indicated certificate with the current contents of the Multifile.  When the
+Multifile is read later, the signature will still be present only if the
+Multifile is unchanged; any subsequent changes to the Multifile will
+automatically invalidate and remove the signature.</p>
+<p>The signature certificate is the first certificate on the CertChain object.
+Any remaining certificates are support certificates to authenticate the
+first one.</p>
+<p>The specified private key must match the certificate, and the Multifile
+must be open in read-write mode.  The private key is only used for
+generating the signature; it is not written to the Multifile and cannot be
+retrieved from the Multifile later.  (However, the certificate <em>can</em> be
+retrieved from the Multifile later, to identify the entity that created the
+signature.)</p>
+<p>This implicitly causes a <a class="reference internal" href="#_CPPv4N9Multifile6repackEv" title="Multifile::repack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">repack()</span></code></a> operation if one is needed.  Returns true
+on success, false on failure.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile11add_subfileENSt11string_viewERK8Filenamei">
+<span id="_CPPv3N9Multifile11add_subfileENSt11string_viewERK8Filenamei"></span><span id="_CPPv2N9Multifile11add_subfileENSt11string_viewERK8Filenamei"></span><span id="Multifile::add_subfile__std::string_view.FilenameCR.i"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_subfile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">subfile_name</span></span>, <a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filename</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">compression_level</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile11add_subfileENSt11string_viewERK8Filenamei" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile11add_subfileENSt11string_viewEPNSt7istreamEi">
+<span id="_CPPv3N9Multifile11add_subfileENSt11string_viewEPNSt7istreamEi"></span><span id="_CPPv2N9Multifile11add_subfileENSt11string_viewEPNSt7istreamEi"></span><span id="Multifile::add_subfile__std::string_view.isP.i"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_subfile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">subfile_name</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">istream</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">subfile_data</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">compression_level</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile11add_subfileENSt11string_viewEPNSt7istreamEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds a file on disk as a subfile to the Multifile.  The file named by
+filename will be read and added to the Multifile at the next call to
+<a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a>.  If there already exists a subfile with the indicated name, it is
+replaced without examining its contents (but see also <a class="reference internal" href="#_CPPv4N9Multifile14update_subfileENSt11string_viewERK8Filenamei" title="Multifile::update_subfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">update_subfile</span></code></a>).</p>
+<p>Either Filename:::set_binary() or set_text() must have been called
+previously to specify the nature of the source file.  If set_text() was
+called, the text flag will be set on the subfile.</p>
+<p>Returns the subfile name on success (it might have been modified slightly),
+or empty string on failure.</p>
+<p>Adds a file from a stream as a subfile to the Multifile.  The indicated
+istream will be read and its contents added to the Multifile at the next
+call to <a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a>. The file will be added as a binary subfile.</p>
+<p>Note that the istream must remain untouched and unused by any other code
+until <a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a> is called.  At that time, the Multifile will read the entire
+contents of the istream from the current file position to the end of the
+file.  Subsequently, the Multifile will <em>not</em> close or delete the istream.
+It is the caller’s responsibility to ensure that the istream pointer does
+not destruct during the lifetime of the Multifile.</p>
+<p>Returns the subfile name on success (it might have been modified slightly),
+or empty string on failure.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile5closeEv">
+<span id="_CPPv3N9Multifile5closeEv"></span><span id="_CPPv2N9Multifile5closeEv"></span><span id="Multifile::close__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">close</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile5closeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Closes the Multifile if it is open.  All changes are flushed to disk, and
+the file becomes invalid for further operations until the next call to
+open().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile18close_read_subfileEPNSt7istreamE">
+<span id="_CPPv3N9Multifile18close_read_subfileEPNSt7istreamE"></span><span id="_CPPv2N9Multifile18close_read_subfileEPNSt7istreamE"></span><span id="Multifile::close_read_subfile__isP"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">close_read_subfile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">istream</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">stream</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile18close_read_subfileEPNSt7istreamE" title="Link to this definition"></a><br /></dt>
+<dd><p>Closes a file opened by a previous call to <a class="reference internal" href="#_CPPv4N9Multifile17open_read_subfileEi" title="Multifile::open_read_subfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">open_read_subfile()</span></code></a>.  This
+really just deletes the istream pointer, but it is recommended to use this
+interface instead of deleting it explicitly, to help work around compiler
+issues.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile15compare_subfileEiRK8Filename">
+<span id="_CPPv3N9Multifile15compare_subfileEiRK8Filename"></span><span id="_CPPv2N9Multifile15compare_subfileEiRK8Filename"></span><span id="Multifile::compare_subfile__i.FilenameCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compare_subfile</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span>, <a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile15compare_subfileEiRK8Filename" title="Link to this definition"></a><br /></dt>
+<dd><p>Performs a byte-for-byte comparison of the indicated file on disk with the
+nth subfile.  Returns true if the files are equivalent, or false if they
+are different (or the file is missing).</p>
+<p>If <a class="reference internal" href="panda3d.core.Filename.html#_CPPv4N8Filename10set_binaryEv" title="Filename::set_binary"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Filename::set_binary()</span></code></a> or set_text() has already been called, it
+specifies the nature of the source file.  If this is different from the
+text flag of the subfile, the comparison will always return false.  If this
+has not been specified, it will be set from the text flag of the subfile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile15extract_subfileEiRK8Filename">
+<span id="_CPPv3N9Multifile15extract_subfileEiRK8Filename"></span><span id="_CPPv2N9Multifile15extract_subfileEiRK8Filename"></span><span id="Multifile::extract_subfile__i.FilenameCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">extract_subfile</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span>, <a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile15extract_subfileEiRK8Filename" title="Link to this definition"></a><br /></dt>
+<dd><p>Extracts the nth subfile into a file with the given name.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile18extract_subfile_toEiRNSt7ostreamE">
+<span id="_CPPv3N9Multifile18extract_subfile_toEiRNSt7ostreamE"></span><span id="_CPPv2N9Multifile18extract_subfile_toEiRNSt7ostreamE"></span><span id="Multifile::extract_subfile_to__i.osR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">extract_subfile_to</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile18extract_subfile_toEiRNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd><p>Extracts the nth subfile to the indicated ostream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile12find_subfileENSt11string_viewE">
+<span id="_CPPv3NK9Multifile12find_subfileENSt11string_viewE"></span><span id="_CPPv2NK9Multifile12find_subfileENSt11string_viewE"></span><span id="Multifile::find_subfile__std::string_viewC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">find_subfile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">subfile_name</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile12find_subfileENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the index of the subfile with the indicated name, or -1 if the
+named subfile is not within the Multifile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile5flushEv">
+<span id="_CPPv3N9Multifile5flushEv"></span><span id="_CPPv2N9Multifile5flushEv"></span><span id="Multifile::flush__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flush</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile5flushEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Writes all contents of the Multifile to disk.  Until flush() is called,
+<a class="reference internal" href="#_CPPv4N9Multifile11add_subfileENSt11string_viewERK8Filenamei" title="Multifile::add_subfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_subfile()</span></code></a> and <a class="reference internal" href="#_CPPv4N9Multifile14remove_subfileEi" title="Multifile::remove_subfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">remove_subfile()</span></code></a> do not actually do anything to disk.  At
+this point, all of the recently-added subfiles are read and their contents
+are added to the end of the Multifile, and the recently-removed subfiles
+are marked gone from the Multifile.</p>
+<p>This may result in a suboptimal index.  To guarantee that the index is
+written at the beginning of the file, call <a class="reference internal" href="#_CPPv4N9Multifile6repackEv" title="Multifile::repack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">repack()</span></code></a> instead of flush().</p>
+<p>It is not necessary to call flush() explicitly unless you are concerned
+about reading the recently-added subfiles immediately.</p>
+<p>Returns true on success, false on failure.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile24get_encryption_algorithmEv">
+<span id="_CPPv3NK9Multifile24get_encryption_algorithmEv"></span><span id="_CPPv2NK9Multifile24get_encryption_algorithmEv"></span><span id="Multifile::get_encryption_algorithm__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_encryption_algorithm</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile24get_encryption_algorithmEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the encryption algorithm that was specified by
+<a class="reference internal" href="#_CPPv4N9Multifile24set_encryption_algorithmENSt6stringE" title="Multifile::set_encryption_algorithm"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_encryption_algorithm()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile19get_encryption_flagEv">
+<span id="_CPPv3NK9Multifile19get_encryption_flagEv"></span><span id="_CPPv2NK9Multifile19get_encryption_flagEv"></span><span id="Multifile::get_encryption_flag__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_encryption_flag</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile19get_encryption_flagEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the flag indicating whether subsequently-added subfiles should be
+encrypted before writing them to the multifile.  See <a class="reference internal" href="#_CPPv4N9Multifile19set_encryption_flagEb" title="Multifile::set_encryption_flag"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_encryption_flag()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile30get_encryption_iteration_countEv">
+<span id="_CPPv3NK9Multifile30get_encryption_iteration_countEv"></span><span id="_CPPv2NK9Multifile30get_encryption_iteration_countEv"></span><span id="Multifile::get_encryption_iteration_count__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_encryption_iteration_count</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile30get_encryption_iteration_countEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the value that was specified by <a class="reference internal" href="#_CPPv4N9Multifile30set_encryption_iteration_countEi" title="Multifile::set_encryption_iteration_count"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_encryption_iteration_count()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile25get_encryption_key_lengthEv">
+<span id="_CPPv3NK9Multifile25get_encryption_key_lengthEv"></span><span id="_CPPv2NK9Multifile25get_encryption_key_lengthEv"></span><span id="Multifile::get_encryption_key_length__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_encryption_key_length</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile25get_encryption_key_lengthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the encryption key length, in bits, that was specified by
+<a class="reference internal" href="#_CPPv4N9Multifile25set_encryption_key_lengthEi" title="Multifile::set_encryption_key_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_encryption_key_length()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile23get_encryption_passwordEv">
+<span id="_CPPv3NK9Multifile23get_encryption_passwordEv"></span><span id="_CPPv2NK9Multifile23get_encryption_passwordEv"></span><span id="Multifile::get_encryption_password__voidC"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_encryption_password</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile23get_encryption_passwordEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the password that will be used to encrypt subfiles subsequently
+added to the multifile.  See <a class="reference internal" href="#_CPPv4NK9Multifile23set_encryption_passwordEP8PyObject" title="Multifile::set_encryption_password"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_encryption_password()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile17get_header_prefixEv">
+<span id="_CPPv3NK9Multifile17get_header_prefixEv"></span><span id="_CPPv2NK9Multifile17get_header_prefixEv"></span><span id="Multifile::get_header_prefix__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_header_prefix</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile17get_header_prefixEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the string that preceded the Multifile header on the file, if any.
+See <a class="reference internal" href="#_CPPv4N9Multifile17set_header_prefixENSt6stringE" title="Multifile::set_header_prefix"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_header_prefix()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile13get_index_endEv">
+<span id="_CPPv3NK9Multifile13get_index_endEv"></span><span id="_CPPv2NK9Multifile13get_index_endEv"></span><span id="Multifile::get_index_end__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">streamoff</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_index_end</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile13get_index_endEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the first byte that is guaranteed to follow any index byte already
+written to disk in the Multifile.</p>
+<p>This number is largely meaningless in many cases, but if <a class="reference internal" href="#_CPPv4NK9Multifile12needs_repackEv" title="Multifile::needs_repack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">needs_repack()</span></code></a> is
+false, and the file is flushed, this will indicate the number of bytes in
+the header + index.  Everything at this byte position and later will be
+actual data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile16get_magic_numberEv">
+<span id="_CPPv3N9Multifile16get_magic_numberEv"></span><span id="_CPPv2N9Multifile16get_magic_numberEv"></span><span id="Multifile::get_magic_number__void"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_magic_number</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile16get_magic_numberEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a string with the first n bytes written to a Multifile, to identify
+it as a Multifile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile18get_multifile_nameEv">
+<span id="_CPPv3NK9Multifile18get_multifile_nameEv"></span><span id="_CPPv2NK9Multifile18get_multifile_nameEv"></span><span id="Multifile::get_multifile_name__voidC"></span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_multifile_name</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile18get_multifile_nameEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the filename of the Multifile, if it is available.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile18get_num_signaturesEv">
+<span id="_CPPv3NK9Multifile18get_num_signaturesEv"></span><span id="_CPPv2NK9Multifile18get_num_signaturesEv"></span><span id="Multifile::get_num_signatures__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_num_signatures</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile18get_num_signaturesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of matching signatures found on the Multifile.  These
+signatures may be iterated via get_signature() and related methods.</p>
+<p>A signature on this list is guaranteed to match the Multifile contents,
+proving that the Multifile has been unmodified since the signature was
+applied.  However, this does not guarantee that the certificate itself is
+actually from who it says it is from; only that it matches the Multifile
+contents.  See <a class="reference internal" href="#_CPPv4NK9Multifile30validate_signature_certificateEi" title="Multifile::validate_signature_certificate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">validate_signature_certificate()</span></code></a> to authenticate a
+particular certificate.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile16get_num_subfilesEv">
+<span id="_CPPv3NK9Multifile16get_num_subfilesEv"></span><span id="_CPPv2NK9Multifile16get_num_subfilesEv"></span><span id="Multifile::get_num_subfiles__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_num_subfiles</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile16get_num_subfilesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of subfiles within the Multifile.  The subfiles may be
+accessed in alphabetical order by iterating through [0 ..
+get_num_subfiles()).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile20get_record_timestampEv">
+<span id="_CPPv3NK9Multifile20get_record_timestampEv"></span><span id="_CPPv2NK9Multifile20get_record_timestampEv"></span><span id="Multifile::get_record_timestamp__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_record_timestamp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile20get_record_timestampEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the flag indicating whether timestamps should be recorded within
+the Multifile or not.  See <a class="reference internal" href="#_CPPv4N9Multifile20set_record_timestampEb" title="Multifile::set_record_timestamp"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_record_timestamp()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile16get_scale_factorEv">
+<span id="_CPPv3NK9Multifile16get_scale_factorEv"></span><span id="_CPPv2NK9Multifile16get_scale_factorEv"></span><span id="Multifile::get_scale_factor__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_scale_factor</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile16get_scale_factorEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the internal scale factor for this Multifile.  See
+<a class="reference internal" href="#_CPPv4N9Multifile16set_scale_factorENSt6size_tE" title="Multifile::set_scale_factor"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_scale_factor()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile27get_signature_friendly_nameEi">
+<span id="_CPPv3NK9Multifile27get_signature_friendly_nameEi"></span><span id="_CPPv2NK9Multifile27get_signature_friendly_nameEi"></span><span id="Multifile::get_signature_friendly_name__iC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_signature_friendly_name</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile27get_signature_friendly_nameEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a “friendly name” for the nth signature found on the Multifile.
+This attempts to extract out the most meaningful part of the subject name.
+It returns the emailAddress, if it is defined; otherwise, it returns the
+commonName.</p>
+<p>See the comments in <a class="reference internal" href="#_CPPv4NK9Multifile18get_num_signaturesEv" title="Multifile::get_num_signatures"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_num_signatures()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile24get_signature_public_keyEi">
+<span id="_CPPv3NK9Multifile24get_signature_public_keyEi"></span><span id="_CPPv2NK9Multifile24get_signature_public_keyEi"></span><span id="Multifile::get_signature_public_key__iC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_signature_public_key</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile24get_signature_public_keyEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the public key used for the nth signature found on the Multifile.
+This is encoded in DER form and returned as a string of hex digits.</p>
+<p>This can be used, in conjunction with the subject name (see
+<a class="reference internal" href="#_CPPv4NK9Multifile26get_signature_subject_nameEi" title="Multifile::get_signature_subject_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_signature_subject_name()</span></code></a>), to uniquely identify a particular
+certificate and its subsequent reissues.  See the comments in
+<a class="reference internal" href="#_CPPv4NK9Multifile18get_num_signaturesEv" title="Multifile::get_num_signatures"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_num_signatures()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile26get_signature_subject_nameEi">
+<span id="_CPPv3NK9Multifile26get_signature_subject_nameEi"></span><span id="_CPPv2NK9Multifile26get_signature_subject_nameEi"></span><span id="Multifile::get_signature_subject_name__iC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_signature_subject_name</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile26get_signature_subject_nameEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the “subject name” for the nth signature found on the Multifile.
+This is a string formatted according to RFC2253 that should more-or-less
+identify a particular certificate; when paired with the public key (see
+<a class="reference internal" href="#_CPPv4NK9Multifile24get_signature_public_keyEi" title="Multifile::get_signature_public_key"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_signature_public_key()</span></code></a>), it can uniquely identify a certificate.  See
+the comments in <a class="reference internal" href="#_CPPv4NK9Multifile18get_num_signaturesEv" title="Multifile::get_num_signatures"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_num_signatures()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile27get_subfile_internal_lengthEi">
+<span id="_CPPv3NK9Multifile27get_subfile_internal_lengthEi"></span><span id="_CPPv2NK9Multifile27get_subfile_internal_lengthEi"></span><span id="Multifile::get_subfile_internal_length__iC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_subfile_internal_length</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile27get_subfile_internal_lengthEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of bytes the indicated subfile consumes within the
+archive.  For compressed subfiles, this will generally be smaller than
+<a class="reference internal" href="#_CPPv4NK9Multifile18get_subfile_lengthEi" title="Multifile::get_subfile_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_subfile_length()</span></code></a>; for encrypted (but noncompressed) subfiles, it may be
+slightly different, for noncompressed and nonencrypted subfiles, it will be
+equal.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile26get_subfile_internal_startEi">
+<span id="_CPPv3NK9Multifile26get_subfile_internal_startEi"></span><span id="_CPPv2NK9Multifile26get_subfile_internal_startEi"></span><span id="Multifile::get_subfile_internal_start__iC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">streamoff</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_subfile_internal_start</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile26get_subfile_internal_startEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the starting byte position within the Multifile at which the
+indicated subfile begins.  This may be used, with
+<a class="reference internal" href="#_CPPv4NK9Multifile27get_subfile_internal_lengthEi" title="Multifile::get_subfile_internal_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_subfile_internal_length()</span></code></a>, for low-level access to the subfile, but
+usually it is better to use <a class="reference internal" href="#_CPPv4N9Multifile17open_read_subfileEi" title="Multifile::open_read_subfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">open_read_subfile()</span></code></a> instead (which
+automatically decrypts and/or uncompresses the subfile data).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile18get_subfile_lengthEi">
+<span id="_CPPv3NK9Multifile18get_subfile_lengthEi"></span><span id="_CPPv2NK9Multifile18get_subfile_lengthEi"></span><span id="Multifile::get_subfile_length__iC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_subfile_length</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile18get_subfile_lengthEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the uncompressed data length of the nth subfile.  This might return
+0 if the subfile has recently been added and <a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a> has not yet been
+called.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile16get_subfile_nameEi">
+<span id="_CPPv3NK9Multifile16get_subfile_nameEi"></span><span id="_CPPv2NK9Multifile16get_subfile_nameEi"></span><span id="Multifile::get_subfile_name__iC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_subfile_name</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile16get_subfile_nameEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the name of the nth subfile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile21get_subfile_timestampEi">
+<span id="_CPPv3NK9Multifile21get_subfile_timestampEi"></span><span id="_CPPv2NK9Multifile21get_subfile_timestampEi"></span><span id="Multifile::get_subfile_timestamp__iC"></span><span class="n"><span class="pre">time_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_subfile_timestamp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile21get_subfile_timestampEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the modification time of the nth subfile.  If this is called on an
+older .mf file, which did not store individual timestamps in the file (or
+if <a class="reference internal" href="#_CPPv4NK9Multifile20get_record_timestampEv" title="Multifile::get_record_timestamp"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_record_timestamp()</span></code></a> is false), this will return the modification time
+of the overall multifile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile13get_timestampEv">
+<span id="_CPPv3NK9Multifile13get_timestampEv"></span><span id="_CPPv2NK9Multifile13get_timestampEv"></span><span id="Multifile::get_timestamp__voidC"></span><span class="n"><span class="pre">time_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_timestamp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile13get_timestampEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the modification timestamp of the overall Multifile.  This
+indicates the most recent date at which subfiles were added or removed from
+the Multifile.  Note that it is logically possible for an individual
+subfile to have a more recent timestamp than the overall timestamp.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile13has_directoryENSt6stringE">
+<span id="_CPPv3NK9Multifile13has_directoryENSt6stringE"></span><span id="_CPPv2NK9Multifile13has_directoryENSt6stringE"></span><span id="Multifile::has_directory__ssC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_directory</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">subfile_name</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile13has_directoryENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the indicated subfile name is the directory prefix to one
+or more files within the Multifile.  That is, the Multifile contains at
+least one file named “subfile_name/…”.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile13is_read_validEv">
+<span id="_CPPv3NK9Multifile13is_read_validEv"></span><span id="_CPPv2NK9Multifile13is_read_validEv"></span><span id="Multifile::is_read_valid__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_read_valid</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile13is_read_validEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the Multifile has been opened for read mode and there have
+been no errors, and individual Subfile contents may be extracted.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile21is_subfile_compressedEi">
+<span id="_CPPv3NK9Multifile21is_subfile_compressedEi"></span><span id="_CPPv2NK9Multifile21is_subfile_compressedEi"></span><span id="Multifile::is_subfile_compressed__iC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_subfile_compressed</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile21is_subfile_compressedEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the indicated subfile has been compressed when stored
+within the archive, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile20is_subfile_encryptedEi">
+<span id="_CPPv3NK9Multifile20is_subfile_encryptedEi"></span><span id="_CPPv2NK9Multifile20is_subfile_encryptedEi"></span><span id="Multifile::is_subfile_encrypted__iC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_subfile_encrypted</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile20is_subfile_encryptedEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the indicated subfile has been encrypted when stored within
+the archive, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile15is_subfile_textEi">
+<span id="_CPPv3NK9Multifile15is_subfile_textEi"></span><span id="_CPPv2NK9Multifile15is_subfile_textEi"></span><span id="Multifile::is_subfile_text__iC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_subfile_text</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile15is_subfile_textEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the indicated subfile represents text data, or false if it
+represents binary data.  If the file is text data, it may have been
+processed by end-of-line conversion when it was added.  (But the actual
+bits in the multifile will represent the standard Unix end-of-line
+convention, e.g.  n instead of rn.)</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile14is_write_validEv">
+<span id="_CPPv3NK9Multifile14is_write_validEv"></span><span id="_CPPv2NK9Multifile14is_write_validEv"></span><span id="Multifile::is_write_valid__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_write_valid</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile14is_write_validEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the Multifile has been opened for write mode and there have
+been no errors, and Subfiles may be added or removed from the Multifile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile2lsERNSt7ostreamE">
+<span id="_CPPv3NK9Multifile2lsERNSt7ostreamE"></span><span id="_CPPv2NK9Multifile2lsERNSt7ostreamE"></span><span id="Multifile::ls__osRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ls</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cout</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile2lsERNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd><p>Shows a list of all subfiles within the Multifile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile12needs_repackEv">
+<span id="_CPPv3NK9Multifile12needs_repackEv"></span><span id="_CPPv2NK9Multifile12needs_repackEv"></span><span id="Multifile::needs_repack__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">needs_repack</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile12needs_repackEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the Multifile index is suboptimal and should be repacked.
+Call <a class="reference internal" href="#_CPPv4N9Multifile6repackEv" title="Multifile::repack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">repack()</span></code></a> to achieve this.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile9open_readERK8FilenameRKNSt9streamoffE">
+<span id="_CPPv3N9Multifile9open_readERK8FilenameRKNSt9streamoffE"></span><span id="_CPPv2N9Multifile9open_readERK8FilenameRKNSt9streamoffE"></span><span id="Multifile::open_read__FilenameCR.std::streamoffCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">open_read</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">multifile_name</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">streamoff</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">offset</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile9open_readERK8FilenameRKNSt9streamoffE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile9open_readEP14IStreamWrapperbRKNSt9streamoffE">
+<span id="_CPPv3N9Multifile9open_readEP14IStreamWrapperbRKNSt9streamoffE"></span><span id="_CPPv2N9Multifile9open_readEP14IStreamWrapperbRKNSt9streamoffE"></span><span id="Multifile::open_read__IStreamWrapperP.b.std::streamoffCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">open_read</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.IStreamWrapper.html#_CPPv414IStreamWrapper" title="IStreamWrapper"><span class="n"><span class="pre">IStreamWrapper</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">multifile_stream</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">owns_pointer</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">streamoff</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">offset</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile9open_readEP14IStreamWrapperbRKNSt9streamoffE" title="Link to this definition"></a><br /></dt>
+<dd><p>Opens the named Multifile on disk for reading.  The Multifile index is read
+in, and the list of subfiles becomes available; individual subfiles may
+then be extracted or read, but the list of subfiles may not be modified.</p>
+<p>Also see the version of open_read() which accepts an istream.  Returns true
+on success, false on failure.</p>
+<p>Opens an anonymous Multifile for reading using an istream.  There must be
+seek functionality via seekg() and tellg() on the istream.</p>
+<p>If owns_pointer is true, then the Multifile assumes ownership of the stream
+pointer and will delete it when the multifile is closed, including if this
+function returns false.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile17open_read_subfileEi">
+<span id="_CPPv3N9Multifile17open_read_subfileEi"></span><span id="_CPPv2N9Multifile17open_read_subfileEi"></span><span id="Multifile::open_read_subfile__i"></span><span class="p"><span class="pre">[[</span></span><span class="pre">nodiscard</span><span class="p"><span class="pre">]]</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">istream</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">open_read_subfile</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile17open_read_subfileEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns an istream that may be used to read the indicated subfile.  You may
+seek() within this istream to your heart’s content; even though it will be
+a reference to the already-opened pfstream of the Multifile itself, byte 0
+appears to be the beginning of the subfile and EOF appears to be the end of
+the subfile.</p>
+<p>The returned istream will have been allocated via new; you should pass the
+pointer to <a class="reference internal" href="#_CPPv4N9Multifile18close_read_subfileEPNSt7istreamE" title="Multifile::close_read_subfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">close_read_subfile()</span></code></a> when you are finished with it to delete it
+and release its resources.</p>
+<p>Any future calls to <a class="reference internal" href="#_CPPv4N9Multifile6repackEv" title="Multifile::repack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">repack()</span></code></a> or <a class="reference internal" href="#_CPPv4N9Multifile5closeEv" title="Multifile::close"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">close()</span></code></a> (or the Multifile destructor) will
+invalidate all currently open subfile pointers.</p>
+<p>The return value will be NULL if the stream cannot be opened for some
+reason.</p>
+<p>This variant of open_read_subfile() is used internally only, and accepts a
+pointer to the internal Subfile object, which is assumed to be valid and
+written to the multifile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile15open_read_writeERK8Filename">
+<span id="_CPPv3N9Multifile15open_read_writeERK8Filename"></span><span id="_CPPv2N9Multifile15open_read_writeERK8Filename"></span><span id="Multifile::open_read_write__FilenameCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">open_read_write</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">multifile_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile15open_read_writeERK8Filename" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile15open_read_writeEPNSt8iostreamEb">
+<span id="_CPPv3N9Multifile15open_read_writeEPNSt8iostreamEb"></span><span id="_CPPv2N9Multifile15open_read_writeEPNSt8iostreamEb"></span><span id="Multifile::open_read_write__iosP.b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">open_read_write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">iostream</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">multifile_stream</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">owns_pointer</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile15open_read_writeEPNSt8iostreamEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Opens the named Multifile on disk for reading and writing.  If there
+already exists a file by that name, its index is read.  Subfiles may be
+added or removed, and the resulting changes will be written to the named
+file.</p>
+<p>Also see the version of open_read_write() which accepts an iostream.
+Returns true on success, false on failure.</p>
+<p>Opens an anonymous Multifile for reading and writing using an iostream.
+There must be seek functionality via seekg()/seekp() and tellg()/tellp() on
+the iostream.</p>
+<p>If owns_pointer is true, then the Multifile assumes ownership of the stream
+pointer and will delete it when the multifile is closed, including if this
+function returns false.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile10open_writeERK8Filename">
+<span id="_CPPv3N9Multifile10open_writeERK8Filename"></span><span id="_CPPv2N9Multifile10open_writeERK8Filename"></span><span id="Multifile::open_write__FilenameCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">open_write</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">multifile_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile10open_writeERK8Filename" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile10open_writeEPNSt7ostreamEb">
+<span id="_CPPv3N9Multifile10open_writeEPNSt7ostreamEb"></span><span id="_CPPv2N9Multifile10open_writeEPNSt7ostreamEb"></span><span id="Multifile::open_write__osP.b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">open_write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">multifile_stream</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">owns_pointer</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile10open_writeEPNSt7ostreamEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Opens the named Multifile on disk for writing.  If there already exists a
+file by that name, it is truncated.  The Multifile is then prepared for
+accepting a brand new set of subfiles, which will be written to the
+indicated filename.  Individual subfiles may not be extracted or read.</p>
+<p>Also see the version of open_write() which accepts an ostream.  Returns
+true on success, false on failure.</p>
+<p>Opens an anonymous Multifile for writing using an ostream.  There must be
+seek functionality via seekp() and tellp() on the pstream.</p>
+<p>If owns_pointer is true, then the Multifile assumes ownership of the stream
+pointer and will delete it when the multifile is closed, including if this
+function returns false.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile6outputERNSt7ostreamE">
+<span id="_CPPv3NK9Multifile6outputERNSt7ostreamE"></span><span id="_CPPv2NK9Multifile6outputERNSt7ostreamE"></span><span id="Multifile::output__osRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile6outputERNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile27print_signature_certificateEiRNSt7ostreamE">
+<span id="_CPPv3NK9Multifile27print_signature_certificateEiRNSt7ostreamE"></span><span id="_CPPv2NK9Multifile27print_signature_certificateEiRNSt7ostreamE"></span><span id="Multifile::print_signature_certificate__i.osRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">print_signature_certificate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile27print_signature_certificateEiRNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd><p>Writes the certificate for the nth signature, in user-readable verbose
+form, to the indicated stream.  See the comments in <a class="reference internal" href="#_CPPv4NK9Multifile18get_num_signaturesEv" title="Multifile::get_num_signatures"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_num_signatures()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile12read_subfileEi">
+<span id="_CPPv3N9Multifile12read_subfileEi"></span><span id="_CPPv2N9Multifile12read_subfileEi"></span><span id="Multifile::read_subfile__i"></span><span class="n"><span class="pre">vector_uchar</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_subfile</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile12read_subfileEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a vector_uchar that contains the entire contents of the indicated
+subfile.</p>
+<p>Fills a string with the entire contents of the indicated subfile.</p>
+<p>Fills a pvector with the entire contents of the indicated subfile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile14remove_subfileEi">
+<span id="_CPPv3N9Multifile14remove_subfileEi"></span><span id="_CPPv2N9Multifile14remove_subfileEi"></span><span id="Multifile::remove_subfile__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remove_subfile</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile14remove_subfileEi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile14remove_subfileENSt11string_viewE">
+<span id="_CPPv3N9Multifile14remove_subfileENSt11string_viewE"></span><span id="_CPPv2N9Multifile14remove_subfileENSt11string_viewE"></span><span id="Multifile::remove_subfile__std::string_view"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remove_subfile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">subfile_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile14remove_subfileENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes the named subfile from the Multifile, if it exists; returns true if
+successfully removed, or false if it did not exist in the first place.  The
+file will not actually be removed from the disk until the next call to
+<a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+<p>Note that this does not actually remove the data from the indicated
+subfile; it simply removes it from the index.  The Multifile will not be
+reduced in size after this operation, until the next call to <a class="reference internal" href="#_CPPv4N9Multifile6repackEv" title="Multifile::repack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">repack()</span></code></a>.</p>
+<p>Removes the nth subfile from the Multifile.  This will cause all subsequent
+index numbers to decrease by one.  The file will not actually be removed
+from the disk until the next call to <a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+<p>Note that this does not actually remove the data from the indicated
+subfile; it simply removes it from the index.  The Multifile will not be
+reduced in size after this operation, until the next call to <a class="reference internal" href="#_CPPv4N9Multifile6repackEv" title="Multifile::repack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">repack()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile6repackEv">
+<span id="_CPPv3N9Multifile6repackEv"></span><span id="_CPPv2N9Multifile6repackEv"></span><span id="Multifile::repack__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">repack</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile6repackEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Forces a complete rewrite of the Multifile and all of its contents, so that
+its index will appear at the beginning of the file with all of the subfiles
+listed in alphabetical order.  This is considered optimal for reading, and
+is the standard configuration; but it is not essential to do this.</p>
+<p>It is only valid to call this if the Multifile was opened using
+<a class="reference internal" href="#_CPPv4N9Multifile15open_read_writeERK8Filename" title="Multifile::open_read_write"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">open_read_write()</span></code></a> and an explicit filename, rather than an iostream.  Also,
+we must have write permission to the directory containing the Multifile.</p>
+<p>Returns true on success, false on failure.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile14scan_directoryER13vector_stringNSt6stringE">
+<span id="_CPPv3NK9Multifile14scan_directoryER13vector_stringNSt6stringE"></span><span id="_CPPv2NK9Multifile14scan_directoryER13vector_stringNSt6stringE"></span><span id="Multifile::scan_directory__vector_stringR.ssC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scan_directory</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">vector_string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">contents</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">subfile_name</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile14scan_directoryER13vector_stringNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Considers subfile_name to be the name of a subdirectory within the
+Multifile, but not a file itself; fills the given vector up with the sorted
+list of subdirectories or files within the named directory.</p>
+<p>Note that directories do not exist explicitly within a Multifile; this just
+checks for the existence of files with the given initial prefix.</p>
+<p>Returns true if successful, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile24set_encryption_algorithmENSt6stringE">
+<span id="_CPPv3N9Multifile24set_encryption_algorithmENSt6stringE"></span><span id="_CPPv2N9Multifile24set_encryption_algorithmENSt6stringE"></span><span id="Multifile::set_encryption_algorithm__ss"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_encryption_algorithm</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">encryption_algorithm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile24set_encryption_algorithmENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the encryption algorithm that should be used for future calls to
+<a class="reference internal" href="#_CPPv4N9Multifile11add_subfileENSt11string_viewERK8Filenamei" title="Multifile::add_subfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_subfile()</span></code></a>.  The default is whatever is specified by the encryption-
+algorithm config variable.  The complete set of available algorithms is
+defined by the current version of OpenSSL.</p>
+<p>If an invalid algorithm is specified, there is no immediate error return
+code, but <a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a> will fail and the file will be invalid.</p>
+<p>It is possible to apply a different encryption algorithm to different
+files, and unlike the password, this does not interfere with mounting the
+multifile via VFS.  Changing this value may cause an implicit call to
+<a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile19set_encryption_flagEb">
+<span id="_CPPv3N9Multifile19set_encryption_flagEb"></span><span id="_CPPv2N9Multifile19set_encryption_flagEb"></span><span id="Multifile::set_encryption_flag__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_encryption_flag</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flag</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile19set_encryption_flagEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the flag indicating whether subsequently-added subfiles should be
+encrypted before writing them to the multifile.  If true, subfiles will be
+encrypted; if false (the default), they will be written without encryption.</p>
+<p>When true, subfiles will be encrypted with the password specified by
+<a class="reference internal" href="#_CPPv4NK9Multifile23set_encryption_passwordEP8PyObject" title="Multifile::set_encryption_password"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_encryption_password()</span></code></a>.  It is possible to apply a different password to
+different files, but the resulting file can’t be mounted via VFS.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile30set_encryption_iteration_countEi">
+<span id="_CPPv3N9Multifile30set_encryption_iteration_countEi"></span><span id="_CPPv2N9Multifile30set_encryption_iteration_countEi"></span><span id="Multifile::set_encryption_iteration_count__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_encryption_iteration_count</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">encryption_iteration_count</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile30set_encryption_iteration_countEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the number of times to repeatedly hash the key before writing it
+to the stream in future calls to <a class="reference internal" href="#_CPPv4N9Multifile11add_subfileENSt11string_viewERK8Filenamei" title="Multifile::add_subfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_subfile()</span></code></a>.  Its purpose is to make it
+computationally more expensive for an attacker to search the key space
+exhaustively.  This should be a multiple of 1,000 and should not exceed
+about 65 million; the value 0 indicates just one application of the hashing
+algorithm.</p>
+<p>The default is whatever is specified by the multifile-encryption-iteration-
+count config variable.</p>
+<p>It is possible to apply a different iteration count to different files, and
+unlike the password, this does not interfere with mounting the multifile
+via VFS.  Changing this value causes an implicit call to <a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile25set_encryption_key_lengthEi">
+<span id="_CPPv3N9Multifile25set_encryption_key_lengthEi"></span><span id="_CPPv2N9Multifile25set_encryption_key_lengthEi"></span><span id="Multifile::set_encryption_key_length__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_encryption_key_length</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">encryption_key_length</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile25set_encryption_key_lengthEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the length of the key, in bits, that should be used to encrypt
+the stream in future calls to <a class="reference internal" href="#_CPPv4N9Multifile11add_subfileENSt11string_viewERK8Filenamei" title="Multifile::add_subfile"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_subfile()</span></code></a>.  The default is whatever is
+specified by the encryption-key-length config variable.</p>
+<p>If an invalid key_length for the chosen algorithm is specified, there is no
+immediate error return code, but <a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a> will fail and the file will be
+invalid.</p>
+<p>It is possible to apply a different key length to different files, and
+unlike the password, this does not interfere with mounting the multifile
+via VFS. Changing this value may cause an implicit call to <a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile23set_encryption_passwordEP8PyObject">
+<span id="_CPPv3NK9Multifile23set_encryption_passwordEP8PyObject"></span><span id="_CPPv2NK9Multifile23set_encryption_passwordEP8PyObject"></span><span id="Multifile::set_encryption_password__PyObjectPC"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">set_encryption_password</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">encryption_password</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile23set_encryption_passwordEP8PyObject" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the password that will be used to encrypt subfiles subsequently
+added to the multifile, if the encryption flag is also set true (see
+<a class="reference internal" href="#_CPPv4N9Multifile19set_encryption_flagEb" title="Multifile::set_encryption_flag"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_encryption_flag()</span></code></a>).</p>
+<p>It is possible to apply a different password to different files, but the
+resulting file can’t be mounted via VFS.  Changing this value may cause an
+implicit call to <a class="reference internal" href="#_CPPv4N9Multifile5flushEv" title="Multifile::flush"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">flush()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile17set_header_prefixENSt6stringE">
+<span id="_CPPv3N9Multifile17set_header_prefixENSt6stringE"></span><span id="_CPPv2N9Multifile17set_header_prefixENSt6stringE"></span><span id="Multifile::set_header_prefix__ss"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_header_prefix</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">header_prefix</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile17set_header_prefixENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the string which is written to the Multifile before the Multifile
+header.  This string must begin with a hash mark and end with a newline
+character; and if it includes embedded newline characters, each one must be
+followed by a hash mark.  If these conditions are not initially true, the
+string will be modified as necessary to make it so.</p>
+<p>This is primarily useful as a simple hack to allow p3d applications to be
+run directly from the command line on Unix-like systems.</p>
+<p>The return value is true if successful, or false on failure (for instance,
+because the header prefix violates the above rules).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile18set_multifile_nameERK8Filename">
+<span id="_CPPv3N9Multifile18set_multifile_nameERK8Filename"></span><span id="_CPPv2N9Multifile18set_multifile_nameERK8Filename"></span><span id="Multifile::set_multifile_name__FilenameCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_multifile_name</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">multifile_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile18set_multifile_nameERK8Filename" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces the filename of the Multifile.  This is primarily used for
+documentation purposes only; changing this name does not open the indicated
+file.  See <a class="reference internal" href="#_CPPv4N9Multifile9open_readERK8FilenameRKNSt9streamoffE" title="Multifile::open_read"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">open_read()</span></code></a> or <a class="reference internal" href="#_CPPv4N9Multifile10open_writeERK8Filename" title="Multifile::open_write"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">open_write()</span></code></a> for that.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile20set_record_timestampEb">
+<span id="_CPPv3N9Multifile20set_record_timestampEb"></span><span id="_CPPv2N9Multifile20set_record_timestampEb"></span><span id="Multifile::set_record_timestamp__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_record_timestamp</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">record_timestamp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile20set_record_timestampEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the flag indicating whether timestamps should be recorded within the
+Multifile or not.  The default is true, indicating the Multifile will
+record timestamps for the overall file and also for each subfile.</p>
+<p>If this is false, the Multifile will not record timestamps internally.  In
+this case, the return value from <a class="reference internal" href="#_CPPv4NK9Multifile13get_timestampEv" title="Multifile::get_timestamp"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_timestamp()</span></code></a> or <a class="reference internal" href="#_CPPv4NK9Multifile21get_subfile_timestampEi" title="Multifile::get_subfile_timestamp"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_subfile_timestamp()</span></code></a>
+will be estimations.</p>
+<p>You may want to set this false to minimize the bitwise difference between
+independently-generated Multifiles.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile16set_scale_factorENSt6size_tE">
+<span id="_CPPv3N9Multifile16set_scale_factorENSt6size_tE"></span><span id="_CPPv2N9Multifile16set_scale_factorENSt6size_tE"></span><span id="Multifile::set_scale_factor__std::s"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_scale_factor</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">scale_factor</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile16set_scale_factorENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Changes the internal scale factor for this Multifile.</p>
+<p>This is normally 1, but it may be set to any arbitrary value (greater than
+zero) to support Multifile archives that exceed 4GB, if necessary.
+(Individual subfiles may still not exceed 4GB.)</p>
+<p>All addresses within the file are rounded up to the next multiple of
+_scale_factor, and zeros are written to the file to fill the resulting
+gaps.  Then the address is divided by _scale_factor and written out as a
+32-bit integer.  Thus, setting a scale factor of 2 supports up to 8GB
+files, 3 supports 12GB files, etc.</p>
+<p>Calling this function on an already-existing Multifile will have no
+immediate effect until a future call to <a class="reference internal" href="#_CPPv4N9Multifile6repackEv" title="Multifile::repack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">repack()</span></code></a> or <a class="reference internal" href="#_CPPv4N9Multifile5closeEv" title="Multifile::close"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">close()</span></code></a> (or until the
+Multifile is destructed).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile13set_timestampE6time_t">
+<span id="_CPPv3N9Multifile13set_timestampE6time_t"></span><span id="_CPPv2N9Multifile13set_timestampE6time_t"></span><span id="Multifile::set_timestamp__time_t"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_timestamp</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">time_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timestamp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile13set_timestampE6time_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Changes the overall modification timestamp of the multifile.  Note that this
+will be reset to the current time every time you modify a subfile.
+Only set this if you know what you are doing!</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9Multifile14update_subfileENSt11string_viewERK8Filenamei">
+<span id="_CPPv3N9Multifile14update_subfileENSt11string_viewERK8Filenamei"></span><span id="_CPPv2N9Multifile14update_subfileENSt11string_viewERK8Filenamei"></span><span id="Multifile::update_subfile__std::string_view.FilenameCR.i"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">update_subfile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">subfile_name</span></span>, <a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filename</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">compression_level</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9Multifile14update_subfileENSt11string_viewERK8Filenamei" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds a file on disk to the subfile.  If a subfile already exists with the
+same name, its contents are compared byte-for-byte to the disk file, and it
+is replaced only if it is different; otherwise, the multifile is left
+unchanged.</p>
+<p>Either Filename:::set_binary() or set_text() must have been called
+previously to specify the nature of the source file.  If set_text() was
+called, the text flag will be set on the subfile.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile30validate_signature_certificateEi">
+<span id="_CPPv3NK9Multifile30validate_signature_certificateEi"></span><span id="_CPPv2NK9Multifile30validate_signature_certificateEi"></span><span id="Multifile::validate_signature_certificate__iC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">validate_signature_certificate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile30validate_signature_certificateEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Checks that the certificate used for the nth signature is a valid,
+authorized certificate with some known certificate authority.  Returns 0 if
+it is valid, -1 if there is some error, or the corresponding OpenSSL error
+code if it is invalid, out-of-date, or self-signed.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9Multifile27write_signature_certificateEiRNSt7ostreamE">
+<span id="_CPPv3NK9Multifile27write_signature_certificateEiRNSt7ostreamE"></span><span id="_CPPv2NK9Multifile27write_signature_certificateEiRNSt7ostreamE"></span><span id="Multifile::write_signature_certificate__i.osRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_signature_certificate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9Multifile27write_signature_certificateEiRNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd><p>Writes the certificate for the nth signature, in PEM form, to the indicated
+stream.  See the comments in <a class="reference internal" href="#_CPPv4NK9Multifile18get_num_signaturesEv" title="Multifile::get_num_signatures"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_num_signatures()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.MovingPart_ACScalarSwitchType.html" class="btn btn-neutral float-left" title="MovingPart_ACScalarSwitchType" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.MultiplexStream.html" class="btn btn-neutral float-right" title="MultiplexStream" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

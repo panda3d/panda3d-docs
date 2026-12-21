@@ -1,0 +1,912 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrix Representation &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/cpp/programming/internal-structures/matrix-representation.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    
+    var URL_ROOT = "../../../";
+    </script>
+    
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Render-to-Texture and Image Postprocessing" href="../render-to-texture/index.html" />
+    <link rel="prev" title="Writing 3D Models out to Disk" href="other-manipulation/writing-models-to-disk.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../../python/programming/internal-structures/matrix-representation.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Programming with Panda3D</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Advanced operations with internal structures</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Programming with Panda3D</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Advanced operations with internal structures</a></li>
+      <li class="breadcrumb-item active">Matrix Representation</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/programming/internal-structures/matrix-representation.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="other-manipulation/writing-models-to-disk.html" class="btn btn-neutral float-left" title="Writing 3D Models out to Disk" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../render-to-texture/index.html" class="btn btn-neutral float-right" title="Render-to-Texture and Image Postprocessing" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="matrix-representation">
+<span id="id1"></span><h1>Matrix Representation<a class="headerlink" href="#matrix-representation" title="Link to this heading"></a></h1>
+<p>Periodically, the question arises: does Panda store matrices in column-major
+or row-major format? Unfortunately, people who ask that question often fail to
+realize that there are four ways to represent matrices, two of which are
+called “column major,” and two of which are called “row major.” So the answer
+to the question is not very useful. This section explains the four possible
+ways to represent matrices, and then explains which one panda uses.</p>
+<section id="the-problem">
+<h2>The Problem<a class="headerlink" href="#the-problem" title="Link to this heading"></a></h2>
+<p>In graphics, matrices are mainly used to transform vertices. So one way to write
+a matrix is to write the four transform equations that it represents. Assuming
+that the purpose of a matrix is to transform an input-vector
+<span class="math notranslate nohighlight">\(\begin{pmatrix}x_i&amp;y_i&amp;z_i&amp;w_i\end{pmatrix}\)</span> into an output vector
+<span class="math notranslate nohighlight">\(\begin{pmatrix}x_o&amp;y_o&amp;z_o&amp;w_o\end{pmatrix}\)</span>, the four equations are:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x_o &amp;= A \cdot x_i + B \cdot y_i + C \cdot z_i + D \cdot w_i \\
+y_o &amp;= E \cdot x_i + F \cdot y_i + G \cdot z_i + H \cdot w_i \\
+z_o &amp;= J \cdot x_i + K \cdot y_i + L \cdot z_i + M \cdot w_i \\
+w_o &amp;= N \cdot x_i + O \cdot y_i + P \cdot z_i + Q \cdot w_i
+\end{aligned}\end{split}\]</div>
+<p>There are two different orders that you can store these coefficients in RAM:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Storage</span> <span class="n">Option</span> <span class="mi">1</span><span class="p">:</span> <span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">,</span><span class="n">C</span><span class="p">,</span><span class="n">D</span><span class="p">,</span><span class="n">E</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">G</span><span class="p">,</span><span class="n">H</span><span class="p">,</span><span class="n">J</span><span class="p">,</span><span class="n">K</span><span class="p">,</span><span class="n">L</span><span class="p">,</span><span class="n">M</span><span class="p">,</span><span class="n">N</span><span class="p">,</span><span class="n">O</span><span class="p">,</span><span class="n">P</span><span class="p">,</span><span class="n">Q</span>
+<span class="n">Storage</span> <span class="n">Option</span> <span class="mi">2</span><span class="p">:</span> <span class="n">A</span><span class="p">,</span><span class="n">E</span><span class="p">,</span><span class="n">J</span><span class="p">,</span><span class="n">N</span><span class="p">,</span><span class="n">B</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">K</span><span class="p">,</span><span class="n">O</span><span class="p">,</span><span class="n">C</span><span class="p">,</span><span class="n">G</span><span class="p">,</span><span class="n">L</span><span class="p">,</span><span class="n">P</span><span class="p">,</span><span class="n">D</span><span class="p">,</span><span class="n">H</span><span class="p">,</span><span class="n">M</span><span class="p">,</span><span class="n">Q</span>
+</pre></div>
+</div>
+<p>Also, when you’re typesetting these coefficients in a manual (or printing them
+on the screen), there are two possible ways to typeset them:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A  B  C  D
+E  F  G  H
+J  K  L  M
+N  O  P  Q
+
+Typesetting
+ Option 1
+</pre></div>
+</div>
+</td>
+<td><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A  E  J  N
+B  F  K  O
+C  G  L  P
+D  H  M  Q
+
+Typesetting
+Option 2
+</pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>These are independent choices! There is no reliable relationship between the
+order that people choose to store the numbers, and the order in which they
+choose to typeset them. That means that any given system could use one of four
+different notations.</p>
+<p>So clearly, the two terms “row major” and “column major” are not enough to
+distinguish the four possibilities. Worse yet, to my knowledge, there is no
+established terminology to name the four possibilities. So the next part of
+this section is dedicated to coming up with a usable terminology.</p>
+</section>
+<section id="the-coefficients-are-derivatives">
+<h2>The Coefficients are Derivatives<a class="headerlink" href="#the-coefficients-are-derivatives" title="Link to this heading"></a></h2>
+<p>The equations above contain sixteen coefficients. Those coefficients are
+derivatives. For example, the coefficient “G” could also be called “the
+derivative of <span class="math notranslate nohighlight">\(y_o\)</span> with respect to <span class="math notranslate nohighlight">\(z_i\)</span>.”</p>
+<p>This gives us a handy way to refer to groups of coefficients. Collectively, the
+coefficients “A,B,C,D” could also be called “the derivatives of <span class="math notranslate nohighlight">\(x_o\)</span> with
+respect to <span class="math notranslate nohighlight">\(\begin{pmatrix}x_i&amp;y_i&amp;z_i&amp;w_i\end{pmatrix}\)</span>” or just “the
+derivatives of <span class="math notranslate nohighlight">\(x_o\)</span>” for short. The coefficients “A,E,J,N” could also be
+called “the derivatives of <span class="math notranslate nohighlight">\(\begin{pmatrix}x_o&amp;y_o&amp;z_o&amp;w_o\end{pmatrix}\)</span>
+with respect to <span class="math notranslate nohighlight">\(x_i\)</span>” or just “the derivatives with respect to
+<span class="math notranslate nohighlight">\(x_i\)</span>” for short.</p>
+<p>This is a good way to refer to groups of four coefficients because it
+unambiguously names four of them without reference to which storage option or
+which typesetting option you choose.</p>
+<p>An alternative that works just as well (and is usually the only way to
+reverse-engineer a document that was written without specifying these
+conventions) is to find the translation parts of the matrix. If the
+translation lives in the rightmost column, then the matrix is intended for
+column vectors on the right. If the translation lives in the bottom row, then
+the matrix is intended for row vectors on the left.</p>
+</section>
+<section id="what-to-call-the-two-ways-of-storing-a-matrix">
+<h2>What to Call the Two Ways of Storing a Matrix<a class="headerlink" href="#what-to-call-the-two-ways-of-storing-a-matrix" title="Link to this heading"></a></h2>
+<p>So here, again, are the two ways of storing a matrix. But using this newfound
+realization that the coefficients are derivatives, I have a meaningful way to
+name the two different ways of storing a matrix:</p>
+<img alt="../../../_images/deriv-xo.png" src="../../../_images/deriv-xo.png" />
+<img alt="../../../_images/deriv-xi.png" src="../../../_images/deriv-xi.png" />
+<p>In the first storage scheme, the derivatives of <span class="math notranslate nohighlight">\(x_o\)</span> are stored first.
+In the second storage scheme, the derivatives with respect to <span class="math notranslate nohighlight">\(x_i\)</span> are
+stored first.</p>
+</section>
+<section id="what-to-call-the-two-ways-of-printing-a-matrix">
+<h2>What to Call the Two Ways of Printing a Matrix<a class="headerlink" href="#what-to-call-the-two-ways-of-printing-a-matrix" title="Link to this heading"></a></h2>
+<p>One way to write the four equations above is to write them out using proper
+mathematical notation. There are two ways to do this, shown below:</p>
+<img alt="../../../_images/matrix-c.png" src="../../../_images/matrix-c.png" />
+<img alt="../../../_images/matrix-r.png" src="../../../_images/matrix-r.png" />
+<p>Notice that the two matrices shown above are laid out differently. The first
+layout is the appropriate layout for use with column vectors. The second
+layout is the appropriate layout for use with row vectors. So that gives me a
+possible terminology for the two different ways of typesetting a matrix: the
+“row-vector-compatible” notation, and the “column-vector-compatible” notation.</p>
+</section>
+<section id="the-four-possibilities">
+<h2>The Four Possibilities<a class="headerlink" href="#the-four-possibilities" title="Link to this heading"></a></h2>
+<p>So now, the four possible representations that an engine could use are:</p>
+<ol class="arabic simple">
+<li><p>Store derivatives of <span class="math notranslate nohighlight">\(x_o\)</span> first, typeset in row-vector-compatible
+notation.</p></li>
+<li><p>Store derivatives of <span class="math notranslate nohighlight">\(x_o\)</span> first, typeset in column-vector-compatible
+notation.</p></li>
+<li><p>Store derivatives wrt <span class="math notranslate nohighlight">\(x_i\)</span> first, typeset in row-vector-compatible
+notation.</p></li>
+<li><p>Store derivatives wrt <span class="math notranslate nohighlight">\(x_i\)</span> first, typeset in column-vector-compatible
+notation.</p></li>
+</ol>
+</section>
+<section id="the-terms-column-major-and-row-major">
+<h2>The Terms “Column Major” and “Row Major”<a class="headerlink" href="#the-terms-column-major-and-row-major" title="Link to this heading"></a></h2>
+<p>The term “row-major” means “the first four coefficients that you store, are
+also the first row when you typeset.” So the four possibilities break down
+like this:</p>
+<ol class="arabic simple">
+<li><p>Store derivatives of <span class="math notranslate nohighlight">\(x_o\)</span> first, typeset in row-vector-compatible
+notation (COLUMN MAJOR)</p></li>
+<li><p>Store derivatives of <span class="math notranslate nohighlight">\(x_o\)</span> first, typeset in column-vector-compatible
+notation (ROW MAJOR)</p></li>
+<li><p>Store derivatives wrt <span class="math notranslate nohighlight">\(x_i\)</span> first, typeset in row-vector-compatible
+notation (ROW MAJOR)</p></li>
+<li><p>Store derivatives wrt <span class="math notranslate nohighlight">\(x_i\)</span> first, typeset in column-vector-compatible
+notation (COLUMN MAJOR)</p></li>
+</ol>
+<p>That makes the terms “row major” and “column major” singularly useless, in my
+opinion. They tell you nothing about the actual storage or typesetting order.</p>
+</section>
+<section id="panda-notation">
+<h2>Panda Notation<a class="headerlink" href="#panda-notation" title="Link to this heading"></a></h2>
+<p>Now that I’ve established my terminology, I can tell you what panda uses. If
+you examine the panda source code, in the method <code class="docutils literal notranslate"><span class="pre">LMatrix4f::xform</span></code>, you will
+find the four transform equations. I have simplified them somewhat (ie,
+removed some of the C++ quirks) in order to put them here:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define VECTOR4_MATRIX4_PRODUCT(output, input, M)  \</span>
+<span class="cp">output._0 = input._0*M._00 + input._1*M._10 + input._2*M._20 + input._3*M._30;  \</span>
+<span class="cp">output._1 = input._0*M._01 + input._1*M._11 + input._2*M._21 + input._3*M._31;  \</span>
+<span class="cp">output._2 = input._0*M._02 + input._1*M._12 + input._2*M._22 + input._3*M._32;  \</span>
+<span class="cp">output._3 = input._0*M._03 + input._1*M._13 + input._2*M._23 + input._3*M._33;</span>
+</pre></div>
+</div>
+<p>Then, if you look in the corresponding header file for matrices, you will see
+the matrix class definition:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">FLOATTYPE</span><span class="w">  </span><span class="n">_00</span><span class="p">,</span><span class="w"> </span><span class="n">_01</span><span class="p">,</span><span class="w"> </span><span class="n">_02</span><span class="p">,</span><span class="w"> </span><span class="n">_03</span><span class="p">;</span>
+<span class="w">  </span><span class="n">FLOATTYPE</span><span class="w">  </span><span class="n">_10</span><span class="p">,</span><span class="w"> </span><span class="n">_11</span><span class="p">,</span><span class="w"> </span><span class="n">_12</span><span class="p">,</span><span class="w"> </span><span class="n">_13</span><span class="p">;</span>
+<span class="w">  </span><span class="n">FLOATTYPE</span><span class="w">  </span><span class="n">_20</span><span class="p">,</span><span class="w"> </span><span class="n">_21</span><span class="p">,</span><span class="w"> </span><span class="n">_22</span><span class="p">,</span><span class="w"> </span><span class="n">_23</span><span class="p">;</span>
+<span class="w">  </span><span class="n">FLOATTYPE</span><span class="w">  </span><span class="n">_30</span><span class="p">,</span><span class="w"> </span><span class="n">_31</span><span class="p">,</span><span class="w"> </span><span class="n">_32</span><span class="p">,</span><span class="w"> </span><span class="n">_33</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>So this class definition shows not only how the coefficients of the four
+equations are stored, but also the layout in which they were intended to be
+typeset. So from this, you can see that panda stores derivatives wrt <span class="math notranslate nohighlight">\(x_i\)</span>
+first, and it typesets in row-vector-compatible notation.</p>
+</section>
+<section id="interoperability-with-opengl-and-directx">
+<h2>Interoperability with OpenGL and DirectX<a class="headerlink" href="#interoperability-with-opengl-and-directx" title="Link to this heading"></a></h2>
+<p>Panda is code-compatible with both OpenGL and DirectX. All three use the same
+storage format: derivatives wrt <span class="math notranslate nohighlight">\(x_i\)</span> first. You can pass a panda matrix
+directly to OpenGL’s “glLoadMatrixf” or DirectX’s “SetTransform”.</p>
+<p>However, remember that typesetting format and data storage format are
+independent choices. Even though two engines are interoperable at the code
+level (because their data storage formats match), their manuals might disagree
+with each other (because their typesetting formats do not match).</p>
+<p>The panda typesetting conventions and the OpenGL typesetting conventions are
+opposite from each other. The OpenGL manuals use a column-vector-compatible
+notation. The Panda manuals use a row-vector-compatible notation.</p>
+<p>DirectX uses the same conventions as Panda for both typesetting and memory
+storage: row vectors on the left, row major storage with the translation in
+the bottom row.</p>
+</section>
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="other-manipulation/writing-models-to-disk.html" class="btn btn-neutral float-left" title="Writing 3D Models out to Disk" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../render-to-texture/index.html" class="btn btn-neutral float-right" title="Render-to-Texture and Image Postprocessing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

@@ -1,0 +1,1117 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphicsEngine &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/python/reference/panda3d.core.GraphicsEngine.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    
+    var URL_ROOT = "../../";
+    </script>
+    
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="GraphicsOutput" href="panda3d.core.GraphicsOutput.html" />
+    <link rel="prev" title="GraphicsDevice" href="panda3d.core.GraphicsDevice.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <span class="sidebar-curr-variation">Python</span>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <a class="sidebar-variation-link" href="../../cpp/reference/panda3d.core.GraphicsEngine.html">C++</a>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.html">panda3d</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.core.html">panda3d.core</a></li>
+      <li class="breadcrumb-item active">GraphicsEngine</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/reference/panda3d.core.GraphicsEngine.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.GraphicsDevice.html" class="btn btn-neutral float-left" title="GraphicsDevice" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GraphicsOutput.html" class="btn btn-neutral float-right" title="GraphicsOutput" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="graphicsengine">
+<h1>GraphicsEngine<a class="headerlink" href="#graphicsengine" title="Link to this heading"></a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">GraphicsEngine</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GraphicsEngine</span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine" title="Link to this definition"></a></dt>
+<dd><p>Bases:</p>
+<p>Bases: <a class="reference internal" href="panda3d.core.ReferenceCount.html#panda3d.core.ReferenceCount" title="panda3d.core.ReferenceCount"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReferenceCount</span></code></a></p>
+<p>This class is the main interface to controlling the render process.  There
+is typically only one GraphicsEngine in an application, and it synchronizes
+rendering to all all of the active windows; although it is possible to have
+multiple GraphicsEngine objects if multiple synchronicity groups are
+required.</p>
+<p>The GraphicsEngine is responsible for managing the various cull and draw
+threads.  The application simply calls engine-&gt;render_frame() and considers
+it done.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-78b5cd6b3bd7e524fe071fb73e9946c93cee6e27.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of GraphicsEngine</p></object></div>
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ClockObject.html#panda3d.core.ClockObject" title="panda3d.core.ClockObject"><span class="pre">ClockObject</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pipeline</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Pipeline</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.__init__" title="Link to this definition"></a></dt>
+<dd><p>Creates a new <a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a> object.  The Pipeline is normally left to
+default to NULL, which indicates the global render pipeline, but it may be
+any Pipeline you choose.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.add_window">
+<span class="sig-name descname"><span class="pre">add_window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.add_window" title="Link to this definition"></a></dt>
+<dd><p>This can be used to add a newly-created <a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsOutput</span></code></a> object (and its GSG)
+to the engine’s list of windows, and requests that it be opened.  This
+shouldn’t be called by user code as <a class="reference internal" href="#panda3d.core.GraphicsEngine.make_output" title="panda3d.core.GraphicsEngine.make_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_output()</span></code></a> normally does this under
+the hood; it may be useful in esoteric cases in which a custom window
+object is used.</p>
+<p>This can be called during the rendering loop, unlike <a class="reference internal" href="#panda3d.core.GraphicsEngine.make_output" title="panda3d.core.GraphicsEngine.make_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_output()</span></code></a>; the
+window will be opened before the next frame begins rendering.  Because it
+doesn’t call <a class="reference internal" href="#panda3d.core.GraphicsEngine.open_windows" title="panda3d.core.GraphicsEngine.open_windows"><code class="xref py py-meth docutils literal notranslate"><span class="pre">open_windows()</span></code></a>, however, it’s not guaranteed that the window
+will succeed opening even if it returns true.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.auto_flip">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_flip</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.auto_flip" title="Link to this definition"></a></dt>
+<dd><dl>
+<dt>Getter</dt><dd><p>Returns the current setting for the auto-flip flag.  See <a class="reference internal" href="#panda3d.core.GraphicsEngine.set_auto_flip" title="panda3d.core.GraphicsEngine.set_auto_flip"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_auto_flip()</span></code></a>.</p>
+</dd>
+<dt>Setter</dt><dd><p>Set this flag true to indicate the <a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a> should automatically
+cause windows to sync and flip as soon as they have finished drawing,
+rather than waiting for all of the windows to finish drawing first so they
+can flip together.</p>
+<p>This only affects the timing of when the flip occurs.  If this is true (the
+default), the flip occurs before <a class="reference internal" href="#panda3d.core.GraphicsEngine.render_frame" title="panda3d.core.GraphicsEngine.render_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render_frame()</span></code></a> returns.  If this is false,
+the flip occurs whenever <a class="reference internal" href="#panda3d.core.GraphicsEngine.flip_frame" title="panda3d.core.GraphicsEngine.flip_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flip_frame()</span></code></a> is called, or at the beginning of the
+next call to <a class="reference internal" href="#panda3d.core.GraphicsEngine.render_frame" title="panda3d.core.GraphicsEngine.render_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render_frame()</span></code></a>, if <a class="reference internal" href="#panda3d.core.GraphicsEngine.flip_frame" title="panda3d.core.GraphicsEngine.flip_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flip_frame()</span></code></a> is never called.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.default_loader">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">default_loader</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.Loader.html#panda3d.core.Loader" title="panda3d.core.Loader"><span class="pre">Loader</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.default_loader" title="Link to this definition"></a></dt>
+<dd><p>Returns/Sets the Loader object that will be assigned to every GSG created with
+with <em>/this
+this/</em> <a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a>.  See <a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian.set_loader" title="panda3d.core.GraphicsStateGuardian.set_loader"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GraphicsStateGuardian.set_loader()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.dispatch_compute">
+<span class="sig-name descname"><span class="pre">dispatch_compute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">work_groups</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3i.html#panda3d.core.LVecBase3i" title="panda3d.core.LVecBase3i"><span class="pre">LVecBase3i</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.RenderState.html#panda3d.core.RenderState" title="panda3d.core.RenderState"><span class="pre">RenderState</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gsg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><span class="pre">GraphicsStateGuardian</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.dispatch_compute" title="Link to this definition"></a></dt>
+<dd><p>Asks the indicated <a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsStateGuardian</span></code></a> to dispatch the compute shader in
+the given <a class="reference internal" href="panda3d.core.ShaderAttrib.html#panda3d.core.ShaderAttrib" title="panda3d.core.ShaderAttrib"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShaderAttrib</span></code></a> using the given work group counts.  This can act as
+an interface for running a one-off compute shader, without having to store
+it in the scene graph using a <a class="reference internal" href="panda3d.core.ComputeNode.html#panda3d.core.ComputeNode" title="panda3d.core.ComputeNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComputeNode</span></code></a>.</p>
+<p>Since this requires a round-trip to the draw thread, it may require waiting
+for the current thread to finish rendering if it is called in a
+multithreaded environment.  However, you can call this several consecutive
+times on different textures for little additional cost.</p>
+<p>The return value is true if the operation is successful, false otherwise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dispatch_compute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">work_groups</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.LVecBase3i.html#panda3d.core.LVecBase3i" title="panda3d.core.LVecBase3i"><span class="pre">LVecBase3i</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sattr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ShaderAttrib.html#panda3d.core.ShaderAttrib" title="panda3d.core.ShaderAttrib"><span class="pre">ShaderAttrib</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gsg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><span class="pre">GraphicsStateGuardian</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Version of dispatch_compute that takes a <a class="reference internal" href="panda3d.core.ShaderAttrib.html#panda3d.core.ShaderAttrib" title="panda3d.core.ShaderAttrib"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShaderAttrib</span></code></a> instead of a full
+<a class="reference internal" href="panda3d.core.RenderState.html#panda3d.core.RenderState" title="panda3d.core.RenderState"><code class="xref py py-class docutils literal notranslate"><span class="pre">RenderState</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.extract_shader_buffer_data">
+<span class="sig-name descname"><span class="pre">extract_shader_buffer_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">buffer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ShaderBuffer.html#panda3d.core.ShaderBuffer" title="panda3d.core.ShaderBuffer"><span class="pre">ShaderBuffer</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gsg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><span class="pre">GraphicsStateGuardian</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.extract_shader_buffer_data" title="Link to this definition"></a></dt>
+<dd><p>Asks the indicated <a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsStateGuardian</span></code></a> to retrieve the buffer memory
+image of the indicated <a class="reference internal" href="panda3d.core.ShaderBuffer.html#panda3d.core.ShaderBuffer" title="panda3d.core.ShaderBuffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShaderBuffer</span></code></a> and return it.</p>
+<p>This is mainly useful for debugging.  It is a very slow call because it
+introduces a pipeline stall both of Panda’s pipeline and the graphics
+pipeline.  This is even when only a small amount of data is downloaded.</p>
+<p>The return value is empty if some kind of error occurred.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.extract_texture_data">
+<span class="sig-name descname"><span class="pre">extract_texture_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Texture.html#panda3d.core.Texture" title="panda3d.core.Texture"><span class="pre">Texture</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gsg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><span class="pre">GraphicsStateGuardian</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.extract_texture_data" title="Link to this definition"></a></dt>
+<dd><p>Asks the indicated <a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsStateGuardian</span></code></a> to retrieve the texture memory
+image of the indicated texture and store it in the texture’s ram_image
+field.  The image can then be written to disk via <a class="reference internal" href="panda3d.core.Texture.html#panda3d.core.Texture.write" title="panda3d.core.Texture.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Texture.write()</span></code></a>, or
+otherwise manipulated on the CPU.</p>
+<p>This is useful for retrieving the contents of a texture that has been
+somehow generated on the graphics card, instead of having been loaded the
+normal way via <a class="reference internal" href="panda3d.core.Texture.html#panda3d.core.Texture.read" title="panda3d.core.Texture.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Texture.read()</span></code></a> or <a class="reference internal" href="panda3d.core.Texture.html#panda3d.core.Texture.load" title="panda3d.core.Texture.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Texture.load()</span></code></a>. It is particularly
+useful for getting the data associated with a compressed texture image.</p>
+<p>Since this requires a round-trip to the draw thread, it may require waiting
+for the current thread to finish rendering if it is called in a
+multithreaded environment.  However, you can call this several consecutive
+times on different textures for little additional cost.</p>
+<p>If the texture has not yet been loaded to the GSG in question, it will be
+loaded immediately.</p>
+<p>The return value is true if the operation is successful, false otherwise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.flip_frame">
+<span class="sig-name descname"><span class="pre">flip_frame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.flip_frame" title="Link to this definition"></a></dt>
+<dd><p>Waits for all the threads that started drawing their last frame to finish
+drawing, and then flips all the windows.  It is not usually necessary to
+call this explicitly, unless you need to see the previous frame right away.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.get_auto_flip">
+<span class="sig-name descname"><span class="pre">get_auto_flip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.get_auto_flip" title="Link to this definition"></a></dt>
+<dd><p>Returns the current setting for the auto-flip flag.  See <a class="reference internal" href="#panda3d.core.GraphicsEngine.set_auto_flip" title="panda3d.core.GraphicsEngine.set_auto_flip"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_auto_flip()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.get_default_loader">
+<span class="sig-name descname"><span class="pre">get_default_loader</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.Loader.html#panda3d.core.Loader" title="panda3d.core.Loader"><span class="pre">Loader</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.get_default_loader" title="Link to this definition"></a></dt>
+<dd><p>Returns the Loader object that will be assigned to every GSG created with
+this <a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a>.  See <a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian.set_loader" title="panda3d.core.GraphicsStateGuardian.set_loader"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GraphicsStateGuardian.set_loader()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.get_global_ptr">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_global_ptr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><span class="pre">GraphicsEngine</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.get_global_ptr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.get_num_windows">
+<span class="sig-name descname"><span class="pre">get_num_windows</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.get_num_windows" title="Link to this definition"></a></dt>
+<dd><p>Returns the number of windows (or buffers) managed by the engine.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.get_portal_cull">
+<span class="sig-name descname"><span class="pre">get_portal_cull</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.get_portal_cull" title="Link to this definition"></a></dt>
+<dd><p>Returns the current setting for the portal culling flag.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.get_render_lock">
+<span class="sig-name descname"><span class="pre">get_render_lock</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.ReMutex.html#panda3d.core.ReMutex" title="panda3d.core.ReMutex"><span class="pre">ReMutex</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.get_render_lock" title="Link to this definition"></a></dt>
+<dd><p>Returns a <a class="reference internal" href="panda3d.core.ReMutex.html#panda3d.core.ReMutex" title="panda3d.core.ReMutex"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReMutex</span></code></a> object that is held by the <a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a> during the
+entire call to <a class="reference internal" href="#panda3d.core.GraphicsEngine.render_frame" title="panda3d.core.GraphicsEngine.render_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render_frame()</span></code></a>.  While you hold this lock you can be
+confident that no part of the frame will be rendered (at least by the app
+thread).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.get_threading_model">
+<span class="sig-name descname"><span class="pre">get_threading_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GraphicsThreadingModel.html#panda3d.core.GraphicsThreadingModel" title="panda3d.core.GraphicsThreadingModel"><span class="pre">GraphicsThreadingModel</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.get_threading_model" title="Link to this definition"></a></dt>
+<dd><p>Returns the threading model that will be applied to future objects.  See
+<a class="reference internal" href="#panda3d.core.GraphicsEngine.set_threading_model" title="panda3d.core.GraphicsEngine.set_threading_model"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_threading_model()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.get_window">
+<span class="sig-name descname"><span class="pre">get_window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.get_window" title="Link to this definition"></a></dt>
+<dd><p>Returns the nth window or buffers managed by the engine, in sorted order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.get_windows">
+<span class="sig-name descname"><span class="pre">get_windows</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.get_windows" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.is_empty">
+<span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.is_empty" title="Link to this definition"></a></dt>
+<dd><p>Returns true if there are no windows or buffers managed by the engine,
+false if there is at least one.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.make_buffer">
+<span class="sig-name descname"><span class="pre">make_buffer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.make_buffer" title="Link to this definition"></a></dt>
+<dd><p>Syntactic shorthand for <a class="reference internal" href="#panda3d.core.GraphicsEngine.make_output" title="panda3d.core.GraphicsEngine.make_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_output()</span></code></a>.  This is the preferred way to create
+an offscreen buffer, when you already have an onscreen window or another
+buffer to start with.  For the first parameter, pass an existing
+<a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsOutput</span></code></a> object, e.g.  the main window; this allows the buffer to
+adapt itself to that window’s framebuffer properties, and allows maximum
+sharing of resources.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">make_buffer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gsg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><span class="pre">GraphicsStateGuardian</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></span></dt>
+<dd><p>Syntactic shorthand for <a class="reference internal" href="#panda3d.core.GraphicsEngine.make_output" title="panda3d.core.GraphicsEngine.make_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_output()</span></code></a>.  This flavor accepts a GSG rather than
+a <a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsOutput</span></code></a> as the first parameter, which is too limiting and
+disallows the possibility of creating a <a class="reference internal" href="panda3d.core.ParasiteBuffer.html#panda3d.core.ParasiteBuffer" title="panda3d.core.ParasiteBuffer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParasiteBuffer</span></code></a> if the user’s
+graphics hardware prefers that.  It also attempts to request specific
+framebuffer properties and may therefore do a poorer job of sharing the GSG
+between the old buffer and the new.</p>
+<p>For these reasons, this variant is a poor choice unless you are creating an
+offscreen buffer for the first time, without an onscreen window already in
+existence.  If you already have an onscreen window, you should use the
+other flavor of make_buffer() instead, which accepts a <a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsOutput</span></code></a> as
+the first parameter.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.make_output">
+<span class="sig-name descname"><span class="pre">make_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pipe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsPipe.html#panda3d.core.GraphicsPipe" title="panda3d.core.GraphicsPipe"><span class="pre">GraphicsPipe</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fb_prop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.FrameBufferProperties.html#panda3d.core.FrameBufferProperties" title="panda3d.core.FrameBufferProperties"><span class="pre">FrameBufferProperties</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">win_prop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.WindowProperties.html#panda3d.core.WindowProperties" title="panda3d.core.WindowProperties"><span class="pre">WindowProperties</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gsg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><span class="pre">GraphicsStateGuardian</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.make_output" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.make_parasite">
+<span class="sig-name descname"><span class="pre">make_parasite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.make_parasite" title="Link to this definition"></a></dt>
+<dd><p>Syntactic shorthand for <a class="reference internal" href="#panda3d.core.GraphicsEngine.make_buffer" title="panda3d.core.GraphicsEngine.make_buffer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_buffer()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.open_windows">
+<span class="sig-name descname"><span class="pre">open_windows</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.open_windows" title="Link to this definition"></a></dt>
+<dd><p>Fully opens (or closes) any windows that have recently been requested open
+or closed, without rendering any frames.  It is not necessary to call this
+explicitly, since windows will be automatically opened or closed when the
+next frame is rendered, but you may call this if you want your windows now
+without seeing a frame go by.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.portal_cull">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">portal_cull</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.portal_cull" title="Link to this definition"></a></dt>
+<dd><dl class="simple">
+<dt>Getter</dt><dd><p>Returns the current setting for the portal culling flag.</p>
+</dd>
+<dt>Setter</dt><dd><p>Set this flag true to indicate the <a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a> should start portal
+culling</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.ready_flip">
+<span class="sig-name descname"><span class="pre">ready_flip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.ready_flip" title="Link to this definition"></a></dt>
+<dd><p>Waits for all the threads that started drawing their last frame to finish
+drawing.  Returns when all threads have actually finished drawing, as
+opposed to ‘sync_frame’ we seems to return once all draw calls have been
+submitted.  Calling ‘flip_frame’ after this function should immediately
+cause a buffer flip.  This function will only work in opengl right now, for
+all other graphics pipelines it will simply return immediately.  In opengl
+it’s a bit of a hack: it will attempt to read a single pixel from the frame
+buffer to force the graphics card to finish drawing before it returns</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.remove_all_windows">
+<span class="sig-name descname"><span class="pre">remove_all_windows</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.remove_all_windows" title="Link to this definition"></a></dt>
+<dd><p>Removes and closes all windows from the engine.  This also cleans up and
+terminates any threads that have been started to service those windows.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.remove_window">
+<span class="sig-name descname"><span class="pre">remove_window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.remove_window" title="Link to this definition"></a></dt>
+<dd><p>Removes the indicated window or offscreen buffer from the set of windows
+that will be processed when <a class="reference internal" href="#panda3d.core.GraphicsEngine.render_frame" title="panda3d.core.GraphicsEngine.render_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render_frame()</span></code></a> is called.  This also closes the
+window if it is open, and removes the window from its <a class="reference internal" href="panda3d.core.GraphicsPipe.html#panda3d.core.GraphicsPipe" title="panda3d.core.GraphicsPipe"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsPipe</span></code></a>,
+allowing the window to be destructed if there are no other references to
+it.  (However, the window may not be actually closed until next frame, if
+it is controlled by a sub-thread.)</p>
+<p>The return value is true if the window was removed, false if it was not
+found.</p>
+<p>Unlike <a class="reference internal" href="#panda3d.core.GraphicsEngine.remove_all_windows" title="panda3d.core.GraphicsEngine.remove_all_windows"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove_all_windows()</span></code></a>, this function does not terminate any of the
+threads that may have been started to service this window; they are left
+running (since you might open a new window later on these threads).  If
+your intention is to clean up before shutting down, it is better to call
+<a class="reference internal" href="#panda3d.core.GraphicsEngine.remove_all_windows" title="panda3d.core.GraphicsEngine.remove_all_windows"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove_all_windows()</span></code></a> then to call remove_window() one at a time.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.render_frame">
+<span class="sig-name descname"><span class="pre">render_frame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.render_frame" title="Link to this definition"></a></dt>
+<dd><p>Renders the next frame in all the registered windows, and flips all of the
+frame buffers.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.render_lock">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">render_lock</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.ReMutex.html#panda3d.core.ReMutex" title="panda3d.core.ReMutex"><span class="pre">ReMutex</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.render_lock" title="Link to this definition"></a></dt>
+<dd><p>Returns a <a class="reference internal" href="panda3d.core.ReMutex.html#panda3d.core.ReMutex" title="panda3d.core.ReMutex"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReMutex</span></code></a> object that is held by the <a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a> during the
+entire call to <a class="reference internal" href="#panda3d.core.GraphicsEngine.render_frame" title="panda3d.core.GraphicsEngine.render_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render_frame()</span></code></a>.  While you hold this lock you can be
+confident that no part of the frame will be rendered (at least by the app
+thread).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.reset_all_windows">
+<span class="sig-name descname"><span class="pre">reset_all_windows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">swapchain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.reset_all_windows" title="Link to this definition"></a></dt>
+<dd><p>Resets the framebuffer of the current window.  This is currently used by
+DirectX 8 only.  It calls a reset_window function on each active window to
+release/create old/new framebuffer</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.set_auto_flip">
+<span class="sig-name descname"><span class="pre">set_auto_flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">auto_flip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.set_auto_flip" title="Link to this definition"></a></dt>
+<dd><p>Set this flag true to indicate the <a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a> should automatically
+cause windows to sync and flip as soon as they have finished drawing,
+rather than waiting for all of the windows to finish drawing first so they
+can flip together.</p>
+<p>This only affects the timing of when the flip occurs.  If this is true (the
+default), the flip occurs before <a class="reference internal" href="#panda3d.core.GraphicsEngine.render_frame" title="panda3d.core.GraphicsEngine.render_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render_frame()</span></code></a> returns.  If this is false,
+the flip occurs whenever <a class="reference internal" href="#panda3d.core.GraphicsEngine.flip_frame" title="panda3d.core.GraphicsEngine.flip_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flip_frame()</span></code></a> is called, or at the beginning of the
+next call to <a class="reference internal" href="#panda3d.core.GraphicsEngine.render_frame" title="panda3d.core.GraphicsEngine.render_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render_frame()</span></code></a>, if <a class="reference internal" href="#panda3d.core.GraphicsEngine.flip_frame" title="panda3d.core.GraphicsEngine.flip_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flip_frame()</span></code></a> is never called.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.set_default_loader">
+<span class="sig-name descname"><span class="pre">set_default_loader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">loader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.Loader.html#panda3d.core.Loader" title="panda3d.core.Loader"><span class="pre">Loader</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.set_default_loader" title="Link to this definition"></a></dt>
+<dd><p>Sets the Loader object that will be assigned to every GSG created with this
+<a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a>.  See <a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian.set_loader" title="panda3d.core.GraphicsStateGuardian.set_loader"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GraphicsStateGuardian.set_loader()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.set_portal_cull">
+<span class="sig-name descname"><span class="pre">set_portal_cull</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.set_portal_cull" title="Link to this definition"></a></dt>
+<dd><p>Set this flag true to indicate the <a class="reference internal" href="#panda3d.core.GraphicsEngine" title="panda3d.core.GraphicsEngine"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsEngine</span></code></a> should start portal
+culling</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.set_threading_model">
+<span class="sig-name descname"><span class="pre">set_threading_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">threading_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsThreadingModel.html#panda3d.core.GraphicsThreadingModel" title="panda3d.core.GraphicsThreadingModel"><span class="pre">GraphicsThreadingModel</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.set_threading_model" title="Link to this definition"></a></dt>
+<dd><p>Specifies how objects created via make_gsg(), <a class="reference internal" href="#panda3d.core.GraphicsEngine.make_buffer" title="panda3d.core.GraphicsEngine.make_buffer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_buffer()</span></code></a>, and
+<a class="reference internal" href="#panda3d.core.GraphicsEngine.make_output" title="panda3d.core.GraphicsEngine.make_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_output()</span></code></a> will be threaded.  Already-created windows will be
+reassigned to the new threading model at the next call to <a class="reference internal" href="#panda3d.core.GraphicsEngine.render_frame" title="panda3d.core.GraphicsEngine.render_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render_frame()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.sync_frame">
+<span class="sig-name descname"><span class="pre">sync_frame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#panda3d.core.GraphicsEngine.sync_frame" title="Link to this definition"></a></dt>
+<dd><p>Waits for all the threads that started drawing their last frame to finish
+drawing.  The windows are not yet flipped when this returns; see also
+<a class="reference internal" href="#panda3d.core.GraphicsEngine.flip_frame" title="panda3d.core.GraphicsEngine.flip_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flip_frame()</span></code></a>. It is not usually necessary to call this explicitly, unless
+you need to see the previous frame right away.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.threading_model">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">threading_model</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="panda3d.core.GraphicsThreadingModel.html#panda3d.core.GraphicsThreadingModel" title="panda3d.core.GraphicsThreadingModel"><span class="pre">GraphicsThreadingModel</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.threading_model" title="Link to this definition"></a></dt>
+<dd><dl class="simple">
+<dt>Getter</dt><dd><p>Returns the threading model that will be applied to future objects.  See
+<a class="reference internal" href="#panda3d.core.GraphicsEngine.set_threading_model" title="panda3d.core.GraphicsEngine.set_threading_model"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_threading_model()</span></code></a>.</p>
+</dd>
+<dt>Setter</dt><dd><p>Specifies how objects created via make_gsg(), <a class="reference internal" href="#panda3d.core.GraphicsEngine.make_buffer" title="panda3d.core.GraphicsEngine.make_buffer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_buffer()</span></code></a>, and
+<a class="reference internal" href="#panda3d.core.GraphicsEngine.make_output" title="panda3d.core.GraphicsEngine.make_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_output()</span></code></a> will be threaded.  Already-created windows will be
+reassigned to the new threading model at the next call to <a class="reference internal" href="#panda3d.core.GraphicsEngine.render_frame" title="panda3d.core.GraphicsEngine.render_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render_frame()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.update_shader_buffer_data">
+<span class="sig-name descname"><span class="pre">update_shader_buffer_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">buffer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.ShaderBuffer.html#panda3d.core.ShaderBuffer" title="panda3d.core.ShaderBuffer"><span class="pre">ShaderBuffer</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gsg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#panda3d.core.GraphicsStateGuardian" title="panda3d.core.GraphicsStateGuardian"><span class="pre">GraphicsStateGuardian</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.update_shader_buffer_data" title="Link to this definition"></a></dt>
+<dd><p>Updates shader buffer data from the CPU.  This may be a subsection of the
+buffer.  Returns true on success.</p>
+<p>Updating is only allowed for buffers with usage hint set to UH_dynamic.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="panda3d.core.GraphicsEngine.windows">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">windows</span></span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="direct.interval.MetaInterval.html#direct.interval.MetaInterval.Sequence" title="direct.interval.MetaInterval.Sequence"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="panda3d.core.GraphicsOutput.html#panda3d.core.GraphicsOutput" title="panda3d.core.GraphicsOutput"><span class="pre">GraphicsOutput</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#panda3d.core.GraphicsEngine.windows" title="Link to this definition"></a></dt>
+<dd><p>Returns the nth window or buffers managed by the engine, in sorted order.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.GraphicsDevice.html" class="btn btn-neutral float-left" title="GraphicsDevice" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GraphicsOutput.html" class="btn btn-neutral float-right" title="GraphicsOutput" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

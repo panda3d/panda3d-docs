@@ -1,0 +1,1315 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geom &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/cpp/reference/panda3d.core.Geom.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    
+    var URL_ROOT = "../../";
+    </script>
+    
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="GeomCacheManager" href="panda3d.core.GeomCacheManager.html" />
+    <link rel="prev" title="GeoMipTerrain" href="panda3d.core.GeoMipTerrain.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.Geom.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.html">panda3d</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.core.html">panda3d.core</a></li>
+      <li class="breadcrumb-item active">Geom</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/reference/panda3d.core.Geom.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.GeoMipTerrain.html" class="btn btn-neutral float-left" title="GeoMipTerrain" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GeomCacheManager.html" class="btn btn-neutral float-right" title="GeomCacheManager" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="geom">
+<h1>Geom<a class="headerlink" href="#geom" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv44Geom">
+<span id="_CPPv34Geom"></span><span id="_CPPv24Geom"></span><span id="Geom"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Geom</span></span></span><a class="headerlink" href="#_CPPv44Geom" title="Link to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.core.CopyOnWriteObject.html#_CPPv417CopyOnWriteObject" title="CopyOnWriteObject"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">CopyOnWriteObject</span></code></a>, <a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv49GeomEnums" title="GeomEnums"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomEnums</span></code></a></p>
+<p>A container for geometry primitives.  This class associates one or more
+<a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> objects with a table of vertices defined by a <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>
+object.  All of the primitives stored in a particular Geom are drawn from
+the same set of vertices (each primitive uses a subset of all of the
+vertices in the table), and all of them must be rendered at the same time,
+in the same graphics state.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-252711720a3b78bcb3bf05108f398e5e55540a9f.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of Geom</p></object></div>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom4GeomEPK14GeomVertexData">
+<span id="_CPPv3N4Geom4GeomEPK14GeomVertexData"></span><span id="_CPPv2N4Geom4GeomEPK14GeomVertexData"></span><span id="Geom::Geom__GeomVertexDataCP"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Geom</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom4GeomEPK14GeomVertexData" title="Link to this definition"></a><br /></dt>
+<dd><p>Use <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">make_copy()</span></code> to duplicate a Geom.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom13add_primitiveEPK13GeomPrimitive">
+<span id="_CPPv3N4Geom13add_primitiveEPK13GeomPrimitive"></span><span id="_CPPv2N4Geom13add_primitiveEPK13GeomPrimitive"></span><span id="Geom::add_primitive__GeomPrimitiveCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_primitive</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><span class="n"><span class="pre">GeomPrimitive</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">primitive</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom13add_primitiveEPK13GeomPrimitive" title="Link to this definition"></a><br /></dt>
+<dd><p>Inserts a new <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> structure to the Geom object.  This specifies a
+particular subset of vertices that are used to define geometric primitives
+of the indicated type.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom11check_validEv">
+<span id="_CPPv3NK4Geom11check_validEv"></span><span id="_CPPv2NK4Geom11check_validEv"></span><span id="Geom::check_valid__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">check_valid</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom11check_validEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom11check_validEPK14GeomVertexData">
+<span id="_CPPv3NK4Geom11check_validEPK14GeomVertexData"></span><span id="_CPPv2NK4Geom11check_validEPK14GeomVertexData"></span><span id="Geom::check_valid__GeomVertexDataCPC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">check_valid</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">vertex_data</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom11check_validEPK14GeomVertexData" title="Link to this definition"></a><br /></dt>
+<dd><p>Verifies that the all of the primitives within the geom reference vertices
+that actually exist within the geom’s <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>.  Returns true if the
+geom appears to be valid, false otherwise.</p>
+<p>Verifies that the all of the primitives within the geom reference vertices
+that actually exist within the indicated <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>.  Returns true if
+the geom appears to be valid, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom12clear_boundsEv">
+<span id="_CPPv3N4Geom12clear_boundsEv"></span><span id="_CPPv2N4Geom12clear_boundsEv"></span><span id="Geom::clear_bounds__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_bounds</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom12clear_boundsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Reverses the effect of a previous call to <a class="reference internal" href="#_CPPv4N4Geom10set_boundsEPK14BoundingVolume" title="Geom::set_bounds"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_bounds()</span></code></a>, and allows the
+bounding volume to be automatically computed once more based on the
+vertices.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom11clear_cacheEv">
+<span id="_CPPv3N4Geom11clear_cacheEv"></span><span id="_CPPv2N4Geom11clear_cacheEv"></span><span id="Geom::clear_cache__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_cache</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom11clear_cacheEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes all of the previously-cached results of munge_geom().</p>
+<p>This blows away the entire cache, upstream and downstream the pipeline.
+Use <a class="reference internal" href="#_CPPv4N4Geom17clear_cache_stageEP6Thread" title="Geom::clear_cache_stage"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">clear_cache_stage()</span></code></a> instead if you only want to blow away the cache at
+the current stage and upstream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom17clear_cache_stageEP6Thread">
+<span id="_CPPv3N4Geom17clear_cache_stageEP6Thread"></span><span id="_CPPv2N4Geom17clear_cache_stageEP6Thread"></span><span id="Geom::clear_cache_stage__ThreadP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_cache_stage</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom17clear_cache_stageEP6Thread" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes all of the previously-cached results of munge_geom(), at the
+current pipeline stage and upstream.  Does not affect the downstream cache.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom16clear_primitivesEv">
+<span id="_CPPv3N4Geom16clear_primitivesEv"></span><span id="_CPPv2N4Geom16clear_primitivesEv"></span><span id="Geom::clear_primitives__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_primitives</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom16clear_primitivesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes all the primitives from the Geom object (but keeps the same table
+of vertices).  You may then re-add primitives one at a time via calls to
+<a class="reference internal" href="#_CPPv4N4Geom13add_primitiveEPK13GeomPrimitive" title="Geom::add_primitive"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_primitive()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom20copy_primitives_fromEPK4Geom">
+<span id="_CPPv3N4Geom20copy_primitives_fromEPK4Geom"></span><span id="_CPPv2N4Geom20copy_primitives_fromEPK4Geom"></span><span id="Geom::copy_primitives_from__GeomCP"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">copy_primitives_from</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom20copy_primitives_fromEPK4Geom" title="Link to this definition"></a><br /></dt>
+<dd><p>Copies the primitives from the indicated Geom into this one.  This does
+require that both Geoms contain the same fundamental type primitives, both
+have a compatible shade model, and both use the same <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>.  Both
+Geoms must also be the same specific class type (i.e.  if one is a
+<a class="reference internal" href="panda3d.core.GeomTextGlyph.html#_CPPv413GeomTextGlyph" title="GeomTextGlyph"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomTextGlyph</span></code></a>, they both must be.)</p>
+<p>Returns true if the copy is successful, or false otherwise (because the
+Geoms were mismatched).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom9decomposeEv">
+<span id="_CPPv3NK4Geom9decomposeEv"></span><span id="_CPPv2NK4Geom9decomposeEv"></span><span id="Geom::decompose__voidC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">decompose</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom9decomposeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Decomposes all of the primitives within this Geom, returning the result.
+See <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive9decomposeEv" title="GeomPrimitive::decompose"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::decompose()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom18decompose_in_placeEv">
+<span id="_CPPv3N4Geom18decompose_in_placeEv"></span><span id="_CPPv2N4Geom18decompose_in_placeEv"></span><span id="Geom::decompose_in_place__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">decompose_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom18decompose_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Decomposes all of the primitives within this Geom, leaving the results in
+place.  See <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive9decomposeEv" title="GeomPrimitive::decompose"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::decompose()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom10doublesideEv">
+<span id="_CPPv3NK4Geom10doublesideEv"></span><span id="_CPPv2NK4Geom10doublesideEv"></span><span id="Geom::doubleside__voidC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">doubleside</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom10doublesideEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Doublesides all of the primitives within this Geom, returning the result.
+See <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive10doublesideEv" title="GeomPrimitive::doubleside"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::doubleside()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom19doubleside_in_placeEv">
+<span id="_CPPv3N4Geom19doubleside_in_placeEv"></span><span id="_CPPv2N4Geom19doubleside_in_placeEv"></span><span id="Geom::doubleside_in_place__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">doubleside_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom19doubleside_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Doublesides all of the primitives within this Geom, leaving the results in
+place.  See <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive10doublesideEv" title="GeomPrimitive::doubleside"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::doubleside()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom24get_animated_vertex_dataEbP6Thread">
+<span id="_CPPv3NK4Geom24get_animated_vertex_dataEbP6Thread"></span><span id="_CPPv2NK4Geom24get_animated_vertex_dataEbP6Thread"></span><span id="Geom::get_animated_vertex_data__b.ThreadPC"></span><span class="n"><span class="pre">ConstPointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_animated_vertex_data</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">force</span></span>, <a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom24get_animated_vertex_dataEbP6Thread" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a> that represents the results of computing the
+vertex animation on the CPU for this Geom’s vertex data.</p>
+<p>If there is no CPU-defined vertex animation on this object, this just
+returns the original object.</p>
+<p>If there is vertex animation, but the <a class="reference internal" href="panda3d.core.VertexTransform.html#_CPPv415VertexTransform" title="VertexTransform"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">VertexTransform</span></code></a> values have not
+changed since last time, this may return the same pointer it returned
+previously.  Even if the <a class="reference internal" href="panda3d.core.VertexTransform.html#_CPPv415VertexTransform" title="VertexTransform"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">VertexTransform</span></code></a> values have changed, it may still
+return the same pointer, but with its contents modified (this is preferred,
+since it allows the graphics backend to update vertex buffers optimally).</p>
+<p>If force is false, this method may return immediately with stale data, if
+the vertex data is not completely resident.  If force is true, this method
+will never return stale data, but may block until the data is available.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom10get_boundsEP6Thread">
+<span id="_CPPv3NK4Geom10get_boundsEP6Thread"></span><span id="_CPPv2NK4Geom10get_boundsEP6Thread"></span><span id="Geom::get_bounds__ThreadPC"></span><span class="n"><span class="pre">ConstPointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.BoundingVolume.html#_CPPv414BoundingVolume" title="BoundingVolume"><span class="n"><span class="pre">BoundingVolume</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_bounds</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom10get_boundsEP6Thread" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the bounding volume for the Geom.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom15get_bounds_typeEv">
+<span id="_CPPv3NK4Geom15get_bounds_typeEv"></span><span id="_CPPv2NK4Geom15get_bounds_typeEv"></span><span id="Geom::get_bounds_type__voidC"></span><a class="reference internal" href="panda3d.core.BoundingVolume.html#_CPPv414BoundingVolume" title="BoundingVolume"><span class="n"><span class="pre">BoundingVolume</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.BoundingVolume.html#_CPPv4N14BoundingVolume10BoundsTypeE" title="BoundingVolume::BoundsType"><span class="n"><span class="pre">BoundsType</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_bounds_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom15get_bounds_typeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the bounding volume type set with <a class="reference internal" href="#_CPPv4N4Geom15set_bounds_typeEN14BoundingVolume10BoundsTypeE" title="Geom::set_bounds_type"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_bounds_type()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom14get_class_typeEv">
+<span id="_CPPv3N4Geom14get_class_typeEv"></span><span id="_CPPv2N4Geom14get_class_typeEv"></span><span id="Geom::get_class_type__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.TypeHandle.html#_CPPv410TypeHandle" title="TypeHandle"><span class="n"><span class="pre">TypeHandle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_class_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom14get_class_typeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom18get_geom_renderingEv">
+<span id="_CPPv3NK4Geom18get_geom_renderingEv"></span><span id="_CPPv2NK4Geom18get_geom_renderingEv"></span><span id="Geom::get_geom_rendering__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_geom_rendering</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom18get_geom_renderingEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the set of GeomRendering bits that represent the rendering
+properties required to properly render this Geom.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom12get_modifiedEP6Thread">
+<span id="_CPPv3NK4Geom12get_modifiedEP6Thread"></span><span id="_CPPv2NK4Geom12get_modifiedEP6Thread"></span><span id="Geom::get_modified__ThreadPC"></span><a class="reference internal" href="panda3d.core.UpdateSeq.html#_CPPv49UpdateSeq" title="UpdateSeq"><span class="n"><span class="pre">UpdateSeq</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_modified</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom12get_modifiedEP6Thread" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a sequence number which is guaranteed to change at least every time
+any of the primitives in the Geom is modified, or the set of primitives is
+modified.  However, this does not include modifications to the vertex data,
+which should be tested separately.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom19get_nested_verticesEP6Thread">
+<span id="_CPPv3NK4Geom19get_nested_verticesEP6Thread"></span><span id="_CPPv2NK4Geom19get_nested_verticesEP6Thread"></span><span id="Geom::get_nested_vertices__ThreadPC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_nested_vertices</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom19get_nested_verticesEP6Thread" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of vertices rendered by all primitives within the Geom.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom13get_num_bytesEv">
+<span id="_CPPv3NK4Geom13get_num_bytesEv"></span><span id="_CPPv2NK4Geom13get_num_bytesEv"></span><span id="Geom::get_num_bytes__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_num_bytes</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom13get_num_bytesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of bytes consumed by the geom and its primitives (but
+not including its vertex table).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom18get_num_primitivesEv">
+<span id="_CPPv3NK4Geom18get_num_primitivesEv"></span><span id="_CPPv2NK4Geom18get_num_primitivesEv"></span><span id="Geom::get_num_primitives__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_num_primitives</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom18get_num_primitivesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> objects stored within the Geom, each of
+which represents a number of primitives of a particular type.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom13get_primitiveENSt6size_tE">
+<span id="_CPPv3NK4Geom13get_primitiveENSt6size_tE"></span><span id="_CPPv2NK4Geom13get_primitiveENSt6size_tE"></span><span id="Geom::get_primitive__std::sC"></span><span class="n"><span class="pre">ConstPointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><span class="n"><span class="pre">GeomPrimitive</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_primitive</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom13get_primitiveENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a const pointer to the ith <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> object stored within the
+Geom.  Use this call only to inspect the ith object; use <a class="reference internal" href="#_CPPv4N4Geom16modify_primitiveENSt6size_tE" title="Geom::modify_primitive"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">modify_primitive()</span></code></a>
+or <a class="reference internal" href="#_CPPv4N4Geom13set_primitiveENSt6size_tEPK13GeomPrimitive" title="Geom::set_primitive"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_primitive()</span></code></a> if you want to modify it.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom18get_primitive_typeEv">
+<span id="_CPPv3NK4Geom18get_primitive_typeEv"></span><span id="_CPPv2NK4Geom18get_primitive_typeEv"></span><span id="Geom::get_primitive_type__voidC"></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv49GeomEnums" title="GeomEnums"><span class="n"><span class="pre">GeomEnums</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv4N9GeomEnums13PrimitiveTypeE" title="GeomEnums::PrimitiveType"><span class="n"><span class="pre">PrimitiveType</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_primitive_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom18get_primitive_typeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the fundamental primitive type that is common to all <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitives</span></code></a>
+added within the Geom.  All nested primitives within a particular Geom must
+be the same type (that is, you can mix triangles and tristrips, because
+they are both the same fundamental type PT_polygons, but you cannot mix
+triangles and points withn the same Geom).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom15get_shade_modelEv">
+<span id="_CPPv3NK4Geom15get_shade_modelEv"></span><span id="_CPPv2NK4Geom15get_shade_modelEv"></span><span id="Geom::get_shade_model__voidC"></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv49GeomEnums" title="GeomEnums"><span class="n"><span class="pre">GeomEnums</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv4N9GeomEnums10ShadeModelE" title="GeomEnums::ShadeModel"><span class="n"><span class="pre">ShadeModel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_shade_model</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom15get_shade_modelEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the shade model common to all of the individual <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitives</span></code></a> that
+have been added to the geom.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom14get_usage_hintEv">
+<span id="_CPPv3NK4Geom14get_usage_hintEv"></span><span id="_CPPv2NK4Geom14get_usage_hintEv"></span><span id="Geom::get_usage_hint__voidC"></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv49GeomEnums" title="GeomEnums"><span class="n"><span class="pre">GeomEnums</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv4N9GeomEnums9UsageHintE" title="GeomEnums::UsageHint"><span class="n"><span class="pre">UsageHint</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_usage_hint</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom14get_usage_hintEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the minimum (i.e.  most dynamic) usage_hint among all of the
+individual <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitives</span></code></a> that have been added to the geom.</p>
+<p><strong>Deprecated</strong>:  This is no longer very useful.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom15get_vertex_dataEP6Thread">
+<span id="_CPPv3NK4Geom15get_vertex_dataEP6Thread"></span><span id="_CPPv2NK4Geom15get_vertex_dataEP6Thread"></span><span id="Geom::get_vertex_data__ThreadPC"></span><span class="n"><span class="pre">ConstPointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_vertex_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">current_thread</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv46Thread" title="Thread"><span class="n"><span class="pre">Thread</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.Thread.html#_CPPv4N6Thread18get_current_threadEv" title="Thread::get_current_thread"><span class="n"><span class="pre">get_current_thread</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom15get_vertex_dataEP6Thread" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a const pointer to the <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>, for application code to
+directly examine (but not modify) the geom’s underlying data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom16insert_primitiveENSt6size_tEPK13GeomPrimitive">
+<span id="_CPPv3N4Geom16insert_primitiveENSt6size_tEPK13GeomPrimitive"></span><span id="_CPPv2N4Geom16insert_primitiveENSt6size_tEPK13GeomPrimitive"></span><span id="Geom::insert_primitive__std::s.GeomPrimitiveCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">insert_primitive</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span>, <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><span class="n"><span class="pre">GeomPrimitive</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">primitive</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom16insert_primitiveENSt6size_tEPK13GeomPrimitive" title="Link to this definition"></a><br /></dt>
+<dd><p>Inserts a new <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> structure to the Geom object.  This specifies a
+particular subset of vertices that are used to define geometric primitives
+of the indicated type.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom8is_emptyEv">
+<span id="_CPPv3NK4Geom8is_emptyEv"></span><span id="_CPPv2NK4Geom8is_emptyEv"></span><span id="Geom::is_empty__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_empty</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom8is_emptyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if there appear to be no vertices to be rendered by this Geom,
+false if has some actual data.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom11is_preparedEP23PreparedGraphicsObjects">
+<span id="_CPPv3NK4Geom11is_preparedEP23PreparedGraphicsObjects"></span><span id="_CPPv2NK4Geom11is_preparedEP23PreparedGraphicsObjects"></span><span id="Geom::is_prepared__PreparedGraphicsObjectsPC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_prepared</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.PreparedGraphicsObjects.html#_CPPv423PreparedGraphicsObjects" title="PreparedGraphicsObjects"><span class="n"><span class="pre">PreparedGraphicsObjects</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">prepared_objects</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom11is_preparedEP23PreparedGraphicsObjects" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the geom has already been prepared or enqueued for
+preparation on the indicated GSG, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom14make_adjacencyEv">
+<span id="_CPPv3NK4Geom14make_adjacencyEv"></span><span id="_CPPv2NK4Geom14make_adjacencyEv"></span><span id="Geom::make_adjacency__voidC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_adjacency</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom14make_adjacencyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a new Geom with each primitive converted into a corresponding
+version with adjacency information.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 1.10.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom23make_adjacency_in_placeEv">
+<span id="_CPPv3N4Geom23make_adjacency_in_placeEv"></span><span id="_CPPv2N4Geom23make_adjacency_in_placeEv"></span><span id="Geom::make_adjacency_in_place__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_adjacency_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom23make_adjacency_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces the <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitives</span></code></a> within this Geom with corresponding versions
+with adjacency information.  See <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive14make_adjacencyEv" title="GeomPrimitive::make_adjacency"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::make_adjacency()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 1.10.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom9make_copyEv">
+<span id="_CPPv3NK4Geom9make_copyEv"></span><span id="_CPPv2NK4Geom9make_copyEv"></span><span id="Geom::make_copy__voidC"></span><span class="p"><span class="pre">[[</span></span><span class="pre">nodiscard</span><span class="p"><span class="pre">]]</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">make_copy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom9make_copyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a newly-allocated Geom that is a shallow copy of this one.  It will
+be a different Geom pointer, but its internal data may or may not be shared
+with that of the original Geom.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom10make_linesEv">
+<span id="_CPPv3NK4Geom10make_linesEv"></span><span id="_CPPv2NK4Geom10make_linesEv"></span><span id="Geom::make_lines__voidC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_lines</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom10make_linesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a new Geom with lines at all the edges.  See
+<a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive10make_linesEv" title="GeomPrimitive::make_lines"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::make_lines()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom19make_lines_in_placeEv">
+<span id="_CPPv3N4Geom19make_lines_in_placeEv"></span><span id="_CPPv2N4Geom19make_lines_in_placeEv"></span><span id="Geom::make_lines_in_place__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_lines_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom19make_lines_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces the <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitives</span></code></a> within this Geom with corresponding <a class="reference internal" href="panda3d.core.GeomLines.html#_CPPv49GeomLines" title="GeomLines"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomLines</span></code></a>,
+representing a wireframe of the primitives.  See
+<a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive10make_linesEv" title="GeomPrimitive::make_lines"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::make_lines()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom15make_nonindexedEb">
+<span id="_CPPv3N4Geom15make_nonindexedEb"></span><span id="_CPPv2N4Geom15make_nonindexedEb"></span><span id="Geom::make_nonindexed__b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_nonindexed</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">composite_only</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom15make_nonindexedEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Converts the geom from indexed to nonindexed by duplicating vertices as
+necessary.  If composite_only is true, then only composite primitives such
+as trifans and tristrips are converted.  Returns the number of
+<a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> objects converted.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom12make_patchesEv">
+<span id="_CPPv3NK4Geom12make_patchesEv"></span><span id="_CPPv2NK4Geom12make_patchesEv"></span><span id="Geom::make_patches__voidC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_patches</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom12make_patchesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a new Geom with each primitive converted into a patch.  Calls
+<a class="reference internal" href="#_CPPv4NK4Geom9decomposeEv" title="Geom::decompose"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">decompose()</span></code></a> first.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom21make_patches_in_placeEv">
+<span id="_CPPv3N4Geom21make_patches_in_placeEv"></span><span id="_CPPv2N4Geom21make_patches_in_placeEv"></span><span id="Geom::make_patches_in_place__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_patches_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom21make_patches_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces the <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitives</span></code></a> within this Geom with corresponding
+<a class="reference internal" href="panda3d.core.GeomPatches.html#_CPPv411GeomPatches" title="GeomPatches"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPatches</span></code></a>.  See <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive12make_patchesEv" title="GeomPrimitive::make_patches"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::make_patches()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom11make_pointsEv">
+<span id="_CPPv3NK4Geom11make_pointsEv"></span><span id="_CPPv2NK4Geom11make_pointsEv"></span><span id="Geom::make_points__voidC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_points</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom11make_pointsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a new Geom with points at all the vertices.  See
+<a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive11make_pointsEv" title="GeomPrimitive::make_points"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::make_points()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom20make_points_in_placeEv">
+<span id="_CPPv3N4Geom20make_points_in_placeEv"></span><span id="_CPPv2N4Geom20make_points_in_placeEv"></span><span id="Geom::make_points_in_place__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_points_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom20make_points_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces the <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitives</span></code></a> within this Geom with corresponding <a class="reference internal" href="panda3d.core.GeomPoints.html#_CPPv410GeomPoints" title="GeomPoints"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPoints</span></code></a>.
+See <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive11make_pointsEv" title="GeomPrimitive::make_points"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::make_points()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom17mark_bounds_staleEv">
+<span id="_CPPv3NK4Geom17mark_bounds_staleEv"></span><span id="_CPPv2NK4Geom17mark_bounds_staleEv"></span><span id="Geom::mark_bounds_stale__voidC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mark_bounds_stale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom17mark_bounds_staleEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Marks the bounding volume of the Geom as stale so that it should be
+recomputed.  Usually it is not necessary to call this explicitly.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom16modify_primitiveENSt6size_tE">
+<span id="_CPPv3N4Geom16modify_primitiveENSt6size_tE"></span><span id="_CPPv2N4Geom16modify_primitiveENSt6size_tE"></span><span id="Geom::modify_primitive__std::s"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><span class="n"><span class="pre">GeomPrimitive</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">modify_primitive</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom16modify_primitiveENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a modifiable pointer to the ith <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> object stored within
+the Geom, so application code can directly manipulate the properties of
+this primitive.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom18modify_vertex_dataEv">
+<span id="_CPPv3N4Geom18modify_vertex_dataEv"></span><span id="_CPPv2N4Geom18modify_vertex_dataEv"></span><span id="Geom::modify_vertex_data__void"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">modify_vertex_data</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom18modify_vertex_dataEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a modifiable pointer to the <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>, so that application
+code may directly maniuplate the geom’s underlying data.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom15offset_verticesEPK14GeomVertexDatai">
+<span id="_CPPv3N4Geom15offset_verticesEPK14GeomVertexDatai"></span><span id="_CPPv2N4Geom15offset_verticesEPK14GeomVertexDatai"></span><span id="Geom::offset_vertices__GeomVertexDataCP.i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">offset_vertices</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">data</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">offset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom15offset_verticesEPK14GeomVertexDatai" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces a Geom’s vertex table with a new table, and simultaneously adds
+the indicated offset to all vertex references within the Geom’s primitives.
+This is intended to be used to combine multiple <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexDatas</span></code></a> from
+different Geoms into a single big buffer, with each Geom referencing a
+subset of the vertices in the buffer.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom6outputERNSt7ostreamE">
+<span id="_CPPv3NK4Geom6outputERNSt7ostreamE"></span><span id="_CPPv2NK4Geom6outputERNSt7ostreamE"></span><span id="Geom::output__osRC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom6outputERNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom7prepareEP23PreparedGraphicsObjects">
+<span id="_CPPv3N4Geom7prepareEP23PreparedGraphicsObjects"></span><span id="_CPPv2N4Geom7prepareEP23PreparedGraphicsObjects"></span><span id="Geom::prepare__PreparedGraphicsObjectsP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">prepare</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.PreparedGraphicsObjects.html#_CPPv423PreparedGraphicsObjects" title="PreparedGraphicsObjects"><span class="n"><span class="pre">PreparedGraphicsObjects</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">prepared_objects</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom7prepareEP23PreparedGraphicsObjects" title="Link to this definition"></a><br /></dt>
+<dd><p>Indicates that the geom should be enqueued to be prepared in the indicated
+prepared_objects at the beginning of the next frame.  This will ensure the
+geom is already loaded into geom memory if it is expected to be rendered
+soon.</p>
+<p>Use this function instead of <a class="reference internal" href="#_CPPv4N4Geom11prepare_nowEP23PreparedGraphicsObjectsP25GraphicsStateGuardianBase" title="Geom::prepare_now"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">prepare_now()</span></code></a> to preload geoms from a user
+interface standpoint.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom11prepare_nowEP23PreparedGraphicsObjectsP25GraphicsStateGuardianBase">
+<span id="_CPPv3N4Geom11prepare_nowEP23PreparedGraphicsObjectsP25GraphicsStateGuardianBase"></span><span id="_CPPv2N4Geom11prepare_nowEP23PreparedGraphicsObjectsP25GraphicsStateGuardianBase"></span><span id="Geom::prepare_now__PreparedGraphicsObjectsP.GraphicsStateGuardianBaseP"></span><a class="reference internal" href="panda3d.core.GeomContext.html#_CPPv411GeomContext" title="GeomContext"><span class="n"><span class="pre">GeomContext</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">prepare_now</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.PreparedGraphicsObjects.html#_CPPv423PreparedGraphicsObjects" title="PreparedGraphicsObjects"><span class="n"><span class="pre">PreparedGraphicsObjects</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">prepared_objects</span></span>, <a class="reference internal" href="panda3d.core.GraphicsStateGuardianBase.html#_CPPv425GraphicsStateGuardianBase" title="GraphicsStateGuardianBase"><span class="n"><span class="pre">GraphicsStateGuardianBase</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">gsg</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom11prepare_nowEP23PreparedGraphicsObjectsP25GraphicsStateGuardianBase" title="Link to this definition"></a><br /></dt>
+<dd><p>Creates a context for the geom on the particular GSG, if it does not
+already exist.  Returns the new (or old) <a class="reference internal" href="panda3d.core.GeomContext.html#_CPPv411GeomContext" title="GeomContext"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomContext</span></code></a>.  This assumes that
+the <a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#_CPPv421GraphicsStateGuardian" title="GraphicsStateGuardian"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GraphicsStateGuardian</span></code></a> is the currently active rendering context and
+that it is ready to accept new geoms.  If this is not necessarily the case,
+you should use <a class="reference internal" href="#_CPPv4N4Geom7prepareEP23PreparedGraphicsObjects" title="Geom::prepare"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">prepare()</span></code></a> instead.</p>
+<p>Normally, this is not called directly except by the <a class="reference internal" href="panda3d.core.GraphicsStateGuardian.html#_CPPv421GraphicsStateGuardian" title="GraphicsStateGuardian"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GraphicsStateGuardian</span></code></a>;
+a geom does not need to be explicitly prepared by the user before it may be
+rendered.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom7releaseEP23PreparedGraphicsObjects">
+<span id="_CPPv3N4Geom7releaseEP23PreparedGraphicsObjects"></span><span id="_CPPv2N4Geom7releaseEP23PreparedGraphicsObjects"></span><span id="Geom::release__PreparedGraphicsObjectsP"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.PreparedGraphicsObjects.html#_CPPv423PreparedGraphicsObjects" title="PreparedGraphicsObjects"><span class="n"><span class="pre">PreparedGraphicsObjects</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">prepared_objects</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom7releaseEP23PreparedGraphicsObjects" title="Link to this definition"></a><br /></dt>
+<dd><p>Frees the geom context only on the indicated object, if it exists there.
+Returns true if it was released, false if it had not been prepared.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom11release_allEv">
+<span id="_CPPv3N4Geom11release_allEv"></span><span id="_CPPv2N4Geom11release_allEv"></span><span id="Geom::release_all__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release_all</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom11release_allEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Frees the context allocated on all objects for which the geom has been
+declared.  Returns the number of contexts which have been freed.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom16remove_primitiveENSt6size_tE">
+<span id="_CPPv3N4Geom16remove_primitiveENSt6size_tE"></span><span id="_CPPv2N4Geom16remove_primitiveENSt6size_tE"></span><span id="Geom::remove_primitive__std::s"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remove_primitive</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom16remove_primitiveENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes the ith primitive from the list.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom16request_residentEv">
+<span id="_CPPv3NK4Geom16request_residentEv"></span><span id="_CPPv2NK4Geom16request_residentEv"></span><span id="Geom::request_resident__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">request_resident</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom16request_residentEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if all the primitive arrays are currently resident in memory.
+If this returns false, the data will be brought back into memory shortly;
+try again later.</p>
+<p>This does not also test the Geom’s associated <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a>.  That must be
+tested separately.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom7reverseEv">
+<span id="_CPPv3NK4Geom7reverseEv"></span><span id="_CPPv2NK4Geom7reverseEv"></span><span id="Geom::reverse__voidC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reverse</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom7reverseEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Reverses all of the primitives within this Geom, returning the result.  See
+<a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive7reverseEv" title="GeomPrimitive::reverse"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::reverse()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom16reverse_in_placeEv">
+<span id="_CPPv3N4Geom16reverse_in_placeEv"></span><span id="_CPPv2N4Geom16reverse_in_placeEv"></span><span id="Geom::reverse_in_place__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reverse_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom16reverse_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Reverses all of the primitives within this Geom, leaving the results in
+place.  See <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive7reverseEv" title="GeomPrimitive::reverse"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::reverse()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom6rotateEv">
+<span id="_CPPv3NK4Geom6rotateEv"></span><span id="_CPPv2NK4Geom6rotateEv"></span><span id="Geom::rotate__voidC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom6rotateEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Rotates all of the primitives within this Geom, returning the result.  See
+<a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive6rotateEv" title="GeomPrimitive::rotate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::rotate()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom15rotate_in_placeEv">
+<span id="_CPPv3N4Geom15rotate_in_placeEv"></span><span id="_CPPv2N4Geom15rotate_in_placeEv"></span><span id="Geom::rotate_in_place__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotate_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom15rotate_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Rotates all of the primitives within this Geom, leaving the results in
+place.  See <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv4NK13GeomPrimitive6rotateEv" title="GeomPrimitive::rotate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">GeomPrimitive::rotate()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom10set_boundsEPK14BoundingVolume">
+<span id="_CPPv3N4Geom10set_boundsEPK14BoundingVolume"></span><span id="_CPPv2N4Geom10set_boundsEPK14BoundingVolume"></span><span id="Geom::set_bounds__BoundingVolumeCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_bounds</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.BoundingVolume.html#_CPPv414BoundingVolume" title="BoundingVolume"><span class="n"><span class="pre">BoundingVolume</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">volume</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom10set_boundsEPK14BoundingVolume" title="Link to this definition"></a><br /></dt>
+<dd><p>Resets the bounding volume so that it is the indicated volume.  When it is
+explicitly set, the bounding volume will no longer be automatically
+computed; call <a class="reference internal" href="#_CPPv4N4Geom12clear_boundsEv" title="Geom::clear_bounds"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">clear_bounds()</span></code></a> if you would like to return the bounding
+volume to its default behavior.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom15set_bounds_typeEN14BoundingVolume10BoundsTypeE">
+<span id="_CPPv3N4Geom15set_bounds_typeEN14BoundingVolume10BoundsTypeE"></span><span id="_CPPv2N4Geom15set_bounds_typeEN14BoundingVolume10BoundsTypeE"></span><span id="Geom::set_bounds_type__BoundingVolume::BoundsType"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_bounds_type</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.BoundingVolume.html#_CPPv414BoundingVolume" title="BoundingVolume"><span class="n"><span class="pre">BoundingVolume</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.BoundingVolume.html#_CPPv4N14BoundingVolume10BoundsTypeE" title="BoundingVolume::BoundsType"><span class="n"><span class="pre">BoundsType</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">bounds_type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom15set_bounds_typeEN14BoundingVolume10BoundsTypeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the desired type of bounding volume that will be created for this
+Geom.  This is normally BoundingVolume::BT_default, which means to set the
+type according to the config variable “bounds-type”.</p>
+<p>If this is BT_sphere or BT_box, a <a class="reference internal" href="panda3d.core.BoundingSphere.html#_CPPv414BoundingSphere" title="BoundingSphere"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">BoundingSphere</span></code></a> or <a class="reference internal" href="panda3d.core.BoundingBox.html#_CPPv411BoundingBox" title="BoundingBox"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">BoundingBox</span></code></a> is
+explicitly created.  If it is BT_best, a <a class="reference internal" href="panda3d.core.BoundingBox.html#_CPPv411BoundingBox" title="BoundingBox"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">BoundingBox</span></code></a> is created.</p>
+<p>This affects the implicit bounding volume only.  If an explicit bounding
+volume is set on the Geom with <a class="reference internal" href="#_CPPv4N4Geom10set_boundsEPK14BoundingVolume" title="Geom::set_bounds"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_bounds()</span></code></a>, that bounding volume type is
+used.  (This is different behavior from the similar method on PandaNode.)</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom13set_primitiveENSt6size_tEPK13GeomPrimitive">
+<span id="_CPPv3N4Geom13set_primitiveENSt6size_tEPK13GeomPrimitive"></span><span id="_CPPv2N4Geom13set_primitiveENSt6size_tEPK13GeomPrimitive"></span><span id="Geom::set_primitive__std::s.GeomPrimitiveCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_primitive</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span>, <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><span class="n"><span class="pre">GeomPrimitive</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">primitive</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom13set_primitiveENSt6size_tEPK13GeomPrimitive" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces the ith <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a> object stored within the Geom with the new
+object.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom14set_usage_hintEN9GeomEnums9UsageHintE">
+<span id="_CPPv3N4Geom14set_usage_hintEN9GeomEnums9UsageHintE"></span><span id="_CPPv2N4Geom14set_usage_hintEN9GeomEnums9UsageHintE"></span><span id="Geom::set_usage_hint__GeomEnums::UsageHint"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_usage_hint</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv49GeomEnums" title="GeomEnums"><span class="n"><span class="pre">GeomEnums</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv4N9GeomEnums9UsageHintE" title="GeomEnums::UsageHint"><span class="n"><span class="pre">UsageHint</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">usage_hint</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom14set_usage_hintEN9GeomEnums9UsageHintE" title="Link to this definition"></a><br /></dt>
+<dd><p>Changes the UsageHint hint for all of the primitives on this Geom to the
+same value.  See <a class="reference internal" href="#_CPPv4NK4Geom14get_usage_hintEv" title="Geom::get_usage_hint"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_usage_hint()</span></code></a>.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom15set_vertex_dataEPK14GeomVertexData">
+<span id="_CPPv3N4Geom15set_vertex_dataEPK14GeomVertexData"></span><span id="_CPPv2N4Geom15set_vertex_dataEPK14GeomVertexData"></span><span id="Geom::set_vertex_data__GeomVertexDataCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_vertex_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><span class="n"><span class="pre">GeomVertexData</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom15set_vertex_dataEPK14GeomVertexData" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces the Geom’s underlying vertex data table with a completely new
+table.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom18transform_verticesERK8LMatrix4">
+<span id="_CPPv3N4Geom18transform_verticesERK8LMatrix4"></span><span id="_CPPv2N4Geom18transform_verticesERK8LMatrix4"></span><span id="Geom::transform_vertices__LMatrix4CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transform_vertices</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">mat</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom18transform_verticesERK8LMatrix4" title="Link to this definition"></a><br /></dt>
+<dd><p>Applies the indicated transform to all of the vertices in the Geom.  If the
+Geom happens to share a vertex table with another Geom, this operation will
+duplicate the vertex table instead of breaking the other Geom; however, if
+multiple Geoms with shared tables are transformed by the same matrix, they
+will no longer share tables after the operation.  Consider using the
+GeomTransformer if you will be applying the same transform to multiple
+Geoms.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom5unifyEib">
+<span id="_CPPv3NK4Geom5unifyEib"></span><span id="_CPPv2NK4Geom5unifyEib"></span><span id="Geom::unify__i.bC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv44Geom" title="Geom"><span class="n"><span class="pre">Geom</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unify</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_indices</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">preserve_order</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom5unifyEib" title="Link to this definition"></a><br /></dt>
+<dd><p>Unifies all of the primitives contained within this Geom into a single (or
+as few as possible, within the constraints of max_indices) primitive
+objects.  This may require decomposing the primitives if, for instance, the
+Geom contains both triangle strips and triangle fans.</p>
+<p>max_indices represents the maximum number of indices that will be put in
+any one <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a>.  If preserve_order is true, then the primitives will
+not be reordered during the operation, even if this results in a suboptimal
+result.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom14unify_in_placeEib">
+<span id="_CPPv3N4Geom14unify_in_placeEib"></span><span id="_CPPv2N4Geom14unify_in_placeEib"></span><span id="Geom::unify_in_place__i.b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unify_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_indices</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">preserve_order</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom14unify_in_placeEib" title="Link to this definition"></a><br /></dt>
+<dd><p>Unifies all of the primitives contained within this Geom into a single (or
+as few as possible, within the constraints of max_indices) primitive
+objects.  This may require decomposing the primitives if, for instance, the
+Geom contains both triangle strips and triangle fans.</p>
+<p>max_indices represents the maximum number of indices that will be put in
+any one <a class="reference internal" href="panda3d.core.GeomPrimitive.html#_CPPv413GeomPrimitive" title="GeomPrimitive"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomPrimitive</span></code></a>.  If preserve_order is true, then the primitives will
+not be reordered during the operation, even if this results in a suboptimal
+result.</p>
+<p>Don’t call this in a downstream thread unless you don’t mind it blowing
+away other changes you might have recently made in an upstream thread.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4Geom12validate_ptrEPKv">
+<span id="_CPPv3N4Geom12validate_ptrEPKv"></span><span id="_CPPv2N4Geom12validate_ptrEPKv"></span><span id="Geom::validate_ptr__voidCP"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">validate_ptr</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">ptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4Geom12validate_ptrEPKv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK4Geom5writeERNSt7ostreamEi">
+<span id="_CPPv3NK4Geom5writeERNSt7ostreamEi"></span><span id="_CPPv2NK4Geom5writeERNSt7ostreamEi"></span><span id="Geom::write__osR.iC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">indent_level</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK4Geom5writeERNSt7ostreamEi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.GeoMipTerrain.html" class="btn btn-neutral float-left" title="GeoMipTerrain" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.GeomCacheManager.html" class="btn btn-neutral float-right" title="GeomCacheManager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

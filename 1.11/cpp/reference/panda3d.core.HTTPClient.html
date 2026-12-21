@@ -1,0 +1,1202 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTTPClient &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/cpp/reference/panda3d.core.HTTPClient.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    
+    var URL_ROOT = "../../";
+    </script>
+    
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="HTTPCookie" href="panda3d.core.HTTPCookie.html" />
+    <link rel="prev" title="HTTPChannel" href="panda3d.core.HTTPChannel.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.HTTPClient.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.html">panda3d</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.core.html">panda3d.core</a></li>
+      <li class="breadcrumb-item active">HTTPClient</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/reference/panda3d.core.HTTPClient.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.HTTPChannel.html" class="btn btn-neutral float-left" title="HTTPChannel" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.HTTPCookie.html" class="btn btn-neutral float-right" title="HTTPCookie" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="httpclient">
+<h1>HTTPClient<a class="headerlink" href="#httpclient" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv410HTTPClient">
+<span id="_CPPv310HTTPClient"></span><span id="_CPPv210HTTPClient"></span><span id="HTTPClient"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HTTPClient</span></span></span><a class="headerlink" href="#_CPPv410HTTPClient" title="Link to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.core.ReferenceCount.html#_CPPv414ReferenceCount" title="ReferenceCount"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ReferenceCount</span></code></a></p>
+<p>Handles contacting an HTTP server and retrieving a document.  Each
+HTTPClient object represents a separate context, and stores its own list of
+cookies, passwords, and certificates; however, a given HTTPClient is
+capable of making multiple simultaneous requests to the same or different
+servers.</p>
+<p>It is up to the programmer whether one HTTPClient should be used to
+retrieve all documents, or a separate one should be created each time.
+There is a default, global HTTPClient available in
+<a class="reference internal" href="#_CPPv4N10HTTPClient14get_global_ptrEv" title="HTTPClient::get_global_ptr"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">HTTPClient::get_global_ptr()</span></code></a>.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-75c54a863b2ca0726d37784971dcbdf2b714f5c6.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of HTTPClient</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient9VerifySSLE">
+<span id="_CPPv3N10HTTPClient9VerifySSLE"></span><span id="_CPPv2N10HTTPClient9VerifySSLE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VerifySSL</span></span></span><a class="headerlink" href="#_CPPv4N10HTTPClient9VerifySSLE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient9VerifySSL12VS_no_verifyE">
+<span id="_CPPv3N10HTTPClient9VerifySSL12VS_no_verifyE"></span><span id="_CPPv2N10HTTPClient9VerifySSL12VS_no_verifyE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VS_no_verify</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N10HTTPClient9VerifySSL12VS_no_verifyE" title="Link to this definition"></a><br /></dt>
+<dd><p>Don’t care who we talk to</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient9VerifySSL16VS_no_date_checkE">
+<span id="_CPPv3N10HTTPClient9VerifySSL16VS_no_date_checkE"></span><span id="_CPPv2N10HTTPClient9VerifySSL16VS_no_date_checkE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VS_no_date_check</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N10HTTPClient9VerifySSL16VS_no_date_checkE" title="Link to this definition"></a><br /></dt>
+<dd><p>Must identify certs, but old, expired certs are OK</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient9VerifySSL9VS_normalE">
+<span id="_CPPv3N10HTTPClient9VerifySSL9VS_normalE"></span><span id="_CPPv2N10HTTPClient9VerifySSL9VS_normalE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VS_normal</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N10HTTPClient9VerifySSL9VS_normalE" title="Link to this definition"></a><br /></dt>
+<dd><p>Identify certs and also check expiration dates.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient10HTTPClientEv">
+<span id="_CPPv3N10HTTPClient10HTTPClientEv"></span><span id="_CPPv2N10HTTPClient10HTTPClientEv"></span><span id="HTTPClient::HTTPClient__void"></span><span class="sig-name descname"><span class="n"><span class="pre">HTTPClient</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient10HTTPClientEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient10HTTPClientERK10HTTPClient">
+<span id="_CPPv3N10HTTPClient10HTTPClientERK10HTTPClient"></span><span id="_CPPv2N10HTTPClient10HTTPClientERK10HTTPClient"></span><span id="HTTPClient::HTTPClient__HTTPClientCR"></span><span class="sig-name descname"><span class="n"><span class="pre">HTTPClient</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N10HTTPClient10HTTPClientERK10HTTPClient" title="HTTPClient::HTTPClient"><span class="n"><span class="pre">HTTPClient</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">copy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient10HTTPClientERK10HTTPClient" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient15add_direct_hostENSt11string_viewE">
+<span id="_CPPv3N10HTTPClient15add_direct_hostENSt11string_viewE"></span><span id="_CPPv2N10HTTPClient15add_direct_hostENSt11string_viewE"></span><span id="HTTPClient::add_direct_host__std::string_view"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_direct_host</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">hostname</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient15add_direct_hostENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the indicated name to the set of hostnames that are connected to
+directly, without using a proxy.  This name may be either a DNS name or an
+IP address, and it may include the * as a wildcard character.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient43add_preapproved_server_certificate_filenameERK7URLSpecRK8Filename">
+<span id="_CPPv3N10HTTPClient43add_preapproved_server_certificate_filenameERK7URLSpecRK8Filename"></span><span id="_CPPv2N10HTTPClient43add_preapproved_server_certificate_filenameERK7URLSpecRK8Filename"></span><span id="HTTPClient::add_preapproved_server_certificate_filename__URLSpecCR.FilenameCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_preapproved_server_certificate_filename</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">url</span></span>, <a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient43add_preapproved_server_certificate_filenameERK7URLSpecRK8Filename" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the certificate defined in the indicated PEM filename as a “pre-
+approved” certificate for the indicated server, defined by the hostname and
+port (only) from the given URL.</p>
+<p>If the server offers this particular certificate on a secure connection, it
+will be accepted without question.  This is particularly useful for
+communicating with a server using a known self-signed certificate.</p>
+<p>See also the similar <a class="reference internal" href="#_CPPv4N10HTTPClient38add_preapproved_server_certificate_pemERK7URLSpecNSt11string_viewE" title="HTTPClient::add_preapproved_server_certificate_pem"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_preapproved_server_certificate_pem()</span></code></a>, and the
+weaker <a class="reference internal" href="#_CPPv4N10HTTPClient39add_preapproved_server_certificate_nameERK7URLSpecNSt11string_viewE" title="HTTPClient::add_preapproved_server_certificate_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_preapproved_server_certificate_name()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient39add_preapproved_server_certificate_nameERK7URLSpecNSt11string_viewE">
+<span id="_CPPv3N10HTTPClient39add_preapproved_server_certificate_nameERK7URLSpecNSt11string_viewE"></span><span id="_CPPv2N10HTTPClient39add_preapproved_server_certificate_nameERK7URLSpecNSt11string_viewE"></span><span id="HTTPClient::add_preapproved_server_certificate_name__URLSpecCR.std::string_view"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_preapproved_server_certificate_name</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">url</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient39add_preapproved_server_certificate_nameERK7URLSpecNSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the certificate <em>name</em> only, as a “pre-approved” certificate name for
+the indicated server, defined by the hostname and port (only) from the
+given URL.</p>
+<p>This is a weaker function than
+<a class="reference internal" href="#_CPPv4N10HTTPClient43add_preapproved_server_certificate_filenameERK7URLSpecRK8Filename" title="HTTPClient::add_preapproved_server_certificate_filename"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_preapproved_server_certificate_filename()</span></code></a>.  This checks only the
+subject name of the certificate, without checking for a particular
+certificate by key.  This means that a variety of server certificates may
+match the indicated name.</p>
+<p>Because this is a weaker verification, it only applies to server
+certificates that are signed by a recognized certificate authority.  Thus,
+it cannot be used to pre-approve self-signed certificates, but it can be
+used to accept a server certificate offered by a different hostname than
+the one in the cert itself.</p>
+<p>The certificate name should be formatted in the form
+type0=value0/type1=value1/type2=…</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient38add_preapproved_server_certificate_pemERK7URLSpecNSt11string_viewE">
+<span id="_CPPv3N10HTTPClient38add_preapproved_server_certificate_pemERK7URLSpecNSt11string_viewE"></span><span id="_CPPv2N10HTTPClient38add_preapproved_server_certificate_pemERK7URLSpecNSt11string_viewE"></span><span id="HTTPClient::add_preapproved_server_certificate_pem__URLSpecCR.std::string_view"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_preapproved_server_certificate_pem</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">url</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pem</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient38add_preapproved_server_certificate_pemERK7URLSpecNSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the certificate defined in the indicated data string, formatted as a
+PEM block, as a “pre-approved” certificate for the indicated server,
+defined by the hostname and port (only) from the given URL.</p>
+<p>If the server offers this particular certificate on a secure connection, it
+will be accepted without question.  This is particularly useful for
+communicating with a server using a known self-signed certificate.</p>
+<p>See also the similar <a class="reference internal" href="#_CPPv4N10HTTPClient43add_preapproved_server_certificate_filenameERK7URLSpecRK8Filename" title="HTTPClient::add_preapproved_server_certificate_filename"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_preapproved_server_certificate_filename()</span></code></a>, and the
+weaker <a class="reference internal" href="#_CPPv4N10HTTPClient39add_preapproved_server_certificate_nameERK7URLSpecNSt11string_viewE" title="HTTPClient::add_preapproved_server_certificate_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_preapproved_server_certificate_name()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient9add_proxyENSt11string_viewERK7URLSpec">
+<span id="_CPPv3N10HTTPClient9add_proxyENSt11string_viewERK7URLSpec"></span><span id="_CPPv2N10HTTPClient9add_proxyENSt11string_viewERK7URLSpec"></span><span id="HTTPClient::add_proxy__std::string_view.URLSpecCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_proxy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">scheme</span></span>, <a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">proxy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient9add_proxyENSt11string_viewERK7URLSpec" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the indicated proxy host as a proxy for communications on the given
+scheme.  Usually the scheme is “http” or “https”.  It may be the empty
+string to indicate a general proxy.  The proxy string may be the empty URL
+to indicate a direct connection.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient13base64_decodeENSt11string_viewE">
+<span id="_CPPv3N10HTTPClient13base64_decodeENSt11string_viewE"></span><span id="_CPPv2N10HTTPClient13base64_decodeENSt11string_viewE"></span><span id="HTTPClient::base64_decode__std::string_view"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">base64_decode</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">s</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient13base64_decodeENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Implements HTTPAuthorization::base64_decode().  This is provided here just
+as a convenient place to publish it for access by the scripting language;
+C++ code should probably use HTTPAuthorization directly.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient13base64_encodeENSt11string_viewE">
+<span id="_CPPv3N10HTTPClient13base64_encodeENSt11string_viewE"></span><span id="_CPPv2N10HTTPClient13base64_encodeENSt11string_viewE"></span><span id="HTTPClient::base64_encode__std::string_view"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">base64_encode</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">s</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient13base64_encodeENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Implements HTTPAuthorization::base64_encode().  This is provided here just
+as a convenient place to publish it for access by the scripting language;
+C++ code should probably use HTTPAuthorization directly.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient17clear_all_cookiesEv">
+<span id="_CPPv3N10HTTPClient17clear_all_cookiesEv"></span><span id="_CPPv2N10HTTPClient17clear_all_cookiesEv"></span><span id="HTTPClient::clear_all_cookies__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_all_cookies</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient17clear_all_cookiesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes the all stored cookies from the client.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient41clear_all_preapproved_server_certificatesEv">
+<span id="_CPPv3N10HTTPClient41clear_all_preapproved_server_certificatesEv"></span><span id="_CPPv2N10HTTPClient41clear_all_preapproved_server_certificatesEv"></span><span id="HTTPClient::clear_all_preapproved_server_certificates__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_all_preapproved_server_certificates</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient41clear_all_preapproved_server_certificatesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes all preapproved server certificates for all servers.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient12clear_cookieERK10HTTPCookie">
+<span id="_CPPv3N10HTTPClient12clear_cookieERK10HTTPCookie"></span><span id="_CPPv2N10HTTPClient12clear_cookieERK10HTTPCookie"></span><span id="HTTPClient::clear_cookie__HTTPCookieCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_cookie</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.HTTPCookie.html#_CPPv410HTTPCookie" title="HTTPCookie"><span class="n"><span class="pre">HTTPCookie</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">cookie</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient12clear_cookieERK10HTTPCookie" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes the cookie with the matching domain/path/name from the client’s
+list of cookies.  Returns true if it was removed, false if the cookie was
+not matched.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient17clear_direct_hostEv">
+<span id="_CPPv3N10HTTPClient17clear_direct_hostEv"></span><span id="_CPPv2N10HTTPClient17clear_direct_hostEv"></span><span id="HTTPClient::clear_direct_host__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_direct_host</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient17clear_direct_hostEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Resets the set of direct hosts to empty.  Subsequent calls to
+<a class="reference internal" href="#_CPPv4N10HTTPClient15add_direct_hostENSt11string_viewE" title="HTTPClient::add_direct_host"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_direct_host()</span></code></a> may be made to build up the list of hosts that do not
+require a proxy connection.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient37clear_preapproved_server_certificatesERK7URLSpec">
+<span id="_CPPv3N10HTTPClient37clear_preapproved_server_certificatesERK7URLSpec"></span><span id="_CPPv2N10HTTPClient37clear_preapproved_server_certificatesERK7URLSpec"></span><span id="HTTPClient::clear_preapproved_server_certificates__URLSpecCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_preapproved_server_certificates</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">url</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient37clear_preapproved_server_certificatesERK7URLSpec" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes all preapproved server certificates for the indicated server and
+port.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient11clear_proxyEv">
+<span id="_CPPv3N10HTTPClient11clear_proxyEv"></span><span id="_CPPv2N10HTTPClient11clear_proxyEv"></span><span id="HTTPClient::clear_proxy__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_proxy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient11clear_proxyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Resets the proxy spec to empty.  Subsequent calls to <a class="reference internal" href="#_CPPv4N10HTTPClient9add_proxyENSt11string_viewERK7URLSpec" title="HTTPClient::add_proxy"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_proxy()</span></code></a> may be
+made to build up the set of proxy servers.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient17copy_cookies_fromERK10HTTPClient">
+<span id="_CPPv3N10HTTPClient17copy_cookies_fromERK10HTTPClient"></span><span id="_CPPv2N10HTTPClient17copy_cookies_fromERK10HTTPClient"></span><span id="HTTPClient::copy_cookies_from__HTTPClientCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">copy_cookies_from</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv410HTTPClient" title="HTTPClient"><span class="n"><span class="pre">HTTPClient</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient17copy_cookies_fromERK10HTTPClient" title="Link to this definition"></a><br /></dt>
+<dd><p>Copies all the cookies from the indicated <a class="reference internal" href="#_CPPv410HTTPClient" title="HTTPClient"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">HTTPClient</span></code></a> into this one.
+Existing cookies in this client are not affected, unless they are shadowed
+by the new cookies.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient15get_cipher_listEv">
+<span id="_CPPv3NK10HTTPClient15get_cipher_listEv"></span><span id="_CPPv2NK10HTTPClient15get_cipher_listEv"></span><span id="HTTPClient::get_cipher_list__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_cipher_list</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient15get_cipher_listEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the set of ciphers as set by <a class="reference internal" href="#_CPPv4N10HTTPClient15set_cipher_listENSt6stringE" title="HTTPClient::set_cipher_list"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_cipher_list()</span></code></a>.  See
+<a class="reference internal" href="#_CPPv4N10HTTPClient15set_cipher_listENSt6stringE" title="HTTPClient::set_cipher_list"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_cipher_list()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient10get_cookieERK10HTTPCookie">
+<span id="_CPPv3NK10HTTPClient10get_cookieERK10HTTPCookie"></span><span id="_CPPv2NK10HTTPClient10get_cookieERK10HTTPCookie"></span><span id="HTTPClient::get_cookie__HTTPCookieCRC"></span><a class="reference internal" href="panda3d.core.HTTPCookie.html#_CPPv410HTTPCookie" title="HTTPCookie"><span class="n"><span class="pre">HTTPCookie</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_cookie</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.HTTPCookie.html#_CPPv410HTTPCookie" title="HTTPCookie"><span class="n"><span class="pre">HTTPCookie</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">cookie</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient10get_cookieERK10HTTPCookie" title="Link to this definition"></a><br /></dt>
+<dd><p>Looks up and returns the cookie in the client matching the given cookie’s
+domain/path/name.  If there is no matching cookie, returns an empty cookie.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient20get_direct_host_specEv">
+<span id="_CPPv3NK10HTTPClient20get_direct_host_specEv"></span><span id="_CPPv2NK10HTTPClient20get_direct_host_specEv"></span><span id="HTTPClient::get_direct_host_spec__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_direct_host_spec</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient20get_direct_host_specEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the set of hosts that should be connected to directly, without
+using a proxy, as a semicolon-separated list of hostnames that may contain
+wildcard characters (“*”).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient12get_documentERK7URLSpec">
+<span id="_CPPv3N10HTTPClient12get_documentERK7URLSpec"></span><span id="_CPPv2N10HTTPClient12get_documentERK7URLSpec"></span><span id="HTTPClient::get_document__URLSpecCR"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.HTTPChannel.html#_CPPv411HTTPChannel" title="HTTPChannel"><span class="n"><span class="pre">HTTPChannel</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_document</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">url</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient12get_documentERK7URLSpec" title="Link to this definition"></a><br /></dt>
+<dd><p>Opens the named document for reading.  Returns a new <a class="reference internal" href="panda3d.core.HTTPChannel.html#_CPPv411HTTPChannel" title="HTTPChannel"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">HTTPChannel</span></code></a> object
+whether the document is successfully read or not; you can test is_valid()
+and get_return_code() to determine whether the document was retrieved.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient14get_global_ptrEv">
+<span id="_CPPv3N10HTTPClient14get_global_ptrEv"></span><span id="_CPPv2N10HTTPClient14get_global_ptrEv"></span><span id="HTTPClient::get_global_ptr__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv410HTTPClient" title="HTTPClient"><span class="n"><span class="pre">HTTPClient</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_global_ptr</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient14get_global_ptrEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the default global <a class="reference internal" href="#_CPPv410HTTPClient" title="HTTPClient"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">HTTPClient</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient10get_headerERK7URLSpec">
+<span id="_CPPv3N10HTTPClient10get_headerERK7URLSpec"></span><span id="_CPPv2N10HTTPClient10get_headerERK7URLSpec"></span><span id="HTTPClient::get_header__URLSpecCR"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.HTTPChannel.html#_CPPv411HTTPChannel" title="HTTPChannel"><span class="n"><span class="pre">HTTPChannel</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_header</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">url</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient10get_headerERK7URLSpec" title="Link to this definition"></a><br /></dt>
+<dd><p>Like <a class="reference internal" href="#_CPPv4N10HTTPClient12get_documentERK7URLSpec" title="HTTPClient::get_document"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_document()</span></code></a>, except only the header associated with the document is
+retrieved.  This may be used to test for existence of the document; it
+might also return the size of the document (if the server gives us this
+information).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient16get_http_versionEv">
+<span id="_CPPv3NK10HTTPClient16get_http_versionEv"></span><span id="_CPPv2NK10HTTPClient16get_http_versionEv"></span><span id="HTTPClient::get_http_version__voidC"></span><a class="reference internal" href="panda3d.core.HTTPEnum.html#_CPPv48HTTPEnum" title="HTTPEnum"><span class="n"><span class="pre">HTTPEnum</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.HTTPEnum.html#_CPPv4N8HTTPEnum11HTTPVersionE" title="HTTPEnum::HTTPVersion"><span class="n"><span class="pre">HTTPVersion</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_http_version</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient16get_http_versionEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the client’s current setting for HTTP version.  See
+<a class="reference internal" href="#_CPPv4N10HTTPClient16set_http_versionEN8HTTPEnum11HTTPVersionE" title="HTTPClient::set_http_version"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_http_version()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient23get_http_version_stringEv">
+<span id="_CPPv3NK10HTTPClient23get_http_version_stringEv"></span><span id="_CPPv2NK10HTTPClient23get_http_version_stringEv"></span><span id="HTTPClient::get_http_version_string__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_http_version_string</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient23get_http_version_stringEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the current HTTP version setting as a string, e.g.  “HTTP/1.0” or
+“HTTP/1.1”.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient19get_proxies_for_urlERK7URLSpec">
+<span id="_CPPv3NK10HTTPClient19get_proxies_for_urlERK7URLSpec"></span><span id="_CPPv2NK10HTTPClient19get_proxies_for_urlERK7URLSpec"></span><span id="HTTPClient::get_proxies_for_url__URLSpecCRC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_proxies_for_url</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">url</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient19get_proxies_for_urlERK7URLSpec" title="Link to this definition"></a><br /></dt>
+<dd><p>Fills up the indicated vector with the list of <a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">URLSpec</span></code></a> objects, in the
+order in which they should be tried, that are appropriate proxies to try
+for the indicated URL.  The empty URL is returned for a direct connection.</p>
+<p>It is the user’s responsibility to empty this vector before calling this
+method; otherwise, the proxy URL’s will simply be appended to the existing
+list.</p>
+<p>Returns a semicolon-delimited list of proxies, in the order in which they
+should be tried, that are appropriate for the indicated URL.  The keyword
+DIRECT indicates a direct connection should be tried.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient14get_proxy_specEv">
+<span id="_CPPv3NK10HTTPClient14get_proxy_specEv"></span><span id="_CPPv2NK10HTTPClient14get_proxy_specEv"></span><span id="HTTPClient::get_proxy_spec__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_proxy_spec</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient14get_proxy_specEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the complete set of proxies to use for all schemes.  This is a
+string of the form specified by <a class="reference internal" href="#_CPPv4N10HTTPClient14set_proxy_specENSt11string_viewE" title="HTTPClient::set_proxy_spec"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_proxy_spec()</span></code></a>, above.  Note that the
+string returned by this function may not be exactly the same as the string
+passed into <a class="reference internal" href="#_CPPv4N10HTTPClient14set_proxy_specENSt11string_viewE" title="HTTPClient::set_proxy_spec"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_proxy_spec()</span></code></a>, since the string is regenerated from the
+internal storage structures and may therefore be reordered.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient18get_try_all_directEv">
+<span id="_CPPv3NK10HTTPClient18get_try_all_directEv"></span><span id="_CPPv2NK10HTTPClient18get_try_all_directEv"></span><span id="HTTPClient::get_try_all_direct__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_try_all_direct</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient18get_try_all_directEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns whether a failed connection through a proxy will be followed up by
+a direct connection attempt, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient12get_usernameENSt11string_viewENSt11string_viewE">
+<span id="_CPPv3NK10HTTPClient12get_usernameENSt11string_viewENSt11string_viewE"></span><span id="_CPPv2NK10HTTPClient12get_usernameENSt11string_viewENSt11string_viewE"></span><span id="HTTPClient::get_username__std::string_view.std::string_viewC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_username</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">server</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">realm</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient12get_usernameENSt11string_viewENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the username:password string set for this server/realm pair, or
+empty string if nothing has been set.  See <a class="reference internal" href="#_CPPv4N10HTTPClient12set_usernameENSt11string_viewENSt11string_viewENSt6stringE" title="HTTPClient::set_username"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_username()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient14get_verify_sslEv">
+<span id="_CPPv3NK10HTTPClient14get_verify_sslEv"></span><span id="_CPPv2NK10HTTPClient14get_verify_sslEv"></span><span id="HTTPClient::get_verify_ssl__voidC"></span><a class="reference internal" href="#_CPPv4N10HTTPClient9VerifySSLE" title="HTTPClient::VerifySSL"><span class="n"><span class="pre">VerifySSL</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_verify_ssl</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient14get_verify_sslEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns whether the client will insist on verifying the identity of the
+servers it connects to via SSL (that is, https).  See <a class="reference internal" href="#_CPPv4N10HTTPClient14set_verify_sslEN10HTTPClient9VerifySSLE" title="HTTPClient::set_verify_ssl"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_verify_ssl()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient10has_cookieERK10HTTPCookie">
+<span id="_CPPv3NK10HTTPClient10has_cookieERK10HTTPCookie"></span><span id="_CPPv2NK10HTTPClient10has_cookieERK10HTTPCookie"></span><span id="HTTPClient::has_cookie__HTTPCookieCRC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_cookie</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.HTTPCookie.html#_CPPv410HTTPCookie" title="HTTPCookie"><span class="n"><span class="pre">HTTPCookie</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">cookie</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient10has_cookieERK10HTTPCookie" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if there is a cookie in the client matching the given cookie’s
+domain/path/name, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient16init_random_seedEv">
+<span id="_CPPv3N10HTTPClient16init_random_seedEv"></span><span id="_CPPv2N10HTTPClient16init_random_seedEv"></span><span id="HTTPClient::init_random_seed__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">init_random_seed</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient16init_random_seedEv" title="Link to this definition"></a><br /></dt>
+<dd><p>This may be called once, presumably at the beginning of an application, to
+initialize OpenSSL’s random seed.  On Windows, it is particularly important
+to call this at startup if you are going to be performing any https
+operations or otherwise use encryption, since the Windows algorithm for
+getting a random seed takes 2-3 seconds at startup, but can take 30 seconds
+or more after you have opened a 3-D graphics window and started rendering.</p>
+<p>There is no harm in calling this method multiple times, or in not calling
+it at all.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient17load_certificatesERK8Filename">
+<span id="_CPPv3N10HTTPClient17load_certificatesERK8Filename"></span><span id="_CPPv2N10HTTPClient17load_certificatesERK8Filename"></span><span id="HTTPClient::load_certificates__FilenameCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">load_certificates</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient17load_certificatesERK8Filename" title="Link to this definition"></a><br /></dt>
+<dd><p>Reads the certificate(s) (delimited by —–BEGIN CERTIFICATE—– and
+—–END CERTIFICATE—–) from the indicated file and makes them known as
+trusted public keys for validating future connections.  Returns true on
+success, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient23load_client_certificateEv">
+<span id="_CPPv3N10HTTPClient23load_client_certificateEv"></span><span id="_CPPv2N10HTTPClient23load_client_certificateEv"></span><span id="HTTPClient::load_client_certificate__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">load_client_certificate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient23load_client_certificateEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Attempts to load the certificate named by <a class="reference internal" href="#_CPPv4N10HTTPClient31set_client_certificate_filenameERK8Filename" title="HTTPClient::set_client_certificate_filename"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_client_certificate_filename()</span></code></a>
+immediately, and returns true if successful, false otherwise.</p>
+<p>Normally this need not be explicitly called, since it will be called
+automatically if the server requests a certificate, but it may be useful to
+determine ahead of time if the certificate can be loaded correctly.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient12make_channelEb">
+<span id="_CPPv3N10HTTPClient12make_channelEb"></span><span id="_CPPv2N10HTTPClient12make_channelEb"></span><span id="HTTPClient::make_channel__b"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.HTTPChannel.html#_CPPv411HTTPChannel" title="HTTPChannel"><span class="n"><span class="pre">HTTPChannel</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make_channel</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">persistent_connection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient12make_channelEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a new <a class="reference internal" href="panda3d.core.HTTPChannel.html#_CPPv411HTTPChannel" title="HTTPChannel"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">HTTPChannel</span></code></a> object that may be used for reading multiple
+documents using the same connection, for greater network efficiency than
+calling <a class="reference internal" href="#_CPPv4N10HTTPClient12get_documentERK7URLSpec" title="HTTPClient::get_document"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">HTTPClient::get_document()</span></code></a> repeatedly (which would force a new
+connection for each document).</p>
+<p>Also, <a class="reference internal" href="panda3d.core.HTTPChannel.html#_CPPv411HTTPChannel" title="HTTPChannel"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">HTTPChannel</span></code></a> has some additional, less common interface methods than
+the basic interface methods that exist on <a class="reference internal" href="#_CPPv410HTTPClient" title="HTTPClient"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">HTTPClient</span></code></a>; if you wish to call
+any of these methods you must first obtain an <a class="reference internal" href="panda3d.core.HTTPChannel.html#_CPPv411HTTPChannel" title="HTTPChannel"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">HTTPChannel</span></code></a>.</p>
+<p>Pass true for persistent_connection to gain this network efficiency.  If,
+on the other hand, your intention is to use the channel to retrieve only
+one document, then pass false to inform the server that we will be dropping
+the connection after the first document.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient25parse_http_version_stringENSt11string_viewE">
+<span id="_CPPv3N10HTTPClient25parse_http_version_stringENSt11string_viewE"></span><span id="_CPPv2N10HTTPClient25parse_http_version_stringENSt11string_viewE"></span><span id="HTTPClient::parse_http_version_string__std::string_view"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.HTTPEnum.html#_CPPv48HTTPEnum" title="HTTPEnum"><span class="n"><span class="pre">HTTPEnum</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.HTTPEnum.html#_CPPv4N8HTTPEnum11HTTPVersionE" title="HTTPEnum::HTTPVersion"><span class="n"><span class="pre">HTTPVersion</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parse_http_version_string</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">version</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient25parse_http_version_stringENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Matches the string representing a particular HTTP version against any of
+the known versions and returns the appropriate enumerated value, or
+HV_other if the version is unknown.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient9post_formERK7URLSpecNSt6stringE">
+<span id="_CPPv3N10HTTPClient9post_formERK7URLSpecNSt6stringE"></span><span id="_CPPv2N10HTTPClient9post_formERK7URLSpecNSt6stringE"></span><span id="HTTPClient::post_form__URLSpecCR.ss"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.HTTPChannel.html#_CPPv411HTTPChannel" title="HTTPChannel"><span class="n"><span class="pre">HTTPChannel</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">post_form</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">url</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">body</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient9post_formERK7URLSpecNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Posts form data to a particular URL and retrieves the response.  Returns a
+new <a class="reference internal" href="panda3d.core.HTTPChannel.html#_CPPv411HTTPChannel" title="HTTPChannel"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">HTTPChannel</span></code></a> object whether the document is successfully read or not;
+you can test is_valid() and get_return_code() to determine whether the
+document was retrieved.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient12send_cookiesERNSt7ostreamERK7URLSpec">
+<span id="_CPPv3N10HTTPClient12send_cookiesERNSt7ostreamERK7URLSpec"></span><span id="_CPPv2N10HTTPClient12send_cookiesERNSt7ostreamERK7URLSpec"></span><span id="HTTPClient::send_cookies__osR.URLSpecCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">send_cookies</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span>, <a class="reference internal" href="panda3d.core.URLSpec.html#_CPPv47URLSpec" title="URLSpec"><span class="n"><span class="pre">URLSpec</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">url</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient12send_cookiesERNSt7ostreamERK7URLSpec" title="Link to this definition"></a><br /></dt>
+<dd><p>Writes to the indicated ostream a “Cookie” header line for sending the
+cookies appropriate to the indicated URL along with an HTTP request.  This
+also removes expired cookies.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient15set_cipher_listENSt6stringE">
+<span id="_CPPv3N10HTTPClient15set_cipher_listENSt6stringE"></span><span id="_CPPv2N10HTTPClient15set_cipher_listENSt6stringE"></span><span id="HTTPClient::set_cipher_list__ss"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_cipher_list</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cipher_list</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient15set_cipher_listENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the set of ciphers that are to be made available for SSL
+connections.  This is a string as described in the ciphers(1) man page of
+the OpenSSL documentation (or see
+<a class="reference external" href="https://www.openssl.org/docs/man1.1.1/man1/ciphers.html">https://www.openssl.org/docs/man1.1.1/man1/ciphers.html</a> ).  If this isn’t
+specified, the default is provided by the Config file.  You may also specify
+“DEFAULT” to use the built-in OpenSSL default value.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient31set_client_certificate_filenameERK8Filename">
+<span id="_CPPv3N10HTTPClient31set_client_certificate_filenameERK8Filename"></span><span id="_CPPv2N10HTTPClient31set_client_certificate_filenameERK8Filename"></span><span id="HTTPClient::set_client_certificate_filename__FilenameCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_client_certificate_filename</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Filename.html#_CPPv48Filename" title="Filename"><span class="n"><span class="pre">Filename</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient31set_client_certificate_filenameERK8Filename" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the filename of the pem-formatted file that will be read for the
+client public and private keys if an SSL server requests a certificate.
+Either this or <a class="reference internal" href="#_CPPv4N10HTTPClient26set_client_certificate_pemENSt6stringE" title="HTTPClient::set_client_certificate_pem"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_client_certificate_pem()</span></code></a> may be used to specify a client
+certificate.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient33set_client_certificate_passphraseENSt6stringE">
+<span id="_CPPv3N10HTTPClient33set_client_certificate_passphraseENSt6stringE"></span><span id="_CPPv2N10HTTPClient33set_client_certificate_passphraseENSt6stringE"></span><span id="HTTPClient::set_client_certificate_passphrase__ss"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_client_certificate_passphrase</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">passphrase</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient33set_client_certificate_passphraseENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the passphrase used to decrypt the private key in the certificate
+named by <a class="reference internal" href="#_CPPv4N10HTTPClient31set_client_certificate_filenameERK8Filename" title="HTTPClient::set_client_certificate_filename"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_client_certificate_filename()</span></code></a> or <a class="reference internal" href="#_CPPv4N10HTTPClient26set_client_certificate_pemENSt6stringE" title="HTTPClient::set_client_certificate_pem"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_client_certificate_pem()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient26set_client_certificate_pemENSt6stringE">
+<span id="_CPPv3N10HTTPClient26set_client_certificate_pemENSt6stringE"></span><span id="_CPPv2N10HTTPClient26set_client_certificate_pemENSt6stringE"></span><span id="HTTPClient::set_client_certificate_pem__ss"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_client_certificate_pem</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pem</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient26set_client_certificate_pemENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the pem-formatted contents of the certificate that will be parsed for
+the client public and private keys if an SSL server requests a certificate.
+Either this or <a class="reference internal" href="#_CPPv4N10HTTPClient31set_client_certificate_filenameERK8Filename" title="HTTPClient::set_client_certificate_filename"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_client_certificate_filename()</span></code></a> may be used to specify a
+client certificate.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient10set_cookieERK10HTTPCookie">
+<span id="_CPPv3N10HTTPClient10set_cookieERK10HTTPCookie"></span><span id="_CPPv2N10HTTPClient10set_cookieERK10HTTPCookie"></span><span id="HTTPClient::set_cookie__HTTPCookieCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_cookie</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.HTTPCookie.html#_CPPv410HTTPCookie" title="HTTPCookie"><span class="n"><span class="pre">HTTPCookie</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">cookie</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient10set_cookieERK10HTTPCookie" title="Link to this definition"></a><br /></dt>
+<dd><p>Stores the indicated cookie in the client’s list of cookies, as if it had
+been received from a server.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient20set_direct_host_specENSt11string_viewE">
+<span id="_CPPv3N10HTTPClient20set_direct_host_specENSt11string_viewE"></span><span id="_CPPv2N10HTTPClient20set_direct_host_specENSt11string_viewE"></span><span id="HTTPClient::set_direct_host_spec__std::string_view"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_direct_host_spec</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">direct_host_spec</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient20set_direct_host_specENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the set of hosts that should be connected to directly, without
+using a proxy.  This is a semicolon-separated list of hostnames that may
+contain wildcard characters (“*”).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient16set_http_versionEN8HTTPEnum11HTTPVersionE">
+<span id="_CPPv3N10HTTPClient16set_http_versionEN8HTTPEnum11HTTPVersionE"></span><span id="_CPPv2N10HTTPClient16set_http_versionEN8HTTPEnum11HTTPVersionE"></span><span id="HTTPClient::set_http_version__HTTPEnum::HTTPVersion"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_http_version</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.HTTPEnum.html#_CPPv48HTTPEnum" title="HTTPEnum"><span class="n"><span class="pre">HTTPEnum</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.HTTPEnum.html#_CPPv4N8HTTPEnum11HTTPVersionE" title="HTTPEnum::HTTPVersion"><span class="n"><span class="pre">HTTPVersion</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">version</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient16set_http_versionEN8HTTPEnum11HTTPVersionE" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the version of HTTP that the client uses to identify itself to
+the server.  The default is HV_11, or HTTP 1.0; you can set this to HV_10
+(HTTP 1.0) to request the server use the older interface.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient14set_proxy_specENSt11string_viewE">
+<span id="_CPPv3N10HTTPClient14set_proxy_specENSt11string_viewE"></span><span id="_CPPv2N10HTTPClient14set_proxy_specENSt11string_viewE"></span><span id="HTTPClient::set_proxy_spec__std::string_view"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_proxy_spec</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">proxy_spec</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient14set_proxy_specENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the complete set of proxies to use for all schemes.  This is
+either a semicolon-delimited set of hostname:ports, or a semicolon-
+delimited set of pairs of the form “scheme=hostname:port”, or a
+combination.  Use the keyword DIRECT, or an empty string, to represent a
+direct connection.  A particular scheme and/or proxy host may be listed
+more than once.  This is a convenience function that can be used in place
+of explicit calls to <a class="reference internal" href="#_CPPv4N10HTTPClient9add_proxyENSt11string_viewERK7URLSpec" title="HTTPClient::add_proxy"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">add_proxy()</span></code></a> for each scheme/proxy pair.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient18set_try_all_directEb">
+<span id="_CPPv3N10HTTPClient18set_try_all_directEb"></span><span id="_CPPv2N10HTTPClient18set_try_all_directEb"></span><span id="HTTPClient::set_try_all_direct__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_try_all_direct</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">try_all_direct</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient18set_try_all_directEb" title="Link to this definition"></a><br /></dt>
+<dd><p>If this is set true, then after a connection attempt through a proxy fails,
+we always try a direct connection, regardless of whether the host is listed
+on the direct_host_spec list.  If this is false, a direct attempt is not
+made when we have a proxy in effect, even if the proxy fails.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient12set_usernameENSt11string_viewENSt11string_viewENSt6stringE">
+<span id="_CPPv3N10HTTPClient12set_usernameENSt11string_viewENSt11string_viewENSt6stringE"></span><span id="_CPPv2N10HTTPClient12set_usernameENSt11string_viewENSt11string_viewENSt6stringE"></span><span id="HTTPClient::set_username__std::string_view.std::string_view.ss"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_username</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">server</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">realm</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">username</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient12set_usernameENSt11string_viewENSt11string_viewENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the username:password string corresponding to a particular server
+and/or realm, when demanded by the server.  Either or both of the server or
+realm may be empty; if so, they match anything.  Also, the server may be
+set to the special string <code class="docutils literal notranslate"><span class="pre">&quot;*proxy&quot;</span></code>, which will match any proxy server.</p>
+<p>If the username is set to the empty string, this clears the password for
+the particular server/realm pair.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N10HTTPClient14set_verify_sslEN10HTTPClient9VerifySSLE">
+<span id="_CPPv3N10HTTPClient14set_verify_sslEN10HTTPClient9VerifySSLE"></span><span id="_CPPv2N10HTTPClient14set_verify_sslEN10HTTPClient9VerifySSLE"></span><span id="HTTPClient::set_verify_ssl__HTTPClient::VerifySSL"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_verify_ssl</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv410HTTPClient" title="HTTPClient"><span class="n"><span class="pre">HTTPClient</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N10HTTPClient9VerifySSLE" title="HTTPClient::VerifySSL"><span class="n"><span class="pre">VerifySSL</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">verify_ssl</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N10HTTPClient14set_verify_sslEN10HTTPClient9VerifySSLE" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies whether the client will insist on verifying the identity of the
+servers it connects to via SSL (that is, https).</p>
+<p>The parameter value is an enumerated type which indicates the level of
+security to which the client will insist upon.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK10HTTPClient13write_cookiesERNSt7ostreamE">
+<span id="_CPPv3NK10HTTPClient13write_cookiesERNSt7ostreamE"></span><span id="_CPPv2NK10HTTPClient13write_cookiesERNSt7ostreamE"></span><span id="HTTPClient::write_cookies__osRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_cookies</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK10HTTPClient13write_cookiesERNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd><p>Outputs the complete list of cookies stored on the client, for all domains,
+including the expired cookies (which will normally not be sent back to a
+host).</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.HTTPChannel.html" class="btn btn-neutral float-left" title="HTTPChannel" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.HTTPCookie.html" class="btn btn-neutral float-right" title="HTTPCookie" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

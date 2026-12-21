@@ -1,0 +1,1712 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>direct.task.Task &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/python/_modules/direct/task/Task.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    
+    var URL_ROOT = "../../../../";
+    </script>
+    
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">direct.task.Task</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for direct.task.Task</h1><div class="highlight"><pre>
+<span></span><span class="sd">""" This module defines a Python-level wrapper around the C++</span>
+<span class="sd">:class:`~panda3d.core.AsyncTaskManager` interface.  It replaces the old</span>
+<span class="sd">full-Python implementation of the Task system.</span>
+
+<span class="sd">For more information about the task system, consult the</span>
+<span class="sd">:ref:`tasks-and-event-handling` page in the programming manual.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Task'</span><span class="p">,</span> <span class="s1">'TaskManager'</span><span class="p">,</span>
+           <span class="s1">'cont'</span><span class="p">,</span> <span class="s1">'done'</span><span class="p">,</span> <span class="s1">'again'</span><span class="p">,</span> <span class="s1">'pickup'</span><span class="p">,</span> <span class="s1">'exit'</span><span class="p">,</span>
+           <span class="s1">'sequence'</span><span class="p">,</span> <span class="s1">'loop'</span><span class="p">,</span> <span class="s1">'pause'</span><span class="p">]</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.directnotify.DirectNotifyGlobal</span><span class="w"> </span><span class="kn">import</span> <span class="n">directNotify</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase.PythonUtil</span><span class="w"> </span><span class="kn">import</span> <span class="n">Functor</span><span class="p">,</span> <span class="n">ScratchPad</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase.MessengerGlobal</span><span class="w"> </span><span class="kn">import</span> <span class="n">messenger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Coroutine</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">Generator</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">types</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="c1"># On Android, there's no use handling SIGINT, and in fact we can't, since we</span>
+<span class="c1"># run the application in a separate thread from the main thread.</span>
+<span class="n">signal</span><span class="p">:</span> <span class="n">types</span><span class="o">.</span><span class="n">ModuleType</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="s1">'getandroidapilevel'</span><span class="p">):</span>
+    <span class="n">signal</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">_signal</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">signal</span>  <span class="c1"># type: ignore[import-not-found, no-redef]</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+        <span class="n">signal</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AsyncTask</span><span class="p">,</span>
+    <span class="n">AsyncTaskPause</span><span class="p">,</span>
+    <span class="n">AsyncTaskManager</span><span class="p">,</span>
+    <span class="n">AsyncTaskSequence</span><span class="p">,</span>
+    <span class="n">ClockObject</span><span class="p">,</span>
+    <span class="n">ConfigVariableBool</span><span class="p">,</span>
+    <span class="n">GlobPattern</span><span class="p">,</span>
+    <span class="n">PythonTask</span><span class="p">,</span>
+    <span class="n">Thread</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.extensions_native</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPChannel_extensions</span> <span class="c1"># pylint: disable=unused-import</span>
+
+<span class="c1"># The following variables are typing constructs used in annotations</span>
+<span class="c1"># to succinctly express all the types that can be converted into tasks.</span>
+<span class="n">_T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s1">'_T'</span><span class="p">,</span> <span class="n">covariant</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">_TaskCoroutine</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="n">Coroutine</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">_T</span><span class="p">],</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">_T</span><span class="p">]]</span>
+<span class="n">_TaskFunction</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">_TaskCoroutine</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]]</span>
+<span class="n">_FuncOrTask</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="n">_TaskFunction</span><span class="p">,</span> <span class="n">_TaskCoroutine</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">AsyncTask</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="print_exc_plus">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.print_exc_plus">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">print_exc_plus</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Print the usual traceback information, followed by a listing of all the</span>
+<span class="sd">    local variables in each frame.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">traceback</span>
+
+    <span class="n">tb</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">tb</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">while</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">tb</span><span class="o">.</span><span class="n">tb_next</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">tb</span> <span class="o">=</span> <span class="n">tb</span><span class="o">.</span><span class="n">tb_next</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">f</span><span class="p">:</span> <span class="n">types</span><span class="o">.</span><span class="n">FrameType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">tb</span><span class="o">.</span><span class="n">tb_frame</span>
+    <span class="k">while</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">f_back</span>
+    <span class="n">stack</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+    <span class="n">traceback</span><span class="o">.</span><span class="n">print_exc</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Locals by frame, innermost last"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">stack</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Frame </span><span class="si">%s</span><span class="s2"> in </span><span class="si">%s</span><span class="s2"> at line </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">f_code</span><span class="o">.</span><span class="n">co_name</span><span class="p">,</span>
+                                             <span class="n">frame</span><span class="o">.</span><span class="n">f_code</span><span class="o">.</span><span class="n">co_filename</span><span class="p">,</span>
+                                             <span class="n">frame</span><span class="o">.</span><span class="n">f_lineno</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">f_locals</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+            <span class="c1">#We have to be careful not to cause a new error in our error</span>
+            <span class="c1">#printer! Calling str() on an unknown object could cause an</span>
+            <span class="c1">#error we don't want.</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">valueStr</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="n">valueStr</span> <span class="o">=</span> <span class="s2">"&lt;ERROR WHILE PRINTING VALUE&gt;"</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="si">%20s</span><span class="s2"> = </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">valueStr</span><span class="p">))</span></div>
+
+
+
+<span class="c1"># For historical purposes, we remap the C++-defined enumeration to</span>
+<span class="c1"># these Python names, and define them both at the module level, here,</span>
+<span class="c1"># and at the class level (below).  The preferred access is via the</span>
+<span class="c1"># class level.</span>
+<span class="n">done</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">AsyncTask</span><span class="o">.</span><span class="n">DSDone</span>
+<span class="n">cont</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">AsyncTask</span><span class="o">.</span><span class="n">DSCont</span>
+<span class="n">again</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">AsyncTask</span><span class="o">.</span><span class="n">DSAgain</span>
+<span class="n">pickup</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">AsyncTask</span><span class="o">.</span><span class="n">DSPickup</span>
+<span class="n">exit</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">AsyncTask</span><span class="o">.</span><span class="n">DSExit</span>
+
+<span class="c1">#: Task aliases to :class:`panda3d.core.PythonTask` for historical purposes.</span>
+<span class="n">Task</span> <span class="o">=</span> <span class="n">PythonTask</span>
+
+<span class="c1"># Copy the module-level enums above into the class level.  This funny</span>
+<span class="c1"># syntax is necessary because it's a C++-wrapped extension type, not a</span>
+<span class="c1"># true Python class.</span>
+<span class="c1"># We can't override 'done', which is already a known method.  We have a</span>
+<span class="c1"># special check in PythonTask for when the method is being returned.</span>
+<span class="c1">#Task.DtoolClassDict['done'] = done</span>
+<span class="n">Task</span><span class="o">.</span><span class="n">DtoolClassDict</span><span class="p">[</span><span class="s1">'cont'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cont</span>
+<span class="n">Task</span><span class="o">.</span><span class="n">DtoolClassDict</span><span class="p">[</span><span class="s1">'again'</span><span class="p">]</span> <span class="o">=</span> <span class="n">again</span>
+<span class="n">Task</span><span class="o">.</span><span class="n">DtoolClassDict</span><span class="p">[</span><span class="s1">'pickup'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pickup</span>
+<span class="n">Task</span><span class="o">.</span><span class="n">DtoolClassDict</span><span class="p">[</span><span class="s1">'exit'</span><span class="p">]</span> <span class="o">=</span> <span class="n">exit</span>
+
+<span class="c1"># Alias the AsyncTaskPause constructor as Task.pause().</span>
+<span class="n">pause</span> <span class="o">=</span> <span class="n">AsyncTaskPause</span>
+<span class="n">Task</span><span class="o">.</span><span class="n">DtoolClassDict</span><span class="p">[</span><span class="s1">'pause'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">pause</span><span class="p">)</span>
+
+<span class="n">gather</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">gather</span>
+<span class="n">shield</span> <span class="o">=</span> <span class="n">Task</span><span class="o">.</span><span class="n">shield</span>
+
+
+<div class="viewcode-block" id="sequence">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.sequence">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sequence</span><span class="p">(</span><span class="o">*</span><span class="n">taskList</span><span class="p">:</span> <span class="n">AsyncTask</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncTaskSequence</span><span class="p">:</span>
+    <span class="n">seq</span> <span class="o">=</span> <span class="n">AsyncTaskSequence</span><span class="p">(</span><span class="s1">'sequence'</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">taskList</span><span class="p">:</span>
+        <span class="n">seq</span><span class="o">.</span><span class="n">addTask</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">seq</span></div>
+
+
+
+<span class="n">Task</span><span class="o">.</span><span class="n">DtoolClassDict</span><span class="p">[</span><span class="s1">'sequence'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">sequence</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="loop">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.loop">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">loop</span><span class="p">(</span><span class="o">*</span><span class="n">taskList</span><span class="p">:</span> <span class="n">AsyncTask</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncTaskSequence</span><span class="p">:</span>
+    <span class="n">seq</span> <span class="o">=</span> <span class="n">AsyncTaskSequence</span><span class="p">(</span><span class="s1">'loop'</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">taskList</span><span class="p">:</span>
+        <span class="n">seq</span><span class="o">.</span><span class="n">addTask</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+    <span class="n">seq</span><span class="o">.</span><span class="n">setRepeatCount</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">seq</span></div>
+
+
+
+<span class="n">Task</span><span class="o">.</span><span class="n">DtoolClassDict</span><span class="p">[</span><span class="s1">'loop'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">loop</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="TaskManager">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TaskManager</span><span class="p">:</span>
+    <span class="n">notify</span> <span class="o">=</span> <span class="n">directNotify</span><span class="o">.</span><span class="n">newCategory</span><span class="p">(</span><span class="s2">"TaskManager"</span><span class="p">)</span>
+
+    <span class="n">taskTimerVerbose</span> <span class="o">=</span> <span class="n">ConfigVariableBool</span><span class="p">(</span><span class="s1">'task-timer-verbose'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">extendedExceptions</span> <span class="o">=</span> <span class="n">ConfigVariableBool</span><span class="p">(</span><span class="s1">'extended-exceptions'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">pStatsTasks</span> <span class="o">=</span> <span class="n">ConfigVariableBool</span><span class="p">(</span><span class="s1">'pstats-tasks'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="n">MaxEpochSpeed</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="mf">30.0</span>
+
+    <span class="n">__prevHandler</span><span class="p">:</span> <span class="n">Any</span>
+
+<div class="viewcode-block" id="TaskManager.__init__">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span> <span class="o">=</span> <span class="n">AsyncTaskManager</span><span class="o">.</span><span class="n">getGlobalPtr</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">resumeFunc</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">getClock</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stepping</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">running</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">destroyed</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fKeyboardInterrupt</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interruptCount</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">signal</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__prevHandler</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">default_int_handler</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_frameProfileQueue</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="c1"># this will be set when it's safe to import StateVar</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_profileFrames</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_frameProfiler</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_profileTasks</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfiler</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfileInfo</span> <span class="o">=</span> <span class="n">ScratchPad</span><span class="p">(</span>
+            <span class="n">taskId</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">profiled</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="n">session</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.finalInit">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.finalInit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">finalInit</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># This function should be called once during startup, after</span>
+        <span class="c1"># most things are imported.</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">direct.fsm.StatePush</span><span class="w"> </span><span class="kn">import</span> <span class="n">StateVar</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_profileTasks</span> <span class="o">=</span> <span class="n">StateVar</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setProfileTasks</span><span class="p">(</span><span class="n">ConfigVariableBool</span><span class="p">(</span><span class="s1">'profile-task-spikes'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">getValue</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_profileFrames</span> <span class="o">=</span> <span class="n">StateVar</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setProfileFrames</span><span class="p">(</span><span class="n">ConfigVariableBool</span><span class="p">(</span><span class="s1">'profile-frames'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">getValue</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.destroy">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.destroy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># This should be safe to call multiple times.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">running</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"TaskManager.destroy()"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">destroyed</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_frameProfileQueue</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__getClock</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ClockObject</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">getClock</span><span class="p">()</span>
+
+<div class="viewcode-block" id="TaskManager.setClock">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.setClock">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setClock</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clockObject</span><span class="p">:</span> <span class="n">ClockObject</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">setClock</span><span class="p">(</span><span class="n">clockObject</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span> <span class="o">=</span> <span class="n">clockObject</span></div>
+
+
+    <span class="n">clock</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span><span class="n">__getClock</span><span class="p">,</span> <span class="n">setClock</span><span class="p">)</span>
+
+<div class="viewcode-block" id="TaskManager.invokeDefaultHandler">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.invokeDefaultHandler">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">invokeDefaultHandler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">signalNumber</span><span class="p">,</span> <span class="n">stackFrame</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'*** allowing mid-frame keyboard interrupt.'</span><span class="p">)</span>
+        <span class="c1"># Restore default interrupt handler</span>
+        <span class="k">if</span> <span class="n">signal</span><span class="p">:</span>
+            <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGINT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__prevHandler</span><span class="p">)</span>
+        <span class="c1"># and invoke it</span>
+        <span class="k">raise</span> <span class="ne">KeyboardInterrupt</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.keyboardInterruptHandler">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.keyboardInterruptHandler">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">keyboardInterruptHandler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">signalNumber</span><span class="p">,</span> <span class="n">stackFrame</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fKeyboardInterrupt</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interruptCount</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">interruptCount</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'* interrupt by keyboard'</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">interruptCount</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'** waiting for end of frame before interrupting...'</span><span class="p">)</span>
+            <span class="c1"># The user must really want to interrupt this process</span>
+            <span class="c1"># Next time around invoke the default handler</span>
+            <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGINT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">invokeDefaultHandler</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getCurrentTask">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getCurrentTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getCurrentTask</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncTask</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">""" Returns the task currently executing on this thread, or</span>
+<span class="sd">        None if this is being called outside of the task manager. """</span>
+
+        <span class="k">return</span> <span class="n">Thread</span><span class="o">.</span><span class="n">getCurrentThread</span><span class="p">()</span><span class="o">.</span><span class="n">getCurrentTask</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.hasTaskChain">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.hasTaskChain">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hasTaskChain</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chainName</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">""" Returns true if a task chain with the indicated name has</span>
+<span class="sd">        already been defined, or false otherwise.  Note that</span>
+<span class="sd">        setupTaskChain() will implicitly define a task chain if it has</span>
+<span class="sd">        not already been defined, or modify an existing one if it has,</span>
+<span class="sd">        so in most cases there is no need to check this method</span>
+<span class="sd">        first. """</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">findTaskChain</span><span class="p">(</span><span class="n">chainName</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.setupTaskChain">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.setupTaskChain">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setupTaskChain</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">chainName</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">numThreads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">tickClock</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">threadPriority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">frameBudget</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">frameSync</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">timeslicePriority</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Defines a new task chain.  Each task chain executes tasks</span>
+<span class="sd">        potentially in parallel with all of the other task chains (if</span>
+<span class="sd">        numThreads is more than zero).  When a new task is created, it</span>
+<span class="sd">        may be associated with any of the task chains, by name (or you</span>
+<span class="sd">        can move a task to another task chain with</span>
+<span class="sd">        task.setTaskChain()).  You can have any number of task chains,</span>
+<span class="sd">        but each must have a unique name.</span>
+
+<span class="sd">        numThreads is the number of threads to allocate for this task</span>
+<span class="sd">        chain.  If it is 1 or more, then the tasks on this task chain</span>
+<span class="sd">        will execute in parallel with the tasks on other task chains.</span>
+<span class="sd">        If it is greater than 1, then the tasks on this task chain may</span>
+<span class="sd">        execute in parallel with themselves (within tasks of the same</span>
+<span class="sd">        sort value).</span>
+
+<span class="sd">        If tickClock is True, then this task chain will be responsible</span>
+<span class="sd">        for ticking the global clock each frame (and thereby</span>
+<span class="sd">        incrementing the frame counter).  There should be just one</span>
+<span class="sd">        task chain responsible for ticking the clock, and usually it</span>
+<span class="sd">        is the default, unnamed task chain.</span>
+
+<span class="sd">        threadPriority specifies the priority level to assign to</span>
+<span class="sd">        threads on this task chain.  It may be one of TPLow, TPNormal,</span>
+<span class="sd">        TPHigh, or TPUrgent.  This is passed to the underlying</span>
+<span class="sd">        threading system to control the way the threads are scheduled.</span>
+
+<span class="sd">        frameBudget is the maximum amount of time (in seconds) to</span>
+<span class="sd">        allow this task chain to run per frame.  Set it to -1 to mean</span>
+<span class="sd">        no limit (the default).  It's not directly related to</span>
+<span class="sd">        threadPriority.</span>
+
+<span class="sd">        frameSync is true to force the task chain to sync to the</span>
+<span class="sd">        clock.  When this flag is false, the default, the task chain</span>
+<span class="sd">        will finish all of its tasks and then immediately start from</span>
+<span class="sd">        the first task again, regardless of the clock frame.  When it</span>
+<span class="sd">        is true, the task chain will finish all of its tasks and then</span>
+<span class="sd">        wait for the clock to tick to the next frame before resuming</span>
+<span class="sd">        the first task.  This only makes sense for threaded tasks</span>
+<span class="sd">        chains; non-threaded task chains are automatically</span>
+<span class="sd">        synchronous.</span>
+
+<span class="sd">        timeslicePriority is False in the default mode, in which each</span>
+<span class="sd">        task runs exactly once each frame, round-robin style,</span>
+<span class="sd">        regardless of the task's priority value; or True to change the</span>
+<span class="sd">        meaning of priority so that certain tasks are run less often,</span>
+<span class="sd">        in proportion to their time used and to their priority value.</span>
+<span class="sd">        See AsyncTaskManager.setTimeslicePriority() for more.</span>
+<span class="sd">        """</span>
+
+        <span class="n">chain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">makeTaskChain</span><span class="p">(</span><span class="n">chainName</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">numThreads</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">chain</span><span class="o">.</span><span class="n">setNumThreads</span><span class="p">(</span><span class="n">numThreads</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tickClock</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">chain</span><span class="o">.</span><span class="n">setTickClock</span><span class="p">(</span><span class="n">tickClock</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">threadPriority</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">chain</span><span class="o">.</span><span class="n">setThreadPriority</span><span class="p">(</span><span class="n">threadPriority</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">frameBudget</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">chain</span><span class="o">.</span><span class="n">setFrameBudget</span><span class="p">(</span><span class="n">frameBudget</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">frameSync</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">chain</span><span class="o">.</span><span class="n">setFrameSync</span><span class="p">(</span><span class="n">frameSync</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">timeslicePriority</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">chain</span><span class="o">.</span><span class="n">setTimeslicePriority</span><span class="p">(</span><span class="n">timeslicePriority</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.hasTaskNamed">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.hasTaskNamed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hasTaskNamed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskName</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Returns true if there is at least one task, active or</span>
+<span class="sd">        sleeping, with the indicated name. """</span>
+
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">findTask</span><span class="p">(</span><span class="n">taskName</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getTasksNamed">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getTasksNamed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getTasksNamed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskName</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">AsyncTask</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Returns a list of all tasks, active or sleeping, with the</span>
+<span class="sd">        indicated name. """</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">findTasks</span><span class="p">(</span><span class="n">taskName</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getTasksMatching">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getTasksMatching">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getTasksMatching</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskPattern</span><span class="p">:</span> <span class="n">GlobPattern</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">AsyncTask</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Returns a list of all tasks, active or sleeping, with a</span>
+<span class="sd">        name that matches the pattern, which can include standard</span>
+<span class="sd">        shell globbing characters like \\*, ?, and []. """</span>
+
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">findTasksMatching</span><span class="p">(</span><span class="n">GlobPattern</span><span class="p">(</span><span class="n">taskPattern</span><span class="p">)))</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getAllTasks">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getAllTasks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getAllTasks</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">AsyncTask</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Returns list of all tasks, active and sleeping, in</span>
+<span class="sd">        arbitrary order. """</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">getTasks</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getTasks">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getTasks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getTasks</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">AsyncTask</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Returns list of all active tasks in arbitrary order. """</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">getActiveTasks</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getDoLaters">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getDoLaters">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getDoLaters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">AsyncTask</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Returns list of all sleeping tasks in arbitrary order. """</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">getSleepingTasks</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.doMethodLater">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.doMethodLater">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">doMethodLater</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">delayTime</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">funcOrTask</span><span class="p">:</span> <span class="n">_FuncOrTask</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">extraArgs</span><span class="p">:</span> <span class="n">Sequence</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">sort</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">taskChain</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">uponDeath</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">appendTask</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">owner</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncTask</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Adds a task to be performed at some time in the future.</span>
+<span class="sd">        This is identical to `add()`, except that the specified</span>
+<span class="sd">        delayTime is applied to the Task object first, which means</span>
+<span class="sd">        that the task will not begin executing until at least the</span>
+<span class="sd">        indicated delayTime (in seconds) has elapsed.</span>
+
+<span class="sd">        After delayTime has elapsed, the task will become active, and</span>
+<span class="sd">        will run in the soonest possible frame thereafter.  If you</span>
+<span class="sd">        wish to specify a task that will run in the next frame, use a</span>
+<span class="sd">        delayTime of 0.</span>
+<span class="sd">        """</span>
+
+        <span class="k">if</span> <span class="n">delayTime</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'doMethodLater: added task: </span><span class="si">%s</span><span class="s1"> with negative delay: </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">delayTime</span><span class="p">))</span>
+
+        <span class="n">task</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__setupTask</span><span class="p">(</span><span class="n">funcOrTask</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">sort</span><span class="p">,</span> <span class="n">extraArgs</span><span class="p">,</span> <span class="n">taskChain</span><span class="p">,</span> <span class="n">appendTask</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">uponDeath</span><span class="p">)</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">setDelay</span><span class="p">(</span><span class="n">delayTime</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">task</span></div>
+
+
+    <span class="n">do_method_later</span> <span class="o">=</span> <span class="n">doMethodLater</span>
+
+<div class="viewcode-block" id="TaskManager.add">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.add">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">funcOrTask</span><span class="p">:</span> <span class="n">_FuncOrTask</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">sort</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">extraArgs</span><span class="p">:</span> <span class="n">Sequence</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">uponDeath</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">appendTask</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">taskChain</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">owner</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">delay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncTask</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Add a new task to the taskMgr.  The task will begin executing</span>
+<span class="sd">        immediately, or next frame if its sort value has already</span>
+<span class="sd">        passed this frame.</span>
+
+<span class="sd">        Parameters:</span>
+<span class="sd">            funcOrTask: either an existing Task object (not already</span>
+<span class="sd">                added to the task manager), or a callable function</span>
+<span class="sd">                object. If this is a function, a new Task object will be</span>
+<span class="sd">                created and returned. You may also pass in a coroutine</span>
+<span class="sd">                object.</span>
+
+<span class="sd">            name (str): the name to assign to the Task.  Required,</span>
+<span class="sd">                unless you are passing in a Task object that already has</span>
+<span class="sd">                a name.</span>
+
+<span class="sd">            extraArgs (list): the list of arguments to pass to the task</span>
+<span class="sd">                function.  If this is omitted, the list is just the task</span>
+<span class="sd">                object itself.</span>
+
+<span class="sd">            appendTask (bool): If this is true, then the task object</span>
+<span class="sd">                itself will be appended to the end of the extraArgs list</span>
+<span class="sd">                before calling the function.</span>
+
+<span class="sd">            sort (int): the sort value to assign the task.  The default</span>
+<span class="sd">                sort is 0.  Within a particular task chain, it is</span>
+<span class="sd">                guaranteed that the tasks with a lower sort value will</span>
+<span class="sd">                all run before tasks with a higher sort value run.</span>
+
+<span class="sd">            priority (int): the priority at which to run the task.  The</span>
+<span class="sd">                default priority is 0.  Higher priority tasks are run</span>
+<span class="sd">                sooner, and/or more often.  For historical purposes, if</span>
+<span class="sd">                you specify a priority without also specifying a sort,</span>
+<span class="sd">                the priority value is understood to actually be a sort</span>
+<span class="sd">                value. (Previously, there was no priority value, only a</span>
+<span class="sd">                sort value, and it was called "priority".)</span>
+
+<span class="sd">            uponDeath (bool): a function to call when the task</span>
+<span class="sd">                terminates, either because it has run to completion, or</span>
+<span class="sd">                because it has been explicitly removed.</span>
+
+<span class="sd">            taskChain (str): the name of the task chain to assign the</span>
+<span class="sd">                task to.</span>
+
+<span class="sd">            owner: an optional Python object that is declared as the</span>
+<span class="sd">                "owner" of this task for maintenance purposes.  The</span>
+<span class="sd">                owner must have two methods:</span>
+<span class="sd">                ``owner._addTask(self, task)``, which is called when the</span>
+<span class="sd">                task begins, and ``owner._clearTask(self, task)``, which</span>
+<span class="sd">                is called when the task terminates.  This is all the</span>
+<span class="sd">                ownermeans.</span>
+
+<span class="sd">            delay: an optional amount of seconds to wait before starting</span>
+<span class="sd">                the task (equivalent to doMethodLater).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The new Task object that has been added, or the original</span>
+<span class="sd">            Task object that was passed in.</span>
+<span class="sd">        """</span>
+
+        <span class="n">task</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__setupTask</span><span class="p">(</span><span class="n">funcOrTask</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">sort</span><span class="p">,</span> <span class="n">extraArgs</span><span class="p">,</span> <span class="n">taskChain</span><span class="p">,</span> <span class="n">appendTask</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">uponDeath</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">delay</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">task</span><span class="o">.</span><span class="n">setDelay</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">task</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__setupTask</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">funcOrTask</span><span class="p">:</span> <span class="n">_FuncOrTask</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">sort</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">extraArgs</span><span class="p">:</span> <span class="n">Sequence</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">taskChain</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">appendTask</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">owner</span><span class="p">,</span>
+        <span class="n">uponDeath</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncTask</span><span class="p">:</span>
+        <span class="n">wasTask</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">funcOrTask</span><span class="p">,</span> <span class="n">AsyncTask</span><span class="p">):</span>
+            <span class="n">task</span> <span class="o">=</span> <span class="n">funcOrTask</span>
+            <span class="n">wasTask</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">funcOrTask</span><span class="p">,</span> <span class="s1">'__call__'</span><span class="p">)</span> <span class="ow">or</span> \
+             <span class="nb">hasattr</span><span class="p">(</span><span class="n">funcOrTask</span><span class="p">,</span> <span class="s1">'cr_await'</span><span class="p">)</span> <span class="ow">or</span> \
+             <span class="nb">isinstance</span><span class="p">(</span><span class="n">funcOrTask</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">GeneratorType</span><span class="p">):</span>
+            <span class="c1"># It's a function, coroutine, or something emulating a coroutine.</span>
+            <span class="n">task</span> <span class="o">=</span> <span class="n">PythonTask</span><span class="p">(</span><span class="n">funcOrTask</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">name</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">funcOrTask</span><span class="p">,</span> <span class="s1">'__qualname__'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> \
+                       <span class="nb">getattr</span><span class="p">(</span><span class="n">funcOrTask</span><span class="p">,</span> <span class="s1">'__name__'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                <span class="s1">'add: Tried to add a task that was not a Task or a func'</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="s1">'setArgs'</span><span class="p">):</span>
+            <span class="c1"># It will only accept arguments if it's a PythonTask.</span>
+            <span class="k">if</span> <span class="n">extraArgs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">wasTask</span><span class="p">:</span>
+                    <span class="n">extraArgs</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">getArgs</span><span class="p">()</span>
+                    <span class="c1">#do not append the task to an existing task. It was already there</span>
+                    <span class="c1">#from the last time it was addeed</span>
+                    <span class="n">appendTask</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">extraArgs</span> <span class="o">=</span> <span class="p">[]</span>
+                    <span class="n">appendTask</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">task</span><span class="o">.</span><span class="n">setArgs</span><span class="p">(</span><span class="n">extraArgs</span><span class="p">,</span> <span class="n">appendTask</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">extraArgs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                <span class="s1">'Task </span><span class="si">%s</span><span class="s1"> does not accept arguments.'</span> <span class="o">%</span> <span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">task</span><span class="p">)))</span>
+
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">task</span><span class="o">.</span><span class="n">setName</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">task</span><span class="o">.</span><span class="n">hasName</span><span class="p">()</span>
+
+        <span class="c1"># For historical reasons, if priority is specified but not</span>
+        <span class="c1"># sort, it really means sort.</span>
+        <span class="k">if</span> <span class="n">priority</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">sort</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">task</span><span class="o">.</span><span class="n">setSort</span><span class="p">(</span><span class="n">priority</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">priority</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">task</span><span class="o">.</span><span class="n">setPriority</span><span class="p">(</span><span class="n">priority</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">sort</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">task</span><span class="o">.</span><span class="n">setSort</span><span class="p">(</span><span class="n">sort</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">taskChain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">task</span><span class="o">.</span><span class="n">setTaskChain</span><span class="p">(</span><span class="n">taskChain</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">owner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">task</span><span class="o">.</span><span class="n">setOwner</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">uponDeath</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">task</span><span class="o">.</span><span class="n">setUponDeath</span><span class="p">(</span><span class="n">uponDeath</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">task</span>
+
+<div class="viewcode-block" id="TaskManager.remove">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.remove">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskOrName</span><span class="p">:</span> <span class="n">AsyncTask</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">AsyncTask</span> <span class="o">|</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Removes a task from the task manager.  The task is stopped,</span>
+<span class="sd">        almost as if it had returned task.done.  (But if the task is</span>
+<span class="sd">        currently executing, it will finish out its current frame</span>
+<span class="sd">        before being removed.)  You may specify either an explicit</span>
+<span class="sd">        Task object, or the name of a task.  If you specify a name,</span>
+<span class="sd">        all tasks with the indicated name are removed.  Returns the</span>
+<span class="sd">        number of tasks removed. """</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taskOrName</span><span class="p">,</span> <span class="n">AsyncTask</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">taskOrName</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taskOrName</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">taskOrName</span><span class="p">:</span>
+                <span class="n">count</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">count</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">tasks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">findTasks</span><span class="p">(</span><span class="n">taskOrName</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tasks</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.removeTasksMatching">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.removeTasksMatching">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">removeTasksMatching</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">taskPattern</span><span class="p">:</span> <span class="n">GlobPattern</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Removes all tasks whose names match the pattern, which can</span>
+<span class="sd">        include standard shell globbing characters like \\*, ?, and [].</span>
+<span class="sd">        See also :meth:`remove()`.</span>
+
+<span class="sd">        Returns the number of tasks removed.</span>
+<span class="sd">        """</span>
+        <span class="n">tasks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">findTasksMatching</span><span class="p">(</span><span class="n">GlobPattern</span><span class="p">(</span><span class="n">taskPattern</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tasks</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.step">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Invokes the task manager for one frame, and then returns.</span>
+<span class="sd">        Normally, this executes each task exactly once, though task</span>
+<span class="sd">        chains that are in sub-threads or that have frame budgets</span>
+<span class="sd">        might execute their tasks differently. """</span>
+
+        <span class="n">startFrameTime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getRealTime</span><span class="p">()</span>
+
+        <span class="c1"># Replace keyboard interrupt handler during task list processing</span>
+        <span class="c1"># so we catch the keyboard interrupt but don't handle it until</span>
+        <span class="c1"># after task list processing is complete.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fKeyboardInterrupt</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interruptCount</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">if</span> <span class="n">signal</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__prevHandler</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGINT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyboardInterruptHandler</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">poll</span><span class="p">()</span>
+
+            <span class="c1"># This is the spot for an internal yield function</span>
+            <span class="n">nextTaskTime</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">getNextWakeTime</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">doYield</span><span class="p">(</span><span class="n">startFrameTime</span><span class="p">,</span> <span class="n">nextTaskTime</span><span class="p">)</span>
+
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="c1"># Restore previous interrupt handler</span>
+            <span class="k">if</span> <span class="n">signal</span><span class="p">:</span>
+                <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGINT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__prevHandler</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__prevHandler</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">default_int_handler</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fKeyboardInterrupt</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyboardInterrupt</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.run">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.run">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Starts the task manager running.  Does not return until an</span>
+<span class="sd">        exception is encountered (including KeyboardInterrupt). """</span>
+
+        <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s1">'emscripten'</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="c1"># Set the clock to have last frame's time in case we were</span>
+        <span class="c1"># Paused at the prompt for a long time</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getFrameTime</span><span class="p">()</span>
+        <span class="n">timeDelta</span> <span class="o">=</span> <span class="n">t</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getRealTime</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">setRealTime</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="n">messenger</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"resetClock"</span><span class="p">,</span> <span class="p">[</span><span class="n">timeDelta</span><span class="p">])</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">resumeFunc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">resumeFunc</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">stepping</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">running</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">running</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_frameProfileQueue</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="n">numFrames</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">callback</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_frameProfileQueue</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+                        <span class="k">def</span><span class="w"> </span><span class="nf">_profileFunc</span><span class="p">(</span><span class="n">numFrames</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">numFrames</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">_doProfiledFrames</span><span class="p">(</span><span class="n">numFrames</span><span class="p">)</span>
+                        <span class="n">session</span><span class="o">.</span><span class="n">setFunc</span><span class="p">(</span><span class="n">_profileFunc</span><span class="p">)</span>
+                        <span class="n">session</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+                        <span class="k">del</span> <span class="n">_profileFunc</span>
+                        <span class="k">if</span> <span class="n">callback</span><span class="p">:</span>
+                            <span class="n">callback</span><span class="p">()</span>
+                        <span class="n">session</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+                <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+                <span class="k">except</span> <span class="ne">SystemExit</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+                    <span class="k">raise</span>
+                <span class="k">except</span> <span class="ne">IOError</span> <span class="k">as</span> <span class="n">ioError</span><span class="p">:</span>
+                    <span class="n">code</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpackIOError</span><span class="p">(</span><span class="n">ioError</span><span class="p">)</span>
+                    <span class="c1"># Since upgrading to Python 2.4.1, pausing the execution</span>
+                    <span class="c1"># often gives this IOError during the sleep function:</span>
+                    <span class="c1">#     IOError: [Errno 4] Interrupted function call</span>
+                    <span class="c1"># So, let's just handle that specific exception and stop.</span>
+                    <span class="c1"># All other IOErrors should still get raised.</span>
+                    <span class="c1"># Only problem: legit IOError 4s will be obfuscated.</span>
+                    <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span>
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">extendedExceptions</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+                        <span class="n">print_exc_plus</span><span class="p">()</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExceptionVarDump</span>
+                        <span class="k">if</span> <span class="n">ExceptionVarDump</span><span class="o">.</span><span class="n">wantStackDumpLog</span> <span class="ow">and</span> \
+                           <span class="n">ExceptionVarDump</span><span class="o">.</span><span class="n">dumpOnExceptionInit</span><span class="p">:</span>
+                            <span class="n">ExceptionVarDump</span><span class="o">.</span><span class="n">_varDump__print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+                        <span class="k">raise</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">extendedExceptions</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+                        <span class="n">print_exc_plus</span><span class="p">()</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">stopThreads</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_unpackIOError</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ioError</span><span class="p">):</span>
+        <span class="c1"># IOError unpack from http://www.python.org/doc/essays/stdexceptions/</span>
+        <span class="c1"># this needs to be in its own method, exceptions that occur inside</span>
+        <span class="c1"># a nested try block are not caught by the inner try block's except</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span> <span class="o">=</span> <span class="n">ioError</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">code</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">message</span> <span class="o">=</span> <span class="n">ioError</span>
+        <span class="k">return</span> <span class="n">code</span><span class="p">,</span> <span class="n">message</span>
+
+<div class="viewcode-block" id="TaskManager.stop">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.stop">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Set a flag so we will stop before beginning next frame</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">running</span> <span class="o">=</span> <span class="kc">False</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__tryReplaceTaskMethod</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">,</span> <span class="n">oldMethod</span><span class="p">,</span> <span class="n">newFunction</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">PythonTask</span><span class="p">):</span>
+            <span class="k">return</span> <span class="mi">0</span>
+
+        <span class="n">method</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">getFunction</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">MethodType</span><span class="p">):</span>
+            <span class="n">function</span> <span class="o">=</span> <span class="n">method</span><span class="o">.</span><span class="vm">__func__</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">function</span> <span class="o">=</span> <span class="n">method</span>
+        <span class="k">if</span> <span class="n">function</span> <span class="o">==</span> <span class="n">oldMethod</span><span class="p">:</span>
+            <span class="n">newMethod</span> <span class="o">=</span> <span class="n">types</span><span class="o">.</span><span class="n">MethodType</span><span class="p">(</span><span class="n">newFunction</span><span class="p">,</span> <span class="n">method</span><span class="o">.</span><span class="vm">__self__</span><span class="p">)</span>
+            <span class="n">task</span><span class="o">.</span><span class="n">setFunction</span><span class="p">(</span><span class="n">newMethod</span><span class="p">)</span>
+            <span class="c1"># Found a match</span>
+            <span class="k">return</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+<div class="viewcode-block" id="TaskManager.replaceMethod">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.replaceMethod">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">replaceMethod</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">oldMethod</span><span class="p">,</span> <span class="n">newFunction</span><span class="p">):</span>
+        <span class="n">numFound</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">getAllTasks</span><span class="p">():</span>
+            <span class="n">numFound</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__tryReplaceTaskMethod</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">oldMethod</span><span class="p">,</span> <span class="n">newFunction</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">numFound</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.popupControls">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.popupControls">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">popupControls</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Don't use a regular import, to prevent ModuleFinder from picking</span>
+        <span class="c1"># it up as a dependency when building a .p3d package.</span>
+        <span class="n">TaskManagerPanel</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s1">'direct.tkpanels.TaskManagerPanel'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">TaskManagerPanel</span><span class="o">.</span><span class="n">TaskManagerPanel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getProfileSession">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getProfileSession">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getProfileSession</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># call to get a profile session that you can modify before passing to profileFrames()</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="s1">'taskMgrFrameProfile'</span>
+
+        <span class="c1"># Defer this import until we need it: some Python</span>
+        <span class="c1"># distributions don't provide the profile and pstats modules.</span>
+        <span class="n">PS</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s1">'direct.showbase.ProfileSession'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">PS</span><span class="o">.</span><span class="n">ProfileSession</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.profileFrames">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.profileFrames">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">profileFrames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">session</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">num</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">num</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">session</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">session</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getProfileSession</span><span class="p">()</span>
+        <span class="c1"># make sure the profile session doesn't get destroyed before we're done with it</span>
+        <span class="n">session</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_frameProfileQueue</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">num</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">callback</span><span class="p">))</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_doProfiledFrames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">numFrames</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">numFrames</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+<div class="viewcode-block" id="TaskManager.getProfileFrames">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getProfileFrames">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getProfileFrames</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_profileFrames</span><span class="o">.</span><span class="n">get</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getProfileFramesSV">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getProfileFramesSV">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getProfileFramesSV</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_profileFrames</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.setProfileFrames">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.setProfileFrames">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setProfileFrames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">profileFrames</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_profileFrames</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">profileFrames</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_frameProfiler</span><span class="p">)</span> <span class="ow">and</span> <span class="n">profileFrames</span><span class="p">:</span>
+            <span class="c1"># import here due to import dependencies</span>
+            <span class="n">FP</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s1">'direct.task.FrameProfiler'</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_frameProfiler</span> <span class="o">=</span> <span class="n">FP</span><span class="o">.</span><span class="n">FrameProfiler</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getProfileTasks">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getProfileTasks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getProfileTasks</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_profileTasks</span><span class="o">.</span><span class="n">get</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.getProfileTasksSV">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.getProfileTasksSV">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getProfileTasksSV</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_profileTasks</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.setProfileTasks">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.setProfileTasks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setProfileTasks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">profileTasks</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_profileTasks</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">profileTasks</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfiler</span><span class="p">)</span> <span class="ow">and</span> <span class="n">profileTasks</span><span class="p">:</span>
+            <span class="c1"># import here due to import dependencies</span>
+            <span class="n">TP</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s1">'direct.task.TaskProfiler'</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfiler</span> <span class="o">=</span> <span class="n">TP</span><span class="o">.</span><span class="n">TaskProfiler</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.logTaskProfiles">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.logTaskProfiles">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">logTaskProfiles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfiler</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfiler</span><span class="o">.</span><span class="n">logProfiles</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TaskManager.flushTaskProfiles">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.flushTaskProfiles">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">flushTaskProfiles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfiler</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfiler</span><span class="o">.</span><span class="n">flush</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setProfileTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfileInfo</span><span class="o">.</span><span class="n">session</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfileInfo</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfileInfo</span><span class="o">.</span><span class="n">session</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfileInfo</span> <span class="o">=</span> <span class="n">ScratchPad</span><span class="p">(</span>
+            <span class="n">taskFunc</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">getFunction</span><span class="p">(),</span>
+            <span class="n">taskArgs</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">getArgs</span><span class="p">(),</span>
+            <span class="n">task</span> <span class="o">=</span> <span class="n">task</span><span class="p">,</span>
+            <span class="n">profiled</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="n">session</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Temporarily replace the task's own function with our</span>
+        <span class="c1"># _profileTask method.</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">setFunction</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_profileTask</span><span class="p">)</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">setArgs</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">_taskProfileInfo</span><span class="p">],</span> <span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_profileTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">profileInfo</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+        <span class="c1"># This is called instead of the task function when we have</span>
+        <span class="c1"># decided to profile a task.</span>
+
+        <span class="k">assert</span> <span class="n">profileInfo</span><span class="o">.</span><span class="n">task</span> <span class="o">==</span> <span class="n">task</span>
+        <span class="c1"># don't profile the same task twice in a row</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="n">profileInfo</span><span class="o">.</span><span class="n">profiled</span>
+
+        <span class="c1"># Restore the task's proper function for next time.</span>
+        <span class="n">appendTask</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">taskArgs</span> <span class="o">=</span> <span class="n">profileInfo</span><span class="o">.</span><span class="n">taskArgs</span>
+        <span class="k">if</span> <span class="n">taskArgs</span> <span class="ow">and</span> <span class="n">taskArgs</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">task</span><span class="p">:</span>
+            <span class="n">appendTask</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">taskArgs</span> <span class="o">=</span> <span class="n">taskArgs</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">setArgs</span><span class="p">(</span><span class="n">taskArgs</span><span class="p">,</span> <span class="n">appendTask</span><span class="p">)</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">setFunction</span><span class="p">(</span><span class="n">profileInfo</span><span class="o">.</span><span class="n">taskFunc</span><span class="p">)</span>
+
+        <span class="c1"># Defer this import until we need it: some Python</span>
+        <span class="c1"># distributions don't provide the profile and pstats modules.</span>
+        <span class="n">PS</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s1">'direct.showbase.ProfileSession'</span><span class="p">)</span>
+        <span class="n">profileSession</span> <span class="o">=</span> <span class="n">PS</span><span class="o">.</span><span class="n">ProfileSession</span><span class="p">(</span><span class="s1">'profiled-task-</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">task</span><span class="o">.</span><span class="n">getName</span><span class="p">(),</span>
+                                           <span class="n">Functor</span><span class="p">(</span><span class="n">profileInfo</span><span class="o">.</span><span class="n">taskFunc</span><span class="p">,</span> <span class="o">*</span><span class="n">profileInfo</span><span class="o">.</span><span class="n">taskArgs</span><span class="p">))</span>
+        <span class="n">ret</span> <span class="o">=</span> <span class="n">profileSession</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+        <span class="c1"># set these values *after* profiling in case we're profiling the TaskProfiler</span>
+        <span class="n">profileInfo</span><span class="o">.</span><span class="n">session</span> <span class="o">=</span> <span class="n">profileSession</span>
+        <span class="n">profileInfo</span><span class="o">.</span><span class="n">profiled</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">return</span> <span class="n">ret</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_hasProfiledDesignatedTask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># have we run a profile of the designated task yet?</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfileInfo</span><span class="o">.</span><span class="n">profiled</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_getLastTaskProfileSession</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taskProfileInfo</span><span class="o">.</span><span class="n">session</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_getRandomTask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Figure out when the next frame is likely to expire, so we</span>
+        <span class="c1"># won't grab any tasks that are sleeping for a long time.</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getFrameTime</span><span class="p">()</span>
+        <span class="n">avgFrameRate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getAverageFrameRate</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">avgFrameRate</span> <span class="o">&lt;</span> <span class="mf">.00001</span><span class="p">:</span>
+            <span class="n">avgFrameDur</span> <span class="o">=</span> <span class="mf">0.</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">avgFrameDur</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">globalClock</span><span class="o">.</span><span class="n">getAverageFrameRate</span><span class="p">())</span>
+        <span class="nb">next</span> <span class="o">=</span> <span class="n">now</span> <span class="o">+</span> <span class="n">avgFrameDur</span>
+
+        <span class="c1"># Now grab a task at random, until we find one that we like.</span>
+        <span class="n">tasks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="o">.</span><span class="n">getTasks</span><span class="p">()</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="n">tasks</span><span class="o">.</span><span class="n">getNumTasks</span><span class="p">())</span>
+        <span class="n">task</span> <span class="o">=</span> <span class="n">tasks</span><span class="o">.</span><span class="n">getTask</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">PythonTask</span><span class="p">)</span> <span class="ow">or</span> \
+              <span class="n">task</span><span class="o">.</span><span class="n">getWakeTime</span><span class="p">()</span> <span class="o">&gt;</span> <span class="nb">next</span><span class="p">:</span>
+            <span class="n">tasks</span><span class="o">.</span><span class="n">removeTask</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">i</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="n">tasks</span><span class="o">.</span><span class="n">getNumTasks</span><span class="p">())</span>
+            <span class="n">task</span> <span class="o">=</span> <span class="n">tasks</span><span class="o">.</span><span class="n">getTask</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">task</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mgr</span><span class="p">)</span>
+
+    <span class="c1"># In the event we want to do frame time managment, this is the</span>
+    <span class="c1"># function to replace or overload.</span>
+<div class="viewcode-block" id="TaskManager.doYield">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.TaskManager.doYield">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">doYield</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frameStartTime</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">nextScheduledTaskTime</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+</div>
+
+
+    <span class="c1">#def doYieldExample(self, frameStartTime, nextScheduledTaskTime):</span>
+    <span class="c1">#    minFinTime = frameStartTime + self.MaxEpochSpeed</span>
+    <span class="c1">#    if nextScheduledTaskTime &gt; 0 and nextScheduledTaskTime &lt; minFinTime:</span>
+    <span class="c1">#        print(' Adjusting Time')</span>
+    <span class="c1">#        minFinTime = nextScheduledTaskTime</span>
+    <span class="c1">#    delta = minFinTime - self.globalClock.getRealTime()</span>
+    <span class="c1">#    while delta &gt; 0.002:</span>
+    <span class="c1">#        print ' sleep %s'% (delta)</span>
+    <span class="c1">#        time.sleep(delta)</span>
+    <span class="c1">#        delta = minFinTime - self.globalClock.getRealTime()</span>
+
+
+<span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+<div class="viewcode-block" id="checkLeak">
+<a class="viewcode-back" href="../../../reference/direct.task.Task.html#direct.task.Task.checkLeak">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">checkLeak</span><span class="p">():</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+        <span class="n">gc</span><span class="o">.</span><span class="n">enable</span><span class="p">()</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase.DirectObject</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectObject</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">direct.task.TaskManagerGlobal</span><span class="w"> </span><span class="kn">import</span> <span class="n">taskMgr</span>
+
+        <span class="k">class</span><span class="w"> </span><span class="nc">TestClass</span><span class="p">(</span><span class="n">DirectObject</span><span class="p">):</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">doTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">task</span><span class="o">.</span><span class="n">done</span>
+        <span class="n">obj</span> <span class="o">=</span> <span class="n">TestClass</span><span class="p">()</span>
+        <span class="n">startRefCount</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'sys.getrefcount(obj): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'** addTask'</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">addTask</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">doTask</span><span class="p">,</span> <span class="s1">'test'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'sys.getrefcount(obj): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'task.getRefCount(): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">t</span><span class="o">.</span><span class="n">getRefCount</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'** removeTask'</span><span class="p">)</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">removeTask</span><span class="p">(</span><span class="s1">'test'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'sys.getrefcount(obj): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'task.getRefCount(): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">t</span><span class="o">.</span><span class="n">getRefCount</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'** step'</span><span class="p">)</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'sys.getrefcount(obj): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'task.getRefCount(): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">t</span><span class="o">.</span><span class="n">getRefCount</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'** task release'</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'sys.getrefcount(obj): </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
+        <span class="k">assert</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span> <span class="o">==</span> <span class="n">startRefCount</span></div>
+
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

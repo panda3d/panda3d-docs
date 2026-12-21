@@ -1,0 +1,1570 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextNode &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/cpp/reference/panda3d.core.TextNode.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    
+    var URL_ROOT = "../../";
+    </script>
+    
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TextProperties" href="panda3d.core.TextProperties.html" />
+    <link rel="prev" title="TextGraphic" href="panda3d.core.TextGraphic.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.TextNode.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.html">panda3d</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.core.html">panda3d.core</a></li>
+      <li class="breadcrumb-item active">TextNode</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/reference/panda3d.core.TextNode.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.TextGraphic.html" class="btn btn-neutral float-left" title="TextGraphic" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.TextProperties.html" class="btn btn-neutral float-right" title="TextProperties" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="textnode">
+<h1>TextNode<a class="headerlink" href="#textnode" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv48TextNode">
+<span id="_CPPv38TextNode"></span><span id="_CPPv28TextNode"></span><span id="TextNode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TextNode</span></span></span><a class="headerlink" href="#_CPPv48TextNode" title="Link to this definition"></a><br /></dt>
+<dd><p>Bases: <a class="reference internal" href="panda3d.core.PandaNode.html#_CPPv49PandaNode" title="PandaNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">PandaNode</span></code></a>, <a class="reference internal" href="panda3d.core.TextEncoder.html#_CPPv411TextEncoder" title="TextEncoder"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextEncoder</span></code></a>, <a class="reference internal" href="panda3d.core.TextProperties.html#_CPPv414TextProperties" title="TextProperties"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextProperties</span></code></a></p>
+<p>The primary interface to this module.  This class does basic text assembly;
+given a string of text and a <a class="reference internal" href="panda3d.core.TextFont.html#_CPPv48TextFont" title="TextFont"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextFont</span></code></a> object, it creates a piece of
+geometry that may be placed in the 3-d or 2-d world to represent the
+indicated text.</p>
+<p>The TextNode may be used in one of two ways.  Naively, it may simply be
+parented directly into the scene graph and rendered as if it were a
+<a class="reference internal" href="panda3d.core.GeomNode.html#_CPPv48GeomNode" title="GeomNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomNode</span></code></a>; in this mode, the actual polygon geometry that renders the text
+is not directly visible or accessible, but remains hidden within the
+TextNode.</p>
+<p>The second way TextNode may be used is as a text generator.  To use it in
+this way, do not parent the TextNode to the scene graph; instead, set the
+properties of the text and call <a class="reference internal" href="#_CPPv4N8TextNode8generateEv" title="TextNode::generate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate()</span></code></a> to return an ordinary node,
+containing ordinary geometry, which you may use however you like.  Each
+time you call <a class="reference internal" href="#_CPPv4N8TextNode8generateEv" title="TextNode::generate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate()</span></code></a> a new node is returned.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-36897502ad3af2b6e175d6a4a477e0f3b30829f7.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of TextNode</p></object></div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12FlattenFlagsE">
+<span id="_CPPv3N8TextNode12FlattenFlagsE"></span><span id="_CPPv2N8TextNode12FlattenFlagsE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FlattenFlags</span></span></span><a class="headerlink" href="#_CPPv4N8TextNode12FlattenFlagsE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12FlattenFlags7FF_noneE">
+<span id="_CPPv3N8TextNode12FlattenFlags7FF_noneE"></span><span id="_CPPv2N8TextNode12FlattenFlags7FF_noneE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FF_none</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N8TextNode12FlattenFlags7FF_noneE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12FlattenFlags8FF_lightE">
+<span id="_CPPv3N8TextNode12FlattenFlags8FF_lightE"></span><span id="_CPPv2N8TextNode12FlattenFlags8FF_lightE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FF_light</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N8TextNode12FlattenFlags8FF_lightE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12FlattenFlags9FF_mediumE">
+<span id="_CPPv3N8TextNode12FlattenFlags9FF_mediumE"></span><span id="_CPPv2N8TextNode12FlattenFlags9FF_mediumE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FF_medium</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><a class="headerlink" href="#_CPPv4N8TextNode12FlattenFlags9FF_mediumE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12FlattenFlags9FF_strongE">
+<span id="_CPPv3N8TextNode12FlattenFlags9FF_strongE"></span><span id="_CPPv2N8TextNode12FlattenFlags9FF_strongE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FF_strong</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N8TextNode12FlattenFlags9FF_strongE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12FlattenFlags16FF_dynamic_mergeE">
+<span id="_CPPv3N8TextNode12FlattenFlags16FF_dynamic_mergeE"></span><span id="_CPPv2N8TextNode12FlattenFlags16FF_dynamic_mergeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FF_dynamic_merge</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><a class="headerlink" href="#_CPPv4N8TextNode12FlattenFlags16FF_dynamic_mergeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode8TextNodeENSt6stringE">
+<span id="_CPPv3N8TextNode8TextNodeENSt6stringE"></span><span id="_CPPv2N8TextNode8TextNodeENSt6stringE"></span><span id="TextNode::TextNode__ss"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TextNode</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode8TextNodeENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode8TextNodeENSt6stringERK14TextProperties">
+<span id="_CPPv3N8TextNode8TextNodeENSt6stringERK14TextProperties"></span><span id="_CPPv2N8TextNode8TextNodeENSt6stringERK14TextProperties"></span><span id="TextNode::TextNode__ss.TextPropertiesCR"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TextNode</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <a class="reference internal" href="panda3d.core.TextProperties.html#_CPPv414TextProperties" title="TextProperties"><span class="n"><span class="pre">TextProperties</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">copy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode8TextNodeENSt6stringERK14TextProperties" title="Link to this definition"></a><br /></dt>
+<dd><p>It’s sort of a copy constructor: it copies the indicated <a class="reference internal" href="panda3d.core.TextProperties.html#_CPPv4N14TextProperties14TextPropertiesEv" title="TextProperties::TextProperties"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">TextProperties</span></code></a>,
+without copying a complete <a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a>.</p>
+<p>OK, this is a true copy constructor.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode10calc_widthEw">
+<span id="_CPPv3NK8TextNode10calc_widthEw"></span><span id="_CPPv2NK8TextNode10calc_widthEw"></span><span id="TextNode::calc_width__wchar_tC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_width</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">wchar_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">character</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode10calc_widthEw" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode10calc_widthENSt11string_viewE">
+<span id="_CPPv3NK8TextNode10calc_widthENSt11string_viewE"></span><span id="_CPPv2NK8TextNode10calc_widthENSt11string_viewE"></span><span id="TextNode::calc_width__std::string_viewC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_width</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">line</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode10calc_widthENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode10calc_widthERKNSt7wstringE">
+<span id="_CPPv3NK8TextNode10calc_widthERKNSt7wstringE"></span><span id="_CPPv2NK8TextNode10calc_widthERKNSt7wstringE"></span><span id="TextNode::calc_width__std::wstringCRC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calc_width</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">wstring</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">line</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode10calc_widthERKNSt7wstringE" title="Link to this definition"></a><br /></dt>
+<dd><p>These methods calculate the width of a single character or a line of text
+in the current font.</p>
+<p>Returns the width of a line of text of arbitrary characters.  The line
+should not include the newline character.</p>
+<p>Returns the width of a single character of the font, or 0.0 if the
+character is not known.  This may be a wide character (greater than 255).</p>
+<p>Returns the width of a line of text of arbitrary characters.  The line
+should not include the newline character or any embedded control characters
+like 1 or 3.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode11clear_alignEv">
+<span id="_CPPv3N8TextNode11clear_alignEv"></span><span id="_CPPv2N8TextNode11clear_alignEv"></span><span id="TextNode::clear_align__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_align</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode11clear_alignEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode9clear_binEv">
+<span id="_CPPv3N8TextNode9clear_binEv"></span><span id="_CPPv2N8TextNode9clear_binEv"></span><span id="TextNode::clear_bin__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_bin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode9clear_binEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes the effect of a previous call to <a class="reference internal" href="#_CPPv4N8TextNode7set_binENSt6stringE" title="TextNode::set_bin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_bin()</span></code></a>.  Text will be drawn in
+whatever bin it would like to be drawn in, with no explicit ordering.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode10clear_cardEv">
+<span id="_CPPv3N8TextNode10clear_cardEv"></span><span id="_CPPv2N8TextNode10clear_cardEv"></span><span id="TextNode::clear_card__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_card</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode10clear_cardEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies that a card will not be drawn behind the text.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode17clear_card_borderEv">
+<span id="_CPPv3N8TextNode17clear_card_borderEv"></span><span id="_CPPv2N8TextNode17clear_card_borderEv"></span><span id="TextNode::clear_card_border__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_card_border</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode17clear_card_borderEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode18clear_card_textureEv">
+<span id="_CPPv3N8TextNode18clear_card_textureEv"></span><span id="_CPPv2N8TextNode18clear_card_textureEv"></span><span id="TextNode::clear_card_texture__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_card_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode18clear_card_textureEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode16clear_draw_orderEv">
+<span id="_CPPv3N8TextNode16clear_draw_orderEv"></span><span id="_CPPv2N8TextNode16clear_draw_orderEv"></span><span id="TextNode::clear_draw_order__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_draw_order</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode16clear_draw_orderEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode10clear_fontEv">
+<span id="_CPPv3N8TextNode10clear_fontEv"></span><span id="_CPPv2N8TextNode10clear_fontEv"></span><span id="TextNode::clear_font__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_font</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode10clear_fontEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Resets the font to the default font.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode11clear_frameEv">
+<span id="_CPPv3N8TextNode11clear_frameEv"></span><span id="_CPPv2N8TextNode11clear_frameEv"></span><span id="TextNode::clear_frame__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_frame</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode11clear_frameEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies that a border will not be drawn around the text.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode17clear_glyph_scaleEv">
+<span id="_CPPv3N8TextNode17clear_glyph_scaleEv"></span><span id="_CPPv2N8TextNode17clear_glyph_scaleEv"></span><span id="TextNode::clear_glyph_scale__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_glyph_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode17clear_glyph_scaleEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode17clear_glyph_shiftEv">
+<span id="_CPPv3N8TextNode17clear_glyph_shiftEv"></span><span id="_CPPv2N8TextNode17clear_glyph_shiftEv"></span><span id="TextNode::clear_glyph_shift__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_glyph_shift</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode17clear_glyph_shiftEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12clear_indentEv">
+<span id="_CPPv3N8TextNode12clear_indentEv"></span><span id="_CPPv2N8TextNode12clear_indentEv"></span><span id="TextNode::clear_indent__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_indent</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode12clear_indentEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14clear_max_rowsEv">
+<span id="_CPPv3N8TextNode14clear_max_rowsEv"></span><span id="_CPPv2N8TextNode14clear_max_rowsEv"></span><span id="TextNode::clear_max_rows__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_max_rows</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14clear_max_rowsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Resets the TextNode’s default behavior of not limiting the number of rows
+of text.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12clear_shadowEv">
+<span id="_CPPv3N8TextNode12clear_shadowEv"></span><span id="_CPPv2N8TextNode12clear_shadowEv"></span><span id="TextNode::clear_shadow__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_shadow</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode12clear_shadowEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies that a shadow will not be drawn behind the text.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode18clear_shadow_colorEv">
+<span id="_CPPv3N8TextNode18clear_shadow_colorEv"></span><span id="_CPPv2N8TextNode18clear_shadow_colorEv"></span><span id="TextNode::clear_shadow_color__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_shadow_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode18clear_shadow_colorEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode11clear_slantEv">
+<span id="_CPPv3N8TextNode11clear_slantEv"></span><span id="_CPPv2N8TextNode11clear_slantEv"></span><span id="TextNode::clear_slant__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_slant</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode11clear_slantEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode16clear_small_capsEv">
+<span id="_CPPv3N8TextNode16clear_small_capsEv"></span><span id="_CPPv2N8TextNode16clear_small_capsEv"></span><span id="TextNode::clear_small_caps__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_small_caps</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode16clear_small_capsEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode22clear_small_caps_scaleEv">
+<span id="_CPPv3N8TextNode22clear_small_caps_scaleEv"></span><span id="_CPPv2N8TextNode22clear_small_caps_scaleEv"></span><span id="TextNode::clear_small_caps_scale__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_small_caps_scale</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode22clear_small_caps_scaleEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode15clear_tab_widthEv">
+<span id="_CPPv3N8TextNode15clear_tab_widthEv"></span><span id="_CPPv2N8TextNode15clear_tab_widthEv"></span><span id="TextNode::clear_tab_width__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_tab_width</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode15clear_tab_widthEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode16clear_text_colorEv">
+<span id="_CPPv3N8TextNode16clear_text_colorEv"></span><span id="_CPPv2N8TextNode16clear_text_colorEv"></span><span id="TextNode::clear_text_color__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_text_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode16clear_text_colorEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes the text color specification; the text will be colored whatever it
+was in the source font file.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14clear_wordwrapEv">
+<span id="_CPPv3N8TextNode14clear_wordwrapEv"></span><span id="_CPPv2N8TextNode14clear_wordwrapEv"></span><span id="TextNode::clear_wordwrap__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_wordwrap</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14clear_wordwrapEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes the wordwrap setting from the <a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a>.  Text will be as wide as it
+is.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12force_updateEv">
+<span id="_CPPv3N8TextNode12force_updateEv"></span><span id="_CPPv2N8TextNode12force_updateEv"></span><span id="TextNode::force_update__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">force_update</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode12force_updateEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Forces the <a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> to recompute itself now, even if it believes nothing
+has changed.  Normally, this should not need to be called, but it may be
+useful if some properties change outside of the TextNode’s knowledge (for
+instance, within the font).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode8generateEv">
+<span id="_CPPv3N8TextNode8generateEv"></span><span id="_CPPv2N8TextNode8generateEv"></span><span id="TextNode::generate__void"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.PandaNode.html#_CPPv49PandaNode" title="PandaNode"><span class="n"><span class="pre">PandaNode</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">generate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode8generateEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Generates the text, according to the parameters indicated within the
+<a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a>, and returns a Node that may be parented within the tree to
+represent it.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode10get_bottomEv">
+<span id="_CPPv3NK8TextNode10get_bottomEv"></span><span id="_CPPv2NK8TextNode10get_bottomEv"></span><span id="TextNode::get_bottom__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_bottom</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode10get_bottomEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the bottommost extent of the text in local 2-d coordinates,
+unmodified by the <a class="reference internal" href="#_CPPv4N8TextNode13set_transformERK8LMatrix4" title="TextNode::set_transform"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_transform()</span></code></a> matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode15get_card_actualEv">
+<span id="_CPPv3NK8TextNode15get_card_actualEv"></span><span id="_CPPv2NK8TextNode15get_card_actualEv"></span><span id="TextNode::get_card_actual__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase4.html#_CPPv49LVecBase4" title="LVecBase4"><span class="n"><span class="pre">LVecBase4</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_card_actual</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode15get_card_actualEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the actual dimensions of the card around the text.  If the card was
+set via <a class="reference internal" href="#_CPPv4N8TextNode18set_card_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_card_as_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_card_as_margin()</span></code></a>, the result returned by this function reflects
+the size of the current text; if the card was set via <a class="reference internal" href="#_CPPv4N8TextNode15set_card_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_card_actual"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_card_actual()</span></code></a>,
+this returns the values actually set.</p>
+<p>If the text has no card at all, this returns the dimensions of the text
+itself, as if the card were set with a margin of 0, 0, 0, 0.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode15get_card_as_setEv">
+<span id="_CPPv3NK8TextNode15get_card_as_setEv"></span><span id="_CPPv2NK8TextNode15get_card_as_setEv"></span><span id="TextNode::get_card_as_set__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase4.html#_CPPv49LVecBase4" title="LVecBase4"><span class="n"><span class="pre">LVecBase4</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_card_as_set</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode15get_card_as_setEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the dimensions of the card as set by <a class="reference internal" href="#_CPPv4N8TextNode18set_card_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_card_as_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_card_as_margin()</span></code></a> or
+<a class="reference internal" href="#_CPPv4N8TextNode15set_card_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_card_actual"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_card_actual()</span></code></a>.  Use is_card_actual() to determine how to interpret the
+values returned by this function.  It is an error to call this if
+<a class="reference internal" href="#_CPPv4NK8TextNode8has_cardEv" title="TextNode::has_card"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">has_card()</span></code></a> is false.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode20get_card_border_sizeEv">
+<span id="_CPPv3NK8TextNode20get_card_border_sizeEv"></span><span id="_CPPv2NK8TextNode20get_card_border_sizeEv"></span><span id="TextNode::get_card_border_size__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_card_border_size</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode20get_card_border_sizeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode26get_card_border_uv_portionEv">
+<span id="_CPPv3NK8TextNode26get_card_border_uv_portionEv"></span><span id="_CPPv2NK8TextNode26get_card_border_uv_portionEv"></span><span id="TextNode::get_card_border_uv_portion__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_card_border_uv_portion</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode26get_card_border_uv_portionEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode14get_card_colorEv">
+<span id="_CPPv3NK8TextNode14get_card_colorEv"></span><span id="_CPPv2NK8TextNode14get_card_colorEv"></span><span id="TextNode::get_card_color__voidC"></span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_card_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode14get_card_colorEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode14get_card_decalEv">
+<span id="_CPPv3NK8TextNode14get_card_decalEv"></span><span id="_CPPv2NK8TextNode14get_card_decalEv"></span><span id="TextNode::get_card_decal__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_card_decal</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode14get_card_decalEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the card_decal flag.  See <a class="reference internal" href="#_CPPv4N8TextNode14set_card_decalEb" title="TextNode::set_card_decal"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_card_decal()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode16get_card_textureEv">
+<span id="_CPPv3NK8TextNode16get_card_textureEv"></span><span id="_CPPv2NK8TextNode16get_card_textureEv"></span><span id="TextNode::get_card_texture__voidC"></span><a class="reference internal" href="panda3d.core.Texture.html#_CPPv47Texture" title="Texture"><span class="n"><span class="pre">Texture</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_card_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode16get_card_textureEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode20get_card_transformedEv">
+<span id="_CPPv3NK8TextNode20get_card_transformedEv"></span><span id="_CPPv2NK8TextNode20get_card_transformedEv"></span><span id="TextNode::get_card_transformed__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase4.html#_CPPv49LVecBase4" title="LVecBase4"><span class="n"><span class="pre">LVecBase4</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_card_transformed</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode20get_card_transformedEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the actual card dimensions, transformed by the matrix set by
+<a class="reference internal" href="#_CPPv4N8TextNode13set_transformERK8LMatrix4" title="TextNode::set_transform"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_transform()</span></code></a>.  This returns the card dimensions in actual coordinates as
+seen by the rest of the world.  Also see <a class="reference internal" href="#_CPPv4NK8TextNode17get_upper_left_3dEv" title="TextNode::get_upper_left_3d"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_upper_left_3d()</span></code></a> and
+<a class="reference internal" href="#_CPPv4NK8TextNode18get_lower_right_3dEv" title="TextNode::get_lower_right_3d"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_lower_right_3d()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14get_class_typeEv">
+<span id="_CPPv3N8TextNode14get_class_typeEv"></span><span id="_CPPv2N8TextNode14get_class_typeEv"></span><span id="TextNode::get_class_type__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.TypeHandle.html#_CPPv410TypeHandle" title="TypeHandle"><span class="n"><span class="pre">TypeHandle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_class_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14get_class_typeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode21get_coordinate_systemEv">
+<span id="_CPPv3NK8TextNode21get_coordinate_systemEv"></span><span id="_CPPv2NK8TextNode21get_coordinate_systemEv"></span><span id="TextNode::get_coordinate_system__voidC"></span><span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_coordinate_system</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode21get_coordinate_systemEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode17get_flatten_flagsEv">
+<span id="_CPPv3NK8TextNode17get_flatten_flagsEv"></span><span id="_CPPv2NK8TextNode17get_flatten_flagsEv"></span><span id="TextNode::get_flatten_flags__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_flatten_flags</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode17get_flatten_flagsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the flatten flags.  See <a class="reference internal" href="#_CPPv4N8TextNode17set_flatten_flagsEi" title="TextNode::set_flatten_flags"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_flatten_flags()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode16get_frame_actualEv">
+<span id="_CPPv3NK8TextNode16get_frame_actualEv"></span><span id="_CPPv2NK8TextNode16get_frame_actualEv"></span><span id="TextNode::get_frame_actual__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase4.html#_CPPv49LVecBase4" title="LVecBase4"><span class="n"><span class="pre">LVecBase4</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_frame_actual</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode16get_frame_actualEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the actual dimensions of the frame around the text.  If the frame
+was set via <a class="reference internal" href="#_CPPv4N8TextNode19set_frame_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_frame_as_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_frame_as_margin()</span></code></a>, the result returned by this function
+reflects the size of the current text; if the frame was set via
+<a class="reference internal" href="#_CPPv4N8TextNode16set_frame_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_frame_actual"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_frame_actual()</span></code></a>, this returns the values actually set.</p>
+<p>If the text has no frame at all, this returns the dimensions of the text
+itself, as if the frame were set with a margin of 0, 0, 0, 0.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode16get_frame_as_setEv">
+<span id="_CPPv3NK8TextNode16get_frame_as_setEv"></span><span id="_CPPv2NK8TextNode16get_frame_as_setEv"></span><span id="TextNode::get_frame_as_set__voidC"></span><a class="reference internal" href="panda3d.core.LVecBase4.html#_CPPv49LVecBase4" title="LVecBase4"><span class="n"><span class="pre">LVecBase4</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_frame_as_set</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode16get_frame_as_setEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the dimensions of the frame as set by <a class="reference internal" href="#_CPPv4N8TextNode19set_frame_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_frame_as_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_frame_as_margin()</span></code></a> or
+<a class="reference internal" href="#_CPPv4N8TextNode16set_frame_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_frame_actual"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_frame_actual()</span></code></a>.  Use is_frame_actual() to determine how to interpret
+the values returned by this function.  It is an error to call this if
+<a class="reference internal" href="#_CPPv4NK8TextNode9has_frameEv" title="TextNode::has_frame"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">has_frame()</span></code></a> is false.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode15get_frame_colorEv">
+<span id="_CPPv3NK8TextNode15get_frame_colorEv"></span><span id="_CPPv2NK8TextNode15get_frame_colorEv"></span><span id="TextNode::get_frame_color__voidC"></span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_frame_color</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode15get_frame_colorEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode17get_frame_cornersEv">
+<span id="_CPPv3NK8TextNode17get_frame_cornersEv"></span><span id="_CPPv2NK8TextNode17get_frame_cornersEv"></span><span id="TextNode::get_frame_corners__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_frame_corners</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode17get_frame_cornersEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode20get_frame_line_widthEv">
+<span id="_CPPv3NK8TextNode20get_frame_line_widthEv"></span><span id="_CPPv2NK8TextNode20get_frame_line_widthEv"></span><span id="TextNode::get_frame_line_width__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_frame_line_width</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode20get_frame_line_widthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the thickness of the lines that will be used to draw the frame.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode10get_heightEv">
+<span id="_CPPv3NK8TextNode10get_heightEv"></span><span id="_CPPv2NK8TextNode10get_heightEv"></span><span id="TextNode::get_height__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_height</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode10get_heightEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the net height of the text in local 2-d coordinates.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode17get_internal_geomEv">
+<span id="_CPPv3NK8TextNode17get_internal_geomEv"></span><span id="_CPPv2NK8TextNode17get_internal_geomEv"></span><span id="TextNode::get_internal_geom__voidC"></span><span class="n"><span class="pre">PointerTo</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="panda3d.core.PandaNode.html#_CPPv49PandaNode" title="PandaNode"><span class="n"><span class="pre">PandaNode</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_internal_geom</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode17get_internal_geomEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the actual node that is used internally to render the text, if the
+<a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> is parented within the scene graph.</p>
+<p>In general, you should not call this method.  Call <a class="reference internal" href="#_CPPv4N8TextNode8generateEv" title="TextNode::generate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate()</span></code></a> instead if
+you want to get a handle to geometry that represents the text.  This method
+is provided as a debugging aid only.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode8get_leftEv">
+<span id="_CPPv3NK8TextNode8get_leftEv"></span><span id="_CPPv2NK8TextNode8get_leftEv"></span><span id="TextNode::get_left__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_left</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode8get_leftEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The following functions return information about the text that was last
+built (and is currently visible).</p>
+<p>Returns the leftmost extent of the text in local 2-d coordinates,
+unmodified by the <a class="reference internal" href="#_CPPv4N8TextNode13set_transformERK8LMatrix4" title="TextNode::set_transform"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_transform()</span></code></a> matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode15get_line_heightEv">
+<span id="_CPPv3NK8TextNode15get_line_heightEv"></span><span id="_CPPv2NK8TextNode15get_line_heightEv"></span><span id="TextNode::get_line_height__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_line_height</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode15get_line_heightEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of units high each line of text is.  This is based on
+the font.  Note that it is possible for the text to include nested font
+change commands, in which case the value of this method is questionable.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode18get_lower_right_3dEv">
+<span id="_CPPv3NK8TextNode18get_lower_right_3dEv"></span><span id="_CPPv2NK8TextNode18get_lower_right_3dEv"></span><span id="TextNode::get_lower_right_3d__voidC"></span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_lower_right_3d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode18get_lower_right_3dEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the lower-right extent of the text object, after it has been
+transformed into 3-d space by applying the <a class="reference internal" href="#_CPPv4N8TextNode13set_transformERK8LMatrix4" title="TextNode::set_transform"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_transform()</span></code></a> matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode12get_max_rowsEv">
+<span id="_CPPv3NK8TextNode12get_max_rowsEv"></span><span id="_CPPv2NK8TextNode12get_max_rowsEv"></span><span id="TextNode::get_max_rows__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_max_rows</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode12get_max_rowsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the limit on the height of the <a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> specified by
+<a class="reference internal" href="#_CPPv4N8TextNode12set_max_rowsEi" title="TextNode::set_max_rows"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_max_rows()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode12get_num_rowsEv">
+<span id="_CPPv3NK8TextNode12get_num_rowsEv"></span><span id="_CPPv2NK8TextNode12get_num_rowsEv"></span><span id="TextNode::get_num_rows__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_num_rows</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode12get_num_rowsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of rows of text that were generated.  This counts word-
+wrapped rows as well as rows generated due to embedded newlines.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode9get_rightEv">
+<span id="_CPPv3NK8TextNode9get_rightEv"></span><span id="_CPPv2NK8TextNode9get_rightEv"></span><span id="TextNode::get_right__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_right</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode9get_rightEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the rightmost extent of the text in local 2-d coordinates,
+unmodified by the <a class="reference internal" href="#_CPPv4N8TextNode13set_transformERK8LMatrix4" title="TextNode::set_transform"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_transform()</span></code></a> matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode7get_topEv">
+<span id="_CPPv3NK8TextNode7get_topEv"></span><span id="_CPPv2NK8TextNode7get_topEv"></span><span id="TextNode::get_top__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_top</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode7get_topEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the topmost extent of the text in local 2-d coordinates, unmodified
+by the <a class="reference internal" href="#_CPPv4N8TextNode13set_transformERK8LMatrix4" title="TextNode::set_transform"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_transform()</span></code></a> matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode13get_transformEv">
+<span id="_CPPv3NK8TextNode13get_transformEv"></span><span id="_CPPv2NK8TextNode13get_transformEv"></span><span id="TextNode::get_transform__voidC"></span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_transform</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode13get_transformEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode17get_upper_left_3dEv">
+<span id="_CPPv3NK8TextNode17get_upper_left_3dEv"></span><span id="_CPPv2NK8TextNode17get_upper_left_3dEv"></span><span id="TextNode::get_upper_left_3d__voidC"></span><a class="reference internal" href="panda3d.core.LPoint3.html#_CPPv47LPoint3" title="LPoint3"><span class="n"><span class="pre">LPoint3</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_upper_left_3d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode17get_upper_left_3dEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the upper-left extent of the text object, after it has been
+transformed into 3-d space by applying the <a class="reference internal" href="#_CPPv4N8TextNode13set_transformERK8LMatrix4" title="TextNode::set_transform"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_transform()</span></code></a> matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode14get_usage_hintEv">
+<span id="_CPPv3NK8TextNode14get_usage_hintEv"></span><span id="_CPPv2NK8TextNode14get_usage_hintEv"></span><span id="TextNode::get_usage_hint__voidC"></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv49GeomEnums" title="GeomEnums"><span class="n"><span class="pre">GeomEnums</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv4N9GeomEnums9UsageHintE" title="GeomEnums::UsageHint"><span class="n"><span class="pre">UsageHint</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_usage_hint</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode14get_usage_hintEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the UsageHint that will be applied to generated geometry.  See
+<a class="reference internal" href="#_CPPv4N8TextNode14set_usage_hintEN9GeomEnums9UsageHintE" title="TextNode::set_usage_hint"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_usage_hint()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode9get_widthEv">
+<span id="_CPPv3NK8TextNode9get_widthEv"></span><span id="_CPPv2NK8TextNode9get_widthEv"></span><span id="TextNode::get_width__voidC"></span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_width</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode9get_widthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the net width of the text in local 2-d coordinates.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode20get_wordwrapped_textEv">
+<span id="_CPPv3NK8TextNode20get_wordwrapped_textEv"></span><span id="_CPPv2NK8TextNode20get_wordwrapped_textEv"></span><span id="TextNode::get_wordwrapped_text__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_wordwrapped_text</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode20get_wordwrapped_textEv" title="Link to this definition"></a><br /></dt>
+<dd><p>After the text has been set, you can query this to determine how it will
+be wordwrapped.</p>
+<p>Returns a string that represents the contents of the text, as it has been
+formatted by wordwrap rules.</p>
+<p>In earlier versions, this did not contain any embedded special characters
+like 1 or 3; now it does.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode21get_wordwrapped_wtextEv">
+<span id="_CPPv3NK8TextNode21get_wordwrapped_wtextEv"></span><span id="_CPPv2NK8TextNode21get_wordwrapped_wtextEv"></span><span id="TextNode::get_wordwrapped_wtext__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">wstring</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_wordwrapped_wtext</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode21get_wordwrapped_wtextEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a wstring that represents the contents of the text, as it has been
+formatted by wordwrap rules.</p>
+<p>In earlier versions, this did not contain any embedded special characters
+like 1 or 3; now it does.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode8has_cardEv">
+<span id="_CPPv3NK8TextNode8has_cardEv"></span><span id="_CPPv2NK8TextNode8has_cardEv"></span><span id="TextNode::has_card__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_card</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode8has_cardEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode15has_card_borderEv">
+<span id="_CPPv3NK8TextNode15has_card_borderEv"></span><span id="_CPPv2NK8TextNode15has_card_borderEv"></span><span id="TextNode::has_card_border__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_card_border</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode15has_card_borderEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode16has_card_textureEv">
+<span id="_CPPv3NK8TextNode16has_card_textureEv"></span><span id="_CPPv2NK8TextNode16has_card_textureEv"></span><span id="TextNode::has_card_texture__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_card_texture</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode16has_card_textureEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode13has_characterEw">
+<span id="_CPPv3NK8TextNode13has_characterEw"></span><span id="_CPPv2NK8TextNode13has_characterEw"></span><span id="TextNode::has_character__wchar_tC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_character</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">wchar_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">character</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode13has_characterEw" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the named character exists in the font or can be
+synthesized by Panda, false otherwise.  (Panda can synthesize some accented
+characters by combining similar-looking glyphs from the font.)</p>
+<p>This returns true for whitespace and Unicode whitespace characters (if they
+exist in the font), but returns false for characters that would render with
+the “invalid glyph”.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode19has_exact_characterEw">
+<span id="_CPPv3NK8TextNode19has_exact_characterEw"></span><span id="_CPPv2NK8TextNode19has_exact_characterEw"></span><span id="TextNode::has_exact_character__wchar_tC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_exact_character</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">wchar_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">character</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode19has_exact_characterEw" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the named character exists in the font exactly as named,
+false otherwise.  Note that because Panda can assemble glyphs together
+automatically using cheesy accent marks, this is not a reliable indicator
+of whether a suitable glyph can be rendered for the character.  For that,
+use <a class="reference internal" href="#_CPPv4NK8TextNode13has_characterEw" title="TextNode::has_character"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">has_character()</span></code></a> instead.</p>
+<p>This returns true for whitespace and Unicode whitespace characters (if they
+exist in the font), but returns false for characters that would render with
+the “invalid glyph”.  It also returns false for characters that would be
+synthesized within Panda, but see <a class="reference internal" href="#_CPPv4NK8TextNode13has_characterEw" title="TextNode::has_character"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">has_character()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode9has_frameEv">
+<span id="_CPPv3NK8TextNode9has_frameEv"></span><span id="_CPPv2NK8TextNode9has_frameEv"></span><span id="TextNode::has_frame__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_frame</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode9has_frameEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode12has_max_rowsEv">
+<span id="_CPPv3NK8TextNode12has_max_rowsEv"></span><span id="_CPPv2NK8TextNode12has_max_rowsEv"></span><span id="TextNode::has_max_rows__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_max_rows</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode12has_max_rowsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if a limit on the height of the <a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> has been set via
+<a class="reference internal" href="#_CPPv4N8TextNode12set_max_rowsEi" title="TextNode::set_max_rows"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_max_rows()</span></code></a>, false otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode12has_overflowEv">
+<span id="_CPPv3NK8TextNode12has_overflowEv"></span><span id="_CPPv2NK8TextNode12has_overflowEv"></span><span id="TextNode::has_overflow__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_overflow</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode12has_overflowEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the last text set on the text node exceeded the max_rows
+constraint, or false if it all fit.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode17is_card_as_marginEv">
+<span id="_CPPv3NK8TextNode17is_card_as_marginEv"></span><span id="_CPPv2NK8TextNode17is_card_as_marginEv"></span><span id="TextNode::is_card_as_margin__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_card_as_margin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode17is_card_as_marginEv" title="Link to this definition"></a><br /></dt>
+<dd><p>If this is true, the card was set via a call to <a class="reference internal" href="#_CPPv4N8TextNode18set_card_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_card_as_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_card_as_margin()</span></code></a>, and
+the dimension of the card as returned by <a class="reference internal" href="#_CPPv4NK8TextNode15get_card_as_setEv" title="TextNode::get_card_as_set"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_card_as_set()</span></code></a> represent a
+margin all around the text.  If false, then the card was set via a call to
+<a class="reference internal" href="#_CPPv4N8TextNode15set_card_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_card_actual"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_card_actual()</span></code></a>, and the dimensions of the card as returned by
+<a class="reference internal" href="#_CPPv4NK8TextNode15get_card_as_setEv" title="TextNode::get_card_as_set"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_card_as_set()</span></code></a> are relative to the text’s origin.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode18is_frame_as_marginEv">
+<span id="_CPPv3NK8TextNode18is_frame_as_marginEv"></span><span id="_CPPv2NK8TextNode18is_frame_as_marginEv"></span><span id="TextNode::is_frame_as_margin__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_frame_as_margin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode18is_frame_as_marginEv" title="Link to this definition"></a><br /></dt>
+<dd><p>If this is true, the frame was set via a call to <a class="reference internal" href="#_CPPv4N8TextNode19set_frame_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_frame_as_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_frame_as_margin()</span></code></a>, and
+the dimension of the frame as returned by <a class="reference internal" href="#_CPPv4NK8TextNode16get_frame_as_setEv" title="TextNode::get_frame_as_set"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_frame_as_set()</span></code></a> represent a
+margin all around the text.  If false, then the frame was set via a call to
+<a class="reference internal" href="#_CPPv4N8TextNode16set_frame_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_frame_actual"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_frame_actual()</span></code></a>, and the dimensions of the frame as returned by
+<a class="reference internal" href="#_CPPv4NK8TextNode16get_frame_as_setEv" title="TextNode::get_frame_as_set"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_frame_as_set()</span></code></a> are relative to the text’s origin.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode13is_whitespaceEw">
+<span id="_CPPv3NK8TextNode13is_whitespaceEw"></span><span id="_CPPv2NK8TextNode13is_whitespaceEw"></span><span id="TextNode::is_whitespace__wchar_tC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_whitespace</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">wchar_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">character</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode13is_whitespaceEw" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the indicated character represents whitespace in the font,
+or false if anything visible will be rendered for it.</p>
+<p>This returns true for whitespace and Unicode whitespace characters (if they
+exist in the font), and returns false for any other characters, including
+characters that do not exist in the font (these would be rendered with the
+“invalid glyph”, which is visible).</p>
+<p>Note that this function can be reliably used to identify Unicode whitespace
+characters only if the font has all of the whitespace characters defined.
+It will return false for any character not in the font, even if it is an
+official Unicode whitespace character.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode6outputERNSt7ostreamE">
+<span id="_CPPv3NK8TextNode6outputERNSt7ostreamE"></span><span id="_CPPv2NK8TextNode6outputERNSt7ostreamE"></span><span id="TextNode::output__osRC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode6outputERNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode9set_alignEN14TextProperties9AlignmentE">
+<span id="_CPPv3N8TextNode9set_alignEN14TextProperties9AlignmentE"></span><span id="_CPPv2N8TextNode9set_alignEN14TextProperties9AlignmentE"></span><span id="TextNode::set_align__TextProperties::Alignment"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_align</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.TextProperties.html#_CPPv414TextProperties" title="TextProperties"><span class="n"><span class="pre">TextProperties</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.TextProperties.html#_CPPv4N14TextProperties9AlignmentE" title="TextProperties::Alignment"><span class="n"><span class="pre">Alignment</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">align_type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode9set_alignEN14TextProperties9AlignmentE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode7set_binENSt6stringE">
+<span id="_CPPv3N8TextNode7set_binENSt6stringE"></span><span id="_CPPv2N8TextNode7set_binENSt6stringE"></span><span id="TextNode::set_bin__ss"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_bin</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">bin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode7set_binENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Names the GeomBin that the <a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> geometry should be assigned to.  If
+this is set, then a GeomBinTransition will be created to explicitly place
+each component in the named bin.</p>
+<p>The draw_order value will also be passed to each GeomBinTransition as
+appropriate; this is particularly useful if this names a GeomBinFixed, e.g.
+“fixed”.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode15set_card_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode15set_card_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode15set_card_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_card_actual__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_card_actual</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">left</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">right</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">bottom</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">top</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode15set_card_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Similar to <a class="reference internal" href="#_CPPv4N8TextNode18set_card_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_card_as_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_card_as_margin</span></code></a>, except the card is specified in actual
+coordinate units (relative to the text’s origin), irrespective of the size
+of the text.  The left and bottom coordinates should generally be negative,
+while the right and top coordinates should generally be positive.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode18set_card_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode18set_card_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode18set_card_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_card_as_margin__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_card_as_margin</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">left</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">right</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">bottom</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">top</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode18set_card_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies that a (possibly opaque or semitransparent) card will be held
+behind the text when it is next created.  Like <a class="reference internal" href="#_CPPv4N8TextNode19set_frame_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_frame_as_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_frame_as_margin</span></code></a>, the
+parameters are the amount of additional padding to insert around the text
+in each dimension, and all should generally be positive.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode15set_card_borderE11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode15set_card_borderE11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode15set_card_borderE11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_card_border__PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_card_border</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">size</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">uv_portion</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode15set_card_borderE11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14set_card_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode14set_card_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode14set_card_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_card_color__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_card_color</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">g</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14set_card_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14set_card_colorERK6LColor">
+<span id="_CPPv3N8TextNode14set_card_colorERK6LColor"></span><span id="_CPPv2N8TextNode14set_card_colorERK6LColor"></span><span id="TextNode::set_card_color__LColorCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_card_color</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">card_color</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14set_card_colorERK6LColor" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14set_card_decalEb">
+<span id="_CPPv3N8TextNode14set_card_decalEb"></span><span id="_CPPv2N8TextNode14set_card_decalEb"></span><span id="TextNode::set_card_decal__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_card_decal</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">card_decal</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14set_card_decalEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the card_decal flag.  When this is true, the text is decalled onto the
+card, which is necessary if the <a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> is to be rendered in the 3-d world
+without putting it in a bin.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode16set_card_textureEP7Texture">
+<span id="_CPPv3N8TextNode16set_card_textureEP7Texture"></span><span id="_CPPv2N8TextNode16set_card_textureEP7Texture"></span><span id="TextNode::set_card_texture__TextureP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_card_texture</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Texture.html#_CPPv47Texture" title="Texture"><span class="n"><span class="pre">Texture</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">card_texture</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode16set_card_textureEP7Texture" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode21set_coordinate_systemE16CoordinateSystem">
+<span id="_CPPv3N8TextNode21set_coordinate_systemE16CoordinateSystem"></span><span id="_CPPv2N8TextNode21set_coordinate_systemE16CoordinateSystem"></span><span id="TextNode::set_coordinate_system__CoordinateSystem"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_coordinate_system</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode21set_coordinate_systemE16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the coordinate system in which the text will be generated.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14set_draw_orderEi">
+<span id="_CPPv3N8TextNode14set_draw_orderEi"></span><span id="_CPPv2N8TextNode14set_draw_orderEi"></span><span id="TextNode::set_draw_order__i"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_draw_order</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">draw_order</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14set_draw_orderEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the drawing order of text created by the TextMaker.  This is actually
+the draw order of the card and frame.  The shadow is drawn at
+_draw_order+1, and the text at _draw_order+2.</p>
+<p>This affects the sorting order assigned to the arcs as they are created,
+and also is passed to whatever bin may be assigned via <a class="reference internal" href="#_CPPv4N8TextNode7set_binENSt6stringE" title="TextNode::set_bin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_bin()</span></code></a>.</p>
+<p>The return value is the first unused draw_order number, e.g.  _draw_order +
+3.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode17set_flatten_flagsEi">
+<span id="_CPPv3N8TextNode17set_flatten_flagsEi"></span><span id="_CPPv2N8TextNode17set_flatten_flagsEi"></span><span id="TextNode::set_flatten_flags__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_flatten_flags</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flatten_flags</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode17set_flatten_flagsEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the flatten flags.  This should be a union of the
+<a class="reference internal" href="#_CPPv4N8TextNode12FlattenFlagsE" title="TextNode::FlattenFlags"><code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">TextNode::FlattenFlags</span></code></a> options.  This controls the degree of flattening
+performed on the TextNode’s internal geometry (i.e.  the scene graph
+returned by <a class="reference internal" href="#_CPPv4N8TextNode8generateEv" title="TextNode::generate"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">generate()</span></code></a>) each time the text is changed.  In general, more
+flattening means a more optimal result, but it will take more time to
+generate.</p>
+<p>The choice may be any of these three:</p>
+<p>FF_none - No flatten operation is called.  The letters are left as
+independent Geoms.</p>
+<p>FF_light - A flatten_light() operation is called.  The attributes are
+applied to the vertices, but no nodes are removed.</p>
+<p>FF_medium - A flatten_medium() operation is called.  The attributes are
+applied to the vertices, and a few trivial nodes are removed.</p>
+<p>FF_strong - A flatten_strong() operation is called.  The attributes are
+applied to the vertices, and the resulting nodes are aggressively combined
+into as few nodes as possible.</p>
+<p>In addition to the above choices, you may optionally include the following
+flag:</p>
+<p>FF_dynamic_merge - Copy the geoms into a single <a class="reference internal" href="panda3d.core.GeomVertexData.html#_CPPv414GeomVertexData" title="GeomVertexData"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">GeomVertexData</span></code></a> as we go,
+instead of relying on the flatten operation at the end.  This pre-flattens
+the text considerably, and may obviate the need for flatten altogether; it
+also tends to improve performance considerably even if you do call flatten.
+However, it is not as fast as not calling flatten at all.</p>
+<p>The default is taken from the text-flatten and text-dynamic-merge config
+variables.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode8set_fontEP8TextFont">
+<span id="_CPPv3N8TextNode8set_fontEP8TextFont"></span><span id="_CPPv2N8TextNode8set_fontEP8TextFont"></span><span id="TextNode::set_font__TextFontP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_font</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.TextFont.html#_CPPv48TextFont" title="TextFont"><span class="n"><span class="pre">TextFont</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">font</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode8set_fontEP8TextFont" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the font that will be used when making text.  If this is set to NULL,
+the default font will be used, which can be set via <a class="reference internal" href="panda3d.core.TextProperties.html#_CPPv4N14TextProperties16set_default_fontEP8TextFont" title="TextProperties::set_default_font"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_default_font()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode16set_frame_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode16set_frame_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode16set_frame_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_frame_actual__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_frame_actual</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">left</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">right</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">bottom</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">top</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode16set_frame_actualE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Similar to <a class="reference internal" href="#_CPPv4N8TextNode19set_frame_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="TextNode::set_frame_as_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_frame_as_margin</span></code></a>, except the frame is specified in actual
+coordinate units (relative to the text’s origin), irrespective of the size
+of the text.  The left and bottom coordinates should generally be negative,
+while the right and top coordinates should generally be positive.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode19set_frame_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode19set_frame_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode19set_frame_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_frame_as_margin__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_frame_as_margin</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">left</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">right</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">bottom</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">top</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode19set_frame_as_marginE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies that a border will be drawn around the text when it is next
+created.  The parameters are the amount of additional padding to insert
+between the frame and the text in each dimension, and all should generally
+be positive.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode15set_frame_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode15set_frame_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode15set_frame_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_frame_color__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_frame_color</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">g</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode15set_frame_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode15set_frame_colorERK6LColor">
+<span id="_CPPv3N8TextNode15set_frame_colorERK6LColor"></span><span id="_CPPv2N8TextNode15set_frame_colorERK6LColor"></span><span id="TextNode::set_frame_color__LColorCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_frame_color</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame_color</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode15set_frame_colorERK6LColor" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode17set_frame_cornersEb">
+<span id="_CPPv3N8TextNode17set_frame_cornersEb"></span><span id="_CPPv2N8TextNode17set_frame_cornersEb"></span><span id="TextNode::set_frame_corners__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_frame_corners</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">corners</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode17set_frame_cornersEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Enables or disables the drawing of corners for the frame.  These are extra
+points drawn at each of the four corners, to soften the ugly edges
+generated when the line width is greater than one.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode20set_frame_line_widthE11PN_stdfloat">
+<span id="_CPPv3N8TextNode20set_frame_line_widthE11PN_stdfloat"></span><span id="_CPPv2N8TextNode20set_frame_line_widthE11PN_stdfloat"></span><span id="TextNode::set_frame_line_width__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_frame_line_width</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">line_width</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode20set_frame_line_widthE11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the thickness of the lines that will be used to draw the frame.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode15set_glyph_scaleE11PN_stdfloat">
+<span id="_CPPv3N8TextNode15set_glyph_scaleE11PN_stdfloat"></span><span id="_CPPv2N8TextNode15set_glyph_scaleE11PN_stdfloat"></span><span id="TextNode::set_glyph_scale__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_glyph_scale</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">glyph_scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode15set_glyph_scaleE11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the factor by which to scale each letter of the text as it is
+placed.  This can be used (possibly in conjunction with <a class="reference internal" href="#_CPPv4N8TextNode15set_glyph_shiftE11PN_stdfloat" title="TextNode::set_glyph_shift"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_glyph_shift()</span></code></a>)
+to implement superscripting or subscripting.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode15set_glyph_shiftE11PN_stdfloat">
+<span id="_CPPv3N8TextNode15set_glyph_shiftE11PN_stdfloat"></span><span id="_CPPv2N8TextNode15set_glyph_shiftE11PN_stdfloat"></span><span id="TextNode::set_glyph_shift__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_glyph_shift</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">glyph_shift</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode15set_glyph_shiftE11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies a vertical amount to shift each letter of the text as it is
+placed.  This can be used (possibly in conjunction with <a class="reference internal" href="#_CPPv4N8TextNode15set_glyph_scaleE11PN_stdfloat" title="TextNode::set_glyph_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_glyph_scale()</span></code></a>)
+to implement superscripting or subscripting.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode10set_indentE11PN_stdfloat">
+<span id="_CPPv3N8TextNode10set_indentE11PN_stdfloat"></span><span id="_CPPv2N8TextNode10set_indentE11PN_stdfloat"></span><span id="TextNode::set_indent__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_indent</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">indent</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode10set_indentE11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the amount of extra space that is inserted before the first
+character of each line.  This can be thought of as a left margin.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12set_max_rowsEi">
+<span id="_CPPv3N8TextNode12set_max_rowsEi"></span><span id="_CPPv2N8TextNode12set_max_rowsEi"></span><span id="TextNode::set_max_rows__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_max_rows</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_rows</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode12set_max_rowsEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the maximum number of rows that may be formatted by the <a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a>.  If
+more text than this is attempted, it will be truncated and <a class="reference internal" href="#_CPPv4NK8TextNode12has_overflowEv" title="TextNode::has_overflow"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">has_overflow()</span></code></a>
+will return true.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode10set_shadowE11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode10set_shadowE11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode10set_shadowE11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_shadow__PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shadow</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">xoffset</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">yoffset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode10set_shadowE11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode10set_shadowERK9LVecBase2">
+<span id="_CPPv3N8TextNode10set_shadowERK9LVecBase2"></span><span id="_CPPv2N8TextNode10set_shadowERK9LVecBase2"></span><span id="TextNode::set_shadow__LVecBase2CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shadow</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2.html#_CPPv49LVecBase2" title="LVecBase2"><span class="n"><span class="pre">LVecBase2</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shadow_offset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode10set_shadowERK9LVecBase2" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies that the text should be drawn with a shadow, by creating a second
+copy of the text and offsetting it slightly behind the first.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode16set_shadow_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode16set_shadow_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode16set_shadow_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_shadow_color__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shadow_color</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">g</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode16set_shadow_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode16set_shadow_colorERK6LColor">
+<span id="_CPPv3N8TextNode16set_shadow_colorERK6LColor"></span><span id="_CPPv2N8TextNode16set_shadow_colorERK6LColor"></span><span id="TextNode::set_shadow_color__LColorCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shadow_color</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shadow_color</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode16set_shadow_colorERK6LColor" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode9set_slantE11PN_stdfloat">
+<span id="_CPPv3N8TextNode9set_slantE11PN_stdfloat"></span><span id="_CPPv2N8TextNode9set_slantE11PN_stdfloat"></span><span id="TextNode::set_slant__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_slant</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">slant</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode9set_slantE11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14set_small_capsEb">
+<span id="_CPPv3N8TextNode14set_small_capsEb"></span><span id="_CPPv2N8TextNode14set_small_capsEb"></span><span id="TextNode::set_small_caps__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_small_caps</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">small_caps</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14set_small_capsEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the small_caps flag.  When this is set, lowercase letters are
+generated as scaled-down versions of their uppercase equivalents.  This is
+particularly useful to set for fonts that do not have lowercase letters.</p>
+<p>It is also a good idea to set this for a (dynamic) font that has already
+implemented lowercase letters as scaled-down versions of their uppercase
+equivalents, since without this flag the texture memory may needlessly
+duplicate equivalent glyphs for upper and lowercase letters.  Setting this
+flag causes the texture memory to share the mixed-case letters.</p>
+<p>The amount by which the lowercase letters are scaled is specified by
+<a class="reference internal" href="#_CPPv4N8TextNode20set_small_caps_scaleE11PN_stdfloat" title="TextNode::set_small_caps_scale"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_small_caps_scale()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode20set_small_caps_scaleE11PN_stdfloat">
+<span id="_CPPv3N8TextNode20set_small_caps_scaleE11PN_stdfloat"></span><span id="_CPPv2N8TextNode20set_small_caps_scaleE11PN_stdfloat"></span><span id="TextNode::set_small_caps_scale__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_small_caps_scale</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">small_caps_scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode20set_small_caps_scaleE11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the scale factor applied to lowercase letters from their uppercase
+equivalents, when the small_caps flag is in effect.  See <a class="reference internal" href="#_CPPv4N8TextNode14set_small_capsEb" title="TextNode::set_small_caps"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_small_caps()</span></code></a>.
+Normally, this will be a number less than one.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode13set_tab_widthE11PN_stdfloat">
+<span id="_CPPv3N8TextNode13set_tab_widthE11PN_stdfloat"></span><span id="_CPPv2N8TextNode13set_tab_widthE11PN_stdfloat"></span><span id="TextNode::set_tab_width__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_tab_width</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tab_width</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode13set_tab_widthE11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the width of each tab stop, in screen units.  A tab character embedded
+in the text will advance the horizontal position to the next tab stop.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14set_text_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat">
+<span id="_CPPv3N8TextNode14set_text_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="_CPPv2N8TextNode14set_text_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat"></span><span id="TextNode::set_text_color__PN_stdfloat.PN_stdfloat.PN_stdfloat.PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_text_color</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">g</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14set_text_colorE11PN_stdfloat11PN_stdfloat11PN_stdfloat11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14set_text_colorERK6LColor">
+<span id="_CPPv3N8TextNode14set_text_colorERK6LColor"></span><span id="_CPPv2N8TextNode14set_text_colorERK6LColor"></span><span id="TextNode::set_text_color__LColorCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_text_color</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LColor.html#_CPPv46LColor" title="LColor"><span class="n"><span class="pre">LColor</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">text_color</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14set_text_colorERK6LColor" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the color of the text.  Note that this will modulate the color of all
+components of the text, including the shadow and outline.  If you wish to
+only set the foreground color, see <a class="reference internal" href="panda3d.core.DynamicTextFont.html#_CPPv4N15DynamicTextFont6set_fgERK6LColor" title="DynamicTextFont::set_fg"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">DynamicTextFont::set_fg()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode13set_transformERK8LMatrix4">
+<span id="_CPPv3N8TextNode13set_transformERK8LMatrix4"></span><span id="_CPPv2N8TextNode13set_transformERK8LMatrix4"></span><span id="TextNode::set_transform__LMatrix4CR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_transform</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4.html#_CPPv48LMatrix4" title="LMatrix4"><span class="n"><span class="pre">LMatrix4</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">transform</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode13set_transformERK8LMatrix4" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets an additional transform that is applied to the entire text paragraph.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode14set_usage_hintEN9GeomEnums9UsageHintE">
+<span id="_CPPv3N8TextNode14set_usage_hintEN9GeomEnums9UsageHintE"></span><span id="_CPPv2N8TextNode14set_usage_hintEN9GeomEnums9UsageHintE"></span><span id="TextNode::set_usage_hint__GeomEnums::UsageHint"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_usage_hint</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv49GeomEnums" title="GeomEnums"><span class="n"><span class="pre">GeomEnums</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="panda3d.core.GeomEnums.html#_CPPv4N9GeomEnums9UsageHintE" title="GeomEnums::UsageHint"><span class="n"><span class="pre">UsageHint</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">usage_hint</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode14set_usage_hintEN9GeomEnums9UsageHintE" title="Link to this definition"></a><br /></dt>
+<dd><p>Specifies the UsageHint that will be applied to generated geometry.  The
+default is UH_static, which is probably the right setting, but if you know
+the TextNode’s geometry will have a short lifespan, it may be better to set
+it to UH_stream.  See geomEnums.h.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode12set_wordwrapE11PN_stdfloat">
+<span id="_CPPv3N8TextNode12set_wordwrapE11PN_stdfloat"></span><span id="_CPPv2N8TextNode12set_wordwrapE11PN_stdfloat"></span><span id="TextNode::set_wordwrap__PN_stdfloat"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_wordwrap</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PN_stdfloat</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">wordwrap</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode12set_wordwrapE11PN_stdfloat" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the text up to automatically wordwrap when it exceeds the indicated
+width.  This can be thought of as a right margin or margin width.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8TextNode6updateEv">
+<span id="_CPPv3N8TextNode6updateEv"></span><span id="_CPPv2N8TextNode6updateEv"></span><span id="TextNode::update__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">update</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8TextNode6updateEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Can be called after the <a class="reference internal" href="#_CPPv48TextNode" title="TextNode"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TextNode</span></code></a> has been fully configured, to force the
+node to recompute its text immediately, rather than waiting for it to be
+drawn.  This call is optional.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8TextNode5writeERNSt7ostreamEi">
+<span id="_CPPv3NK8TextNode5writeERNSt7ostreamEi"></span><span id="_CPPv2NK8TextNode5writeERNSt7ostreamEi"></span><span id="TextNode::write__osR.iC"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">indent_level</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8TextNode5writeERNSt7ostreamEi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.TextGraphic.html" class="btn btn-neutral float-left" title="TextGraphic" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.TextProperties.html" class="btn btn-neutral float-right" title="TextProperties" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

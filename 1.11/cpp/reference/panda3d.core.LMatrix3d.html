@@ -1,0 +1,1308 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMatrix3d &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/cpp/reference/panda3d.core.LMatrix3d.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    
+    var URL_ROOT = "../../";
+    </script>
+    
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LMatrix3f" href="panda3d.core.LMatrix3f.html" />
+    <link rel="prev" title="LMatrix3" href="panda3d.core.LMatrix3.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.core.LMatrix3d.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.html">panda3d</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.core.html">panda3d.core</a></li>
+      <li class="breadcrumb-item active">LMatrix3d</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/reference/panda3d.core.LMatrix3d.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.core.LMatrix3.html" class="btn btn-neutral float-left" title="LMatrix3" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.LMatrix3f.html" class="btn btn-neutral float-right" title="LMatrix3f" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="lmatrix3d">
+<h1>LMatrix3d<a class="headerlink" href="#lmatrix3d" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv49LMatrix3d">
+<span id="_CPPv39LMatrix3d"></span><span id="_CPPv29LMatrix3d"></span><span id="LMatrix3d"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMatrix3d</span></span></span><a class="headerlink" href="#_CPPv49LMatrix3d" title="Link to this definition"></a><br /></dt>
+<dd><p>This is a 3-by-3 transform matrix.  It typically will represent either a
+rotation-and-scale (no translation) matrix in 3-d, or a full affine matrix
+(rotation, scale, translation) in 2-d, e.g.  for a texture matrix.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-0c94e2779ccaf43f134764db61876fb3fe75562e.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of LMatrix3d</p></object></div>
+<dl class="py class">
+<dt class="sig sig-object py" id="id0">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">LMatrix3d.</span></span><span class="sig-name descname"><span class="pre">CRow</span></span><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd><p>Bases:</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d4CRowERKN9LMatrix3d4CRowE">
+<span id="_CPPv3N9LMatrix3d4CRowERKN9LMatrix3d4CRowE"></span><span id="_CPPv2N9LMatrix3d4CRowERKN9LMatrix3d4CRowE"></span><span id="LMatrix3d::CRow__LMatrix3d::CRowCR"></span><span class="sig-name descname"><span class="n"><span class="pre">CRow</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N9LMatrix3d4CRowERKN9LMatrix3d4CRowE" title="LMatrix3d::CRow"><span class="n"><span class="pre">CRow</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N9LMatrix3d4CRowERKN9LMatrix3d4CRowE" title="Link to this definition"></a><br /></dt>
+<dd><p>Defines a row-level constant accessor to the matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d4sizeEv">
+<span id="_CPPv3N9LMatrix3d4sizeEv"></span><span id="_CPPv2N9LMatrix3d4sizeEv"></span><span id="LMatrix3d::size__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d4sizeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns 3: the number of columns of a <a class="reference internal" href="panda3d.core.LMatrix3.html#_CPPv48LMatrix3" title="LMatrix3"><code class="xref cpp cpp-type docutils literal notranslate"><span class="pre">LMatrix3</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="id1">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">LMatrix3d.</span></span><span class="sig-name descname"><span class="pre">Row</span></span><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd><p>Bases:</p>
+<p>These helper classes are used to support two-level operator [].</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d3RowERKN9LMatrix3d3RowE">
+<span id="_CPPv3N9LMatrix3d3RowERKN9LMatrix3d3RowE"></span><span id="_CPPv2N9LMatrix3d3RowERKN9LMatrix3d3RowE"></span><span id="LMatrix3d::Row__LMatrix3d::RowCR"></span><span class="sig-name descname"><span class="n"><span class="pre">Row</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N9LMatrix3d3RowERKN9LMatrix3d3RowE" title="LMatrix3d::Row"><span class="n"><span class="pre">Row</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N9LMatrix3d3RowERKN9LMatrix3d3RowE" title="Link to this definition"></a><br /></dt>
+<dd><p>Defines a row-level index accessor to the matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Returns 3: the number of columns of a <a class="reference internal" href="panda3d.core.LMatrix3.html#_CPPv48LMatrix3" title="LMatrix3"><code class="xref cpp cpp-type docutils literal notranslate"><span class="pre">LMatrix3</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9LMatrix3dEv">
+<span id="_CPPv3N9LMatrix3d9LMatrix3dEv"></span><span id="_CPPv2N9LMatrix3d9LMatrix3dEv"></span><span id="LMatrix3d::LMatrix3d__void"></span><span class="sig-name descname"><span class="n"><span class="pre">LMatrix3d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N9LMatrix3d9LMatrix3dEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9LMatrix3dERK9LMatrix3d">
+<span id="_CPPv3N9LMatrix3d9LMatrix3dERK9LMatrix3d"></span><span id="_CPPv2N9LMatrix3d9LMatrix3dERK9LMatrix3d"></span><span id="LMatrix3d::LMatrix3d__LMatrix3dCR"></span><span class="sig-name descname"><span class="n"><span class="pre">LMatrix3d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N9LMatrix3d9LMatrix3dERK9LMatrix3d" title="LMatrix3d::LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N9LMatrix3d9LMatrix3dERK9LMatrix3d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9LMatrix3dEddddddddd">
+<span id="_CPPv3N9LMatrix3d9LMatrix3dEddddddddd"></span><span id="_CPPv2N9LMatrix3d9LMatrix3dEddddddddd"></span><span id="LMatrix3d::LMatrix3d__double.double.double.double.double.double.double.double.double"></span><span class="sig-name descname"><span class="n"><span class="pre">LMatrix3d</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span>, <span class="kt"><span class="pre">double</span></span>, <span class="kt"><span class="pre">double</span></span>, <span class="kt"><span class="pre">double</span></span>, <span class="kt"><span class="pre">double</span></span>, <span class="kt"><span class="pre">double</span></span>, <span class="kt"><span class="pre">double</span></span>, <span class="kt"><span class="pre">double</span></span>, <span class="kt"><span class="pre">double</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d9LMatrix3dEddddddddd" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9LMatrix3dERK10LVecBase3dRK10LVecBase3dRK10LVecBase3d">
+<span id="_CPPv3N9LMatrix3d9LMatrix3dERK10LVecBase3dRK10LVecBase3dRK10LVecBase3d"></span><span id="_CPPv2N9LMatrix3d9LMatrix3dERK10LVecBase3dRK10LVecBase3dRK10LVecBase3d"></span><span id="LMatrix3d::LMatrix3d__LVecBase3dCR.LVecBase3dCR.LVecBase3dCR"></span><span class="sig-name descname"><span class="n"><span class="pre">LMatrix3d</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d9LMatrix3dERK10LVecBase3dRK10LVecBase3dRK10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructs the matrix from three individual rows.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d8add_hashENSt6size_tE">
+<span id="_CPPv3NK9LMatrix3d8add_hashENSt6size_tE"></span><span id="_CPPv2NK9LMatrix3d8add_hashENSt6size_tE"></span><span id="LMatrix3d::add_hash__std::sC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_hash</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">hash</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d8add_hashENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d8add_hashENSt6size_tEd">
+<span id="_CPPv3NK9LMatrix3d8add_hashENSt6size_tEd"></span><span id="_CPPv2NK9LMatrix3d8add_hashENSt6size_tEd"></span><span id="LMatrix3d::add_hash__std::s.doubleC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_hash</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">hash</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">threshold</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d8add_hashENSt6size_tEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the vector into the running hash.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d12almost_equalERK9LMatrix3dd">
+<span id="_CPPv3NK9LMatrix3d12almost_equalERK9LMatrix3dd"></span><span id="_CPPv2NK9LMatrix3d12almost_equalERK9LMatrix3dd"></span><span id="LMatrix3d::almost_equal__LMatrix3dCR.doubleC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">almost_equal</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">threshold</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d12almost_equalERK9LMatrix3dd" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d12almost_equalERK9LMatrix3d">
+<span id="_CPPv3NK9LMatrix3d12almost_equalERK9LMatrix3d"></span><span id="_CPPv2NK9LMatrix3d12almost_equalERK9LMatrix3d"></span><span id="LMatrix3d::almost_equal__LMatrix3dCRC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">almost_equal</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d12almost_equalERK9LMatrix3d" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if two matrices are memberwise equal within a default
+tolerance based on the numeric type.</p>
+<p>Returns true if two matrices are memberwise equal within a specified
+tolerance.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d10compare_toERK9LMatrix3d">
+<span id="_CPPv3NK9LMatrix3d10compare_toERK9LMatrix3d"></span><span id="_CPPv2NK9LMatrix3d10compare_toERK9LMatrix3d"></span><span id="LMatrix3d::compare_to__LMatrix3dCRC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compare_to</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d10compare_toERK9LMatrix3d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d10compare_toERK9LMatrix3dd">
+<span id="_CPPv3NK9LMatrix3d10compare_toERK9LMatrix3dd"></span><span id="_CPPv2NK9LMatrix3d10compare_toERK9LMatrix3dd"></span><span id="LMatrix3d::compare_to__LMatrix3dCR.doubleC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compare_to</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">threshold</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d10compare_toERK9LMatrix3dd" title="Link to this definition"></a><br /></dt>
+<dd><p>This flavor of compare_to uses a default threshold value based on the
+numeric type.</p>
+<p>Sorts matrices lexicographically, componentwise.  Returns a number less
+than 0 if this matrix sorts before the other one, greater than zero if it
+sorts after, 0 if they are equivalent (within the indicated tolerance).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d18componentwise_multERK9LMatrix3d">
+<span id="_CPPv3N9LMatrix3d18componentwise_multERK9LMatrix3d"></span><span id="_CPPv2N9LMatrix3d18componentwise_multERK9LMatrix3d"></span><span id="LMatrix3d::componentwise_mult__LMatrix3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">componentwise_mult</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d18componentwise_multERK9LMatrix3d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d11convert_matE16CoordinateSystem16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d11convert_matE16CoordinateSystem16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d11convert_matE16CoordinateSystem16CoordinateSystem"></span><span id="LMatrix3d::convert_mat__CoordinateSystem.CoordinateSystem"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">convert_mat</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">from</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">to</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d11convert_matE16CoordinateSystem16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a matrix that transforms from the indicated coordinate system to
+the indicated coordinate system.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d11determinantEv">
+<span id="_CPPv3NK9LMatrix3d11determinantEv"></span><span id="_CPPv2NK9LMatrix3d11determinantEv"></span><span id="LMatrix3d::determinant__voidC"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">determinant</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d11determinantEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the determinant of the matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d4fillEd">
+<span id="_CPPv3N9LMatrix3d4fillEd"></span><span id="_CPPv2N9LMatrix3d4fillEd"></span><span id="LMatrix3d::fill__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fill</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fill_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d4fillEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets each element of the matrix to the indicated fill_value.  This is of
+questionable value, but is sometimes useful when initializing to zero.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d13generate_hashER21ChecksumHashGenerator">
+<span id="_CPPv3NK9LMatrix3d13generate_hashER21ChecksumHashGenerator"></span><span id="_CPPv2NK9LMatrix3d13generate_hashER21ChecksumHashGenerator"></span><span id="LMatrix3d::generate_hash__ChecksumHashGeneratorRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">generate_hash</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">ChecksumHashGenerator</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">hashgen</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d13generate_hashER21ChecksumHashGenerator" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d13generate_hashER21ChecksumHashGeneratord">
+<span id="_CPPv3NK9LMatrix3d13generate_hashER21ChecksumHashGeneratord"></span><span id="_CPPv2NK9LMatrix3d13generate_hashER21ChecksumHashGeneratord"></span><span id="LMatrix3d::generate_hash__ChecksumHashGeneratorR.doubleC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">generate_hash</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">ChecksumHashGenerator</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">hashgen</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">threshold</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d13generate_hashER21ChecksumHashGeneratord" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the vector to the indicated hash generator.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d8get_cellEii">
+<span id="_CPPv3NK9LMatrix3d8get_cellEii"></span><span id="_CPPv2NK9LMatrix3d8get_cellEii"></span><span id="LMatrix3d::get_cell__i.iC"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_cell</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d8get_cellEii" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a particular element of the matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d14get_class_typeEv">
+<span id="_CPPv3N9LMatrix3d14get_class_typeEv"></span><span id="_CPPv2N9LMatrix3d14get_class_typeEv"></span><span id="LMatrix3d::get_class_type__void"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="panda3d.core.TypeHandle.html#_CPPv410TypeHandle" title="TypeHandle"><span class="n"><span class="pre">TypeHandle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_class_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d14get_class_typeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d7get_colEi">
+<span id="_CPPv3NK9LMatrix3d7get_colEi"></span><span id="_CPPv2NK9LMatrix3d7get_colEi"></span><span id="LMatrix3d::get_col__iC"></span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_col</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d7get_colEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the indicated column of the matrix as a three-component vector.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d8get_col2Ei">
+<span id="_CPPv3NK9LMatrix3d8get_col2Ei"></span><span id="_CPPv2NK9LMatrix3d8get_col2Ei"></span><span id="LMatrix3d::get_col2__iC"></span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_col2</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d8get_col2Ei" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the indicated column of the matrix as a two-component vector,
+ignoring the last row.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d8get_dataEv">
+<span id="_CPPv3NK9LMatrix3d8get_dataEv"></span><span id="_CPPv2NK9LMatrix3d8get_dataEv"></span><span id="LMatrix3d::get_data__voidC"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_data</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d8get_dataEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the address of the first of the nine data elements in the matrix.
+The remaining elements occupy the next eight positions in row-major order.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d8get_hashEv">
+<span id="_CPPv3NK9LMatrix3d8get_hashEv"></span><span id="_CPPv2NK9LMatrix3d8get_hashEv"></span><span id="LMatrix3d::get_hash__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_hash</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d8get_hashEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d8get_hashEd">
+<span id="_CPPv3NK9LMatrix3d8get_hashEd"></span><span id="_CPPv2NK9LMatrix3d8get_hashEd"></span><span id="LMatrix3d::get_hash__doubleC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_hash</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">threshold</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d8get_hashEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a suitable hash for phash_map.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d18get_num_componentsEv">
+<span id="_CPPv3NK9LMatrix3d18get_num_componentsEv"></span><span id="_CPPv2NK9LMatrix3d18get_num_componentsEv"></span><span id="LMatrix3d::get_num_components__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_num_components</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d18get_num_componentsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of elements in the matrix, nine.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d7get_rowEi">
+<span id="_CPPv3NK9LMatrix3d7get_rowEi"></span><span id="_CPPv2NK9LMatrix3d7get_rowEi"></span><span id="LMatrix3d::get_row__iC"></span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_row</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d7get_rowEi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d7get_rowER10LVecBase3di">
+<span id="_CPPv3NK9LMatrix3d7get_rowER10LVecBase3di"></span><span id="_CPPv2NK9LMatrix3d7get_rowER10LVecBase3di"></span><span id="LMatrix3d::get_row__LVecBase3dR.iC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_row</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">result_vec</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d7get_rowER10LVecBase3di" title="Link to this definition"></a><br /></dt>
+<dd><p>these versions inline better</p>
+<p>Returns the indicated row of the matrix as a three-component vector.</p>
+<p>Stores the indicated row of the matrix as a three-component vector.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d8get_row2Ei">
+<span id="_CPPv3NK9LMatrix3d8get_row2Ei"></span><span id="_CPPv2NK9LMatrix3d8get_row2Ei"></span><span id="LMatrix3d::get_row2__iC"></span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_row2</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d8get_row2Ei" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the indicated row of the matrix as a two-component vector, ignoring
+the last column.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9ident_matEv">
+<span id="_CPPv3N9LMatrix3d9ident_matEv"></span><span id="_CPPv2N9LMatrix3d9ident_matEv"></span><span id="LMatrix3d::ident_mat__void"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">ident_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d9ident_matEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns an identity matrix.</p>
+<p>This function definition must appear first, since some inline functions
+below take advantage of it.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d11invert_fromERK9LMatrix3d">
+<span id="_CPPv3N9LMatrix3d11invert_fromERK9LMatrix3d"></span><span id="_CPPv2N9LMatrix3d11invert_fromERK9LMatrix3d"></span><span id="LMatrix3d::invert_from__LMatrix3dCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">invert_from</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d11invert_fromERK9LMatrix3d" title="Link to this definition"></a><br /></dt>
+<dd><p>Computes the inverse of the other matrix, and stores the result in this
+matrix.  This is a fully general operation and makes no assumptions about
+the type of transform represented by the matrix.</p>
+<p>The other matrix must be a different object than this matrix.  However, if
+you need to invert a matrix in place, see <a class="reference internal" href="#_CPPv4N9LMatrix3d15invert_in_placeEv" title="LMatrix3d::invert_in_place"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">invert_in_place</span></code></a>.</p>
+<p>The return value is true if the matrix was successfully inverted, false if
+there was a singularity.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d15invert_in_placeEv">
+<span id="_CPPv3N9LMatrix3d15invert_in_placeEv"></span><span id="_CPPv2N9LMatrix3d15invert_in_placeEv"></span><span id="LMatrix3d::invert_in_place__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">invert_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d15invert_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Inverts the current matrix.  Returns true if the inverse is successful,
+false if the matrix was singular.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d21invert_transpose_fromERK9LMatrix3d">
+<span id="_CPPv3N9LMatrix3d21invert_transpose_fromERK9LMatrix3d"></span><span id="_CPPv2N9LMatrix3d21invert_transpose_fromERK9LMatrix3d"></span><span id="LMatrix3d::invert_transpose_from__LMatrix3dCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">invert_transpose_from</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d21invert_transpose_fromERK9LMatrix3d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d21invert_transpose_fromERK9LMatrix4d">
+<span id="_CPPv3N9LMatrix3d21invert_transpose_fromERK9LMatrix4d"></span><span id="_CPPv2N9LMatrix3d21invert_transpose_fromERK9LMatrix4d"></span><span id="LMatrix3d::invert_transpose_from__LMatrix4dCR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">invert_transpose_from</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LMatrix4d.html#_CPPv49LMatrix4d" title="LMatrix4d"><span class="n"><span class="pre">LMatrix4d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d21invert_transpose_fromERK9LMatrix4d" title="Link to this definition"></a><br /></dt>
+<dd><p>Simultaneously computes the inverse of the indicated matrix, and then the
+transpose of that inverse.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d11is_identityEv">
+<span id="_CPPv3NK9LMatrix3d11is_identityEv"></span><span id="_CPPv2NK9LMatrix3d11is_identityEv"></span><span id="LMatrix3d::is_identity__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_identity</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d11is_identityEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if this is (close enough to) the identity matrix, false
+otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d6is_nanEv">
+<span id="_CPPv3NK9LMatrix3d6is_nanEv"></span><span id="_CPPv2NK9LMatrix3d6is_nanEv"></span><span id="LMatrix3d::is_nan__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_nan</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d6is_nanEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if any component of the matrix is not-a-number, false
+otherwise.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d8multiplyERK9LMatrix3dRK9LMatrix3d">
+<span id="_CPPv3N9LMatrix3d8multiplyERK9LMatrix3dRK9LMatrix3d"></span><span id="_CPPv2N9LMatrix3d8multiplyERK9LMatrix3dRK9LMatrix3d"></span><span id="LMatrix3d::multiply__LMatrix3dCR.LMatrix3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">multiply</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other1</span></span>, <a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other2</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d8multiplyERK9LMatrix3dRK9LMatrix3d" title="Link to this definition"></a><br /></dt>
+<dd><p>this = other1 * other2</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d6outputERNSt7ostreamE">
+<span id="_CPPv3NK9LMatrix3d6outputERNSt7ostreamE"></span><span id="_CPPv2NK9LMatrix3d6outputERNSt7ostreamE"></span><span id="LMatrix3d::output__osRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d6outputERNSt7ostreamE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d13read_datagramER16DatagramIterator">
+<span id="_CPPv3N9LMatrix3d13read_datagramER16DatagramIterator"></span><span id="_CPPv2N9LMatrix3d13read_datagramER16DatagramIterator"></span><span id="LMatrix3d::read_datagram__DatagramIteratorR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_datagram</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.DatagramIterator.html#_CPPv416DatagramIterator" title="DatagramIterator"><span class="n"><span class="pre">DatagramIterator</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">source</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d13read_datagramER16DatagramIterator" title="Link to this definition"></a><br /></dt>
+<dd><p>Reads the matrix from the Datagram using get_stdfloat().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d19read_datagram_fixedER16DatagramIterator">
+<span id="_CPPv3N9LMatrix3d19read_datagram_fixedER16DatagramIterator"></span><span id="_CPPv2N9LMatrix3d19read_datagram_fixedER16DatagramIterator"></span><span id="LMatrix3d::read_datagram_fixed__DatagramIteratorR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_datagram_fixed</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.DatagramIterator.html#_CPPv416DatagramIterator" title="DatagramIterator"><span class="n"><span class="pre">DatagramIterator</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">scan</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d19read_datagram_fixedER16DatagramIterator" title="Link to this definition"></a><br /></dt>
+<dd><p>Reads the matrix from the Datagram using get_float32() or get_float64().
+See <a class="reference internal" href="#_CPPv4NK9LMatrix3d20write_datagram_fixedER8Datagram" title="LMatrix3d::write_datagram_fixed"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">write_datagram_fixed()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d10rotate_matEd">
+<span id="_CPPv3N9LMatrix3d10rotate_matEd"></span><span id="_CPPv2N9LMatrix3d10rotate_matEd"></span><span id="LMatrix3d::rotate_mat__double"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotate_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">angle</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d10rotate_matEd" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d10rotate_matEdRK10LVecBase3d16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d10rotate_matEdRK10LVecBase3d16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d10rotate_matEdRK10LVecBase3d16CoordinateSystem"></span><span id="LMatrix3d::rotate_mat__double.LVecBase3dCR.CoordinateSystem"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotate_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">angle</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">axis</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d10rotate_matEdRK10LVecBase3d16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a matrix that rotates by the given angle in degrees
+counterclockwise.</p>
+<p>Returns a matrix that rotates by the given angle in degrees
+counterclockwise about the indicated vector.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d19rotate_mat_normaxisEdRK10LVecBase3d16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d19rotate_mat_normaxisEdRK10LVecBase3d16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d19rotate_mat_normaxisEdRK10LVecBase3d16CoordinateSystem"></span><span id="LMatrix3d::rotate_mat_normaxis__double.LVecBase3dCR.CoordinateSystem"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotate_mat_normaxis</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">angle</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">axis</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d19rotate_mat_normaxisEdRK10LVecBase3d16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a matrix that rotates by the given angle in degrees
+counterclockwise about the indicated vector.  Assumes axis has been
+normalized.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9scale_matERK10LVecBase2d">
+<span id="_CPPv3N9LMatrix3d9scale_matERK10LVecBase2d"></span><span id="_CPPv2N9LMatrix3d9scale_matERK10LVecBase2d"></span><span id="LMatrix3d::scale_mat__LVecBase2dCR"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d9scale_matERK10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9scale_matEdd">
+<span id="_CPPv3N9LMatrix3d9scale_matEdd"></span><span id="_CPPv2N9LMatrix3d9scale_matEdd"></span><span id="LMatrix3d::scale_mat__double.double"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sx</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d9scale_matEdd" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9scale_matERK10LVecBase3d">
+<span id="_CPPv3N9LMatrix3d9scale_matERK10LVecBase3d"></span><span id="_CPPv2N9LMatrix3d9scale_matERK10LVecBase3d"></span><span id="LMatrix3d::scale_mat__LVecBase3dCR"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d9scale_matERK10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9scale_matEddd">
+<span id="_CPPv3N9LMatrix3d9scale_matEddd"></span><span id="_CPPv2N9LMatrix3d9scale_matEddd"></span><span id="LMatrix3d::scale_mat__double.double.double"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sx</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sy</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sz</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d9scale_matEddd" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a matrix that applies the indicated scale in each of the two axes.</p>
+<p>Returns a matrix that applies the indicated scale in each of the two axes.</p>
+<p>Returns a matrix that applies the indicated scale in each of the three
+axes.</p>
+<p>Returns a matrix that applies the indicated scale in each of the three
+axes.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d15scale_shear_matERK10LVecBase3dRK10LVecBase3d16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d15scale_shear_matERK10LVecBase3dRK10LVecBase3d16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d15scale_shear_matERK10LVecBase3dRK10LVecBase3d16CoordinateSystem"></span><span id="LMatrix3d::scale_shear_mat__LVecBase3dCR.LVecBase3dCR.CoordinateSystem"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale_shear_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">scale</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shear</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d15scale_shear_matERK10LVecBase3dRK10LVecBase3d16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d15scale_shear_matEdddddd16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d15scale_shear_matEdddddd16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d15scale_shear_matEdddddd16CoordinateSystem"></span><span id="LMatrix3d::scale_shear_mat__double.double.double.double.double.double.CoordinateSystem"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale_shear_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sx</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sy</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sz</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shxy</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shxz</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shyz</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d15scale_shear_matEdddddd16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a matrix that applies the indicated scale and shear.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d3setEddddddddd">
+<span id="_CPPv3N9LMatrix3d3setEddddddddd"></span><span id="_CPPv2N9LMatrix3d3setEddddddddd"></span><span id="LMatrix3d::set__double.double.double.double.double.double.double.double.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">e00</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">e01</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">e02</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">e10</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">e11</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">e12</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">e20</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">e21</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">e22</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d3setEddddddddd" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d8set_cellEiid">
+<span id="_CPPv3N9LMatrix3d8set_cellEiid"></span><span id="_CPPv2N9LMatrix3d8set_cellEiid"></span><span id="LMatrix3d::set_cell__i.i.double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_cell</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d8set_cellEiid" title="Link to this definition"></a><br /></dt>
+<dd><p>Changes a particular element of the matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d7set_colEiRK10LVecBase3d">
+<span id="_CPPv3N9LMatrix3d7set_colEiRK10LVecBase3d"></span><span id="_CPPv2N9LMatrix3d7set_colEiRK10LVecBase3d"></span><span id="LMatrix3d::set_col__i.LVecBase3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_col</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d7set_colEiRK10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d7set_colEiRK10LVecBase2d">
+<span id="_CPPv3N9LMatrix3d7set_colEiRK10LVecBase2d"></span><span id="_CPPv2N9LMatrix3d7set_colEiRK10LVecBase2d"></span><span id="LMatrix3d::set_col__i.LVecBase2dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_col</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span>, <a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d7set_colEiRK10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces the indicated column of the matrix from a three-component vector.</p>
+<p>Replaces the indicated column of the matrix from a two-component vector,
+ignoring the last row.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d14set_rotate_matEd">
+<span id="_CPPv3N9LMatrix3d14set_rotate_matEd"></span><span id="_CPPv2N9LMatrix3d14set_rotate_matEd"></span><span id="LMatrix3d::set_rotate_mat__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_rotate_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">angle</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d14set_rotate_matEd" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d14set_rotate_matEdRK10LVecBase3d16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d14set_rotate_matEdRK10LVecBase3d16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d14set_rotate_matEdRK10LVecBase3d16CoordinateSystem"></span><span id="LMatrix3d::set_rotate_mat__double.LVecBase3dCR.CoordinateSystem"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_rotate_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">angle</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">axis</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d14set_rotate_matEdRK10LVecBase3d16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Fills mat with a matrix that rotates by the given angle in degrees
+counterclockwise.</p>
+<p>Fills mat with a matrix that rotates by the given angle in degrees
+counterclockwise about the indicated vector.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d23set_rotate_mat_normaxisEdRK10LVecBase3d16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d23set_rotate_mat_normaxisEdRK10LVecBase3d16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d23set_rotate_mat_normaxisEdRK10LVecBase3d16CoordinateSystem"></span><span id="LMatrix3d::set_rotate_mat_normaxis__double.LVecBase3dCR.CoordinateSystem"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_rotate_mat_normaxis</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">angle</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">axis</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d23set_rotate_mat_normaxisEdRK10LVecBase3d16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Fills mat with a matrix that rotates by the given angle in degrees
+counterclockwise about the indicated vector.  Assumes axis has been
+normalized.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d7set_rowEiRK10LVecBase3d">
+<span id="_CPPv3N9LMatrix3d7set_rowEiRK10LVecBase3d"></span><span id="_CPPv2N9LMatrix3d7set_rowEiRK10LVecBase3d"></span><span id="LMatrix3d::set_row__i.LVecBase3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_row</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d7set_rowEiRK10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d7set_rowEiRK10LVecBase2d">
+<span id="_CPPv3N9LMatrix3d7set_rowEiRK10LVecBase2d"></span><span id="_CPPv2N9LMatrix3d7set_rowEiRK10LVecBase2d"></span><span id="LMatrix3d::set_row__i.LVecBase2dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_row</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span>, <a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d7set_rowEiRK10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd><p>Replaces the indicated row of the matrix from a three-component vector.</p>
+<p>Replaces the indicated row of the matrix from a two-component vector,
+ignoring the last column.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d13set_scale_matERK10LVecBase2d">
+<span id="_CPPv3N9LMatrix3d13set_scale_matERK10LVecBase2d"></span><span id="_CPPv2N9LMatrix3d13set_scale_matERK10LVecBase2d"></span><span id="LMatrix3d::set_scale_mat__LVecBase2dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_scale_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d13set_scale_matERK10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d13set_scale_matERK10LVecBase3d">
+<span id="_CPPv3N9LMatrix3d13set_scale_matERK10LVecBase3d"></span><span id="_CPPv2N9LMatrix3d13set_scale_matERK10LVecBase3d"></span><span id="LMatrix3d::set_scale_mat__LVecBase3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_scale_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d13set_scale_matERK10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd><p>Fills mat with a matrix that applies the indicated scale in each of the two
+axes.</p>
+<p>Fills mat with a matrix that applies the indicated scale in each of the
+three axes.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d19set_scale_shear_matERK10LVecBase3dRK10LVecBase3d16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d19set_scale_shear_matERK10LVecBase3dRK10LVecBase3d16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d19set_scale_shear_matERK10LVecBase3dRK10LVecBase3d16CoordinateSystem"></span><span id="LMatrix3d::set_scale_shear_mat__LVecBase3dCR.LVecBase3dCR.CoordinateSystem"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_scale_shear_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">scale</span></span>, <a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shear</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d19set_scale_shear_matERK10LVecBase3dRK10LVecBase3d16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Fills mat with a matrix that applies the indicated scale and shear.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d13set_shear_matERK10LVecBase3d16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d13set_shear_matERK10LVecBase3d16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d13set_shear_matERK10LVecBase3d16CoordinateSystem"></span><span id="LMatrix3d::set_shear_mat__LVecBase3dCR.CoordinateSystem"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_shear_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shear</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d13set_shear_matERK10LVecBase3d16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Fills mat with a matrix that applies the indicated shear in each of the
+three planes.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d17set_translate_matERK10LVecBase2d">
+<span id="_CPPv3N9LMatrix3d17set_translate_matERK10LVecBase2d"></span><span id="_CPPv2N9LMatrix3d17set_translate_matERK10LVecBase2d"></span><span id="LMatrix3d::set_translate_mat__LVecBase2dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_translate_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">trans</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d17set_translate_matERK10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd><p>Fills mat with a matrix that applies the indicated translation.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9shear_matERK10LVecBase3d16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d9shear_matERK10LVecBase3d16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d9shear_matERK10LVecBase3d16CoordinateSystem"></span><span id="LMatrix3d::shear_mat__LVecBase3dCR.CoordinateSystem"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">shear_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shear</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d9shear_matERK10LVecBase3d16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d9shear_matEddd16CoordinateSystem">
+<span id="_CPPv3N9LMatrix3d9shear_matEddd16CoordinateSystem"></span><span id="_CPPv2N9LMatrix3d9shear_matEddd16CoordinateSystem"></span><span id="LMatrix3d::shear_mat__double.double.double.CoordinateSystem"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">shear_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shxy</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shxz</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shyz</span></span>, <span class="n"><span class="pre">CoordinateSystem</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">CS_default</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d9shear_matEddd16CoordinateSystem" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a matrix that applies the indicated shear in each of the three
+planes.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Returns 3: the number of rows of a <a class="reference internal" href="panda3d.core.LMatrix3.html#_CPPv48LMatrix3" title="LMatrix3"><code class="xref cpp cpp-type docutils literal notranslate"><span class="pre">LMatrix3</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d13translate_matERK10LVecBase2d">
+<span id="_CPPv3N9LMatrix3d13translate_matERK10LVecBase2d"></span><span id="_CPPv2N9LMatrix3d13translate_matERK10LVecBase2d"></span><span id="LMatrix3d::translate_mat__LVecBase2dCR"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">translate_mat</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">trans</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d13translate_matERK10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d13translate_matEdd">
+<span id="_CPPv3N9LMatrix3d13translate_matEdd"></span><span id="_CPPv2N9LMatrix3d13translate_matEdd"></span><span id="LMatrix3d::translate_mat__double.double"></span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">translate_mat</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tx</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ty</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d13translate_matEdd" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a matrix that applies the indicated translation.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d14transpose_fromERK9LMatrix3d">
+<span id="_CPPv3N9LMatrix3d14transpose_fromERK9LMatrix3d"></span><span id="_CPPv2N9LMatrix3d14transpose_fromERK9LMatrix3d"></span><span id="LMatrix3d::transpose_from__LMatrix3dCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transpose_from</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv49LMatrix3d" title="LMatrix3d"><span class="n"><span class="pre">LMatrix3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d14transpose_fromERK9LMatrix3d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d18transpose_in_placeEv">
+<span id="_CPPv3N9LMatrix3d18transpose_in_placeEv"></span><span id="_CPPv2N9LMatrix3d18transpose_in_placeEv"></span><span id="LMatrix3d::transpose_in_place__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transpose_in_place</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d18transpose_in_placeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9LMatrix3d12validate_ptrEPKv">
+<span id="_CPPv3N9LMatrix3d12validate_ptrEPKv"></span><span id="_CPPv2N9LMatrix3d12validate_ptrEPKv"></span><span id="LMatrix3d::validate_ptr__voidCP"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">validate_ptr</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">ptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9LMatrix3d12validate_ptrEPKv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d5writeERNSt7ostreamEi">
+<span id="_CPPv3NK9LMatrix3d5writeERNSt7ostreamEi"></span><span id="_CPPv2NK9LMatrix3d5writeERNSt7ostreamEi"></span><span id="LMatrix3d::write__osR.iC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">indent_level</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d5writeERNSt7ostreamEi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d14write_datagramER8Datagram">
+<span id="_CPPv3NK9LMatrix3d14write_datagramER8Datagram"></span><span id="_CPPv2NK9LMatrix3d14write_datagramER8Datagram"></span><span id="LMatrix3d::write_datagram__DatagramRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_datagram</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Datagram.html#_CPPv48Datagram" title="Datagram"><span class="n"><span class="pre">Datagram</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">destination</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d14write_datagramER8Datagram" title="Link to this definition"></a><br /></dt>
+<dd><p>Writes the matrix to the Datagram using add_stdfloat().  This is
+appropriate when you want to write the matrix using the standard width
+setting, especially when you are writing a bam file.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d20write_datagram_fixedER8Datagram">
+<span id="_CPPv3NK9LMatrix3d20write_datagram_fixedER8Datagram"></span><span id="_CPPv2NK9LMatrix3d20write_datagram_fixedER8Datagram"></span><span id="LMatrix3d::write_datagram_fixed__DatagramRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write_datagram_fixed</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.Datagram.html#_CPPv48Datagram" title="Datagram"><span class="n"><span class="pre">Datagram</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">destination</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d20write_datagram_fixedER8Datagram" title="Link to this definition"></a><br /></dt>
+<dd><p>Writes the matrix to the Datagram using add_float32() or add_float64(),
+depending on the type of floats in the matrix, regardless of the setting of
+<a class="reference internal" href="panda3d.core.Datagram.html#_CPPv4N8Datagram19set_stdfloat_doubleEb" title="Datagram::set_stdfloat_double"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Datagram::set_stdfloat_double()</span></code></a>.  This is appropriate when you want to
+write a fixed-width value to the datagram, especially when you are not
+writing a bam file.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d5xformERK10LVecBase3d">
+<span id="_CPPv3NK9LMatrix3d5xformERK10LVecBase3d"></span><span id="_CPPv2NK9LMatrix3d5xformERK10LVecBase3d"></span><span id="LMatrix3d::xform__LVecBase3dCRC"></span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d5xformERK10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd><p>3-component vector or point times matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d14xform_in_placeER10LVecBase3d">
+<span id="_CPPv3NK9LMatrix3d14xform_in_placeER10LVecBase3d"></span><span id="_CPPv2NK9LMatrix3d14xform_in_placeER10LVecBase3d"></span><span id="LMatrix3d::xform_in_place__LVecBase3dRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform_in_place</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d14xform_in_placeER10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd><p>3-component vector or point times matrix.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d11xform_pointERK10LVecBase2d">
+<span id="_CPPv3NK9LMatrix3d11xform_pointERK10LVecBase2d"></span><span id="_CPPv2NK9LMatrix3d11xform_pointERK10LVecBase2d"></span><span id="LMatrix3d::xform_point__LVecBase2dCRC"></span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform_point</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d11xform_pointERK10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd><p>The matrix transforms a 2-component point (including translation component)
+and returns the result.  This assumes the matrix is an affine transform.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d20xform_point_in_placeER10LVecBase2d">
+<span id="_CPPv3NK9LMatrix3d20xform_point_in_placeER10LVecBase2d"></span><span id="_CPPv2NK9LMatrix3d20xform_point_in_placeER10LVecBase2d"></span><span id="LMatrix3d::xform_point_in_place__LVecBase2dRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform_point_in_place</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d20xform_point_in_placeER10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd><p>The matrix transforms a 2-component point (including translation
+component).  This assumes the matrix is an affine transform.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d9xform_vecERK10LVecBase2d">
+<span id="_CPPv3NK9LMatrix3d9xform_vecERK10LVecBase2d"></span><span id="_CPPv2NK9LMatrix3d9xform_vecERK10LVecBase2d"></span><span id="LMatrix3d::xform_vec__LVecBase2dCRC"></span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform_vec</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d9xform_vecERK10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d9xform_vecERK10LVecBase3d">
+<span id="_CPPv3NK9LMatrix3d9xform_vecERK10LVecBase3d"></span><span id="_CPPv2NK9LMatrix3d9xform_vecERK10LVecBase3d"></span><span id="LMatrix3d::xform_vec__LVecBase3dCRC"></span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform_vec</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d9xform_vecERK10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd><p>The matrix transforms a 2-component vector (without translation component)
+and returns the result.  This assumes the matrix is an affine transform.</p>
+<p>The matrix transforms a 3-component vector and returns the result.  This
+assumes the matrix is an orthonormal transform.</p>
+<p>In practice, this is the same computation as <a class="reference internal" href="#_CPPv4NK9LMatrix3d5xformERK10LVecBase3d" title="LMatrix3d::xform"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">xform()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d17xform_vec_generalERK10LVecBase3d">
+<span id="_CPPv3NK9LMatrix3d17xform_vec_generalERK10LVecBase3d"></span><span id="_CPPv2NK9LMatrix3d17xform_vec_generalERK10LVecBase3d"></span><span id="LMatrix3d::xform_vec_general__LVecBase3dCRC"></span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform_vec_general</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d17xform_vec_generalERK10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd><p>The matrix transforms a 3-component vector (without translation component)
+and returns the result, as a fully general operation.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d26xform_vec_general_in_placeER10LVecBase3d">
+<span id="_CPPv3NK9LMatrix3d26xform_vec_general_in_placeER10LVecBase3d"></span><span id="_CPPv2NK9LMatrix3d26xform_vec_general_in_placeER10LVecBase3d"></span><span id="LMatrix3d::xform_vec_general_in_place__LVecBase3dRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform_vec_general_in_place</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d26xform_vec_general_in_placeER10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd><p>The matrix transforms a 3-component vector (without translation component),
+as a fully general operation.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d18xform_vec_in_placeER10LVecBase2d">
+<span id="_CPPv3NK9LMatrix3d18xform_vec_in_placeER10LVecBase2d"></span><span id="_CPPv2NK9LMatrix3d18xform_vec_in_placeER10LVecBase2d"></span><span id="LMatrix3d::xform_vec_in_place__LVecBase2dRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform_vec_in_place</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase2d.html#_CPPv410LVecBase2d" title="LVecBase2d"><span class="n"><span class="pre">LVecBase2d</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d18xform_vec_in_placeER10LVecBase2d" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9LMatrix3d18xform_vec_in_placeER10LVecBase3d">
+<span id="_CPPv3NK9LMatrix3d18xform_vec_in_placeER10LVecBase3d"></span><span id="_CPPv2NK9LMatrix3d18xform_vec_in_placeER10LVecBase3d"></span><span id="LMatrix3d::xform_vec_in_place__LVecBase3dRC"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xform_vec_in_place</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.core.LVecBase3d.html#_CPPv410LVecBase3d" title="LVecBase3d"><span class="n"><span class="pre">LVecBase3d</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9LMatrix3d18xform_vec_in_placeER10LVecBase3d" title="Link to this definition"></a><br /></dt>
+<dd><p>The matrix transforms a 2-component vector (without translation component).
+This assumes the matrix is an affine transform.</p>
+<p>The matrix transforms a 3-component vector.  This assumes the matrix is an
+orthonormal transform.</p>
+<p>In practice, this is the same computation as <a class="reference internal" href="#_CPPv4NK9LMatrix3d5xformERK10LVecBase3d" title="LMatrix3d::xform"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">xform()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.core.LMatrix3.html" class="btn btn-neutral float-left" title="LMatrix3" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.core.LMatrix3f.html" class="btn btn-neutral float-right" title="LMatrix3f" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

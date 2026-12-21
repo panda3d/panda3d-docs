@@ -1,0 +1,1553 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>direct.cluster.ClusterClient &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/python/_modules/direct/cluster/ClusterClient.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "python";
+    
+    var URL_ROOT = "../../../../";
+    </script>
+    
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../../../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/panda3d.html">panda3d</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">direct.cluster.ClusterClient</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <h1>Source code for direct.cluster.ClusterClient</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""ClusterClient: Master for multi-piping or PC clusters."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.core</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ClockObject</span><span class="p">,</span>
+    <span class="n">Point3</span><span class="p">,</span>
+    <span class="n">VBase3</span><span class="p">,</span>
+    <span class="n">Vec3</span><span class="p">,</span>
+    <span class="n">decomposeMatrix</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">panda3d.net</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ConnectionWriter</span><span class="p">,</span>
+    <span class="n">QueuedConnectionManager</span><span class="p">,</span>
+    <span class="n">QueuedConnectionReader</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.ClusterMsgs</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CLUSTER_DAEMON_PORT</span><span class="p">,</span>
+    <span class="n">CLUSTER_NAMED_MOVEMENT_DONE</span><span class="p">,</span>
+    <span class="n">CLUSTER_NAMED_OBJECT_MOVEMENT</span><span class="p">,</span>
+    <span class="n">CLUSTER_NONE</span><span class="p">,</span>
+    <span class="n">CLUSTER_SERVER_PORT</span><span class="p">,</span>
+    <span class="n">CLUSTER_SWAP_READY</span><span class="p">,</span>
+    <span class="n">SERVER_STARTUP_STRING</span><span class="p">,</span>
+    <span class="n">ClusterMsgHandler</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.ClusterConfig</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientConfigs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.directnotify</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectNotifyGlobal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.showbase</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectObject</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.task</span><span class="w"> </span><span class="kn">import</span> <span class="n">Task</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">direct.task.TaskManagerGlobal</span><span class="w"> </span><span class="kn">import</span> <span class="n">taskMgr</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+
+<div class="viewcode-block" id="ClusterClient">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClusterClient</span><span class="p">(</span><span class="n">DirectObject</span><span class="o">.</span><span class="n">DirectObject</span><span class="p">):</span>
+    <span class="n">notify</span> <span class="o">=</span> <span class="n">DirectNotifyGlobal</span><span class="o">.</span><span class="n">directNotify</span><span class="o">.</span><span class="n">newCategory</span><span class="p">(</span><span class="s2">"ClusterClient"</span><span class="p">)</span>
+    <span class="n">MGR_NUM</span> <span class="o">=</span> <span class="mi">1000000</span>
+
+<div class="viewcode-block" id="ClusterClient.__init__">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">configList</span><span class="p">,</span> <span class="n">clusterSyncFlag</span><span class="p">):</span>
+        <span class="c1"># Set name so cluster __call__ function can be used in Intervals</span>
+        <span class="bp">self</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">=</span> <span class="s1">'cluster'</span>
+        <span class="c1"># First start up servers using direct daemon</span>
+        <span class="c1"># What is the name of the client machine?</span>
+        <span class="n">clusterClientDaemonHost</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">GetString</span><span class="p">(</span>
+            <span class="s1">'cluster-client-daemon'</span><span class="p">,</span> <span class="s1">'None'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">clusterClientDaemonHost</span> <span class="o">==</span> <span class="s1">'None'</span><span class="p">:</span>
+            <span class="n">clusterClientDaemonHost</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">popen</span><span class="p">(</span><span class="s1">'uname -n'</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+            <span class="n">clusterClientDaemonHost</span> <span class="o">=</span> <span class="n">clusterClientDaemonHost</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+        <span class="c1"># What daemon port are we using to communicate between client/servers</span>
+        <span class="n">clusterClientDaemonPort</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">GetInt</span><span class="p">(</span>
+            <span class="s1">'cluster-client-daemon-port'</span><span class="p">,</span> <span class="n">CLUSTER_DAEMON_PORT</span><span class="p">)</span>
+        <span class="c1"># Create a daemon</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">daemon</span> <span class="o">=</span> <span class="n">DirectD</span><span class="p">()</span>
+        <span class="c1"># Start listening for the response</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">daemon</span><span class="o">.</span><span class="n">listenTo</span><span class="p">(</span><span class="n">clusterClientDaemonPort</span><span class="p">)</span>
+        <span class="c1"># Contact server daemons and start up remote server application</span>
+        <span class="k">for</span> <span class="n">serverConfig</span> <span class="ow">in</span> <span class="n">configList</span><span class="p">:</span>
+            <span class="c1"># First kill existing application</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">daemon</span><span class="o">.</span><span class="n">tellServer</span><span class="p">(</span><span class="n">serverConfig</span><span class="o">.</span><span class="n">serverName</span><span class="p">,</span>
+                                   <span class="n">serverConfig</span><span class="o">.</span><span class="n">serverDaemonPort</span><span class="p">,</span>
+                                   <span class="s1">'ka'</span><span class="p">)</span>
+            <span class="c1"># Now start up new application</span>
+            <span class="n">serverCommand</span> <span class="o">=</span> <span class="p">(</span><span class="n">SERVER_STARTUP_STRING</span> <span class="o">%</span>
+                             <span class="p">(</span><span class="n">serverConfig</span><span class="o">.</span><span class="n">serverMsgPort</span><span class="p">,</span>
+                              <span class="n">clusterSyncFlag</span><span class="p">,</span>
+                              <span class="n">clusterClientDaemonHost</span><span class="p">,</span>
+                              <span class="n">clusterClientDaemonPort</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">daemon</span><span class="o">.</span><span class="n">tellServer</span><span class="p">(</span><span class="n">serverConfig</span><span class="o">.</span><span class="n">serverName</span><span class="p">,</span>
+                                   <span class="n">serverConfig</span><span class="o">.</span><span class="n">serverDaemonPort</span><span class="p">,</span>
+                                   <span class="n">serverCommand</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Begin waitForServers'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">daemon</span><span class="o">.</span><span class="n">waitForServers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">configList</span><span class="p">)):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Cluster Client, no response from servers'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'End waitForServers'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">qcm</span><span class="o">=</span><span class="n">QueuedConnectionManager</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">serverQueues</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span> <span class="o">=</span> <span class="n">ClusterMsgHandler</span><span class="p">(</span><span class="n">ClusterClient</span><span class="o">.</span><span class="n">MGR_NUM</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="p">)</span>
+
+        <span class="c1"># A dictionary of objects that can be accessed by name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span>  <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">objectHasColor</span>  <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># a dictionary of name objects and the corresponding names of</span>
+        <span class="c1"># objects they are to control on the server side</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">controlOffsets</span>  <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">taggedObjects</span>   <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">controlPriorities</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sortedControlMappings</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">serverConfig</span> <span class="ow">in</span> <span class="n">configList</span><span class="p">:</span>
+            <span class="n">server</span> <span class="o">=</span> <span class="n">DisplayConnection</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">qcm</span><span class="p">,</span> <span class="n">serverConfig</span><span class="o">.</span><span class="n">serverName</span><span class="p">,</span>
+                <span class="n">serverConfig</span><span class="o">.</span><span class="n">serverMsgPort</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">server</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">'Could not open </span><span class="si">%s</span><span class="s1"> on </span><span class="si">%s</span><span class="s1"> port </span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span>
+                                  <span class="p">(</span><span class="n">serverConfig</span><span class="o">.</span><span class="n">serverConfigName</span><span class="p">,</span>
+                                   <span class="n">serverConfig</span><span class="o">.</span><span class="n">serverName</span><span class="p">,</span>
+                                   <span class="n">serverConfig</span><span class="o">.</span><span class="n">serverMsgPort</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'send cam pos'</span><span class="p">)</span>
+                <span class="c1">#server.sendMoveCam(Point3(0), Vec3(0))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'send cam offset'</span><span class="p">)</span>
+                <span class="n">server</span><span class="o">.</span><span class="n">sendCamOffset</span><span class="p">(</span><span class="n">serverConfig</span><span class="o">.</span><span class="n">xyz</span><span class="p">,</span> <span class="n">serverConfig</span><span class="o">.</span><span class="n">hpr</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">serverConfig</span><span class="o">.</span><span class="n">fFrustum</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'send cam frustum'</span><span class="p">)</span>
+                    <span class="n">server</span><span class="o">.</span><span class="n">sendCamFrustum</span><span class="p">(</span><span class="n">serverConfig</span><span class="o">.</span><span class="n">focalLength</span><span class="p">,</span>
+                                          <span class="n">serverConfig</span><span class="o">.</span><span class="n">filmSize</span><span class="p">,</span>
+                                          <span class="n">serverConfig</span><span class="o">.</span><span class="n">filmOffset</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">server</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">serverQueues</span><span class="o">.</span><span class="n">append</span><span class="p">([])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'pre startTimeTask'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">startSynchronizeTimeTask</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'pre startMoveCam'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">startMoveCamTask</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'post startMoveCam'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">startMoveSelectedTask</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.startReaderPollTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.startReaderPollTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">startReaderPollTask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Task to handle datagrams from server """</span>
+        <span class="c1"># Run this task just after the listener poll task</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_readerPollTask</span><span class="p">,</span> <span class="s2">"clientReaderPollTask"</span><span class="p">,</span> <span class="o">-</span><span class="mi">39</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_readerPollTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Non blocking task to read all available datagrams """</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">)):</span>
+            <span class="n">server</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">datagrams</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">poll</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">datagrams</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">handleDatagram</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">i</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span>
+
+<div class="viewcode-block" id="ClusterClient.startControlObjectTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.startControlObjectTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">startControlObjectTask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"moving control objects"</span><span class="p">)</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">controlObjectTask</span><span class="p">,</span><span class="s2">"controlObjectTask"</span><span class="p">,</span><span class="mi">50</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.startSynchronizeTimeTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.startSynchronizeTimeTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">startSynchronizeTimeTask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'broadcasting frame time'</span><span class="p">)</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">synchronizeTimeTask</span><span class="p">,</span> <span class="s2">"synchronizeTimeTask"</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.synchronizeTimeTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.synchronizeTimeTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">synchronizeTimeTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+        <span class="n">clock</span> <span class="o">=</span> <span class="n">ClockObject</span><span class="o">.</span><span class="n">getGlobalClock</span><span class="p">()</span>
+        <span class="n">frameCount</span> <span class="o">=</span> <span class="n">clock</span><span class="o">.</span><span class="n">getFrameCount</span><span class="p">()</span>
+        <span class="n">frameTime</span> <span class="o">=</span> <span class="n">clock</span><span class="o">.</span><span class="n">getFrameTime</span><span class="p">()</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">clock</span><span class="o">.</span><span class="n">dt</span>
+        <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">:</span>
+            <span class="n">server</span><span class="o">.</span><span class="n">sendTimeData</span><span class="p">(</span><span class="n">frameCount</span><span class="p">,</span> <span class="n">frameTime</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.startMoveCamTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.startMoveCamTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">startMoveCamTask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'adding move cam'</span><span class="p">)</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">moveCameraTask</span><span class="p">,</span> <span class="s2">"moveCamTask"</span><span class="p">,</span> <span class="mi">49</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.controlObjectTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.controlObjectTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">controlObjectTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">sortedControlMappings</span><span class="p">:</span>
+            <span class="nb">object</span>     <span class="o">=</span> <span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">name</span>       <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="p">[</span><span class="nb">object</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">serverList</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="p">[</span><span class="nb">object</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">object</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">moveObject</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">[</span><span class="nb">object</span><span class="p">],</span><span class="n">name</span><span class="p">,</span><span class="n">serverList</span><span class="p">,</span>
+                                <span class="bp">self</span><span class="o">.</span><span class="n">controlOffsets</span><span class="p">[</span><span class="nb">object</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectHasColor</span><span class="p">[</span><span class="nb">object</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sendNamedMovementDone</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.sendNamedMovementDone">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.sendNamedMovementDone">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendNamedMovementDone</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">serverList</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">serverList</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">serverList</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">serverList</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">[</span><span class="n">server</span><span class="p">]</span><span class="o">.</span><span class="n">sendNamedMovementDone</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.redoSortedPriorities">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.redoSortedPriorities">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">redoSortedPriorities</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sortedControlMappings</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">controlPriorities</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.moveObject">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.moveObject">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">moveObject</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">,</span> <span class="nb">object</span><span class="p">,</span> <span class="n">serverList</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">hasColor</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'moving object '</span><span class="o">+</span><span class="nb">object</span><span class="p">)</span>
+        <span class="n">xyz</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">getPos</span><span class="p">(</span><span class="n">render</span><span class="p">)</span> <span class="o">+</span> <span class="n">offset</span>
+        <span class="n">hpr</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">getHpr</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">getScale</span><span class="p">(</span><span class="n">render</span><span class="p">)</span>
+        <span class="n">hidden</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">isHidden</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">hasColor</span><span class="p">:</span>
+            <span class="n">color</span> <span class="o">=</span> <span class="n">nodePath</span><span class="o">.</span><span class="n">getColor</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">color</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">serverList</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">[</span><span class="n">server</span><span class="p">]</span><span class="o">.</span><span class="n">sendMoveNamedObject</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span><span class="n">hpr</span><span class="p">,</span><span class="n">scale</span><span class="p">,</span><span class="n">color</span><span class="p">,</span><span class="n">hidden</span><span class="p">,</span><span class="nb">object</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.moveCameraTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.moveCameraTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">moveCameraTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">moveCamera</span><span class="p">(</span>
+            <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">getPos</span><span class="p">(</span><span class="n">render</span><span class="p">),</span>
+            <span class="n">base</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">getHpr</span><span class="p">(</span><span class="n">render</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.moveCamera">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.moveCamera">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">moveCamera</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'moving unsynced camera'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">:</span>
+            <span class="n">server</span><span class="o">.</span><span class="n">sendMoveCam</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.startMoveSelectedTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.startMoveSelectedTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">startMoveSelectedTask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">moveSelectedTask</span><span class="p">,</span> <span class="s2">"moveSelectedTask"</span><span class="p">,</span> <span class="mi">48</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.moveSelectedTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.moveSelectedTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">moveSelectedTask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+        <span class="c1"># Update cluster if current display is a cluster client</span>
+        <span class="k">if</span> <span class="n">last</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'moving selected node path'</span><span class="p">)</span>
+            <span class="n">xyz</span> <span class="o">=</span> <span class="n">Point3</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">hpr</span> <span class="o">=</span> <span class="n">VBase3</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">scale</span> <span class="o">=</span> <span class="n">VBase3</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">decomposeMatrix</span><span class="p">(</span><span class="n">last</span><span class="o">.</span><span class="n">getMat</span><span class="p">(),</span> <span class="n">scale</span><span class="p">,</span> <span class="n">hpr</span><span class="p">,</span> <span class="n">xyz</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">:</span>
+                <span class="n">server</span><span class="o">.</span><span class="n">sendMoveSelected</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.addNamedObjectMapping">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.addNamedObjectMapping">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">addNamedObjectMapping</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">object</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">hasColor</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="nb">object</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectHasColor</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">hasColor</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'attempt to add duplicate named object: '</span><span class="o">+</span><span class="n">name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.removeObjectMapping">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.removeObjectMapping">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">removeObjectMapping</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.addControlMapping">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.addControlMapping">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">addControlMapping</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">objectName</span><span class="p">,</span> <span class="n">controlledName</span><span class="p">,</span> <span class="n">serverList</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">offset</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">priority</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">objectName</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">serverList</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">serverList</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">offset</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">offset</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="p">[</span><span class="n">objectName</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">controlledName</span><span class="p">,</span><span class="n">serverList</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">controlOffsets</span><span class="p">[</span><span class="n">objectName</span><span class="p">]</span>  <span class="o">=</span> <span class="n">offset</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">controlPriorities</span><span class="p">[</span><span class="n">objectName</span><span class="p">]</span> <span class="o">=</span> <span class="n">priority</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">oldList</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="p">[</span><span class="n">objectName</span><span class="p">]</span>
+            <span class="n">mergedList</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">oldList</span><span class="p">:</span>
+                <span class="n">mergedList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">serverList</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">item</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">mergedList</span><span class="p">:</span>
+                    <span class="n">mergedList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">redoSortedPriorities</span><span class="p">()</span></div>
+
+            <span class="c1">#self.notify.debug('attempt to add duplicate controlled object: '+name)</span>
+
+<div class="viewcode-block" id="ClusterClient.setControlMappingOffset">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.setControlMappingOffset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setControlMappingOffset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">objectName</span><span class="p">,</span> <span class="n">offset</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">objectName</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">controlOffsets</span><span class="p">[</span><span class="n">objectName</span><span class="p">]</span> <span class="o">=</span> <span class="n">offset</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.removeControlMapping">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.removeControlMapping">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">removeControlMapping</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">serverList</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">serverList</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">controlPriorities</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">oldList</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">newList</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">oldList</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">server</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">serverList</span><span class="p">:</span>
+                        <span class="n">newList</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">server</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">newList</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">newList</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">controlMappings</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">controlPriorities</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">redoSortedPriorities</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.getNodePathFindCmd">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.getNodePathFindCmd">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getNodePathFindCmd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">):</span>
+        <span class="n">pathString</span> <span class="o">=</span> <span class="nb">repr</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="n">pathString</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="n">rootName</span> <span class="o">=</span> <span class="n">pathString</span><span class="p">[:</span><span class="n">index</span><span class="p">]</span>
+            <span class="n">searchString</span> <span class="o">=</span> <span class="n">pathString</span><span class="p">[</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">:]</span>
+            <span class="k">return</span> <span class="n">rootName</span> <span class="o">+</span> <span class="p">(</span><span class="s1">'.find("</span><span class="si">%s</span><span class="s1">")'</span> <span class="o">%</span> <span class="n">searchString</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">rootName</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.getNodePathName">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.getNodePathName">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getNodePathName</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">):</span>
+        <span class="n">pathString</span> <span class="o">=</span> <span class="nb">repr</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="n">pathString</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">pathString</span><span class="p">[</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">:]</span>
+            <span class="k">return</span> <span class="n">name</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pathString</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.addObjectTag">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.addObjectTag">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">addObjectTag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">object</span><span class="p">,</span><span class="n">selectFunction</span><span class="p">,</span><span class="n">deselectFunction</span><span class="p">,</span><span class="n">selectArgs</span><span class="p">,</span><span class="n">deselectArgs</span><span class="p">):</span>
+        <span class="n">newTag</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">newTag</span><span class="p">[</span><span class="s2">"selectFunction"</span><span class="p">]</span> <span class="o">=</span> <span class="n">selectFunction</span>
+        <span class="n">newTag</span><span class="p">[</span><span class="s2">"selectArgs"</span><span class="p">]</span>     <span class="o">=</span> <span class="n">selectArgs</span>
+        <span class="n">newTag</span><span class="p">[</span><span class="s2">"deselectFunction"</span><span class="p">]</span> <span class="o">=</span> <span class="n">deselectFunction</span>
+        <span class="n">newTag</span><span class="p">[</span><span class="s2">"deselectArgs"</span><span class="p">]</span>     <span class="o">=</span> <span class="n">deselectArgs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">taggedObjects</span><span class="p">[</span><span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="n">newTag</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.removeObjectTag">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.removeObjectTag">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">removeObjectTag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">object</span><span class="p">):</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">taggedObjects</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.selectNodePath">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.selectNodePath">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">selectNodePath</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getNodePathName</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">taggedObjects</span><span class="p">:</span>
+            <span class="n">taskMgr</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"moveSelectedTask"</span><span class="p">)</span>
+            <span class="n">tag</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">taggedObjects</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">function</span> <span class="o">=</span> <span class="n">tag</span><span class="p">[</span><span class="s2">"selectFunction"</span><span class="p">]</span>
+            <span class="n">args</span>     <span class="o">=</span> <span class="n">tag</span><span class="p">[</span><span class="s2">"selectArgs"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">function</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getNodePathFindCmd</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'.select()'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.deselectNodePath">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.deselectNodePath">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deselectNodePath</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getNodePathName</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">taggedObjects</span><span class="p">:</span>
+            <span class="n">tag</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">taggedObjects</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">function</span> <span class="o">=</span> <span class="n">tag</span><span class="p">[</span><span class="s2">"deselectFunction"</span><span class="p">]</span>
+            <span class="n">args</span>     <span class="o">=</span> <span class="n">tag</span><span class="p">[</span><span class="s2">"deselectArgs"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">function</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">startMoveSelectedTask</span><span class="p">()</span>
+        <span class="bp">self</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getNodePathFindCmd</span><span class="p">(</span><span class="n">nodePath</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'.deselect()'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.sendCamFrustum">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.sendCamFrustum">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendCamFrustum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">focalLength</span><span class="p">,</span> <span class="n">filmSize</span><span class="p">,</span> <span class="n">filmOffset</span><span class="p">,</span> <span class="n">indexList</span><span class="o">=</span><span class="p">[]):</span>
+        <span class="k">if</span> <span class="n">indexList</span><span class="p">:</span>
+            <span class="n">serverList</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">indexList</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">serverList</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span>
+        <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">serverList</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'updating camera frustum'</span><span class="p">)</span>
+            <span class="n">server</span><span class="o">.</span><span class="n">sendCamFrustum</span><span class="p">(</span><span class="n">focalLength</span><span class="p">,</span> <span class="n">filmSize</span><span class="p">,</span> <span class="n">filmOffset</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.loadModel">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.loadModel">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loadModel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodePath</span><span class="p">):</span>
+        <span class="k">pass</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">commandString</span><span class="p">,</span> <span class="n">fLocally</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">serverList</span> <span class="o">=</span> <span class="p">[]):</span>
+        <span class="c1"># Execute remotely</span>
+        <span class="k">if</span> <span class="n">serverList</span><span class="p">:</span>
+            <span class="c1"># Passed in list of servers</span>
+            <span class="k">for</span> <span class="n">serverNum</span> <span class="ow">in</span> <span class="n">serverList</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">[</span><span class="n">serverNum</span><span class="p">]</span><span class="o">.</span><span class="n">sendCommandString</span><span class="p">(</span><span class="n">commandString</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># All servers</span>
+            <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">:</span>
+                <span class="n">server</span><span class="o">.</span><span class="n">sendCommandString</span><span class="p">(</span><span class="n">commandString</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fLocally</span><span class="p">:</span>
+            <span class="c1"># Execute locally</span>
+            <span class="n">exec</span><span class="p">(</span><span class="n">commandString</span><span class="p">,</span> <span class="n">__builtins__</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ClusterClient.handleDatagram">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.handleDatagram">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handleDatagram</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">dgi</span><span class="p">,</span><span class="nb">type</span><span class="p">,</span><span class="n">server</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">CLUSTER_NONE</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">CLUSTER_NAMED_OBJECT_MOVEMENT</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">serverQueues</span><span class="p">[</span><span class="n">server</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">parseNamedMovementDatagram</span><span class="p">(</span><span class="n">dgi</span><span class="p">))</span>
+            <span class="c1">#self.handleNamedMovement(dgi)</span>
+        <span class="c1"># when we recieve a 'named movement done' packet from a server we handle</span>
+        <span class="c1"># all of its messages</span>
+        <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">CLUSTER_NAMED_MOVEMENT_DONE</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleMessageQueue</span><span class="p">(</span><span class="n">server</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Received unsupported packet type:"</span> <span class="o">%</span> <span class="nb">type</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">type</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.handleMessageQueue">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.handleMessageQueue">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handleMessageQueue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">server</span><span class="p">):</span>
+        <span class="n">queue</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverQueues</span><span class="p">[</span><span class="n">server</span><span class="p">]</span>
+        <span class="c1"># handle all messages in the queue</span>
+        <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">queue</span><span class="p">:</span>
+            <span class="c1">#print dgi</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">handleNamedMovement</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+        <span class="c1"># clear the queue</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">serverQueues</span><span class="p">[</span><span class="n">server</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.handleNamedMovement">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.handleNamedMovement">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handleNamedMovement</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Update cameraJig position to reflect latest position """</span>
+
+        <span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="n">sz</span><span class="p">,</span><span class="n">red</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">a</span><span class="p">,</span> <span class="n">hidden</span><span class="p">)</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="c1">#print "name"</span>
+        <span class="c1">#if name == "camNode":</span>
+        <span class="c1">#    print x,y,z,h,p,r, sx, sy, sz,red,g,b,a, hidden</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">setPosHpr</span><span class="p">(</span><span class="n">render</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">setScale</span><span class="p">(</span><span class="n">render</span><span class="p">,</span><span class="n">sx</span><span class="p">,</span><span class="n">sy</span><span class="p">,</span><span class="n">sz</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">objectHasColor</span><span class="p">[</span><span class="n">name</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">setColor</span><span class="p">(</span><span class="n">red</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">hidden</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">objectMappings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"recieved unknown named object command: "</span><span class="o">+</span><span class="n">name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClient.exit">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClient.exit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">exit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Execute remotely</span>
+        <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">:</span>
+            <span class="n">server</span><span class="o">.</span><span class="n">sendExit</span><span class="p">()</span>
+        <span class="c1"># Execute locally</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ClusterClientSync">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClientSync">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClusterClientSync</span><span class="p">(</span><span class="n">ClusterClient</span><span class="p">):</span>
+<div class="viewcode-block" id="ClusterClientSync.__init__">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClientSync.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">configList</span><span class="p">,</span> <span class="n">clusterSyncFlag</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">configList</span><span class="p">,</span> <span class="n">clusterSyncFlag</span><span class="p">)</span>
+        <span class="c1">#I probably don't need this</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">waitForSwap</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ready</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"creating synced client"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">startSwapCoordinatorTask</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ClusterClientSync.startSwapCoordinatorTask">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClientSync.startSwapCoordinatorTask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">startSwapCoordinatorTask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">taskMgr</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">swapCoordinator</span><span class="p">,</span> <span class="s2">"clientSwapCoordinator"</span><span class="p">,</span> <span class="mi">51</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClusterClientSync.swapCoordinator">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClientSync.swapCoordinator">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">swapCoordinator</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ready</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">waitForSwap</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">waitForSwap</span><span class="o">=</span><span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s2">"START get swaps----------------------------------"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">:</span>
+                <span class="n">server</span><span class="o">.</span><span class="n">getSwapReady</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s2">"----------------START swap now--------------------"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">serverList</span><span class="p">:</span>
+                <span class="n">server</span><span class="o">.</span><span class="n">sendSwapNow</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s2">"------------------------------START swap----------"</span><span class="p">)</span>
+            <span class="n">base</span><span class="o">.</span><span class="n">graphicsEngine</span><span class="o">.</span><span class="n">flipFrame</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s2">"------------------------------------------END swap"</span><span class="p">)</span>
+
+        <span class="c1">#print "syncing"</span>
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">cont</span></div>
+
+
+<div class="viewcode-block" id="ClusterClientSync.moveCamera">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterClientSync.moveCamera">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">moveCamera</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ready</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'moving synced camera'</span><span class="p">)</span>
+            <span class="n">ClusterClient</span><span class="o">.</span><span class="n">moveCamera</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">waitForSwap</span><span class="o">=</span><span class="mi">1</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DisplayConnection">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DisplayConnection</span><span class="p">:</span>
+<div class="viewcode-block" id="DisplayConnection.__init__">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qcm</span><span class="p">,</span> <span class="n">serverName</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">msgHandler</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span> <span class="o">=</span> <span class="n">msgHandler</span>
+        <span class="n">gameServerTimeoutMs</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">GetInt</span><span class="p">(</span>
+            <span class="s2">"cluster-server-timeout-ms"</span><span class="p">,</span> <span class="mi">300000</span><span class="p">)</span>
+        <span class="c1"># A giant 300 second timeout.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span> <span class="o">=</span> <span class="n">qcm</span><span class="o">.</span><span class="n">openTCPClientConnection</span><span class="p">(</span>
+            <span class="n">serverName</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">gameServerTimeoutMs</span><span class="p">)</span>
+        <span class="c1"># Test for bad connection</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="o">.</span><span class="n">setNoDelay</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="o">=</span><span class="n">QueuedConnectionReader</span><span class="p">(</span><span class="n">qcm</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="o">.</span><span class="n">addConnection</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">=</span><span class="n">ConnectionWriter</span><span class="p">(</span><span class="n">qcm</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.poll">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.poll">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">poll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Non blocking task to read all available datagrams """</span>
+        <span class="n">dataGrams</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">while</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">nonBlockingRead</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="p">)</span>
+            <span class="c1"># Queue is empty, done for now</span>
+            <span class="k">if</span> <span class="nb">type</span> <span class="ow">is</span> <span class="n">CLUSTER_NONE</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Got a datagram, add it to the list</span>
+                <span class="n">dataGrams</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">dgi</span><span class="p">,</span> <span class="nb">type</span><span class="p">,</span> <span class="n">datagram</span><span class="p">])</span>
+
+        <span class="k">return</span> <span class="n">dataGrams</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.sendCamOffset">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendCamOffset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendCamOffset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"send cam offset..."</span><span class="p">)</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">((</span><span class="s2">"packet </span><span class="si">%d</span><span class="s2"> xyz, hpr=</span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2">"</span> <span class="o">%</span>
+             <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">packetNumber</span><span class="p">,</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+             <span class="n">hpr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">hpr</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">hpr</span><span class="p">[</span><span class="mi">2</span><span class="p">])))</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeCamOffsetDatagram</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.sendCamFrustum">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendCamFrustum">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendCamFrustum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">focalLength</span><span class="p">,</span> <span class="n">filmSize</span><span class="p">,</span> <span class="n">filmOffset</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"send cam frustum..."</span><span class="p">)</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+            <span class="p">((</span><span class="s2">"packet </span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">packetNumber</span><span class="p">)</span> <span class="o">+</span>
+             <span class="p">(</span><span class="s2">" fl, fs, fo=</span><span class="si">%0.3f</span><span class="s2">, (</span><span class="si">%0.3f</span><span class="s2">, </span><span class="si">%0.3f</span><span class="s2">), (</span><span class="si">%0.3f</span><span class="s2">, </span><span class="si">%0.3f</span><span class="s2">)"</span> <span class="o">%</span>
+              <span class="p">(</span><span class="n">focalLength</span><span class="p">,</span> <span class="n">filmSize</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">filmSize</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+               <span class="n">filmOffset</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">filmOffset</span><span class="p">[</span><span class="mi">1</span><span class="p">])))</span>
+        <span class="p">)</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeCamFrustumDatagram</span><span class="p">(</span>
+            <span class="n">focalLength</span><span class="p">,</span> <span class="n">filmSize</span><span class="p">,</span> <span class="n">filmOffset</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.sendNamedMovementDone">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendNamedMovementDone">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendNamedMovementDone</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeNamedMovementDone</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.sendMoveNamedObject">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendMoveNamedObject">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendMoveNamedObject</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">hidden</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"send named object move..."</span><span class="p">)</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">((</span><span class="s2">"packet </span><span class="si">%d</span><span class="s2"> xyz, hpr=</span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2">"</span> <span class="o">%</span>
+             <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">packetNumber</span><span class="p">,</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+             <span class="n">hpr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">hpr</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">hpr</span><span class="p">[</span><span class="mi">2</span><span class="p">])))</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeNamedObjectMovementDatagram</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span><span class="n">hpr</span><span class="p">,</span><span class="n">scale</span><span class="p">,</span>
+                                                                   <span class="n">color</span><span class="p">,</span><span class="n">hidden</span><span class="p">,</span>
+                                                                   <span class="n">name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.sendMoveCam">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendMoveCam">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendMoveCam</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"send cam move..."</span><span class="p">)</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">((</span><span class="s2">"packet </span><span class="si">%d</span><span class="s2"> xyz, hpr=</span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2">"</span> <span class="o">%</span>
+             <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">packetNumber</span><span class="p">,</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+             <span class="n">hpr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">hpr</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">hpr</span><span class="p">[</span><span class="mi">2</span><span class="p">])))</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeCamMovementDatagram</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.sendMoveSelected">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendMoveSelected">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendMoveSelected</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">,</span> <span class="n">scale</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"send move selected..."</span><span class="p">)</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+            <span class="s2">"packet </span><span class="si">%d</span><span class="s2"> xyz, hpr=</span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2"> </span><span class="si">%f</span><span class="s2">"</span> <span class="o">%</span>
+            <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">packetNumber</span><span class="p">,</span>
+             <span class="n">xyz</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">xyz</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+             <span class="n">hpr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">hpr</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">hpr</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+             <span class="n">scale</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scale</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scale</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeSelectedMovementDatagram</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+
+
+    <span class="c1"># the following should only be called by a synchronized cluster manger</span>
+<div class="viewcode-block" id="DisplayConnection.getSwapReady">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.getSwapReady">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getSwapReady</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">while</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="n">dgi</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">blockingRead</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qcr</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">CLUSTER_SWAP_READY</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'was expecting SWAP_READY, got </span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="nb">type</span><span class="p">)</span></div>
+
+
+    <span class="c1"># the following should only be called by a synchronized cluster manger</span>
+<div class="viewcode-block" id="DisplayConnection.sendSwapNow">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendSwapNow">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendSwapNow</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+            <span class="s2">"display connect send swap now, packet </span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">packetNumber</span><span class="p">)</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeSwapNowDatagram</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.sendCommandString">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendCommandString">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendCommandString</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">commandString</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"send command string: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">commandString</span><span class="p">)</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeCommandStringDatagram</span><span class="p">(</span><span class="n">commandString</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.sendExit">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendExit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendExit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+            <span class="s2">"display connect send exit, packet </span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">packetNumber</span><span class="p">)</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeExitDatagram</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DisplayConnection.sendTimeData">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DisplayConnection.sendTimeData">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sendTimeData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frameCount</span><span class="p">,</span> <span class="n">frameTime</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+        <span class="n">ClusterClient</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"send time data..."</span><span class="p">)</span>
+        <span class="n">datagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">msgHandler</span><span class="o">.</span><span class="n">makeTimeDataDatagram</span><span class="p">(</span>
+            <span class="n">frameCount</span><span class="p">,</span> <span class="n">frameTime</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cw</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">datagram</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tcpConn</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ClusterConfigItem">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterConfigItem">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClusterConfigItem</span><span class="p">:</span>
+<div class="viewcode-block" id="ClusterConfigItem.__init__">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterConfigItem.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">serverConfigName</span><span class="p">,</span> <span class="n">serverName</span><span class="p">,</span>
+                 <span class="n">serverDaemonPort</span><span class="p">,</span> <span class="n">serverMsgPort</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">serverConfigName</span> <span class="o">=</span> <span class="n">serverConfigName</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">serverName</span> <span class="o">=</span> <span class="n">serverName</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">serverDaemonPort</span> <span class="o">=</span> <span class="n">serverDaemonPort</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">serverMsgPort</span> <span class="o">=</span> <span class="n">serverMsgPort</span>
+        <span class="c1"># Camera Offset</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hpr</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="c1"># Camera Frustum Data</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fFrustum</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">focalLength</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filmSize</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filmOffset</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="ClusterConfigItem.setCamOffset">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterConfigItem.setCamOffset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setCamOffset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">hpr</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span> <span class="o">=</span> <span class="n">xyz</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hpr</span> <span class="o">=</span> <span class="n">hpr</span></div>
+
+
+<div class="viewcode-block" id="ClusterConfigItem.setCamFrustum">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.ClusterConfigItem.setCamFrustum">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setCamFrustum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">focalLength</span><span class="p">,</span> <span class="n">filmSize</span><span class="p">,</span> <span class="n">filmOffset</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fFrustum</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">focalLength</span> <span class="o">=</span> <span class="n">focalLength</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filmSize</span> <span class="o">=</span> <span class="n">filmSize</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filmOffset</span> <span class="o">=</span> <span class="n">filmOffset</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="createClusterClient">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.createClusterClient">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">createClusterClient</span><span class="p">():</span>
+    <span class="c1"># setup camera offsets based on cluster-config</span>
+    <span class="n">clusterConfig</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">GetString</span><span class="p">(</span><span class="s1">'cluster-config'</span><span class="p">,</span> <span class="s1">'single-server'</span><span class="p">)</span>
+    <span class="c1"># No cluster config specified!</span>
+    <span class="k">if</span> <span class="n">clusterConfig</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ClientConfigs</span><span class="p">:</span>
+        <span class="n">base</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="s1">'createClusterClient: </span><span class="si">%s</span><span class="s1"> cluster-config is undefined.'</span> <span class="o">%</span>
+            <span class="n">clusterConfig</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="c1"># Get display config for each server in the cluster</span>
+    <span class="n">displayConfigs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">configList</span> <span class="o">=</span> <span class="n">ClientConfigs</span><span class="p">[</span><span class="n">clusterConfig</span><span class="p">]</span>
+    <span class="n">numConfigs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">configList</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">numConfigs</span><span class="p">):</span>
+        <span class="n">configData</span> <span class="o">=</span> <span class="n">configList</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">displayName</span> <span class="o">=</span> <span class="n">configData</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'display name'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'display</span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="n">i</span><span class="p">))</span>
+        <span class="n">displayMode</span> <span class="o">=</span> <span class="n">configData</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'display mode'</span><span class="p">,</span> <span class="s1">'server'</span><span class="p">)</span>
+        <span class="c1"># Init Cam Offset</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="n">configData</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'pos'</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+        <span class="n">hpr</span> <span class="o">=</span> <span class="n">configData</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'hpr'</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+        <span class="c1"># Init Frustum if specified</span>
+        <span class="n">fl</span> <span class="o">=</span> <span class="n">configData</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'focal length'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">fs</span> <span class="o">=</span> <span class="n">configData</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'film size'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">fo</span> <span class="o">=</span> <span class="n">configData</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'film offset'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">displayMode</span> <span class="o">==</span> <span class="s1">'client'</span><span class="p">:</span>
+            <span class="c1">#lens.setInterocularDistance(pos[0])</span>
+            <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">setPos</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
+            <span class="n">lens</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">cam</span><span class="o">.</span><span class="n">node</span><span class="p">()</span><span class="o">.</span><span class="n">getLens</span><span class="p">()</span>
+            <span class="n">lens</span><span class="o">.</span><span class="n">setViewHpr</span><span class="p">(</span><span class="n">hpr</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">lens</span><span class="o">.</span><span class="n">setFocalLength</span><span class="p">(</span><span class="n">fl</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">lens</span><span class="o">.</span><span class="n">setFilmSize</span><span class="p">(</span><span class="n">fs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fs</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">fo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">lens</span><span class="o">.</span><span class="n">setFilmOffset</span><span class="p">(</span><span class="n">fo</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fo</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">serverConfigName</span> <span class="o">=</span> <span class="s1">'cluster-server-</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">displayName</span>
+            <span class="n">serverName</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">GetString</span><span class="p">(</span><span class="n">serverConfigName</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">serverName</span> <span class="o">==</span> <span class="s1">''</span><span class="p">:</span>
+                <span class="n">base</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="s1">'</span><span class="si">%s</span><span class="s1"> undefined in Configrc: expected by </span><span class="si">%s</span><span class="s1"> display client.'</span><span class="o">%</span>
+                    <span class="p">(</span><span class="n">serverConfigName</span><span class="p">,</span> <span class="n">clusterConfig</span><span class="p">))</span>
+                <span class="n">base</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'</span><span class="si">%s</span><span class="s1"> will not be used.'</span> <span class="o">%</span> <span class="n">serverConfigName</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Daemon port</span>
+                <span class="n">serverDaemonPortConfigName</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="s1">'cluster-server-daemon-port-</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">displayName</span><span class="p">)</span>
+                <span class="n">serverDaemonPort</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">GetInt</span><span class="p">(</span>
+                    <span class="n">serverDaemonPortConfigName</span><span class="p">,</span>
+                    <span class="n">CLUSTER_DAEMON_PORT</span><span class="p">)</span>
+                <span class="c1"># TCP Server port</span>
+                <span class="n">serverMsgPortConfigName</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="s1">'cluster-server-msg-port-</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">displayName</span><span class="p">)</span>
+                <span class="n">serverMsgPort</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">GetInt</span><span class="p">(</span><span class="n">serverMsgPortConfigName</span><span class="p">,</span>
+                                                   <span class="n">CLUSTER_SERVER_PORT</span><span class="p">)</span>
+                <span class="n">cci</span> <span class="o">=</span> <span class="n">ClusterConfigItem</span><span class="p">(</span>
+                    <span class="n">serverConfigName</span><span class="p">,</span>
+                    <span class="n">serverName</span><span class="p">,</span>
+                    <span class="n">serverDaemonPort</span><span class="p">,</span>
+                    <span class="n">serverMsgPort</span><span class="p">)</span>
+                <span class="c1"># Init cam offset</span>
+                <span class="n">cci</span><span class="o">.</span><span class="n">setCamOffset</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">hpr</span><span class="p">)</span>
+                <span class="c1"># Init frustum if specified</span>
+                <span class="k">if</span> <span class="n">fl</span> <span class="ow">and</span> <span class="n">fs</span> <span class="ow">and</span> <span class="n">fo</span><span class="p">:</span>
+                    <span class="n">cci</span><span class="o">.</span><span class="n">setCamFrustum</span><span class="p">(</span><span class="n">fl</span><span class="p">,</span> <span class="n">fs</span><span class="p">,</span> <span class="n">fo</span><span class="p">)</span>
+                <span class="n">displayConfigs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cci</span><span class="p">)</span>
+    <span class="c1"># Create Cluster Managers (opening connections to servers)</span>
+    <span class="c1"># Are the servers going to be synced?</span>
+    <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">clusterSyncFlag</span><span class="p">:</span>
+        <span class="n">base</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'autoflip'</span><span class="p">)</span>
+        <span class="n">base</span><span class="o">.</span><span class="n">graphicsEngine</span><span class="o">.</span><span class="n">setAutoFlip</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">base</span><span class="o">.</span><span class="n">notify</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'ClusterClientSync'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ClusterClientSync</span><span class="p">(</span><span class="n">displayConfigs</span><span class="p">,</span> <span class="n">base</span><span class="o">.</span><span class="n">clusterSyncFlag</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ClusterClient</span><span class="p">(</span><span class="n">displayConfigs</span><span class="p">,</span> <span class="n">base</span><span class="o">.</span><span class="n">clusterSyncFlag</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="DummyClusterClient">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DummyClusterClient">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DummyClusterClient</span><span class="p">(</span><span class="n">DirectObject</span><span class="o">.</span><span class="n">DirectObject</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Dummy class to handle command strings when not in cluster mode """</span>
+    <span class="n">notify</span> <span class="o">=</span> <span class="n">DirectNotifyGlobal</span><span class="o">.</span><span class="n">directNotify</span><span class="o">.</span><span class="n">newCategory</span><span class="p">(</span><span class="s2">"DummyClusterClient"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DummyClusterClient.__init__">
+<a class="viewcode-back" href="../../../reference/direct.cluster.ClusterClient.html#direct.cluster.ClusterClient.DummyClusterClient.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">commandString</span><span class="p">,</span> <span class="n">fLocally</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">serverList</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">fLocally</span><span class="p">:</span>
+            <span class="c1"># Execute locally</span>
+            <span class="n">exec</span><span class="p">(</span><span class="n">commandString</span><span class="p">,</span> <span class="n">__builtins__</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+           
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

@@ -1,0 +1,1320 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DCPacker &mdash; Panda3D Manual</title>
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/panda.css?v=30fbf4bd" />
+
+  
+  
+  
+  
+    <link rel="canonical" href="https://docs.panda3d.org/1.11/cpp/reference/panda3d.direct.DCPacker.html"/>
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+    <script type="text/javascript">
+    var VARIATION = "cpp";
+    
+    var URL_ROOT = "../../";
+    </script>
+    
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6475a945"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/versions.js?v=b7cb9675"></script>
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="DCPackerInterface" href="panda3d.direct.DCPackerInterface.html" />
+    <link rel="prev" title="DCPackData" href="panda3d.direct.DCPackData.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #735cdd" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Panda3D
+          
+
+          
+          </a>
+
+          
+
+          <div class="version" id="version-static">
+  1.11
+</div>
+
+
+  <div id="version-dynamic" style="display: none;">
+    <span>Version</span>
+    <select id="ver-dropdown" onchange="window.switchVersion(this.options[this.selectedIndex].value)">
+    </select>
+  </div>
+
+
+
+
+
+  
+    <a class="sidebar-variation-link" href="../../python/reference/panda3d.direct.DCPacker.html">Python</a>
+  
+
+  
+    <span class="sidebar-sep">|</span>
+  
+
+  
+    <span class="sidebar-curr-variation">C++</span>
+  
+
+  
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-windows.html">Installing Panda3D in Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/installation-linux.html">Installing Panda3D in Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/preparation.html">General Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/running-your-program.html">Running your Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../introduction/tutorial/index.html">A Panda3D Hello World Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/starting-panda3d.html">Starting Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-the-grassy-scenery.html">Loading the Grassy Scenery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/controlling-the-camera.html">Controlling the Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/loading-and-animating-the-panda-model.html">Loading and Animating the Panda Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/using-intervals-to-move-the-panda.html">Using Intervals to move the Panda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../introduction/tutorial/end.html">Tutorial End</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../programming/index.html">Programming with Panda3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../programming/scene-graph/index.html">The Scene Graph</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/model-files.html">Model Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/common-state-changes.html">Common State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/manipulating-a-piece-of-a-model.html">Manipulating a Piece of a Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/searching-scene-graph.html">Searching the Scene Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/instancing.html">Instancing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/scene-graph/level-of-detail.html">Level of Detail</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/models-and-actors/index.html">Animated Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/loading-actors-and-animations.html">Loading Actors and Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/actor-animations.html">Actor Animations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/multi-part-actors.html">Multi-Part Actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/attaching-objects-to-joints.html">Attaching an Object to a Joint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/models-and-actors/controlling-joints.html">Controlling a Joint Procedurally</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/configuration/index.html">The Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/configuring-panda3d.html">Configuring Panda3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/list-of-all-config-variables.html">List of All Config Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/configuration/accessing-config-vars-in-a-program.html">Accessing Config Vars in a Program</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-attributes/index.html">Render Attributes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/list-of-all-attributes.html">List of All Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/lighting.html">Lighting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/materials.html">Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/depth-test-and-depth-write.html">Depth Test and Depth Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/fog.html">Fog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/alpha-testing.html">Alpha Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/color-write-masks.html">Color Write Masks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/antialiasing.html">Antialiasing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/clip-planes.html">Clip Planes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/tinting-and-recoloring.html">Tinting and Recoloring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/backface-culling-and-frontface-culling.html">Backface Culling and Frontface Culling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/index.html">Occlusion Culling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/polygon-occluder-culling.html">Polygon Occluder Culling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/render-attributes/occlusion-culling/portal-culling.html">Portal Culling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/light-ramps.html">Light Ramps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/auxiliary-bitplane-control.html">Auxiliary Bitplane Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-attributes/stencil-attribute.html">Stencil Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/texturing/index.html">Texturing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texturing.html">Simple Texturing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/choosing-a-texture-size.html">Choosing a Texture Size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-wrap-modes.html">Texture Wrap Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-filter-types.html">Texture Filter Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-texture-replacement.html">Simple Texture Replacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multitexture-introduction.html">Multitexture Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-modes.html">Texture Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-order.html">Texture Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-combine-modes.html">Texture Combine Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-transforms.html">Texture Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiple-texture-coordinate-sets.html">Multiple Texture Coordinate Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-coordinates.html">Automatic Texture Coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/projected-textures.html">Projected Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/simple-environment-mapping.html">Simple Environment Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/3d-textures.html">3-D Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/cube-maps.html">Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/environment-mapping-with-cube-maps.html">Environment Mapping with Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/automatic-texture-animation.html">Automatic Texture Animation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/playing-mpg-and-avi-files.html">Playing MPG and AVI files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/multiview-textures.html">Multiview Textures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/transparency-and-blending.html">Transparency and Blending</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-management.html">Texture Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/texture-compression.html">Texture Compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/texturing/creating-textures.html">Creating New Textures from Scratch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/shaders/index.html">Shaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-basics.html">Shader Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-glsl-inputs.html">List of GLSL Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/list-of-cg-inputs.html">List of Possible Cg Shader Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/coordinate-spaces.html">Shaders and Coordinate Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/known-shader-issues.html">Known Shader Bugs and Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/shader-generator.html">The Shader Generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/shaders/compute-shaders.html">Compute Shaders</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/camera-control/index.html">Camera Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/default-camera-driver.html">The Default Camera Driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/perspective-lenses.html">Lenses and Field of View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/camera-control/orthographic-lenses.html">Orthographic Lenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/audio/index.html">Sound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/loading-playing-sounds-music.html">Loading and Playing Sounds and Music</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/manipulating-sounds.html">Manipulating Sounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/audio-managers.html">Audio Managers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/dsp-effects.html">DSP Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/3d-audio.html">3D Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/audio/multi-channel.html">Multi-Channel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/intervals/index.html">Intervals</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/lerp-intervals.html">Lerp Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/function-intervals.html">Function Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/actor-intervals.html">Actor Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sound-intervals.html">Sound Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/sequences-and-parallels.html">Sequences and Parallels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/motion-paths.html">Motion Paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/particle-intervals.html">Particle Intervals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/intervals/projectile-intervals.html">Projectile Intervals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/tasks-and-events/index.html">Tasks and Event Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/tasks.html">Tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/task-chains.html">Task Chains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/event-handlers.html">Event Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/coroutines.html">Coroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/main-loop.html">Main Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/tasks-and-events/threading.html">Threading</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/gui/index.html">GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-text.html">Rendering Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/rendering-images.html">Rendering Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/directgui/index.html">DirectGUI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directbutton.html">DirectButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directcheckbutton.html">DirectCheckButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directradiobutton.html">DirectRadioButton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directdialog.html">DirectDialog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directentry.html">DirectEntry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directframe.html">DirectFrame</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directlabel.html">DirectLabel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directoptionmenu.html">DirectOptionMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledlist.html">DirectScrolledList</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directwaitbar.html">DirectWaitBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directslider.html">DirectSlider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrollbar.html">DirectScrollBar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/gui/directgui/directscrolledframe.html">DirectScrolledFrame</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/text-fonts.html">Text Fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/gui/embedded-text-properties.html">Embedded Text Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-effects/index.html">Render Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/billboard.html">Billboard Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-effects/compass.html">Compass Effects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/finite-state-machines/index.html">Finite State Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-introduction.html">FSM Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/simple-fsm-usage.html">Simple FSM Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/fsm-with-input.html">FSM with input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/finite-state-machines/advanced-fsm-tidbits.html">Advanced FSM Tidbits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/terrain/index.html">Terrain</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/heightfield-tesselator.html">The Heightfield Tesselator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/terrain/geometrical-mipmapping.html">Geometrical MipMapping</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/internal-structures/index.html">Advanced operations with internal structures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/geometry-storage/index.html">How Panda3D Stores Vertices and Geometry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexdata.html">GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomvertexformat.html">GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomprimitive.html">GeomPrimitive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geom.html">Geom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/geomnode.html">GeomNode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/geometry-storage/boundingvolume.html">BoundingVolume</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/procedural-generation/index.html">Procedurally Generating 3D Models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/custom-vertex-format.html">Defining your own GeomVertexFormat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/predefined-vertex-formats.html">Pre-defined vertex formats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-vertex-data.html">Creating and filling a GeomVertexData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/creating-primitives.html">Creating the GeomPrimitive objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/procedural-generation/putting-geometry-in-scene-graph.html">Putting your new geometry in the scene graph</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/other-manipulation/index.html">Other Vertex and Model Manipulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/reading-existing-geometry.html">Reading existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/modifying-existing-geometry.html">Modifying existing geometry data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/using-memoryviews.html">Using memoryviews</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/meshdrawer.html">MeshDrawer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/more-about-reader-writer-rewriter.html">More about GeomVertexReader, GeomVertexWriter, and GeomVertexRewriter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/internal-structures/other-manipulation/writing-models-to-disk.html">Writing 3D Models out to Disk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/internal-structures/matrix-representation.html">Matrix Representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/render-to-texture/index.html">Render-to-Texture and Image Postprocessing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/common-image-filters.html">Common Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/generalized-image-filters.html">Generalized Image Filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/dynamic-cube-maps.html">Dynamic Cube Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/render-to-texture/low-level-render-to-texture.html">Low-Level Render to Texture</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/rendering-process/index.html">Panda3D Rendering Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multithreaded-render-pipeline.html">Multithreaded Render Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/introducing-graphics-classes.html">Introducing Graphics Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/graphics-pipe.html">The Graphics Pipe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-windows-and-buffers.html">Creating Windows and Buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/display-regions.html">Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/creating-mouse-watchers.html">Creating New MouseWatchers for Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/clearing-display-regions.html">Clearing Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/2d-display-region.html">The 2D Display Region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/stereo-display-regions.html">Stereo Display Regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/multi-pass-rendering.html">Multi-Pass Rendering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/controlling-render-order.html">How to Control Render Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/rendering-process/supported-renderer-features.html">Table of features supported per graphic renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/particle-effects/index.html">Particle Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/using-the-particle-panel.html">Using the Particle Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/loading-particle-systems.html">Loading Particle Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/basic-effect-parameters.html">Particle Effect Basic Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/factories.html">Particle Factories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/emitters.html">Particle Emitters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/particle-effects/renderers.html">Particle Renderers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/collision-detection/index.html">Collision Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-solids.html">Collision Solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-handlers.html">Collision Handlers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-entries.html">Collision Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-traversers.html">Collision Traversers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/collision-bitmasks.html">Collision Bitmasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/rapidly-moving-objects.html">Rapidly-Moving Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/pusher-example.html">Pusher Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/event-example.html">Event Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/bitmask-example.html">Bitmask Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/collision-detection/clicking-on-3d-objects.html">Clicking on 3D Objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/object-management/index.html">Object Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/subclassing.html">Subclassing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/reference-counting.html">Reference Counting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/object-management/removing-custom-class-instances.html">Removing Custom Class Instances</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/hardware-support/index.html">Hardware Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/keyboard-support.html">Keyboard Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/mouse-support.html">Mouse Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/hardware-support/joystick-support.html">Joystick Support</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/physics/index.html">Physics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/builtin/index.html">Panda3D Physics Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/enabling-physics-on-a-node.html">Enabling physics on a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/applying-physics-to-a-node.html">Applying physics to a node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/types-of-forces.html">Types of forces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/builtin/notes-and-caveats.html">Notes and caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/bullet/index.html">Using Bullet with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/hello-world.html">Bullet Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/debug-renderer.html">Bullet Debug Renderer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-shapes.html">Bullet Collision Shapes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/collision-filtering.html">Bullet Collision Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ccd.html">Bullet Continuous Collision Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/queries.html">Bullet Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/ghosts.html">Bullet Ghosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/character-controller.html">Bullet Character Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/constraints.html">Bullet Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/vehicles.html">Bullet Vehicles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbodies.html">Bullet Softbodies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-rope.html">Bullet Softbody Rope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-patch.html">Bullet Softbody Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-triangles.html">Bullet Softbody Triangles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-tetrahedron.html">Bullet Softbody Tetrahedron</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/softbody-config.html">Bullet Softbody Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/config-options.html">Bullet Config Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/faq.html">Bullet FAQ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/bullet/samples.html">Bullet Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/physics/ode/index.html">Using ODE with Panda3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/worlds-bodies-masses.html">Worlds, Bodies and Masses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/simulating-physics-world.html">Simulating the Physics World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/attaching-bodies-using-joints.html">Attaching Bodies using Joints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/physics/ode/collision-detection.html">Collision Detection with ODE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/networking/index.html">Networking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/datagram-protocol/index.html">Datagram Protocol</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/client-server-connection.html">Client-Server Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/datagram-protocol/transmitting-data.html">Transmitting Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/downloading.html">Downloading a File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/networking/distributed/index.html">Distributed Networking</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/servers.html">Servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/server-repositories.html">Server Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-repositories.html">AI Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/clients.html">Clients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-repositories.html">Client Repositories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/dc-definition-files.html">Distributed Class Definition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/client-created-objects.html">Client-Side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/ai-created-objects.html">AI-side Created Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/uber-dogs.html">Uber DOGs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/owner-view.html">Owner View</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/time-manager.html">Time Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/related-object-manager.html">Related Object Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-object.html">Distributed Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-node.html">Distributed Node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/networking/distributed/distributed-smooth-node.html">Distributed Smooth Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/advanced-loading/index.html">Advanced Loading Techniques</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/filename-syntax.html">Panda Filename Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/async.html">Asynchronous Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/virtual-file-system.html">The Virtual File System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/multifiles.html">Multifiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/loading-resources-from-memory.html">Loading Resources from Memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/advanced-loading/patching.html">Patching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../programming/pandai/index.html">Pathfinding using PandAI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/steering-behaviors/index.html">Steering Behaviors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/seek.html">Seek</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flee.html">Flee</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/pursue.html">Pursue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/evade.html">Evade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/wander.html">Wander</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/flock.html">Flock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/obstacle-avoidance.html">Obstacle Avoidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/steering-behaviors/path-follow.html">Path Follow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/pathfinding/index.html">Pathfinding</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/mesh-generation.html">Mesh Generation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/static-obstacles.html">Static Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/dynamic-obstacles.html">Dynamic Obstacles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../programming/pandai/pathfinding/uneven-terrain.html">Uneven Terrain</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../programming/pandai/source-codes.html">Source Codes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pipeline/index.html">Asset Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/model-file-formats.html">Supported Model Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/egg-files/index.html">Egg Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-to-egg.html">Converting to Egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/converting-egg-to-bam.html">Converting Egg to Bam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/parsing-and-generating-egg-files.html">Parsing and Generating Egg Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pipeline/egg-files/syntax.html">Egg Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/gltf-files.html">glTF Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-blender.html">Converting from Blender</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-maya.html">Converting from Autodesk Maya</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/converting-from-3ds-max.html">Converting from 3ds Max</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/previewing-models.html">Previewing Models in pview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline/tips.html">Pipeline Tips</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/log-messages.html">Log Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/inspection-tools/index.html">Inspection Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/scene-graph-browser.html">The Scene Graph Browser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/enhanced-mouse-navigation.html">Enhanced Mouse Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../debugging/inspection-tools/utility-functions.html">Utility Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/python-debugger.html">The Python Debugger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging/cpp-debugger.html">Running Panda3D under the C++ Debugger</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/index.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/basic-performance-diagnostics.html">Basic Performance Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/pstats/index.html">Measuring Performance with PStats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/basic-profiling.html">Basic Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/graph-types.html">Graph Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/thread-profiling.html">Thread Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/gpu-timing.html">GPU Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/user-collectors.html">User-Defined Collectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/customization.html">Customizing the UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/pstats/internals.html">PStats Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/performance-issues/index.html">Common Performance Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-meshes.html">Too Many Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-state-changes.html">Too Many State Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-text-updates.html">Too Many Text Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-shader-instructions.html">Too Many Shader Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/excessive-fill.html">Excessive Fill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/memory-full.html">Memory Full</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/python-calculation.html">Python Calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/failure-to-garbage-collect.html">Failure to Garbage Collect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/collision-system-misuse.html">Collision System Misuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/motherboard-integrated-video.html">Motherboard Integrated Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/too-many-polygons.html">Too Many Polygons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../optimization/performance-issues/miscellaneous.html">Miscellaneous</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization/rigid-body-combiner.html">The Rigid Body Combiner</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribution/index.html">Distributing Panda3D Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-binaries.html">Building Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/list-of-build-options.html">List of Build Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/packaging-binaries.html">Packaging Binaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/building-for-android.html">Building for Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distribution/thirdparty-licenses.html">Third-party dependencies and license info</a></li>
+</ul>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="panda3d.html">panda3d</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="panda3d._rplight.html">panda3d._rplight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ai.html">panda3d.ai</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.bullet.html">panda3d.bullet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.core.html">panda3d.core</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="panda3d.direct.html">panda3d.direct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.egg.html">panda3d.egg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.fx.html">panda3d.fx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.net.html">panda3d.net</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.ode.html">panda3d.ode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.physics.html">panda3d.physics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.skel.html">panda3d.skel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vision.html">panda3d.vision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="panda3d.vrpn.html">panda3d.vrpn</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="direct.html">direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="direct.actor.html">direct.actor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.cluster.html">direct.cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.controls.html">direct.controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directbase.html">direct.directbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directdevices.html">direct.directdevices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directnotify.html">direct.directnotify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directtools.html">direct.directtools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.directutil.html">direct.directutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.dist.html">direct.dist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.distributed.html">direct.distributed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.extensions_native.html">direct.extensions_native</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.filter.html">direct.filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.fsm.html">direct.fsm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.gui.html">direct.gui</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.interval.html">direct.interval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.motiontrail.html">direct.motiontrail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.particles.html">direct.particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showbase.html">direct.showbase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.showutil.html">direct.showutil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.stdpy.html">direct.stdpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.task.html">direct.task</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkpanels.html">direct.tkpanels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.tkwidgets.html">direct.tkwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="direct.wxwidgets.html">direct.wxwidgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builtins.html">Built-in Global Variables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../more-resources/index.html">More Panda3D Resources</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/samples/index.html">Sample Programs in the Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/asteroids.html">Sample Programs: Asteroids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/ball-in-maze.html">Sample Programs: Ball in Maze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/boxing-robots.html">Sample Programs: Boxing Robots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/bump-mapping.html">Sample Programs: Bump Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/carousel.html">Sample Programs: Carousel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/cartoon-shader.html">Sample Programs: Cartoon Shader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/chessboard.html">Sample Programs: Chessboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/disco-lights.html">Sample Programs: Disco Lights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/distortion.html">Sample Programs: Distortion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fireflies.html">Sample Programs: Fireflies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/fractal-plants.html">Sample Programs: Fractal Plants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/gamepad.html">Sample Programs: Gamepad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/glow-filter.html">Sample Programs: Glow Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/infinite-tunnel.html">Sample Programs: Infinite Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/looking-and-gripping.html">Sample Programs: Looking and Gripping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/media-player.html">Sample Programs: Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/motion-trails.html">Sample Programs: Motion Trails</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/mouse-modes.html">Sample Programs: Mouse Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/music-box.html">Sample Programs: Music Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/particles.html">Sample Programs: Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/procedural-cube.html">Sample Programs: Procedural Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/render-to-texture.html">Sample Programs: Teapot on TV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/roaming-ralph.html">Sample Programs: Roaming Ralph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/shadows.html">Sample Programs: Shadows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../more-resources/samples/solar-system.html">Sample Programs: Solar System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/cheat-sheets.html">Cheat Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/user-contributed-tutorials-and-examples.html">User Contributed Tutorials and Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../more-resources/video-lectures.html">Video Lectures</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Panda3D</a>
+        
+      </nav>
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content style-external-links">
+        
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.html">panda3d</a></li>
+          <li class="breadcrumb-item"><a href="panda3d.direct.html">panda3d.direct</a></li>
+      <li class="breadcrumb-item active">DCPacker</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/panda3d/panda3d-docs/blob/1.11/reference/panda3d.direct.DCPacker.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="panda3d.direct.DCPackData.html" class="btn btn-neutral float-left" title="DCPackData" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.direct.DCPackerInterface.html" class="btn btn-neutral float-right" title="DCPackerInterface" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <section id="dcpacker">
+<h1>DCPacker<a class="headerlink" href="#dcpacker" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv48DCPacker">
+<span id="_CPPv38DCPacker"></span><span id="_CPPv28DCPacker"></span><span id="DCPacker"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DCPacker</span></span></span><a class="headerlink" href="#_CPPv48DCPacker" title="Link to this definition"></a><br /></dt>
+<dd><p>This class can be used for packing a series of numeric and string data into
+a binary stream, according to the DC specification.</p>
+<p>See also direct/src/doc/dcPacker.txt for a more complete description and
+examples of using this class.</p>
+<p class="rubric">Inheritance diagram</p>
+<div class="graphviz"><object data="../../_images/inheritance-f15931b9059f6d6f5e4a304b8d9a14b88e2c48c8.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of DCPacker</p></object></div>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker8DCPackerEv">
+<span id="_CPPv3N8DCPacker8DCPackerEv"></span><span id="_CPPv2N8DCPacker8DCPackerEv"></span><span id="DCPacker::DCPacker__void"></span><span class="sig-name descname"><span class="n"><span class="pre">DCPacker</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker8DCPackerEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker8DCPackerERK8DCPacker">
+<span id="_CPPv3N8DCPacker8DCPackerERK8DCPacker"></span><span id="_CPPv2N8DCPacker8DCPackerERK8DCPacker"></span><span id="DCPacker::DCPacker__DCPackerCR"></span><span class="sig-name descname"><span class="n"><span class="pre">DCPacker</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N8DCPacker8DCPackerERK8DCPacker" title="DCPacker::DCPacker"><span class="n"><span class="pre">DCPacker</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N8DCPacker8DCPackerERK8DCPacker" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker10begin_packEPK17DCPackerInterface">
+<span id="_CPPv3N8DCPacker10begin_packEPK17DCPackerInterface"></span><span id="_CPPv2N8DCPacker10begin_packEPK17DCPackerInterface"></span><span id="DCPacker::begin_pack__DCPackerInterfaceCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin_pack</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.direct.DCPackerInterface.html#_CPPv417DCPackerInterface" title="DCPackerInterface"><span class="n"><span class="pre">DCPackerInterface</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">root</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker10begin_packEPK17DCPackerInterface" title="Link to this definition"></a><br /></dt>
+<dd><p>Begins a packing session.  The parameter is the DC object that describes
+the packing format; it may be a <a class="reference internal" href="panda3d.direct.DCParameter.html#_CPPv411DCParameter" title="DCParameter"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DCParameter</span></code></a> or <a class="reference internal" href="panda3d.direct.DCField.html#_CPPv47DCField" title="DCField"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DCField</span></code></a>.</p>
+<p>Unless you call <a class="reference internal" href="#_CPPv4N8DCPacker10clear_dataEv" title="DCPacker::clear_data"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">clear_data()</span></code></a> between sessions, multiple packing sessions
+will be concatenated together into the same buffer.  If you wish to add
+bytes to the buffer between packing sessions, use append_data() or
+get_write_pointer().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker12begin_repackEPK17DCPackerInterface">
+<span id="_CPPv3N8DCPacker12begin_repackEPK17DCPackerInterface"></span><span id="_CPPv2N8DCPacker12begin_repackEPK17DCPackerInterface"></span><span id="DCPacker::begin_repack__DCPackerInterfaceCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin_repack</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.direct.DCPackerInterface.html#_CPPv417DCPackerInterface" title="DCPackerInterface"><span class="n"><span class="pre">DCPackerInterface</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">root</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker12begin_repackEPK17DCPackerInterface" title="Link to this definition"></a><br /></dt>
+<dd><p>Begins a repacking session.  You must have previously called
+<a class="reference internal" href="#_CPPv4N8DCPacker15set_unpack_dataERK12vector_uchar" title="DCPacker::set_unpack_data"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_unpack_data()</span></code></a> to specify a buffer to unpack.</p>
+<p>Unlike <a class="reference internal" href="#_CPPv4N8DCPacker10begin_packEPK17DCPackerInterface" title="DCPacker::begin_pack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">begin_pack()</span></code></a> or <a class="reference internal" href="#_CPPv4N8DCPacker12begin_unpackEPK17DCPackerInterface" title="DCPacker::begin_unpack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">begin_unpack()</span></code></a> you may not concatenate the results
+of multiple begin_repack() sessions in one buffer.</p>
+<p>Also, unlike in packing or unpacking modes, you may not walk through the
+fields from beginning to end, or even pack two consecutive fields at once.
+Instead, you must call <a class="reference internal" href="#_CPPv4N8DCPacker4seekENSt11string_viewE" title="DCPacker::seek"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">seek()</span></code></a> for each field you wish to modify and pack
+only that one field; then call <a class="reference internal" href="#_CPPv4N8DCPacker4seekENSt11string_viewE" title="DCPacker::seek"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">seek()</span></code></a> again to modify another field.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker12begin_unpackEPK17DCPackerInterface">
+<span id="_CPPv3N8DCPacker12begin_unpackEPK17DCPackerInterface"></span><span id="_CPPv2N8DCPacker12begin_unpackEPK17DCPackerInterface"></span><span id="DCPacker::begin_unpack__DCPackerInterfaceCP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin_unpack</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="panda3d.direct.DCPackerInterface.html#_CPPv417DCPackerInterface" title="DCPackerInterface"><span class="n"><span class="pre">DCPackerInterface</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">root</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker12begin_unpackEPK17DCPackerInterface" title="Link to this definition"></a><br /></dt>
+<dd><p>Begins an unpacking session.  You must have previously called
+<a class="reference internal" href="#_CPPv4N8DCPacker15set_unpack_dataERK12vector_uchar" title="DCPacker::set_unpack_data"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">set_unpack_data()</span></code></a> to specify a buffer to unpack.</p>
+<p>If there was data left in the buffer after a previous begin_unpack() ..
+<a class="reference internal" href="#_CPPv4N8DCPacker10end_unpackEv" title="DCPacker::end_unpack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">end_unpack()</span></code></a> session, the new session will resume from the current point.
+This method may be used, therefore, to unpack a sequence of objects from
+the same buffer.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker10clear_dataEv">
+<span id="_CPPv3N8DCPacker10clear_dataEv"></span><span id="_CPPv2N8DCPacker10clear_dataEv"></span><span id="DCPacker::clear_data__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_data</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker10clear_dataEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Empties the data in the pack buffer and unpack buffer.  This should be
+called between calls to <a class="reference internal" href="#_CPPv4N8DCPacker10begin_packEPK17DCPackerInterface" title="DCPacker::begin_pack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">begin_pack()</span></code></a>, unless you want to concatenate all of
+the pack results together.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker8end_packEv">
+<span id="_CPPv3N8DCPacker8end_packEv"></span><span id="_CPPv2N8DCPacker8end_packEv"></span><span id="DCPacker::end_pack__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end_pack</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker8end_packEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Finishes a packing session.</p>
+<p>The return value is true on success, or false if there has been some error
+during packing.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker10end_repackEv">
+<span id="_CPPv3N8DCPacker10end_repackEv"></span><span id="_CPPv2N8DCPacker10end_repackEv"></span><span id="DCPacker::end_repack__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end_repack</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker10end_repackEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Finishes the repacking session.</p>
+<p>The return value is true on success, or false if there has been some error
+during repacking (or if all fields have not been repacked).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker10end_unpackEv">
+<span id="_CPPv3N8DCPacker10end_unpackEv"></span><span id="_CPPv2N8DCPacker10end_unpackEv"></span><span id="DCPacker::end_unpack__void"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end_unpack</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker10end_unpackEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Finishes the unpacking session.</p>
+<p>The return value is true on success, or false if there has been some error
+during unpacking (or if all fields have not been unpacked).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker9get_bytesEv">
+<span id="_CPPv3NK8DCPacker9get_bytesEv"></span><span id="_CPPv2NK8DCPacker9get_bytesEv"></span><span id="DCPacker::get_bytes__voidC"></span><span class="n"><span class="pre">vector_uchar</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_bytes</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker9get_bytesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the packed data buffer as a bytes object.  Also see get_data().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker17get_current_fieldEv">
+<span id="_CPPv3NK8DCPacker17get_current_fieldEv"></span><span id="_CPPv2NK8DCPacker17get_current_fieldEv"></span><span id="DCPacker::get_current_field__voidC"></span><a class="reference internal" href="panda3d.direct.DCPackerInterface.html#_CPPv417DCPackerInterface" title="DCPackerInterface"><span class="n"><span class="pre">DCPackerInterface</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_current_field</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker17get_current_fieldEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the field that will be referenced by the next call to pack_*() or
+unpack_*().  This will be NULL if we have unpacked (or packed) all fields,
+or if it is time to call <a class="reference internal" href="#_CPPv4N8DCPacker3popEv" title="DCPacker::pop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pop()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker22get_current_field_nameEv">
+<span id="_CPPv3NK8DCPacker22get_current_field_nameEv"></span><span id="_CPPv2NK8DCPacker22get_current_field_nameEv"></span><span id="DCPacker::get_current_field_name__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_current_field_name</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker22get_current_field_nameEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the name of the current field, if it has a name, or the empty
+string if the field does not have a name or there is no current field.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker18get_current_parentEv">
+<span id="_CPPv3NK8DCPacker18get_current_parentEv"></span><span id="_CPPv2NK8DCPacker18get_current_parentEv"></span><span id="DCPacker::get_current_parent__voidC"></span><a class="reference internal" href="panda3d.direct.DCPackerInterface.html#_CPPv417DCPackerInterface" title="DCPackerInterface"><span class="n"><span class="pre">DCPackerInterface</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_current_parent</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker18get_current_parentEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the field that we left in our last call to push(): the owner of the
+current level of fields.  This may be NULL at the beginning of the pack
+operation.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker15get_last_switchEv">
+<span id="_CPPv3NK8DCPacker15get_last_switchEv"></span><span id="_CPPv2NK8DCPacker15get_last_switchEv"></span><span id="DCPacker::get_last_switch__voidC"></span><a class="reference internal" href="panda3d.direct.DCSwitchParameter.html#_CPPv417DCSwitchParameter" title="DCSwitchParameter"><span class="n"><span class="pre">DCSwitchParameter</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_last_switch</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker15get_last_switchEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a pointer to the last <a class="reference internal" href="panda3d.direct.DCSwitch.html#_CPPv48DCSwitch" title="DCSwitch"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DCSwitch</span></code></a> instance that we have passed by and
+selected one case of during the pack/unpack process.  Each time we
+encounter a new <a class="reference internal" href="panda3d.direct.DCSwitch.html#_CPPv48DCSwitch" title="DCSwitch"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DCSwitch</span></code></a> and select a case, this will change state.</p>
+<p>This may be used to detect when a <a class="reference internal" href="panda3d.direct.DCSwitch.html#_CPPv48DCSwitch" title="DCSwitch"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DCSwitch</span></code></a> has been selected.  At the
+moment this changes state, <a class="reference internal" href="#_CPPv4NK8DCPacker18get_current_parentEv" title="DCPacker::get_current_parent"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_current_parent()</span></code></a> will contain the particular
+SwitchCase that was selected by the switch.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker10get_lengthEv">
+<span id="_CPPv3NK8DCPacker10get_lengthEv"></span><span id="_CPPv2NK8DCPacker10get_lengthEv"></span><span id="DCPacker::get_length__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_length</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker10get_lengthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the current length of the buffer.  This is the number of useful
+bytes stored in the buffer, not the amount of memory it takes up.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker21get_num_nested_fieldsEv">
+<span id="_CPPv3NK8DCPacker21get_num_nested_fieldsEv"></span><span id="_CPPv2NK8DCPacker21get_num_nested_fieldsEv"></span><span id="DCPacker::get_num_nested_fields__voidC"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_num_nested_fields</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker21get_num_nested_fieldsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of nested fields associated with the current field, if
+<a class="reference internal" href="#_CPPv4NK8DCPacker17has_nested_fieldsEv" title="DCPacker::has_nested_fields"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">has_nested_fields()</span></code></a> returned true.</p>
+<p>The return value may be -1 to indicate that a variable number of nested
+fields are accepted by this field type (e.g.  a variable-length array).</p>
+<p>Note that this method is unreliable to determine how many fields you must
+traverse before you can call <a class="reference internal" href="#_CPPv4N8DCPacker3popEv" title="DCPacker::pop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pop()</span></code></a>, since particularly in the presence of a
+<a class="reference internal" href="panda3d.direct.DCSwitch.html#_CPPv48DCSwitch" title="DCSwitch"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">DCSwitch</span></code></a>, it may change during traversal.  Use <a class="reference internal" href="#_CPPv4NK8DCPacker18more_nested_fieldsEv" title="DCPacker::more_nested_fields"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">more_nested_fields()</span></code></a>
+instead.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker37get_num_stack_elements_ever_allocatedEv">
+<span id="_CPPv3N8DCPacker37get_num_stack_elements_ever_allocatedEv"></span><span id="_CPPv2N8DCPacker37get_num_stack_elements_ever_allocatedEv"></span><span id="DCPacker::get_num_stack_elements_ever_allocated__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_num_stack_elements_ever_allocated</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker37get_num_stack_elements_ever_allocatedEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of DCPacker::StackElement pointers ever simultaneously
+allocated; these are now either in active use or have been recycled into
+the deleted DCPacker::StackElement pool to be used again.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker22get_num_unpacked_bytesEv">
+<span id="_CPPv3NK8DCPacker22get_num_unpacked_bytesEv"></span><span id="_CPPv2NK8DCPacker22get_num_unpacked_bytesEv"></span><span id="DCPacker::get_num_unpacked_bytes__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_num_unpacked_bytes</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker22get_num_unpacked_bytesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the number of bytes that have been unpacked so far, or after
+unpack_end(), the total number of bytes that were unpacked at all.  This
+can be used to validate that all of the bytes in the buffer were actually
+unpacked (which is not otherwise considered an error).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker13get_pack_typeEv">
+<span id="_CPPv3NK8DCPacker13get_pack_typeEv"></span><span id="_CPPv2NK8DCPacker13get_pack_typeEv"></span><span id="DCPacker::get_pack_type__voidC"></span><span class="n"><span class="pre">DCPackType</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_pack_type</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker13get_pack_typeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the type of value expected by the current field.  See the
+enumerated type definition at the top of DCPackerInterface.h.  If this
+returns one of PT_double, PT_int, PT_int64, or PT_string, then you should
+call the corresponding <a class="reference internal" href="#_CPPv4N8DCPacker11pack_doubleEd" title="DCPacker::pack_double"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pack_double()</span></code></a>, <a class="reference internal" href="#_CPPv4N8DCPacker8pack_intEi" title="DCPacker::pack_int"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pack_int()</span></code></a> function (or
+<a class="reference internal" href="#_CPPv4N8DCPacker13unpack_doubleEv" title="DCPacker::unpack_double"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">unpack_double()</span></code></a>, <a class="reference internal" href="#_CPPv4N8DCPacker10unpack_intEv" title="DCPacker::unpack_int"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">unpack_int()</span></code></a>, etc.) to transfer data.  Otherwise, you
+should call <a class="reference internal" href="#_CPPv4N8DCPacker4pushEv" title="DCPacker::push"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">push()</span></code></a> and begin packing or unpacking the nested fields.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker10get_stringEv">
+<span id="_CPPv3NK8DCPacker10get_stringEv"></span><span id="_CPPv2NK8DCPacker10get_stringEv"></span><span id="DCPacker::get_string__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_string</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker10get_stringEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the packed data buffer as a string.  Also see get_data().</p>
+<p>Copies the packed data into the indicated string.  Also see get_data().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker17get_unpack_lengthEv">
+<span id="_CPPv3NK8DCPacker17get_unpack_lengthEv"></span><span id="_CPPv2NK8DCPacker17get_unpack_lengthEv"></span><span id="DCPacker::get_unpack_length__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_unpack_length</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker17get_unpack_lengthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the total number of bytes in the unpack data buffer.  This is the
+buffer used when unpacking; it is separate from the pack data returned by
+<a class="reference internal" href="#_CPPv4NK8DCPacker10get_lengthEv" title="DCPacker::get_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_length()</span></code></a>, which is filled during packing.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker17get_unpack_stringEv">
+<span id="_CPPv3NK8DCPacker17get_unpack_stringEv"></span><span id="_CPPv2NK8DCPacker17get_unpack_stringEv"></span><span id="DCPacker::get_unpack_string__voidC"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_unpack_string</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker17get_unpack_stringEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the unpack data buffer, as a string.  This is the buffer used when
+unpacking; it is separate from the pack data returned by <a class="reference internal" href="#_CPPv4NK8DCPacker10get_stringEv" title="DCPacker::get_string"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_string()</span></code></a>,
+which is filled during packing.  Also see get_unpack_data().</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker9had_errorEv">
+<span id="_CPPv3NK8DCPacker9had_errorEv"></span><span id="_CPPv2NK8DCPacker9had_errorEv"></span><span id="DCPacker::had_error__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">had_error</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker9had_errorEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if there has been any error (either a pack error or a range
+error) since the most recent call to begin().  If this returns true, then
+the matching call to end() will indicate an error (false).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker14had_pack_errorEv">
+<span id="_CPPv3NK8DCPacker14had_pack_errorEv"></span><span id="_CPPv2NK8DCPacker14had_pack_errorEv"></span><span id="DCPacker::had_pack_error__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">had_pack_error</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker14had_pack_errorEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if there has been an packing error since the most recent call
+to begin(); in particular, this may be called after end() has returned
+false to determine the nature of the failure.</p>
+<p>A return value of true indicates there was a push/pop mismatch, or the
+push/pop structure did not match the data structure, or there were the
+wrong number of elements in a nested push/pop structure, or on unpack that
+the data stream was truncated.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker15had_parse_errorEv">
+<span id="_CPPv3NK8DCPacker15had_parse_errorEv"></span><span id="_CPPv2NK8DCPacker15had_parse_errorEv"></span><span id="DCPacker::had_parse_error__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">had_parse_error</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker15had_parse_errorEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if there has been an parse error since the most recent call to
+begin(); this can only happen if you call <a class="reference internal" href="#_CPPv4N8DCPacker14parse_and_packENSt6stringE" title="DCPacker::parse_and_pack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">parse_and_pack()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker15had_range_errorEv">
+<span id="_CPPv3NK8DCPacker15had_range_errorEv"></span><span id="_CPPv2NK8DCPacker15had_range_errorEv"></span><span id="DCPacker::had_range_error__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">had_range_error</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker15had_range_errorEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if there has been an range validation error since the most
+recent call to begin(); in particular, this may be called after end() has
+returned false to determine the nature of the failure.</p>
+<p>A return value of true indicates a value that was packed or unpacked did
+not fit within the specified legal range for a parameter, or within the
+limits of the field size.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker17has_nested_fieldsEv">
+<span id="_CPPv3NK8DCPacker17has_nested_fieldsEv"></span><span id="_CPPv2NK8DCPacker17has_nested_fieldsEv"></span><span id="DCPacker::has_nested_fields__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_nested_fields</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker17has_nested_fieldsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the current field has any nested fields (and thus expects a
+<a class="reference internal" href="#_CPPv4N8DCPacker4pushEv" title="DCPacker::push"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">push()</span></code></a> .. <a class="reference internal" href="#_CPPv4N8DCPacker3popEv" title="DCPacker::pop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pop()</span></code></a> interface), or false otherwise.  If this returns true,
+<a class="reference internal" href="#_CPPv4NK8DCPacker21get_num_nested_fieldsEv" title="DCPacker::get_num_nested_fields"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">get_num_nested_fields()</span></code></a> may be called to determine how many nested fields
+are expected.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK8DCPacker18more_nested_fieldsEv">
+<span id="_CPPv3NK8DCPacker18more_nested_fieldsEv"></span><span id="_CPPv2NK8DCPacker18more_nested_fieldsEv"></span><span id="DCPacker::more_nested_fields__voidC"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">more_nested_fields</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK8DCPacker18more_nested_fieldsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if there are more nested fields to pack or unpack in the
+current push sequence, false if it is time to call <a class="reference internal" href="#_CPPv4N8DCPacker3popEv" title="DCPacker::pop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pop()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker9pack_blobERK12vector_uchar">
+<span id="_CPPv3N8DCPacker9pack_blobERK12vector_uchar"></span><span id="_CPPv2N8DCPacker9pack_blobERK12vector_uchar"></span><span id="DCPacker::pack_blob__vector_ucharCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_blob</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">vector_uchar</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker9pack_blobERK12vector_uchar" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the indicated numeric or string value into the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker18pack_default_valueEv">
+<span id="_CPPv3N8DCPacker18pack_default_valueEv"></span><span id="_CPPv2N8DCPacker18pack_default_valueEv"></span><span id="DCPacker::pack_default_value__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_default_value</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker18pack_default_valueEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the default value for the current element into the stream.  If no
+default has been set for the current element, creates a sensible default.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker11pack_doubleEd">
+<span id="_CPPv3N8DCPacker11pack_doubleEd"></span><span id="_CPPv2N8DCPacker11pack_doubleEd"></span><span id="DCPacker::pack_double__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_double</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker11pack_doubleEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the indicated numeric or string value into the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker8pack_intEi">
+<span id="_CPPv3N8DCPacker8pack_intEi"></span><span id="_CPPv2N8DCPacker8pack_intEi"></span><span id="DCPacker::pack_int__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_int</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker8pack_intEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the indicated numeric or string value into the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker10pack_int64E7int64_t">
+<span id="_CPPv3N8DCPacker10pack_int64E7int64_t"></span><span id="_CPPv2N8DCPacker10pack_int64E7int64_t"></span><span id="DCPacker::pack_int64__int64_t"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_int64</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker10pack_int64E7int64_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the indicated numeric or string value into the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker18pack_literal_valueERK12vector_uchar">
+<span id="_CPPv3N8DCPacker18pack_literal_valueERK12vector_uchar"></span><span id="_CPPv2N8DCPacker18pack_literal_valueERK12vector_uchar"></span><span id="DCPacker::pack_literal_value__vector_ucharCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_literal_value</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">vector_uchar</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker18pack_literal_valueERK12vector_uchar" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds the indicated string value into the stream, representing a single pre-
+packed field element, or a whole group of field elements at once.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker11pack_objectEP8PyObject">
+<span id="_CPPv3N8DCPacker11pack_objectEP8PyObject"></span><span id="_CPPv2N8DCPacker11pack_objectEP8PyObject"></span><span id="DCPacker::pack_object__PyObjectP"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_object</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">object</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker11pack_objectEP8PyObject" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker11pack_stringENSt11string_viewE">
+<span id="_CPPv3N8DCPacker11pack_stringENSt11string_viewE"></span><span id="_CPPv2N8DCPacker11pack_stringENSt11string_viewE"></span><span id="DCPacker::pack_string__std::string_view"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_string</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker11pack_stringENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the indicated numeric or string value into the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker9pack_uintEj">
+<span id="_CPPv3N8DCPacker9pack_uintEj"></span><span id="_CPPv2N8DCPacker9pack_uintEj"></span><span id="DCPacker::pack_uint__unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_uint</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker9pack_uintEj" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the indicated numeric or string value into the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker11pack_uint64E8uint64_t">
+<span id="_CPPv3N8DCPacker11pack_uint64E8uint64_t"></span><span id="_CPPv2N8DCPacker11pack_uint64E8uint64_t"></span><span id="DCPacker::pack_uint64__uint64_t"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pack_uint64</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker11pack_uint64E8uint64_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the indicated numeric or string value into the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker14parse_and_packENSt6stringE">
+<span id="_CPPv3N8DCPacker14parse_and_packENSt6stringE"></span><span id="_CPPv2N8DCPacker14parse_and_packENSt6stringE"></span><span id="DCPacker::parse_and_pack__ss"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parse_and_pack</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">formatted_object</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker14parse_and_packENSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker14parse_and_packERNSt7istreamE">
+<span id="_CPPv3N8DCPacker14parse_and_packERNSt7istreamE"></span><span id="_CPPv2N8DCPacker14parse_and_packERNSt7istreamE"></span><span id="DCPacker::parse_and_pack__isR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parse_and_pack</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">istream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">in</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker14parse_and_packERNSt7istreamE" title="Link to this definition"></a><br /></dt>
+<dd><p>Parses an object’s value according to the DC file syntax (e.g.  as a
+default value string) and packs it.  Returns true on success, false on a
+parse error.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker3popEv">
+<span id="_CPPv3N8DCPacker3popEv"></span><span id="_CPPv2N8DCPacker3popEv"></span><span id="DCPacker::pop__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pop</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker3popEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Marks the end of a nested series of fields.</p>
+<p>This must be called to match a previous <a class="reference internal" href="#_CPPv4N8DCPacker4pushEv" title="DCPacker::push"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">push()</span></code></a> only after all the expected
+number of nested fields have been packed.  It is an error to call it too
+early, or too late.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker4pushEv">
+<span id="_CPPv3N8DCPacker4pushEv"></span><span id="_CPPv2N8DCPacker4pushEv"></span><span id="DCPacker::push__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">push</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker4pushEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Marks the beginning of a nested series of fields.</p>
+<p>This must be called before filling the elements of an array or the
+individual fields in a structure field.  It must also be balanced by a
+matching <a class="reference internal" href="#_CPPv4N8DCPacker3popEv" title="DCPacker::pop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pop()</span></code></a>.</p>
+<p>It is necessary to use push() / <a class="reference internal" href="#_CPPv4N8DCPacker3popEv" title="DCPacker::pop"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">pop()</span></code></a> only if <a class="reference internal" href="#_CPPv4NK8DCPacker17has_nested_fieldsEv" title="DCPacker::has_nested_fields"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">has_nested_fields()</span></code></a> returns
+true.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker13raw_pack_blobERK12vector_uchar">
+<span id="_CPPv3N8DCPacker13raw_pack_blobERK12vector_uchar"></span><span id="_CPPv2N8DCPacker13raw_pack_blobERK12vector_uchar"></span><span id="DCPacker::raw_pack_blob__vector_ucharCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_blob</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">vector_uchar</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker13raw_pack_blobERK12vector_uchar" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker16raw_pack_float64Ed">
+<span id="_CPPv3N8DCPacker16raw_pack_float64Ed"></span><span id="_CPPv2N8DCPacker16raw_pack_float64Ed"></span><span id="DCPacker::raw_pack_float64__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_float64</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker16raw_pack_float64Ed" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker14raw_pack_int16Ei">
+<span id="_CPPv3N8DCPacker14raw_pack_int16Ei"></span><span id="_CPPv2N8DCPacker14raw_pack_int16Ei"></span><span id="DCPacker::raw_pack_int16__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_int16</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker14raw_pack_int16Ei" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker14raw_pack_int32Ei">
+<span id="_CPPv3N8DCPacker14raw_pack_int32Ei"></span><span id="_CPPv2N8DCPacker14raw_pack_int32Ei"></span><span id="DCPacker::raw_pack_int32__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_int32</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker14raw_pack_int32Ei" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker14raw_pack_int64E7int64_t">
+<span id="_CPPv3N8DCPacker14raw_pack_int64E7int64_t"></span><span id="_CPPv2N8DCPacker14raw_pack_int64E7int64_t"></span><span id="DCPacker::raw_pack_int64__int64_t"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_int64</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker14raw_pack_int64E7int64_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker13raw_pack_int8Ei">
+<span id="_CPPv3N8DCPacker13raw_pack_int8Ei"></span><span id="_CPPv2N8DCPacker13raw_pack_int8Ei"></span><span id="DCPacker::raw_pack_int8__i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_int8</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker13raw_pack_int8Ei" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker15raw_pack_stringENSt11string_viewE">
+<span id="_CPPv3N8DCPacker15raw_pack_stringENSt11string_viewE"></span><span id="_CPPv2N8DCPacker15raw_pack_stringENSt11string_viewE"></span><span id="DCPacker::raw_pack_string__std::string_view"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_string</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker15raw_pack_stringENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker15raw_pack_uint16Ej">
+<span id="_CPPv3N8DCPacker15raw_pack_uint16Ej"></span><span id="_CPPv2N8DCPacker15raw_pack_uint16Ej"></span><span id="DCPacker::raw_pack_uint16__unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_uint16</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker15raw_pack_uint16Ej" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker15raw_pack_uint32Ej">
+<span id="_CPPv3N8DCPacker15raw_pack_uint32Ej"></span><span id="_CPPv2N8DCPacker15raw_pack_uint32Ej"></span><span id="DCPacker::raw_pack_uint32__unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_uint32</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker15raw_pack_uint32Ej" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker15raw_pack_uint64E8uint64_t">
+<span id="_CPPv3N8DCPacker15raw_pack_uint64E8uint64_t"></span><span id="_CPPv2N8DCPacker15raw_pack_uint64E8uint64_t"></span><span id="DCPacker::raw_pack_uint64__uint64_t"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_uint64</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker15raw_pack_uint64E8uint64_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker14raw_pack_uint8Ej">
+<span id="_CPPv3N8DCPacker14raw_pack_uint8Ej"></span><span id="_CPPv2N8DCPacker14raw_pack_uint8Ej"></span><span id="DCPacker::raw_pack_uint8__unsigned-i"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_pack_uint8</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker14raw_pack_uint8Ej" title="Link to this definition"></a><br /></dt>
+<dd><p>Packs the data into the buffer between packing sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker15raw_unpack_blobEv">
+<span id="_CPPv3N8DCPacker15raw_unpack_blobEv"></span><span id="_CPPv2N8DCPacker15raw_unpack_blobEv"></span><span id="DCPacker::raw_unpack_blob__void"></span><span class="n"><span class="pre">vector_uchar</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_blob</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker15raw_unpack_blobEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker18raw_unpack_float64Ev">
+<span id="_CPPv3N8DCPacker18raw_unpack_float64Ev"></span><span id="_CPPv2N8DCPacker18raw_unpack_float64Ev"></span><span id="DCPacker::raw_unpack_float64__void"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_float64</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker18raw_unpack_float64Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker16raw_unpack_int16Ev">
+<span id="_CPPv3N8DCPacker16raw_unpack_int16Ev"></span><span id="_CPPv2N8DCPacker16raw_unpack_int16Ev"></span><span id="DCPacker::raw_unpack_int16__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_int16</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker16raw_unpack_int16Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker16raw_unpack_int32Ev">
+<span id="_CPPv3N8DCPacker16raw_unpack_int32Ev"></span><span id="_CPPv2N8DCPacker16raw_unpack_int32Ev"></span><span id="DCPacker::raw_unpack_int32__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_int32</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker16raw_unpack_int32Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker16raw_unpack_int64Ev">
+<span id="_CPPv3N8DCPacker16raw_unpack_int64Ev"></span><span id="_CPPv2N8DCPacker16raw_unpack_int64Ev"></span><span id="DCPacker::raw_unpack_int64__void"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_int64</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker16raw_unpack_int64Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker15raw_unpack_int8Ev">
+<span id="_CPPv3N8DCPacker15raw_unpack_int8Ev"></span><span id="_CPPv2N8DCPacker15raw_unpack_int8Ev"></span><span id="DCPacker::raw_unpack_int8__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_int8</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker15raw_unpack_int8Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker17raw_unpack_stringEv">
+<span id="_CPPv3N8DCPacker17raw_unpack_stringEv"></span><span id="_CPPv2N8DCPacker17raw_unpack_stringEv"></span><span id="DCPacker::raw_unpack_string__void"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_string</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker17raw_unpack_stringEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker17raw_unpack_uint16Ev">
+<span id="_CPPv3N8DCPacker17raw_unpack_uint16Ev"></span><span id="_CPPv2N8DCPacker17raw_unpack_uint16Ev"></span><span id="DCPacker::raw_unpack_uint16__void"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_uint16</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker17raw_unpack_uint16Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker17raw_unpack_uint32Ev">
+<span id="_CPPv3N8DCPacker17raw_unpack_uint32Ev"></span><span id="_CPPv2N8DCPacker17raw_unpack_uint32Ev"></span><span id="DCPacker::raw_unpack_uint32__void"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_uint32</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker17raw_unpack_uint32Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker17raw_unpack_uint64Ev">
+<span id="_CPPv3N8DCPacker17raw_unpack_uint64Ev"></span><span id="_CPPv2N8DCPacker17raw_unpack_uint64Ev"></span><span id="DCPacker::raw_unpack_uint64__void"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_uint64</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker17raw_unpack_uint64Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker16raw_unpack_uint8Ev">
+<span id="_CPPv3N8DCPacker16raw_unpack_uint8Ev"></span><span id="_CPPv2N8DCPacker16raw_unpack_uint8Ev"></span><span id="DCPacker::raw_unpack_uint8__void"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_unpack_uint8</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker16raw_unpack_uint8Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the data from the buffer between unpacking sessions.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker4seekENSt11string_viewE">
+<span id="_CPPv3N8DCPacker4seekENSt11string_viewE"></span><span id="_CPPv2N8DCPacker4seekENSt11string_viewE"></span><span id="DCPacker::seek__std::string_view"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">seek</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">field_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker4seekENSt11string_viewE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker4seekEi">
+<span id="_CPPv3N8DCPacker4seekEi"></span><span id="_CPPv2N8DCPacker4seekEi"></span><span id="DCPacker::seek__i"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">seek</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">seek_index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker4seekEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the current unpack (or repack) position to the named field.  In unpack
+mode, the next call to unpack_*() or <a class="reference internal" href="#_CPPv4N8DCPacker4pushEv" title="DCPacker::push"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">push()</span></code></a> will begin to read the named
+field.  In repack mode, the next call to pack_*() or <a class="reference internal" href="#_CPPv4N8DCPacker4pushEv" title="DCPacker::push"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">push()</span></code></a> will modify the
+named field.</p>
+<p>Returns true if successful, false if the field is not known (or if the
+packer is in an invalid mode).</p>
+<p>Seeks to the field indentified by seek_index, which was returned by an
+earlier call to <a class="reference internal" href="panda3d.direct.DCPackerInterface.html#_CPPv4NK17DCPackerInterface15find_seek_indexENSt11string_viewE" title="DCPackerInterface::find_seek_index"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">DCField::find_seek_index()</span></code></a> to get the index of some nested
+field.  Also see the version of seek() that accepts a field name.</p>
+<p>Returns true if successful, false if the field is not known (or if the
+packer is in an invalid mode).</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker15set_unpack_dataERK12vector_uchar">
+<span id="_CPPv3N8DCPacker15set_unpack_dataERK12vector_uchar"></span><span id="_CPPv2N8DCPacker15set_unpack_dataERK12vector_uchar"></span><span id="DCPacker::set_unpack_data__vector_ucharCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_unpack_data</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">vector_uchar</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker15set_unpack_dataERK12vector_uchar" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets up the unpack_data pointer.  You may call this before calling the
+version of <a class="reference internal" href="#_CPPv4N8DCPacker12begin_unpackEPK17DCPackerInterface" title="DCPacker::begin_unpack"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">begin_unpack()</span></code></a> that takes only one parameter.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker17unpack_and_formatEb">
+<span id="_CPPv3N8DCPacker17unpack_and_formatEb"></span><span id="_CPPv2N8DCPacker17unpack_and_formatEb"></span><span id="DCPacker::unpack_and_format__b"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_and_format</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">show_field_names</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">true</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker17unpack_and_formatEb" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker17unpack_and_formatERNSt7ostreamEb">
+<span id="_CPPv3N8DCPacker17unpack_and_formatERNSt7ostreamEb"></span><span id="_CPPv2N8DCPacker17unpack_and_formatERNSt7ostreamEb"></span><span id="DCPacker::unpack_and_format__osR.b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_and_format</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">show_field_names</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">true</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker17unpack_and_formatERNSt7ostreamEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks an object and formats its value into a syntax suitable for parsing
+in the dc file (e.g.  as a default value), or as an input to parse_object.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker11unpack_blobEv">
+<span id="_CPPv3N8DCPacker11unpack_blobEv"></span><span id="_CPPv2N8DCPacker11unpack_blobEv"></span><span id="DCPacker::unpack_blob__void"></span><span class="n"><span class="pre">vector_uchar</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_blob</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker11unpack_blobEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the current binary data value from the stream.</p>
+<p>Unpacks the current numeric or string value from the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker13unpack_doubleEv">
+<span id="_CPPv3N8DCPacker13unpack_doubleEv"></span><span id="_CPPv2N8DCPacker13unpack_doubleEv"></span><span id="DCPacker::unpack_double__void"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_double</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker13unpack_doubleEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the current numeric or string value from the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker10unpack_intEv">
+<span id="_CPPv3N8DCPacker10unpack_intEv"></span><span id="_CPPv2N8DCPacker10unpack_intEv"></span><span id="DCPacker::unpack_int__void"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_int</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker10unpack_intEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the current numeric or string value from the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker12unpack_int64Ev">
+<span id="_CPPv3N8DCPacker12unpack_int64Ev"></span><span id="_CPPv2N8DCPacker12unpack_int64Ev"></span><span id="DCPacker::unpack_int64__void"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_int64</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker12unpack_int64Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the current numeric or string value from the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker20unpack_literal_valueEv">
+<span id="_CPPv3N8DCPacker20unpack_literal_valueEv"></span><span id="_CPPv2N8DCPacker20unpack_literal_valueEv"></span><span id="DCPacker::unpack_literal_value__void"></span><span class="n"><span class="pre">vector_uchar</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_literal_value</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker20unpack_literal_valueEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the literal string that represents the packed value of the current
+field, and advances the field pointer.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker13unpack_objectEv">
+<span id="_CPPv3N8DCPacker13unpack_objectEv"></span><span id="_CPPv2N8DCPacker13unpack_objectEv"></span><span id="DCPacker::unpack_object__void"></span><span class="n"><span class="pre">PyObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unpack_object</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker13unpack_objectEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker11unpack_skipEv">
+<span id="_CPPv3N8DCPacker11unpack_skipEv"></span><span id="_CPPv2N8DCPacker11unpack_skipEv"></span><span id="DCPacker::unpack_skip__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_skip</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker11unpack_skipEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Skips the current field without unpacking it and advances to the next
+field.  If the current field contains nested fields, skips all of them.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker13unpack_stringEv">
+<span id="_CPPv3N8DCPacker13unpack_stringEv"></span><span id="_CPPv2N8DCPacker13unpack_stringEv"></span><span id="DCPacker::unpack_string__void"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_string</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker13unpack_stringEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the current numeric or string value from the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker11unpack_uintEv">
+<span id="_CPPv3N8DCPacker11unpack_uintEv"></span><span id="_CPPv2N8DCPacker11unpack_uintEv"></span><span id="DCPacker::unpack_uint__void"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_uint</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker11unpack_uintEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the current numeric or string value from the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker13unpack_uint64Ev">
+<span id="_CPPv3N8DCPacker13unpack_uint64Ev"></span><span id="_CPPv2N8DCPacker13unpack_uint64Ev"></span><span id="DCPacker::unpack_uint64__void"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_uint64</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker13unpack_uint64Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Unpacks the current numeric or string value from the stream.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N8DCPacker15unpack_validateEv">
+<span id="_CPPv3N8DCPacker15unpack_validateEv"></span><span id="_CPPv2N8DCPacker15unpack_validateEv"></span><span id="DCPacker::unpack_validate__void"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unpack_validate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N8DCPacker15unpack_validateEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Internally unpacks the current numeric or string value and validates it
+against the type range limits, but does not return the value.  If the
+current field contains nested fields, validates all of them.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+           
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="panda3d.direct.DCPackData.html" class="btn btn-neutral float-left" title="DCPackData" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="panda3d.direct.DCPackerInterface.html" class="btn btn-neutral float-right" title="DCPackerInterface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019 Carnegie Mellon University.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>
