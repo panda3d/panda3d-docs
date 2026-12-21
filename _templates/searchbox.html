@@ -10,6 +10,8 @@
   </div>
 {% endif %}
 
+{# The module source pages only exist in the Python variation. #}
+{% if not pagename.startswith('_modules/') %}
 {% for variation in variations %}
   {% if variation[0]|string() == currentvariation[0]|string() %}
     <span class="sidebar-curr-variation">{{ variation[1] }}</span>
@@ -21,5 +23,6 @@
     <span class="sidebar-sep">|</span>
   {% endif %}
 {% endfor %}
+{% endif %}
 
 {%- extends "sphinx_rtd_theme/searchbox.html" %}
